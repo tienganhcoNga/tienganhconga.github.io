@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="feather">
+<!-- Chiếc lông vũ xanh (thay emoji 🪶, Windows 10 không hiện). Dùng: i:feather.svg -->
+<path d="M100 16 C64 22 34 50 30 92 L40 98 C76 90 104 58 100 16 Z" fill="#4FA3D9" stroke="#1F4E6E" stroke-width="6" stroke-linejoin="round"/>
+<path d="M98 20 L24 112" stroke="#1F4E6E" stroke-width="6" stroke-linecap="round"/>
+<path d="M78 40 L60 38 M70 52 L50 52 M62 64 L42 66 M80 50 L82 64 M70 62 L74 76 M60 74 L62 86" stroke="#BFE3F7" stroke-width="4" stroke-linecap="round"/>
+</svg>

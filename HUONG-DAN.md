@@ -33,10 +33,12 @@ lop-hoc/
 │   ├── on-tap-noi.html     ← Ôn tập nói lớp 4: sau Unit 3, rồi cứ 2 Unit một lần (5, 7, … 19), cuối năm Big Show; mỗi lần 5 kiểu bài nói
 │   ├── su-viet-ioe.html    ← Bài Sử Việt IOE lớp 4
 │   └── tieng-anh-ioe.html  ← Tiếng Anh IOE lớp 4 (từ vựng, ngữ pháp, hội thoại, luyện đề, tập chép)
-├── tieng-trung/           ← 🐼 Tiếng Trung từ đầu (trang riêng, không nằm trong menu tiếng Anh; link: /tieng-trung/). Chỉ có chữ Hán, pinyin, nghĩa tiếng Việt, không xen tiếng Anh
-│   ├── index.html          ← Dữ liệu window.ZH: Lộ trình (thanh điệu, pinyin dễ nhầm, lịch 8 tuần) và Giai đoạn 1: 8 Unit u1–u8, 70 từ. Mỗi Unit 5 bước 👂 Nghe → 🗣️ Nói theo (đóng vai) → 🎮 Chơi → 🎤 Tự nói (ẩn chữ) → 💡 Mẹo phát âm
-│   ├── zh.js               ← Phần chạy riêng (giọng đọc zh-CN, bỏ giọng Quảng Đông; trò pick/phrase/count/simon/match). Cách ghi dữ liệu ở đầu file
-│   └── zh.css              ← Giao diện riêng, dùng màu và khung chung của assets/course.css
+├── tieng-trung/           ← 🐼 Tiếng Trung cô Ngà (link: /tieng-trung/). Chỉ có chữ Hán, pinyin, nghĩa tiếng Việt, không xen tiếng Anh. Tên của cô trong bài: 秋芽 Qiūyá (Thu Ngà)
+│   ├── index.html          ← Trang chủ tiếng Trung: chép bố cục trang chủ tiếng Anh (menu trái Khối lớp → phần → bài, bài mở trong khung, ⋯). Danh sách bài ở GRADES (sinh từ dữ liệu từng khối); thêm khối lớp mới thì thêm một mục vào đây
+│   ├── zh.js / zh.css      ← Phần chạy chung mọi trang bài tiếng Trung: thanh ‹ Unit › … Pinyin · Nghĩa · ☰ Tất cả · ⚙️ (tốc độ, giọng zh-CN, bỏ giọng Quảng Đông), các bước dùng assets/steps.js (👂 Nghe → 📝 Câu mẫu (nếu có) → 🗣️ Nói theo → 🎮 Chơi → 🎤 Tự nói → 💡 Mẹo). Trò tự sinh: Ai kêu thế?, nghe chọn hình, nhìn chữ chọn hình, nối chữ với hình, điền từ vào câu; moreGames = trò viết tay. Cách ghi dữ liệu ở đầu zh.js
+│   ├── mau-giao/           ← Mầm non, KHÔNG chia giai đoạn: tu-vung.js = 36 Unit (a1–d10 của assets/vocab/mau-giao.js, dịch sang tiếng Trung, cùng thứ tự và hình, mỗi từ có câu ví dụ). tu-vung-mau-giao.html dựng Unit 1–36, MG_GAMES trong trang = trò viết tay của một số Unit
+│   ├── lop-1/              ← Lớp 1: tu-vung.js = 16 Unit (g1–g16 của assets/vocab/lop-1.js, 346 từ, mỗi từ có câu ví dụ). tu-vung-lop-1.html dựng Unit 1–16
+│   └── lop-2/              ← Lớp 2 · Đàm thoại hằng ngày: bai-hoc.js = 40 bài theo trình tự chủ đề đàm thoại (câu tự viết, không chép sách), mỗi bài có 📝 7–8 câu mẫu, từ mới, hội thoại (🧑 và 🙂 秋芽), bài tự nói. dam-thoai.html dựng Bài 1–40
 └── mau-giao/
     ├── giai-doan-1.html    ← Lộ trình 3 tháng đầu cho bé mới bắt đầu: 8 Unit, 24 buổi (#lo-trinh, #u1…#u8, #answers = cẩm nang)
     ├── giai-doan-2.html    ← Giai đoạn 2 (tháng 4–6): 8 Unit khó hơn, nhiều hội thoại

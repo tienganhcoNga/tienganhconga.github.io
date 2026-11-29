@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Trung Lớp 1: Từ vựng 16 Unit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/course.css?v=20261127tight">
+<link rel="stylesheet" href="../zh.css?v=20261129b">
+<style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Tiếng Trung · Lớp 1 · Từ vựng 16 Unit</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+    <div class="stats" id="pStats"></div>
+  </header>
+</div>
+<nav class="nav" aria-label="Các phần"><div class="wrap" id="units"></div></nav>
+<div class="wrap" style="margin-top:12px"><div class="z-warn" id="zWarn" hidden></div></div>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer>🐼 Học cùng bạn Gấu Trúc · <a href="#lo-trinh">🗺️ Lộ trình</a> · <a href="../index.html" target="_top">Trang chủ tiếng Trung</a></footer></div>
+
+<!-- Từ vựng tiếng Trung Lớp 1: SỬA TỪ Ở tu-vung.js, không sửa ở trang này -->
+<script src="tu-vung.js?v=20261129a"></script>
+<script>
+(function () {
+  var V = window.ZHV || {}, keys = Object.keys(V).filter(function (k) { return /^g\d+$/.test(k); }).sort(function (a, b) { return a.slice(1) - b.slice(1); });
+  var units = keys.map(function (k, i) { var u = V[k]; return Object.assign({}, u, { id: "u" + (i + 1), src: k, words: u.w }); });
+  var nWords = units.reduce(function (a, u) { return a + u.words.length; }, 0);
+  window.ZH = {
+    key: "lop-1/tu-vung",
+    title: 'Tiếng Trung <span>Lớp 1</span>',
+    lead: 'Đúng 16 chủ đề và từ vựng của Lớp 1 bên web tiếng Anh, dịch sang tiếng Trung. Mỗi từ có chữ Hán, pinyin, nghĩa và một câu ví dụ.',
+    phase: "Lớp 1 · Từ vựng 16 Unit", span: units.length + " tuần · mỗi tuần 1 Unit, 3 buổi · Unit nhiều từ có thể chia làm 2 tuần",
+    stats: [[units.length, "Unit"], [nWords, "từ"], [nWords, "câu ví dụ"], [units.length * 3, "buổi"]],
+    goals: [
+      'Gọi tên đồ vật, con vật, nơi chốn quen thuộc theo 16 chủ đề của Lớp 1 (khoảng ' + nWords + ' từ).',
+      'Nói được câu ví dụ ngắn cho mỗi từ: <span class="hz">这是我的书包。我会骑自行车。</span>',
+      'Nghe hiểu và đóng vai hội thoại ngắn ở sân trường, lớp học, cửa hàng, sở thú, ở nhà…',
+      'Tự nói một bài ngắn 5–6 câu về mỗi chủ đề.',
+      'Đọc đúng thanh điệu, nhớ các lượng từ hay gặp: <span class="hz">个、只、本、条、张</span>.'],
+    knowNote: 'Mỗi Unit Lớp 1 có 11–32 từ, nhiều hơn Mầm non. Unit nào dài thì học 2 tuần: tuần đầu nửa đầu danh sách từ, tuần sau nửa còn lại cùng hội thoại và bài nói. Trò <b>✏️ Điền từ vào câu</b> giúp nhớ từ trong câu.',
+    lessonPlan: [
+      [3, "Khởi động thanh điệu", "Bấm 4 ô thanh điệu ở trên, đọc theo 妈 麻 马 骂."],
+      [4, "Ôn bài cũ", "Tắt nút Nghĩa, nhìn thẻ từ của Unit trước và nói to từng từ."],
+      [8, "Từ mới", "Bước 👂 Nghe: bấm từng thẻ (nghe từ rồi câu ví dụ), nói theo 3 lần."],
+      [5, "Nói theo", "Bước 🗣️: nghe cả đoạn 2 lần, rồi đóng vai 🙂, sau đó đổi vai 🐼."],
+      [5, "Trò chơi hoặc bài nói", "Buổi B chơi 1–2 trò ở bước 🎮. Buổi C tập bước 🎤 đến khi ẩn chữ vẫn nói được cả bài."]],
+    next: "Học xong Lớp 1? Các lớp trên (theo từ vựng web tiếng Anh) sẽ thêm dần.",
+    units: units
+  };
+})();
+</script>
+<script src="../../assets/steps.js?v=20261127kit"></script>
+<script src="../zh.js?v=20261129b"></script>
+</body>
+</html>
