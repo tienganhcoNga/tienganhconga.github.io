@@ -159,6 +159,102 @@
   function applyView() { document.body.classList.toggle("no-py", !PY); document.body.classList.toggle("no-vi", !VI); }
   applyView();
 
+
+  /* ---------- 👤 Thông tin của tôi: mỗi người tự điền, bài học tự đổi theo ----------
+     Dữ liệu bài viết theo hồ sơ mặc định (cô Ngà). Khi chạy, các chuỗi mặc định dưới đây được thay bằng thông tin người học:
+       tên 秋芽 / Qiūyá / Thu Ngà · thành phố 胡志明市 / Húzhìmíng Shì / Thành phố Hồ Chí Minh
+       nghề 软件测试员 / ruǎnjiàn cèshìyuán / nhân viên kiểm thử phần mềm · tuổi 二十七岁 / èrshíqī suì / 27 tuổi · năm sinh 一九九九年 / yī jiǔ jiǔ jiǔ nián / năm 1999
+     Viết bài mới thì dùng đúng các chuỗi này khi nói về người học. Tuổi tự tính theo năm sinh (sang năm tự tăng). */
+  /* Gợi ý: 34 tỉnh thành (từ 1/7/2025) và các nghề hay gặp, [tên tiếng Việt, chữ Hán, pinyin]. Người học tự gõ được tỉnh thành, nghề khác. */
+  var CITIES = [
+    ["Thành phố Hồ Chí Minh", "胡志明市", "Húzhìmíng Shì"], ["Hà Nội", "河内", "Hénèi"], ["Huế", "顺化", "Shùnhuà"], ["Hải Phòng", "海防", "Hǎifáng"],
+    ["Đà Nẵng", "岘港", "Xiàngǎng"], ["Cần Thơ", "芹苴", "Qínjū"], ["Tuyên Quang", "宣光", "Xuānguāng"], ["Cao Bằng", "高平", "Gāopíng"],
+    ["Lai Châu", "莱州", "Láizhōu"], ["Lào Cai", "老街", "Lǎojiē"], ["Thái Nguyên", "太原", "Tàiyuán"], ["Điện Biên", "奠边", "Diànbiān"],
+    ["Lạng Sơn", "谅山", "Liàngshān"], ["Sơn La", "山罗", "Shānluó"], ["Phú Thọ", "富寿", "Fùshòu"], ["Bắc Ninh", "北宁", "Běiníng"],
+    ["Quảng Ninh", "广宁", "Guǎngníng"], ["Hưng Yên", "兴安", "Xīng'ān"], ["Ninh Bình", "宁平", "Níngpíng"], ["Thanh Hóa", "清化", "Qīnghuà"],
+    ["Nghệ An", "乂安", "Yì'ān"], ["Hà Tĩnh", "河静", "Héjìng"], ["Quảng Trị", "广治", "Guǎngzhì"], ["Quảng Ngãi", "广义", "Guǎngyì"],
+    ["Gia Lai", "嘉莱", "Jiālái"], ["Khánh Hòa", "庆和", "Qìnghé"], ["Lâm Đồng", "林同", "Líntóng"], ["Đắk Lắk", "多乐", "Duōlè"],
+    ["Đồng Nai", "同奈", "Tóngnài"], ["Tây Ninh", "西宁", "Xīníng"], ["Vĩnh Long", "永隆", "Yǒnglóng"], ["Đồng Tháp", "同塔", "Tóngtǎ"],
+    ["Cà Mau", "金瓯", "Jīn'ōu"], ["An Giang", "安江", "Ānjiāng"]];
+  var JOBS = [
+    ["nhân viên kiểm thử phần mềm", "软件测试员", "ruǎnjiàn cèshìyuán"], ["lập trình viên", "程序员", "chéngxùyuán"], ["giáo viên", "老师", "lǎoshī"],
+    ["sinh viên", "学生", "xuésheng"], ["kỹ sư", "工程师", "gōngchéngshī"], ["bác sĩ", "医生", "yīshēng"], ["y tá", "护士", "hùshi"],
+    ["nhân viên văn phòng", "公司职员", "gōngsī zhíyuán"], ["kế toán", "会计", "kuàijì"], ["nhà thiết kế", "设计师", "shèjìshī"],
+    ["nhân viên bán hàng", "销售员", "xiāoshòuyuán"], ["người kinh doanh", "商人", "shāngrén"], ["tài xế", "司机", "sījī"],
+    ["đầu bếp", "厨师", "chúshī"], ["công nhân", "工人", "gōngrén"], ["nông dân", "农民", "nóngmín"], ["nội trợ", "家庭主妇", "jiātíng zhǔfù"]];
+  var DEF_PROFILE = { zh: "秋芽", py: "Qiūyá", vi: "Thu Ngà", year: 1999, cityVi: "Thành phố Hồ Chí Minh", cityZh: "胡志明市", cityPy: "Húzhìmíng Shì",
+    jobVi: "nhân viên kiểm thử phần mềm", jobZh: "软件测试员", jobPy: "ruǎnjiàn cèshìyuán" };
+  var PROFILE = (function () { try { return Object.assign({}, DEF_PROFILE, JSON.parse(store.get("profile", "{}")) || {}); } catch (e) { return Object.assign({}, DEF_PROFILE); } })();
+  function numZh(n) { if (n <= 10) return NUM[n]; var t = Math.floor(n / 10), u = n % 10; return (t > 1 ? NUM[t] : "") + "十" + (u ? NUM[u] : ""); }
+  function numPy(n) { if (n <= 10) return NUMPY[n]; var t = Math.floor(n / 10), u = n % 10; return (t > 1 ? NUMPY[t] : "") + "shí" + (u ? NUMPY[u] : ""); }
+  function yearZh(y) { return String(y).split("").map(function (d) { return NUM[+d]; }).join("").replace(/零/g, "〇"); }
+  function yearPy(y) { return String(y).split("").map(function (d) { return NUMPY[+d]; }).join(" "); }
+  function applyProfile() {
+    var now = new Date().getFullYear(), dAge = now - DEF_PROFILE.year, age = Math.max(1, Math.min(99, now - (+PROFILE.year || DEF_PROFILE.year)));
+    var D = DEF_PROFILE, P = PROFILE, or = function (a, b) { return a || b; };
+    var name = { zh: PROFILE.zh || PROFILE.vi || DEF_PROFILE.zh, py: PROFILE.py || PROFILE.vi || PROFILE.zh || DEF_PROFILE.py, vi: PROFILE.vi || PROFILE.zh || DEF_PROFILE.vi };
+    var y = +PROFILE.year || DEF_PROFILE.year;
+    /* tuổi viết sẵn trong bài là 27 (cô sinh 1999, viết năm 2026) */
+    var pairs = [
+      ["二十七<b>岁</b>", numZh(age) + "<b>岁</b>"], ["èrshíqī <b>suì</b>", numPy(age) + " <b>suì</b>"],
+      ["二十七岁", numZh(age) + "岁"], ["èrshíqī suì", numPy(age) + " suì"], ["27 tuổi", age + " tuổi"],
+      ["一九九九年", yearZh(y) + "年"], ["yī jiǔ jiǔ jiǔ nián", yearPy(y) + " nián"], ["năm 1999", "năm " + y],
+      [D.cityZh, or(P.cityZh, P.cityVi || D.cityZh)], [D.cityPy, or(P.cityPy, P.cityVi || D.cityPy)], [D.cityVi, or(P.cityVi, D.cityVi)],
+      [D.jobZh, or(P.jobZh, P.jobVi || D.jobZh)], [D.jobPy, or(P.jobPy, P.jobVi || D.jobPy)], [D.jobVi, or(P.jobVi, D.jobVi)],
+      ["秋芽", name.zh], ["Qiūyá", name.py], ["Thu Ngà", name.vi]
+    ].filter(function (p) { return p[0] !== p[1]; });
+    if (!pairs.length) return;
+    var fix = function (str) { pairs.forEach(function (p) { str = str.split(p[0]).join(p[1]); }); return str; };
+    (function walk(o) {
+      if (!o || typeof o !== "object") return;
+      Object.keys(o).forEach(function (k) { var v = o[k]; if (typeof v === "string") o[k] = fix(v); else if (v && typeof v === "object") walk(v); });
+    })(Z.units);
+    ["goals", "knowNote", "lead"].forEach(function (k) { if (typeof Z[k] === "string") Z[k] = fix(Z[k]); else if (Z[k]) Z[k] = Z[k].map(fix); });
+  }
+  applyProfile();
+  function profileLine() {
+    var age = new Date().getFullYear() - (+PROFILE.year || DEF_PROFILE.year);
+    return '<span class="hz" lang="zh-CN">' + esc(PROFILE.zh || PROFILE.vi) + "</span> " + esc(PROFILE.vi) + " · " + age + " tuổi · " + esc(PROFILE.cityVi) + " · " + esc(PROFILE.jobVi);
+  }
+  function openProfile() {
+    closeAll();
+    var dl = function (id, list) { return '<datalist id="' + id + '">' + list.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + "</option>"; }).join("") + "</datalist>"; };
+    var trio = function (k, label, list, ph) {
+      return '<fieldset class="zp-set"><legend>' + label + '</legend><label>Tiếng Việt (gõ hoặc chọn gợi ý)<input name="' + k + 'Vi" list="zp-' + k + '" value="' + esc(PROFILE[k + "Vi"]) + '" placeholder="' + esc(ph[0]) + '" autocomplete="off"></label>' +
+        '<span class="zp-row"><label>Chữ Hán<input name="' + k + 'Zh" value="' + esc(PROFILE[k + "Zh"]) + '" placeholder="' + esc(ph[1]) + '" lang="zh-CN"></label><label>Pinyin<input name="' + k + 'Py" value="' + esc(PROFILE[k + "Py"]) + '" placeholder="' + esc(ph[2]) + '"></label></span>' + dl("zp-" + k, list) + "</fieldset>";
+    };
+    allBg = document.createElement("div"); allBg.className = "zn-bg";
+    allBg.innerHTML = '<form class="zn-box zp-box" role="dialog" aria-modal="true" aria-label="Thông tin của tôi"><div class="zn-head"><h3>👤 Thông tin của tôi</h3><button type="button" class="zn-x" aria-label="Đóng">✕</button></div>' +
+      '<div class="zp-body"><p class="muted">Bài học (giới thiệu bản thân, hội thoại, bài tự nói) sẽ dùng tên, tuổi, thành phố và nghề của bạn. Thông tin chỉ lưu trên máy này.</p>' +
+      '<label>Tên tiếng Trung (chữ Hán)<input name="zh" value="' + esc(PROFILE.zh) + '" placeholder="秋芽" lang="zh-CN"></label>' +
+      '<label>Pinyin của tên<input name="py" value="' + esc(PROFILE.py) + '" placeholder="Qiūyá"></label>' +
+      '<label>Tên tiếng Việt<input name="vi" value="' + esc(PROFILE.vi) + '" placeholder="Thu Ngà"></label>' +
+      '<label>Năm sinh<input name="year" type="number" min="1930" max="' + new Date().getFullYear() + '" value="' + esc(PROFILE.year) + '"></label>' +
+      trio("city", "Tỉnh, thành phố", CITIES, ["Đà Nẵng", "岘港", "Xiàngǎng"]) + trio("job", "Nghề", JOBS, ["kế toán", "会计", "kuàijì"]) +
+      '<p class="muted zp-tip">Chọn gợi ý (34 tỉnh thành mới, các nghề hay gặp) thì chữ Hán và pinyin tự điền. Không có trong gợi ý thì tự gõ. Để trống chữ Hán thì bài dùng tên tiếng Việt.</p>' +
+      '<div class="zp-acts"><button type="submit" class="btn primary">💾 Lưu và tải lại bài</button><button type="button" class="btn" data-reset>↺ Về mặc định</button></div></div></form>';
+    document.body.appendChild(allBg);
+    var f = $("form", allBg);
+    allBg.addEventListener("click", function (e) { if (e.target === allBg || e.target.closest(".zn-x")) setTimeout(closeAll, 0); });
+    allBg.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+    $("[data-reset]", f).onclick = function () { store.set("profile", "{}"); location.reload(); };
+    [["city", CITIES], ["job", JOBS]].forEach(function (x) {
+      var k = x[0], el = f.elements[k + "Vi"];
+      el.addEventListener("input", function () {
+        var low = el.value.trim().toLowerCase(), m = x[1].filter(function (r) { return r[0].toLowerCase() === low; })[0];
+        if (m) { f.elements[k + "Zh"].value = m[1]; f.elements[k + "Py"].value = m[2]; }
+      });
+    });
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var v = function (n) { return String(f.elements[n].value || "").trim(); };
+      store.set("profile", JSON.stringify({ zh: v("zh"), py: v("py"), vi: v("vi"), year: +v("year") || DEF_PROFILE.year,
+        cityVi: v("cityVi"), cityZh: v("cityZh"), cityPy: v("cityPy"), jobVi: v("jobVi"), jobZh: v("jobZh"), jobPy: v("jobPy") }));
+      location.reload();
+    };
+    f.elements.zh.focus();
+  }
+
   /* thanh trên của bài (giống thanh ‹ Unit › … ☰ của web tiếng Anh) */
   var units = Z.units, unitById = function (id) { return units.filter(function (u) { return u.id === id; })[0]; };
   document.body.classList.add("zn-ready");
@@ -173,7 +269,7 @@
     '<span class="zn-pop"><button type="button" class="zn-btn zn-gear" id="znGear" aria-haspopup="true" aria-expanded="false" title="Tốc độ đọc, giọng đọc, lộ trình">⚙️</button>' +
     '<span class="zn-menu" id="znMenu" hidden><b class="zn-mh">Tốc độ đọc</b><span class="zn-speed">' +
     [[0.6, "🐌 Rất chậm"], [0.8, "🐢 Chậm"], [1, "🐇 Thường"]].map(function (s) { return '<button type="button" class="z-tg" data-speed="' + s[0] + '" aria-pressed="' + (s[0] === SPEED) + '">' + s[1] + "</button>"; }).join("") +
-    '</span><b class="zn-mh">Hiện chữ</b><span class="zn-speed"><button type="button" class="z-tg" data-tg="py" aria-pressed="' + PY + '">Pinyin</button><button type="button" class="z-tg" data-tg="vi" aria-pressed="' + VI + '">Nghĩa</button></span><b class="zn-mh">Giọng đọc</b><select id="zVoice" aria-label="Giọng đọc"></select><a class="zn-mi" href="#lo-trinh">🗺️ Lộ trình, thanh điệu, pinyin</a></span></span></div>';
+    '</span><b class="zn-mh">Hiện chữ</b><span class="zn-speed"><button type="button" class="z-tg" data-tg="py" aria-pressed="' + PY + '">Pinyin</button><button type="button" class="z-tg" data-tg="vi" aria-pressed="' + VI + '">Nghĩa</button></span><b class="zn-mh">Giọng đọc</b><select id="zVoice" aria-label="Giọng đọc"></select><button type="button" class="zn-mi" id="znProfile">👤 Thông tin của tôi</button><a class="zn-mi" href="#lo-trinh">🗺️ Lộ trình, thanh điệu, pinyin</a></span></span></div>';
   function syncTg() {
     $$("#tgPy,[data-tg=py]").forEach(function (b) { b.setAttribute("aria-pressed", String(PY)); });
     $$("#tgVi,[data-tg=vi]").forEach(function (b) { b.setAttribute("aria-pressed", String(VI)); });
@@ -229,6 +325,8 @@
     $(".zn-x", allBg).focus();
   }
   $("#znAll").onclick = openAll; $("#znCur").onclick = openAll;
+  $("#znProfile").onclick = function () { menu.hidden = true; openProfile(); };
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-profile]")) openProfile(); });
   function syncBar(u) {
     var i = u ? units.indexOf(u) : -1, p = units[i - 1], n = units[i + 1];
     var prev = $("#znPrev"), next = $("#znNext");
@@ -256,6 +354,7 @@
   /* ---------- lộ trình ---------- */
   function roadmap() {
     var h = '<div class="u-head"><span class="u-ic" aria-hidden="true">🗺️</span><div><span class="u-n">' + esc(Z.phase) + '</span><h2>Lộ trình</h2><span class="u-vi">' + esc(Z.span) + "</span></div></div>";
+    h += '<div class="block zp-card"><span class="zp-ic" aria-hidden="true">👤</span><div><b>Bài học đang dùng thông tin của:</b><br>' + profileLine() + '</div><button type="button" class="btn" data-profile>✏️ Sửa</button></div>';
     h += '<div class="block"><h3 class="z-h3">Mục tiêu</h3><ul class="z-list">' + (Z.goals || []).map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul>" +
       (Z.knowNote ? '<p class="z-note">' + Z.knowNote + "</p>" : "") + "</div>";
     h += '<div class="block"><h3 class="z-h3">🎵 Bốn thanh điệu</h3><p class="muted">Bấm vào từng ô để nghe. Mỗi buổi học, khởi động bằng cách đọc theo 4 ô này.</p><div class="z-tones">' +

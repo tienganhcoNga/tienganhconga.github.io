@@ -239,3 +239,23 @@ body.zn-ready .nav{margin-top:12px}
 .z-keys.hide .z-full .hz,.z-keys.hide .z-full .py{display:none}
 .z-keys.hide .z-full .vi{display:block!important;font-size:1.05rem;color:var(--ink);font-weight:600}
 .z-keys.hide .z-kw{display:none}
+
+/* 👤 Thông tin của tôi */
+.zn-menu button.zn-mi{border:0;width:100%;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.zp-box{width:min(460px,100%)}
+.zp-body{padding:14px 16px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.zp-body label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem}
+.zp-body input,.zp-body select{font:inherit;font-weight:500;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.zp-body input:focus,.zp-body select:focus{outline:none;border-color:var(--accent)}
+.zp-tip{font-size:.85rem}
+.zp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.zp-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--accent-soft)}
+.zp-card>div{flex:1;min-width:200px}
+.zp-ic{font-size:2rem}
+.zp-set{border:2px solid var(--line);border-radius:12px;padding:8px 10px 10px;margin:0;display:flex;flex-direction:column;gap:8px}
+.zp-set legend{font-weight:800;padding:0 4px}
+.zp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zp-set{min-width:0}
+.zp-body input,.zp-body select{width:100%;min-width:0;box-sizing:border-box}
+.zp-row label{min-width:0}
+.zp-box .zp-body{overflow-x:hidden}
