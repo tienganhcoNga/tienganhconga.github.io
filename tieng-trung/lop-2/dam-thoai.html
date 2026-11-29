@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Trung Lớp 2: Đàm thoại 40 bài</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/course.css?v=20261127tight">
+<link rel="stylesheet" href="../zh.css?v=20261129b">
+<style>:root{--accent:var(--jade);--accent-soft:var(--jade-soft)}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Tiếng Trung · Lớp 2 · Đàm thoại hằng ngày</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+    <div class="stats" id="pStats"></div>
+  </header>
+</div>
+<nav class="nav" aria-label="Các phần"><div class="wrap" id="units"></div></nav>
+<div class="wrap" style="margin-top:12px"><div class="z-warn" id="zWarn" hidden></div></div>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer>🐼 Học cùng bạn Gấu Trúc · <a href="#lo-trinh">🗺️ Lộ trình</a> · <a href="../index.html" target="_top">Trang chủ tiếng Trung</a></footer></div>
+
+<!-- Bài đàm thoại Lớp 2: SỬA Ở bai-hoc.js, không sửa ở trang này -->
+<script src="bai-hoc.js?v=20261129a"></script>
+<script>
+(function () {
+  var V = window.ZHV || {}, keys = Object.keys(V).filter(function (k) { return /^l\d+$/.test(k); }).sort(function (a, b) { return a.slice(1) - b.slice(1); });
+  var units = keys.map(function (k, i) { var u = V[k]; return Object.assign({}, u, { id: "u" + (i + 1), n: "Bài " + (i + 1), src: k, words: u.w }); });
+  var nKeys = units.reduce(function (a, u) { return a + (u.keys || []).length; }, 0), nWords = units.reduce(function (a, u) { return a + u.words.length; }, 0);
+  window.ZH = {
+    key: "lop-2/dam-thoai",
+    roles: ["🧑", "🙂"],
+    unitWord: "Bài", schedCol: "STT", schedTitle: "Lịch học · mỗi bài 3 buổi ngắn, khoảng 2 bài mỗi tuần",
+    title: 'Tiếng Trung <span>Lớp 2</span>',
+    lead: units.length + ' bài đàm thoại hằng ngày theo chủ đề: chào hỏi, làm quen, mua sắm, đi lại, khách sạn, khám bệnh, mời mọc, chia tay… Mỗi bài có câu mẫu, từ mới, hội thoại và bài tự nói.',
+    phase: "Lớp 2 · Đàm thoại " + units.length + " bài", span: units.length + " bài · khoảng " + Math.ceil(units.length / 2) + " tuần nếu mỗi tuần 2 bài",
+    stats: [[units.length, "bài"], [nKeys, "câu mẫu"], [nWords, "từ mới"]],
+    goals: [
+      'Nói được khoảng ' + nKeys + ' câu mẫu dùng hằng ngày, theo 40 tình huống.',
+      'Tự giới thiệu, hỏi thăm, nói về gia đình, giờ giấc, nơi ở: <span class="hz">我叫秋芽，我是越南人。</span>',
+      'Mua bán, mặc cả, đổi tiền, đi xe, hỏi đường, đặt phòng, mua vé.',
+      'Mời, từ chối, xin lỗi, khen, chúc mừng, khuyên bảo, thăm người ốm, tiễn bạn.',
+      'Dùng đúng các mẫu ngữ pháp hay gặp: <span class="hz">吗、呢、了、过、比、会、能、可以、得</span>.'],
+    knowNote: 'Lớp 2 dành cho lúc đã học xong Mầm non và Lớp 1. Mỗi bài có thêm bước <b>📝 Câu mẫu</b>: nghe, nói theo, rồi bấm 🙈 Ẩn chữ để chỉ còn nghĩa tiếng Việt và tự nói câu tiếng Trung. Ở bước 🗣️ Nói theo, bạn đóng vai 🙂 (秋芽), người kia là 🧑.',
+    lessonPlan: [
+      [3, "Khởi động", "Nói lại 3 câu mẫu của bài trước, không nhìn chữ."],
+      [7, "Câu mẫu", "Bước 📝: nghe, nói theo từng câu, rồi ẩn chữ và tự nói từ nghĩa tiếng Việt."],
+      [5, "Từ mới", "Bước 👂 Nghe: bấm từng thẻ, nghe từ và câu ví dụ."],
+      [6, "Hội thoại", "Bước 🗣️: nghe cả đoạn, đóng vai 🙂, rồi đổi vai 🧑."],
+      [4, "Trò chơi hoặc bài nói", "Buổi 1 chơi 1–2 trò ở bước 🎮. Buổi 2 tập bước 🎤 đến khi ẩn chữ vẫn nói được."]],
+    sessionParts: ["Câu mẫu và từ mới", "Hội thoại và trò chơi", "Tự nói và ôn"],
+    next: "Học xong Lớp 2? Các lớp trên sẽ thêm dần.",
+    units: units
+  };
+})();
+</script>
+<script src="../../assets/steps.js?v=20261127kit"></script>
+<script src="../zh.js?v=20261129b"></script>
+</body>
+</html>
