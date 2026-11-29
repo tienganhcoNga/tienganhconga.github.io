@@ -139,8 +139,8 @@ window.ZHV.l3 = { n:"Bài 3", zh:"你忙吗", py:"Nǐ máng ma", vi:"Công việ
     ["不太忙。","Bú tài máng.","Không bận lắm."],
     ["你累不累？","Nǐ lèi bu lèi?","Bạn có mệt không?"],
     ["你做什么工作？","Nǐ zuò shénme gōngzuò?","Bạn làm nghề gì?"],
-    ["我是英语老师。","Wǒ shì Yīngyǔ lǎoshī.","Mình là giáo viên tiếng Anh."],
-    ["我在学校工作。","Wǒ zài xuéxiào gōngzuò.","Mình làm việc ở trường học."],
+    ["我是软件测试员。","Wǒ shì ruǎnjiàn cèshìyuán.","Mình là nhân viên kiểm thử phần mềm."],
+    ["我在家工作。","Wǒ zài jiā gōngzuò.","Mình làm việc ở nhà."],
     ["我也学习汉语。","Wǒ yě xuéxí Hànyǔ.","Mình cũng học tiếng Trung."]
   ],
   w:[
@@ -150,7 +150,7 @@ window.ZHV.l3 = { n:"Bài 3", zh:"你忙吗", py:"Nǐ máng ma", vi:"Công việ
     ["🔨","做","zuò","làm","你<b>做</b>什么工作？","Nǐ <b>zuò</b> shénme gōngzuò?","Bạn làm nghề gì?"],
     ["❔","什么","shénme","gì, cái gì","这是<b>什么</b>？","Zhè shì <b>shénme</b>?","Đây là cái gì?"],
     ["🔤","英语","Yīngyǔ","tiếng Anh","她是<b>英语</b>老师。","Tā shì <b>Yīngyǔ</b> lǎoshī.","Cô ấy là giáo viên tiếng Anh."],
-    ["🏫","学校","xuéxiào","trường học","我在<b>学校</b>工作。","Wǒ zài <b>xuéxiào</b> gōngzuò.","Mình làm việc ở trường học."],
+    ["🏫","学校","xuéxiào","trường học","她在<b>学校</b>工作。","Tā zài <b>xuéxiào</b> gōngzuò.","Cô ấy làm việc ở trường học."],
     ["📍","在","zài","ở, tại","我<b>在</b>家。","Wǒ <b>zài</b> jiā.","Mình ở nhà."],
     ["🏢","公司","gōngsī","công ty","李明在<b>公司</b>工作。","Lǐ Míng zài <b>gōngsī</b> gōngzuò.","Lý Minh làm việc ở công ty."],
     ["🩺","医生","yīshēng","bác sĩ","她妈妈是<b>医生</b>。","Tā māma shì <b>yīshēng</b>.","Mẹ cô ấy là bác sĩ."],
@@ -163,9 +163,9 @@ window.ZHV.l3 = { n:"Bài 3", zh:"你忙吗", py:"Nǐ máng ma", vi:"Công việ
     ["我不太忙。","Wǒ bú tài máng.","Mình không bận lắm.",0],
     ["你做什么工作？","Nǐ zuò shénme gōngzuò?","Bạn làm nghề gì?",1],
     ["我在公司工作。你呢？","Wǒ zài gōngsī gōngzuò. Nǐ ne?","Mình làm ở công ty. Còn bạn?",0],
-    ["我是英语老师，在学校工作。","Wǒ shì Yīngyǔ lǎoshī, zài xuéxiào gōngzuò.","Mình là giáo viên tiếng Anh, làm việc ở trường học.",1],
+    ["我是软件测试员，在家工作。","Wǒ shì ruǎnjiàn cèshìyuán, zài jiā gōngzuò.","Mình là nhân viên kiểm thử phần mềm, làm việc ở nhà.",1],
     ["你累不累？","Nǐ lèi bu lèi?","Bạn có mệt không?",0],
-    ["不太累。我晚上也学习汉语。","Bú tài lèi. Wǒ wǎnshang yě xuéxí Hànyǔ.","Không mệt lắm. Buổi tối mình còn học tiếng Trung nữa.",1],
+    ["不太累。我上午学习汉语，下午工作。","Bú tài lèi. Wǒ shàngwǔ xuéxí Hànyǔ, xiàwǔ gōngzuò.","Không mệt lắm. Buổi sáng mình học tiếng Trung, buổi chiều làm việc.",1],
     ["你真棒！汉语难吗？","Nǐ zhēn bàng! Hànyǔ nán ma?","Bạn giỏi thật! Tiếng Trung có khó không?",0],
     ["不太难，很有意思！","Bú tài nán, hěn yǒu yìsi!","Không khó lắm, rất thú vị!",1]
   ],
@@ -173,18 +173,18 @@ window.ZHV.l3 = { n:"Bài 3", zh:"你忙吗", py:"Nǐ máng ma", vi:"Công việ
     t:["我的工作","Wǒ de gōngzuò","Công việc của mình"],
     intro:["我是秋芽，我是越南人。","Wǒ shì Qiūyá, wǒ shì Yuènán rén.","Mình là Thu Ngà, mình là người Việt Nam."],
     lines:[
-      ["🔤","我是<b>英语</b>老师。","Wǒ shì <b>Yīngyǔ</b> lǎoshī.","Mình là giáo viên tiếng Anh."],
-      ["🏫","我<b>在</b>学校<b>工作</b>。","Wǒ <b>zài</b> xuéxiào <b>gōngzuò</b>.","Mình làm việc ở trường học."],
+      ["💻","我是软件测试员，<b>在</b>家<b>工作</b>。","Wǒ shì ruǎnjiàn cèshìyuán, <b>zài</b> jiā <b>gōngzuò</b>.","Mình là nhân viên kiểm thử phần mềm, làm việc ở nhà."],
+      ["🏢","我不在<b>公司</b>工作，我做自由职业。","Wǒ bú zài <b>gōngsī</b> gōngzuò, wǒ zuò zìyóu zhíyè.","Mình không làm ở công ty, mình làm việc tự do."],
       ["🏃","我的工作很<b>忙</b>。","Wǒ de gōngzuò hěn <b>máng</b>.","Công việc của mình rất bận."],
       ["😌","可是我<b>不太</b>累。","Kěshì wǒ <b>bú tài</b> lèi.","Nhưng mình không mệt lắm."],
-      ["🀄","晚上我<b>学习</b>汉语。","Wǎnshang wǒ <b>xuéxí</b> Hànyǔ.","Buổi tối mình học tiếng Trung."]
+      ["🀄","上午我<b>学习</b>汉语。","Shàngwǔ wǒ <b>xuéxí</b> Hànyǔ.","Buổi sáng mình học tiếng Trung."]
     ],
     end:["我很喜欢我的工作！","Wǒ hěn xǐhuan wǒ de gōngzuò!","Mình rất thích công việc của mình!"]
   },
   tips:[
     "<span class=\"hz\">不</span> trước thanh 4 đọc bú: <span class=\"hz\">不太</span> bú tài, <span class=\"hz\">不累</span> bú lèi; trước thanh 1, 2, 3 vẫn đọc bù: <span class=\"hz\">不忙</span> bù máng.",
     "Câu hỏi chính phản: <span class=\"hz\">累不累？忙不忙？</span> nghĩa như <span class=\"hz\">累吗？忙吗？</span> Đã dùng kiểu này thì không thêm <span class=\"hz\">吗</span>; <span class=\"hz\">不</span> ở giữa đọc nhẹ.",
-    "<span class=\"hz\">在</span> + nơi chốn đứng TRƯỚC động từ: <span class=\"hz\">我在学校工作</span> (tiếng Việt nói ngược: “làm việc ở trường”).",
+    "<span class=\"hz\">在</span> + nơi chốn đứng TRƯỚC động từ: <span class=\"hz\">我在家工作</span> (tiếng Việt nói ngược: “làm việc ở nhà”).",
     "<span class=\"hz\">什么</span> đứng đúng chỗ của từ cần hỏi, không đưa lên đầu câu: <span class=\"hz\">你做什么工作？</span>",
     "<span class=\"hz\">不太</span> + tính từ là cách nói nhẹ nhàng, lịch sự hơn <span class=\"hz\">不</span>: <span class=\"hz\">不太忙、不太难</span>.",
     "<span class=\"hz\">汉语</span> Hànyǔ, <span class=\"hz\">英语</span> Yīngyǔ: âm ü tròn môi như nói “u” nhưng lưỡi đặt như nói “i”; đừng đọc thành “du”."
@@ -237,7 +237,7 @@ window.ZHV.l4 = { n:"Bài 4", zh:"你叫什么名字", py:"Nǐ jiào shénme mí
     t:["我的名字","Wǒ de míngzi","Tên của mình"],
     intro:["大家好！","Dàjiā hǎo!","Chào mọi người!"],
     lines:[
-      ["🏷️","我<b>姓</b>阮，越南有很多人姓阮。","Wǒ <b>xìng</b> Ruǎn, Yuènán yǒu hěn duō rén xìng Ruǎn.","Mình họ Nguyễn, ở Việt Nam rất nhiều người họ Nguyễn."],
+      ["🏷️","越南有很多人<b>姓</b>阮。","Yuènán yǒu hěn duō rén <b>xìng</b> Ruǎn.","Ở Việt Nam rất nhiều người họ Nguyễn."],
       ["📛","我的中文<b>名字</b><b>叫</b>秋芽。","Wǒ de Zhōngwén <b>míngzi</b> <b>jiào</b> Qiūyá.","Tên tiếng Trung của mình là Qiūyá."],
       ["🌾","我是<b>越南</b>人。","Wǒ shì <b>Yuènán</b> rén.","Mình là người Việt Nam."],
       ["🙅","我<b>不是</b>中国人，可是我有很多<b>中国</b>朋友。","Wǒ <b>bú shì</b> Zhōngguó rén, kěshì wǒ yǒu hěn duō <b>Zhōngguó</b> péngyou.","Mình không phải người Trung Quốc, nhưng mình có nhiều bạn Trung Quốc."],
@@ -332,7 +332,7 @@ window.ZHV.l6 = { n:"Bài 6", zh:"今天几号", py:"Jīntiān jǐ hào", vi:"Ng
     ["今天星期几？","Jīntiān xīngqī jǐ?","Hôm nay thứ mấy?"],
     ["今天星期三。","Jīntiān xīngqīsān.","Hôm nay thứ Tư."],
     ["你的生日是几月几号？","Nǐ de shēngrì shì jǐ yuè jǐ hào?","Sinh nhật bạn là ngày mấy tháng mấy?"],
-    ["我的生日是十二月二号。","Wǒ de shēngrì shì shí'èr yuè èr hào.","Sinh nhật mình là ngày 2 tháng 12."],
+    ["李明的生日是八月十五号。","Lǐ Míng de shēngrì shì bā yuè shíwǔ hào.","Sinh nhật Lý Minh là ngày 15 tháng 8."],
     ["祝你生日快乐！","Zhù nǐ shēngrì kuàilè!","Chúc bạn sinh nhật vui vẻ!"],
     ["我们晚上一起吃饭吧！","Wǒmen wǎnshang yìqǐ chīfàn ba!","Tối nay chúng mình cùng ăn cơm nhé!"]
   ],
@@ -357,20 +357,20 @@ window.ZHV.l6 = { n:"Bài 6", zh:"今天几号", py:"Jīntiān jǐ hào", vi:"Ng
     ["真的吗？明天是八月十五号，星期六……","Zhēn de ma? Míngtiān shì bā yuè shíwǔ hào, xīngqīliù……","Thật à? Mai là ngày 15 tháng 8, thứ Bảy…",1],
     ["我们晚上一起吃饭吧！","Wǒmen wǎnshang yìqǐ chīfàn ba!","Tối mai chúng mình cùng đi ăn nhé!",1],
     ["好啊！秋芽，你的生日是几月几号？","Hǎo a! Qiūyá, nǐ de shēngrì shì jǐ yuè jǐ hào?","Hay đấy! Thu Ngà, sinh nhật bạn là ngày nào?",0],
-    ["我的生日是十二月二号。你呢？","Wǒ de shēngrì shì shí'èr yuè èr hào. Nǐ ne?","Sinh nhật mình là ngày 2 tháng 12. Còn bạn?",1],
+    ["我的生日在十二月。你呢？","Wǒ de shēngrì zài shí'èr yuè. Nǐ ne?","Sinh nhật mình vào tháng 12. Còn bạn?",1],
     ["我的生日是三月八号。","Wǒ de shēngrì shì sān yuè bā hào.","Sinh nhật mình là ngày 8 tháng 3.",0],
     ["李明，祝你生日快乐！","Lǐ Míng, zhù nǐ shēngrì kuàilè!","Lý Minh, chúc bạn sinh nhật vui vẻ!",1],
     ["谢谢你们！我今天很高兴！","Xièxie nǐmen! Wǒ jīntiān hěn gāoxìng!","Cảm ơn các bạn! Hôm nay mình vui lắm!",0]
   ],
   speech:{
-    t:["我的生日","Wǒ de shēngrì","Sinh nhật của mình"],
-    intro:["我的生日是十二月二号。","Wǒ de shēngrì shì shí'èr yuè èr hào.","Sinh nhật mình là ngày 2 tháng 12."],
+    t:["李明的生日","Lǐ Míng de shēngrì","Sinh nhật Lý Minh"],
+    intro:["李明的生日是八月十五号。","Lǐ Míng de shēngrì shì bā yuè shíwǔ hào.","Sinh nhật Lý Minh là ngày 15 tháng 8."],
     lines:[
-      ["📆","今年十二月二号是<b>星期</b>三。","Jīnnián shí'èr yuè èr hào shì <b>xīngqī</b>sān.","Năm nay ngày 2 tháng 12 là thứ Tư."],
-      ["🤗","朋友们都来我家，我们<b>一起</b>吃饭。","Péngyoumen dōu lái wǒ jiā, wǒmen <b>yìqǐ</b> chīfàn.","Bạn bè đều đến nhà mình, chúng mình cùng ăn cơm."],
+      ["📆","今年八月十五号是<b>星期</b>六。","Jīnnián bā yuè shíwǔ hào shì <b>xīngqī</b>liù.","Năm nay ngày 15 tháng 8 là thứ Bảy."],
+      ["🤗","朋友们都去他家，我们<b>一起</b>吃饭。","Péngyoumen dōu qù tā jiā, wǒmen <b>yìqǐ</b> chīfàn.","Bạn bè đều đến nhà anh ấy, chúng mình cùng ăn cơm."],
       ["🎂","我们吃<b>生日</b>蛋糕。","Wǒmen chī <b>shēngrì</b> dàngāo.","Chúng mình ăn bánh sinh nhật."],
-      ["🎁","朋友们说：“<b>祝</b>你生日<b>快乐</b>！”","Péngyoumen shuō: “<b>Zhù</b> nǐ shēngrì <b>kuàilè</b>!”","Các bạn nói: “Chúc bạn sinh nhật vui vẻ!”"],
-      ["😊","那天我很<b>高兴</b>。","Nà tiān wǒ hěn <b>gāoxìng</b>.","Hôm đó mình rất vui."]
+      ["🎁","我们说：“<b>祝</b>你生日<b>快乐</b>！”","Wǒmen shuō: “<b>Zhù</b> nǐ shēngrì <b>kuàilè</b>!”","Chúng mình nói: “Chúc bạn sinh nhật vui vẻ!”"],
+      ["😊","那天他很<b>高兴</b>。","Nà tiān tā hěn <b>gāoxìng</b>.","Hôm đó anh ấy rất vui."]
     ],
     end:["你的生日是几月几号？","Nǐ de shēngrì shì jǐ yuè jǐ hào?","Còn sinh nhật bạn là ngày nào?"]
   },
@@ -396,36 +396,36 @@ window.ZHV.l7 = { n:"Bài 7", zh:"我的家人", py:"Wǒ de jiārén", vi:"Gia �
     ["我家有四口人。","Wǒ jiā yǒu sì kǒu rén.","Nhà mình có bốn người."],
     ["爸爸、妈妈、我和弟弟。","Bàba, māma, wǒ hé dìdi.","Bố, mẹ, mình và em trai."],
     ["你有哥哥姐姐吗？","Nǐ yǒu gēge jiějie ma?","Bạn có anh chị không?"],
-    ["我没有哥哥，有一个姐姐。","Wǒ méiyǒu gēge, yǒu yí ge jiějie.","Mình không có anh trai, có một chị gái."],
+    ["我有好几个姐姐。","Wǒ yǒu hǎo jǐ ge jiějie.","Mình có mấy người chị gái."],
     ["你结婚了吗？","Nǐ jiéhūn le ma?","Bạn lập gia đình chưa?"],
-    ["我有一个孩子。","Wǒ yǒu yí ge háizi.","Mình có một đứa con."],
-    ["你孩子几岁？","Nǐ háizi jǐ suì?","Con bạn mấy tuổi?"]
+    ["还没有，我还没结婚。","Hái méiyǒu, wǒ hái méi jiéhūn.","Chưa, mình chưa lập gia đình."],
+    ["她们在越南各地工作。","Tāmen zài Yuènán gèdì gōngzuò.","Các chị ấy làm việc ở nhiều nơi khắp Việt Nam."]
   ],
   w:[
-    ["🏠","家","jiā","nhà, gia đình","我<b>家</b>在河内。","Wǒ <b>jiā</b> zài Hénèi.","Nhà mình ở Hà Nội."],
-    ["👄","口","kǒu","(lượng từ đếm người trong nhà)","我家有三<b>口</b>人。","Wǒ jiā yǒu sān <b>kǒu</b> rén.","Nhà mình có ba người."],
-    ["✋","有","yǒu","có","我<b>有</b>一个弟弟。","Wǒ <b>yǒu</b> yí ge dìdi.","Mình có một em trai."],
-    ["🚫","没有","méiyǒu","không có","我<b>没有</b>哥哥。","Wǒ <b>méiyǒu</b> gēge.","Mình không có anh trai."],
+    ["🏠","家","jiā","nhà, gia đình","我<b>家</b>在胡志明市。","Wǒ <b>jiā</b> zài Húzhìmíng Shì.","Nhà mình ở Thành phố Hồ Chí Minh."],
+    ["👄","口","kǒu","(lượng từ đếm người trong nhà)","他家有三<b>口</b>人。","Tā jiā yǒu sān <b>kǒu</b> rén.","Nhà anh ấy có ba người."],
+    ["✋","有","yǒu","có","我<b>有</b>好几个姐姐。","Wǒ <b>yǒu</b> hǎo jǐ ge jiějie.","Mình có mấy người chị gái."],
+    ["🚫","没有","méiyǒu","không có","我<b>没有</b>孩子。","Wǒ <b>méiyǒu</b> háizi.","Mình chưa có con."],
     ["➕","和","hé","và","爸爸<b>和</b>妈妈都很忙。","Bàba <b>hé</b> māma dōu hěn máng.","Bố và mẹ đều rất bận."],
-    ["👦","哥哥","gēge","anh trai","他是我<b>哥哥</b>。","Tā shì wǒ <b>gēge</b>.","Anh ấy là anh trai mình."],
-    ["👧","姐姐","jiějie","chị gái","我<b>姐姐</b>是医生。","Wǒ <b>jiějie</b> shì yīshēng.","Chị gái mình là bác sĩ."],
-    ["🧒","弟弟","dìdi","em trai","我<b>弟弟</b>是学生。","Wǒ <b>dìdi</b> shì xuésheng.","Em trai mình là học sinh."],
+    ["👦","哥哥","gēge","anh trai","他是李明的<b>哥哥</b>。","Tā shì Lǐ Míng de <b>gēge</b>.","Anh ấy là anh trai Lý Minh."],
+    ["👧","姐姐","jiějie","chị gái","我<b>姐姐</b>在岘港工作。","Wǒ <b>jiějie</b> zài Xiàngǎng gōngzuò.","Chị gái mình làm việc ở Đà Nẵng."],
+    ["🧒","弟弟","dìdi","em trai","他<b>弟弟</b>是学生。","Tā <b>dìdi</b> shì xuésheng.","Em trai anh ấy là học sinh."],
     ["💍","结婚","jiéhūn","kết hôn, lập gia đình","你<b>结婚</b>了吗？","Nǐ <b>jiéhūn</b> le ma?","Bạn lập gia đình chưa?"],
-    ["👶","孩子","háizi","con, đứa trẻ","我有一个<b>孩子</b>。","Wǒ yǒu yí ge <b>háizi</b>.","Mình có một đứa con."],
-    ["🔟","岁","suì","tuổi","我孩子六<b>岁</b>。","Wǒ háizi liù <b>suì</b>.","Con mình sáu tuổi."],
-    ["💑","爱人","àiren","chồng / vợ","我<b>爱人</b>也是老师。","Wǒ <b>àiren</b> yě shì lǎoshī.","Chồng mình cũng là giáo viên."]
+    ["👶","孩子","háizi","con, đứa trẻ","王老师有两个<b>孩子</b>。","Wáng lǎoshī yǒu liǎng ge <b>háizi</b>.","Cô Vương có hai đứa con."],
+    ["🔟","岁","suì","tuổi","她孩子六<b>岁</b>。","Tā háizi liù <b>suì</b>.","Con cô ấy sáu tuổi."],
+    ["💑","爱人","àiren","chồng / vợ","她<b>爱人</b>也是老师。","Tā <b>àiren</b> yě shì lǎoshī.","Chồng cô ấy cũng là giáo viên."]
   ],
   talk:[
     ["秋芽，你家有几口人？","Qiūyá, nǐ jiā yǒu jǐ kǒu rén?","Thu Ngà, nhà bạn có mấy người?",0],
-    ["我家有三口人：我爱人、孩子和我。","Wǒ jiā yǒu sān kǒu rén: wǒ àiren, háizi hé wǒ.","Nhà mình có ba người: chồng mình, con và mình.",1],
-    ["你孩子几岁？","Nǐ háizi jǐ suì?","Con bạn mấy tuổi rồi?",0],
-    ["六岁。你呢？你结婚了吗？","Liù suì. Nǐ ne? Nǐ jiéhūn le ma?","Sáu tuổi. Còn bạn? Bạn lập gia đình chưa?",1],
-    ["没有。我家有四口人：爸爸、妈妈、我和弟弟。","Méiyǒu. Wǒ jiā yǒu sì kǒu rén: bàba, māma, wǒ hé dìdi.","Chưa. Nhà mình có bốn người: bố, mẹ, mình và em trai.",0],
+    ["我家人很多，我有好几个姐姐。","Wǒ jiā rén hěn duō, wǒ yǒu hǎo jǐ ge jiějie.","Nhà mình đông người lắm, mình có mấy người chị gái.",1],
+    ["你结婚了吗？","Nǐ jiéhūn le ma?","Bạn lập gia đình chưa?",0],
+    ["还没有，我还没结婚。你呢？","Hái méiyǒu, wǒ hái méi jiéhūn. Nǐ ne?","Chưa, mình chưa lập gia đình. Còn bạn?",1],
+    ["我也没有。我家有四口人：爸爸、妈妈、我和弟弟。","Wǒ yě méiyǒu. Wǒ jiā yǒu sì kǒu rén: bàba, māma, wǒ hé dìdi.","Mình cũng chưa. Nhà mình có bốn người: bố, mẹ, mình và em trai.",0],
     ["你弟弟做什么工作？","Nǐ dìdi zuò shénme gōngzuò?","Em trai bạn làm nghề gì?",1],
-    ["他是学生。你有哥哥姐姐吗？","Tā shì xuésheng. Nǐ yǒu gēge jiějie ma?","Nó là sinh viên. Bạn có anh chị không?",0],
-    ["我没有哥哥，有一个姐姐。","Wǒ méiyǒu gēge, yǒu yí ge jiějie.","Mình không có anh trai, có một chị gái.",1],
-    ["你姐姐也在越南吗？","Nǐ jiějie yě zài Yuènán ma?","Chị bạn cũng ở Việt Nam à?",0],
-    ["对，她在河内工作，她是医生。","Duì, tā zài Hénèi gōngzuò, tā shì yīshēng.","Ừ, chị ấy làm việc ở Hà Nội, chị ấy là bác sĩ.",1],
+    ["他是学生。你姐姐们做什么工作？","Tā shì xuésheng. Nǐ jiějiemen zuò shénme gōngzuò?","Nó là sinh viên. Các chị bạn làm nghề gì?",0],
+    ["她们在越南各地工作。","Tāmen zài Yuènán gèdì gōngzuò.","Các chị ấy làm việc ở nhiều nơi khắp Việt Nam.",1],
+    ["她们都在哪儿？","Tāmen dōu zài nǎr?","Các chị ấy ở những đâu?",0],
+    ["一个在河内，一个在岘港，一个在芹苴。","Yí ge zài Hénèi, yí ge zài Xiàngǎng, yí ge zài Qínjū.","Một chị ở Hà Nội, một chị ở Đà Nẵng, một chị ở Cần Thơ.",1],
     ["你爸爸妈妈身体好吗？","Nǐ bàba māma shēntǐ hǎo ma?","Bố mẹ bạn có khỏe không?",0],
     ["他们都很好，谢谢！","Tāmen dōu hěn hǎo, xièxie!","Bố mẹ mình đều khỏe, cảm ơn bạn!",1]
   ],
@@ -433,11 +433,11 @@ window.ZHV.l7 = { n:"Bài 7", zh:"我的家人", py:"Wǒ de jiārén", vi:"Gia �
     t:["我的家","Wǒ de jiā","Gia đình mình"],
     intro:["我来介绍一下我的家。","Wǒ lái jièshào yíxià wǒ de jiā.","Mình xin giới thiệu về gia đình mình."],
     lines:[
-      ["👪","我<b>家</b>有三<b>口</b>人。","Wǒ <b>jiā</b> yǒu sān <b>kǒu</b> rén.","Nhà mình có ba người."],
-      ["💑","我<b>爱人</b>在公司工作，很忙。","Wǒ <b>àiren</b> zài gōngsī gōngzuò, hěn máng.","Chồng mình làm ở công ty, rất bận."],
-      ["👶","我们有一个<b>孩子</b>，今年六<b>岁</b>。","Wǒmen yǒu yí ge <b>háizi</b>, jīnnián liù <b>suì</b>.","Chúng mình có một đứa con, năm nay sáu tuổi."],
-      ["👧","我<b>有</b>一个<b>姐姐</b>，她是医生。","Wǒ <b>yǒu</b> yí ge <b>jiějie</b>, tā shì yīshēng.","Mình có một chị gái, chị ấy là bác sĩ."],
-      ["🚫","我<b>没有</b>哥哥，也没有弟弟。","Wǒ <b>méiyǒu</b> gēge, yě méiyǒu dìdi.","Mình không có anh trai, cũng không có em trai."]
+      ["🏠","我<b>家</b>在胡志明市。","Wǒ <b>jiā</b> zài Húzhìmíng Shì.","Nhà mình ở Thành phố Hồ Chí Minh."],
+      ["👧","我<b>有</b>好几个<b>姐姐</b>。","Wǒ <b>yǒu</b> hǎo jǐ ge <b>jiějie</b>.","Mình có mấy người chị gái."],
+      ["🗺️","她们在河内、岘港<b>和</b>芹苴工作。","Tāmen zài Hénèi, Xiàngǎng <b>hé</b> Qínjū gōngzuò.","Các chị ấy làm việc ở Hà Nội, Đà Nẵng và Cần Thơ."],
+      ["💍","我今年二十七岁，还没<b>结婚</b>。","Wǒ jīnnián èrshíqī suì, hái méi <b>jiéhūn</b>.","Năm nay mình 27 tuổi, chưa lập gia đình."],
+      ["👶","我也<b>没有</b>孩子。","Wǒ yě <b>méiyǒu</b> háizi.","Mình cũng chưa có con."]
     ],
     end:["我很爱我的家！","Wǒ hěn ài wǒ de jiā!","Mình rất yêu gia đình mình!"]
   },
@@ -503,7 +503,7 @@ window.ZHV.l8 = { n:"Bài 8", zh:"你几点起床", py:"Nǐ jǐ diǎn qǐchuáng
       ["🛏️","我早上六点<b>起床</b>。","Wǒ zǎoshang liù diǎn <b>qǐchuáng</b>.","Mình dậy lúc sáu giờ sáng."],
       ["🚶","七点<b>半</b>我<b>去</b>学校。","Qī diǎn <b>bàn</b> wǒ <b>qù</b> xuéxiào.","Bảy rưỡi mình đến trường."],
       ["📚","八点<b>上课</b>，十一点<b>下课</b>。","Bā diǎn <b>shàngkè</b>, shíyī diǎn <b>xiàkè</b>.","Tám giờ vào học, mười một giờ tan học."],
-      ["🌇","<b>下午</b>我在家学习汉语。","<b>Xiàwǔ</b> wǒ zài jiā xuéxí Hànyǔ.","Buổi chiều mình ở nhà học tiếng Trung."],
+      ["🌇","<b>下午</b>我在宿舍工作。","<b>Xiàwǔ</b> wǒ zài sùshè gōngzuò.","Buổi chiều mình làm việc ở ký túc xá."],
       ["😴","晚上十点<b>睡觉</b>。","Wǎnshang shí diǎn <b>shuìjiào</b>.","Mười giờ tối mình đi ngủ."]
     ],
     end:["这就是我的一天。","Zhè jiù shì wǒ de yì tiān.","Đó là một ngày của mình."]
@@ -536,7 +536,7 @@ window.ZHV.l9 = { n:"Bài 9", zh:"你住在哪儿", py:"Nǐ zhù zài nǎr", vi:
     ["欢迎你来我家玩儿！","Huānyíng nǐ lái wǒ jiā wánr!","Mời bạn đến nhà mình chơi nhé!"]
   ],
   w:[
-    ["🏡","住","zhù","sống, ở","我<b>住</b>在河内。","Wǒ <b>zhù</b> zài Hénèi.","Mình sống ở Hà Nội."],
+    ["🏡","住","zhù","sống, ở","我<b>住</b>在胡志明市。","Wǒ <b>zhù</b> zài Húzhìmíng Shì.","Mình sống ở Thành phố Hồ Chí Minh."],
     ["🧭","哪儿","nǎr","ở đâu, chỗ nào","你住在<b>哪儿</b>？","Nǐ zhù zài <b>nǎr</b>?","Bạn sống ở đâu?"],
     ["📍","附近","fùjìn","gần đây, quanh","我家在学校<b>附近</b>。","Wǒ jiā zài xuéxiào <b>fùjìn</b>.","Nhà mình ở gần trường."],
     ["🏢","楼","lóu","tòa nhà; tầng","我住五号<b>楼</b>。","Wǒ zhù wǔ hào <b>lóu</b>.","Mình ở tòa nhà số 5."],
@@ -575,7 +575,7 @@ window.ZHV.l9 = { n:"Bài 9", zh:"你住在哪儿", py:"Nǐ zhù zài nǎr", vi:
     end:["我很喜欢这儿！","Wǒ hěn xǐhuan zhèr!","Mình rất thích nơi này!"]
   },
   tips:[
-    "<span class=\"hz\">住在</span> + nơi chốn: <span class=\"hz\">我住在河内</span>; cũng có thể nói <span class=\"hz\">我在河内住</span>.",
+    "<span class=\"hz\">住在</span> + nơi chốn: <span class=\"hz\">我住在胡志明市</span>; cũng có thể nói <span class=\"hz\">我在胡志明市住</span>.",
     "<span class=\"hz\">哪儿</span> nǎr (giọng miền Bắc Trung Quốc) = <span class=\"hz\">哪里</span> nǎlǐ (giọng miền Nam); <span class=\"hz\">这儿</span> zhèr = <span class=\"hz\">这里</span> zhèlǐ. Âm <span class=\"hz\">儿</span> là cuốn lưỡi lên ở cuối âm, không đọc thành một tiếng riêng.",
     "Số điện thoại, số phòng đọc từng chữ số; số 1 thường đọc yāo để khỏi nhầm với <span class=\"hz\">七</span> qī: 302 → <span class=\"hz\">三零二</span>, 138 → yāo sān bā.",
     "<span class=\"hz\">多少</span> hỏi số lớn hoặc không đoán trước được (số điện thoại, số người trong lớp, giá tiền); <span class=\"hz\">几</span> hỏi số nhỏ, thường dưới 10.",
@@ -1078,7 +1078,7 @@ window.ZHV.l17 = {
     ["🛋️","有空","yǒu kòng","rảnh, có thời gian","你明天<b>有空</b>吗？","Nǐ míngtiān <b>yǒu kòng</b> ma?","Ngày mai bạn có rảnh không?"],
     ["👋","见面","jiàn miàn","gặp mặt, gặp nhau","我们几点<b>见面</b>？","Wǒmen jǐ diǎn <b>jiàn miàn</b>?","Mấy giờ chúng mình gặp nhau?"],
     ["🚪","门口","ménkǒu","cổng, cửa ra vào","在学校<b>门口</b>见。","Zài xuéxiào <b>ménkǒu</b> jiàn.","Gặp ở cổng trường."],
-    ["🚴","骑","qí","đi (xe đạp, xe máy), cưỡi","我<b>骑</b>车去上班。","Wǒ <b>qí</b> chē qù shàngbān.","Tôi đạp xe đi làm."],
+    ["🚴","骑","qí","đi (xe đạp, xe máy), cưỡi","他<b>骑</b>车去上班。","Tā <b>qí</b> chē qù shàngbān.","Anh ấy đạp xe đi làm."],
     ["🚲","自行车","zìxíngchē","xe đạp","这是我的<b>自行车</b>。","Zhè shì wǒ de <b>zìxíngchē</b>.","Đây là xe đạp của tôi."],
     ["❓","怎么","zěnme","thế nào, bằng cách nào","你<b>怎么</b>去？","Nǐ <b>zěnme</b> qù?","Bạn đi bằng gì?"],
     ["☝️","一定","yídìng","nhất định","我<b>一定</b>去！","Wǒ <b>yídìng</b> qù!","Tôi nhất định đi!"],
@@ -1371,9 +1371,9 @@ window.ZHV.l20 = {
   ],
   speech:{
     t:["我请朋友参加晚会","Wǒ qǐng péngyou cānjiā wǎnhuì","Tôi mời bạn bè dự liên hoan"],
-    intro:["这个星期六是我爱人的生日。","Zhège xīngqīliù shì wǒ àiren de shēngrì.","Thứ Bảy này là sinh nhật chồng tôi."],
+    intro:["这个星期六我姐姐从河内来北京看我。","Zhège xīngqīliù wǒ jiějie cóng Hénèi lái Běijīng kàn wǒ.","Thứ Bảy này chị gái tôi từ Hà Nội sang Bắc Kinh thăm tôi."],
     lines:[
-      ["🏠","我在家里举行一个小<b>晚会</b>。","Wǒ zài jiā li jǔxíng yí ge xiǎo <b>wǎnhuì</b>.","Tôi tổ chức một buổi liên hoan nhỏ ở nhà."],
+      ["🏠","我在宿舍里举行一个小<b>晚会</b>。","Wǒ zài sùshè li jǔxíng yí ge xiǎo <b>wǎnhuì</b>.","Tôi tổ chức một buổi liên hoan nhỏ ở ký túc xá."],
       ["📩","我<b>邀请</b>了李明和张丽。","Wǒ <b>yāoqǐng</b> le Lǐ Míng hé Zhāng Lì.","Tôi đã mời Lý Minh và Trương Lệ."],
       ["🕖","晚会晚上七点<b>开始</b>。","Wǎnhuì wǎnshang qī diǎn <b>kāishǐ</b>.","Buổi liên hoan bắt đầu lúc bảy giờ tối."],
       ["🎤","我们一起<b>唱歌</b>、<b>跳舞</b>。","Wǒmen yìqǐ <b>chànggē</b>, <b>tiàowǔ</b>.","Chúng tôi cùng nhau hát, nhảy."],
@@ -1617,7 +1617,7 @@ window.ZHV.l25 = {
     ["😊","过奖","guòjiǎng","quá khen","您<b>过奖</b>了！","Nín <b>guòjiǎng</b> le!","Bác quá khen rồi!"],
     ["🙈","哪里","nǎli","đâu có (khiêm tốn)","<b>哪里哪里</b>，还差得远。","<b>Nǎli nǎli</b>, hái chà de yuǎn.","Đâu có đâu có, còn kém xa."],
     ["💪","厉害","lìhai","giỏi, cừ","你真<b>厉害</b>！","Nǐ zhēn <b>lìhai</b>!","Bạn giỏi thật!"],
-    ["🎨","画家","huàjiā","họa sĩ","我爸爸是<b>画家</b>。","Wǒ bàba shì <b>huàjiā</b>.","Bố tôi là họa sĩ."],
+    ["🎨","画家","huàjiā","họa sĩ","他爸爸是<b>画家</b>。","Tā bàba shì <b>huàjiā</b>.","Bố anh ấy là họa sĩ."],
     ["👍","棒","bàng","tuyệt, giỏi","你真<b>棒</b>！","Nǐ zhēn <b>bàng</b>!","Bạn tuyệt quá!"],
     ["📈","进步","jìnbù","tiến bộ","你的汉语<b>进步</b>很大。","Nǐ de Hànyǔ <b>jìnbù</b> hěn dà.","Tiếng Trung của bạn tiến bộ nhiều."]
   ],
@@ -1702,13 +1702,13 @@ window.ZHV.l26 = {
   ],
   speech:{
     t:["快乐的一天","Kuàilè de yì tiān","Một ngày vui vẻ"],
-    intro:["今天是我的生日，还有很多好消息。","Jīntiān shì wǒ de shēngrì, hái yǒu hěn duō hǎo xiāoxi.","Hôm nay là sinh nhật tôi, lại còn có nhiều tin vui."],
+    intro:["今天是王老师的生日，还有很多好消息。","Jīntiān shì Wáng lǎoshī de shēngrì, hái yǒu hěn duō hǎo xiāoxi.","Hôm nay là sinh nhật cô Vương, lại còn có nhiều tin vui."],
     lines:[
       ["📝","我的汉语考试<b>成绩</b>出来了，我考得<b>不错</b>。","Wǒ de Hànyǔ kǎoshì <b>chéngjì</b> chūlai le, wǒ kǎo de <b>búcuò</b>.","Điểm thi tiếng Trung của tôi đã có, tôi thi khá tốt."],
       ["💼","张丽<b>找到</b>了新工作。","Zhāng Lì <b>zhǎodào</b> le xīn gōngzuò.","Trương Lệ tìm được việc mới."],
       ["🎊","我对她说：“<b>祝贺</b>你！祝你工作<b>顺利</b>！”","Wǒ duì tā shuō: “<b>Zhùhè</b> nǐ! Zhù nǐ gōngzuò <b>shùnlì</b>!”","Tôi nói với cô ấy: “Chúc mừng bạn! Chúc bạn công việc thuận lợi!”"],
       ["🍾","晚上我们一起去饭馆<b>庆祝</b>。","Wǎnshang wǒmen yìqǐ qù fànguǎn <b>qìngzhù</b>.","Buổi tối chúng tôi cùng đi nhà hàng ăn mừng."],
-      ["🥳","朋友们说：“祝你生日<b>快乐</b>！”","Péngyoumen shuō: “Zhù nǐ shēngrì <b>kuàilè</b>!”","Các bạn nói: “Chúc bạn sinh nhật vui vẻ!”"]
+      ["🥳","我们对王老师说：“祝您生日<b>快乐</b>！”","Wǒmen duì Wáng lǎoshī shuō: “Zhù nín shēngrì <b>kuàilè</b>!”","Chúng tôi nói với cô Vương: “Chúc cô sinh nhật vui vẻ!”"]
     ],
     end:["谢谢大家！我今天特别高兴！","Xièxie dàjiā! Wǒ jīntiān tèbié gāoxìng!","Cảm ơn mọi người! Hôm nay tôi đặc biệt vui!"]
   },
@@ -1803,8 +1803,8 @@ window.ZHV.l28 = {
     ["今天比昨天冷。","Jīntiān bǐ zuótiān lěng.","Hôm nay lạnh hơn hôm qua."],
     ["今天多少度？","Jīntiān duōshao dù?","Hôm nay bao nhiêu độ?"],
     ["最低气温零下二度。","Zuì dī qìwēn língxià èr dù.","Nhiệt độ thấp nhất là âm hai độ."],
-    ["北京的冬天比河内冷多了。","Běijīng de dōngtiān bǐ Hénèi lěng duō le.","Mùa đông Bắc Kinh lạnh hơn Hà Nội nhiều."],
-    ["河内没有北京冷。","Hénèi méiyǒu Běijīng lěng.","Hà Nội không lạnh bằng Bắc Kinh."],
+    ["北京比胡志明市冷多了。","Běijīng bǐ Húzhìmíng Shì lěng duō le.","Bắc Kinh lạnh hơn Thành phố Hồ Chí Minh nhiều."],
+    ["胡志明市没有北京冷。","Húzhìmíng Shì méiyǒu Běijīng lěng.","Thành phố Hồ Chí Minh không lạnh bằng Bắc Kinh."],
     ["明天会下雪吗？","Míngtiān huì xià xuě ma?","Ngày mai có tuyết rơi không?"],
     ["多穿点儿衣服吧。","Duō chuān diǎnr yīfu ba.","Mặc thêm áo vào nhé."]
   ],
@@ -1818,16 +1818,16 @@ window.ZHV.l28 = {
     ["🧥","穿","chuān","mặc, đi (giày)","多<b>穿</b>点儿衣服。","Duō <b>chuān</b> diǎnr yīfu.","Mặc thêm áo vào."],
     ["☀️","暖和","nuǎnhuo","ấm áp","春天很<b>暖和</b>。","Chūntiān hěn <b>nuǎnhuo</b>.","Mùa xuân rất ấm áp."],
     ["🍂","凉快","liángkuai","mát mẻ","秋天很<b>凉快</b>。","Qiūtiān hěn <b>liángkuai</b>.","Mùa thu rất mát mẻ."],
-    ["⛄","冬天","dōngtiān","mùa đông","河内的<b>冬天</b>不太冷。","Hénèi de <b>dōngtiān</b> bú tài lěng.","Mùa đông Hà Nội không lạnh lắm."],
+    ["⛄","冬天","dōngtiān","mùa đông","胡志明市没有<b>冬天</b>。","Húzhìmíng Shì méiyǒu <b>dōngtiān</b>.","Thành phố Hồ Chí Minh không có mùa đông."],
     ["📺","天气预报","tiānqì yùbào","dự báo thời tiết","你看<b>天气预报</b>了吗？","Nǐ kàn <b>tiānqì yùbào</b> le ma?","Bạn xem dự báo thời tiết chưa?"]
   ],
   talk:[
     ["秋芽，今天真冷啊！","Qiūyá, jīntiān zhēn lěng a!","Thu Ngà, hôm nay lạnh thật đấy!",0],
     ["是啊，今天比昨天冷多了。今天多少度？","Shì a, jīntiān bǐ zuótiān lěng duō le. Jīntiān duōshao dù?","Đúng vậy, hôm nay lạnh hơn hôm qua nhiều. Hôm nay bao nhiêu độ?",1],
     ["天气预报说，最低气温零下二度。","Tiānqì yùbào shuō, zuì dī qìwēn língxià èr dù.","Dự báo thời tiết nói nhiệt độ thấp nhất là âm hai độ.",0],
-    ["零下二度！在河内，冬天最冷的时候也有十度。","Língxià èr dù! Zài Hénèi, dōngtiān zuì lěng de shíhou yě yǒu shí dù.","Âm hai độ! Ở Hà Nội, lúc lạnh nhất mùa đông cũng mười độ.",1],
-    ["北京的冬天比河内冷多了吧？","Běijīng de dōngtiān bǐ Hénèi lěng duō le ba?","Mùa đông Bắc Kinh lạnh hơn Hà Nội nhiều nhỉ?",0],
-    ["对，河内没有北京冷。明天会下雪吗？","Duì, Hénèi méiyǒu Běijīng lěng. Míngtiān huì xià xuě ma?","Đúng, Hà Nội không lạnh bằng Bắc Kinh. Ngày mai có tuyết không?",1],
+    ["零下二度！胡志明市没有冬天，一年四季都很热。","Língxià èr dù! Húzhìmíng Shì méiyǒu dōngtiān, yì nián sìjì dōu hěn rè.","Âm hai độ! Thành phố Hồ Chí Minh không có mùa đông, quanh năm đều nóng.",1],
+    ["北京比胡志明市冷多了吧？","Běijīng bǐ Húzhìmíng Shì lěng duō le ba?","Bắc Kinh lạnh hơn Thành phố Hồ Chí Minh nhiều nhỉ?",0],
+    ["对，胡志明市没有北京冷。明天会下雪吗？","Duì, Húzhìmíng Shì méiyǒu Běijīng lěng. Míngtiān huì xià xuě ma?","Đúng, Thành phố Hồ Chí Minh không lạnh bằng Bắc Kinh. Ngày mai có tuyết không?",1],
     ["天气预报说明天会下雪，比今天还冷。","Tiānqì yùbào shuō míngtiān huì xià xuě, bǐ jīntiān hái lěng.","Dự báo nói ngày mai sẽ có tuyết, còn lạnh hơn hôm nay.",0],
     ["太好了！我还没见过雪呢！","Tài hǎo le! Wǒ hái méi jiàn guo xuě ne!","Tuyệt quá! Mình chưa thấy tuyết bao giờ!",1],
     ["那你明天出去看看吧。多穿点儿衣服！","Nà nǐ míngtiān chūqu kànkan ba. Duō chuān diǎnr yīfu!","Vậy mai bạn ra ngoài xem đi. Nhớ mặc thêm áo nhé!",0],
@@ -1838,17 +1838,17 @@ window.ZHV.l28 = {
     intro:["我在北京过第一个冬天。","Wǒ zài Běijīng guò dì yī ge dōngtiān.","Tôi đón mùa đông đầu tiên ở Bắc Kinh."],
     lines:[
       ["🥶","这儿的冬天很冷，常常<b>零下</b>几度。","Zhèr de dōngtiān hěn lěng, chángcháng <b>língxià</b> jǐ dù.","Mùa đông ở đây rất lạnh, thường âm mấy độ."],
-      ["⚖️","北京<b>比</b>河内冷多了。","Běijīng <b>bǐ</b> Hénèi lěng duō le.","Bắc Kinh lạnh hơn Hà Nội nhiều."],
+      ["⚖️","北京<b>比</b>胡志明市冷多了。","Běijīng <b>bǐ</b> Húzhìmíng Shì lěng duō le.","Bắc Kinh lạnh hơn Thành phố Hồ Chí Minh nhiều."],
       ["🌬️","这儿还常常<b>刮风</b>。","Zhèr hái chángcháng <b>guā fēng</b>.","Ở đây còn hay có gió."],
       ["❄️","昨天<b>下雪</b>了，我第一次看到雪。","Zuótiān <b>xià xuě</b> le, wǒ dì yī cì kàndào xuě.","Hôm qua tuyết rơi, lần đầu tiên tôi thấy tuyết."],
       ["🧥","出门的时候，我<b>穿</b>很多衣服。","Chūmén de shíhou, wǒ <b>chuān</b> hěn duō yīfu.","Khi ra ngoài, tôi mặc rất nhiều áo."]
     ],
-    end:["河内没有北京冷，可是我也很喜欢北京的冬天。","Hénèi méiyǒu Běijīng lěng, kěshì wǒ yě hěn xǐhuan Běijīng de dōngtiān.","Hà Nội không lạnh bằng Bắc Kinh, nhưng tôi cũng rất thích mùa đông Bắc Kinh."]
+    end:["胡志明市没有冬天，可是我很喜欢北京的冬天。","Húzhìmíng Shì méiyǒu dōngtiān, kěshì wǒ hěn xǐhuan Běijīng de dōngtiān.","Thành phố Hồ Chí Minh không có mùa đông, nhưng tôi rất thích mùa đông Bắc Kinh."]
   },
   tips:[
     "Câu so sánh: <span class=\"hz\">A 比 B + tính từ</span>: <span class=\"hz\">今天比昨天冷</span>. Không thêm 很 hay 非常 trước tính từ (không nói 今天比昨天很冷).",
     "Hơn nhiều / hơn một chút: đặt <span class=\"hz\">多了 / 一点儿</span> sau tính từ: <span class=\"hz\">冷多了、冷一点儿</span>. \"Còn… hơn\": <span class=\"hz\">比今天还冷</span>.",
-    "Phủ định so sánh: <span class=\"hz\">A 没有 B + tính từ</span>: <span class=\"hz\">河内没有北京冷</span> = Hà Nội không lạnh bằng Bắc Kinh.",
+    "Phủ định so sánh: <span class=\"hz\">A 没有 B + tính từ</span>: <span class=\"hz\">胡志明市没有北京冷</span> = Thành phố Hồ Chí Minh không lạnh bằng Bắc Kinh.",
     "Nhiệt độ: <span class=\"hz\">零下二度</span> = âm hai độ; <span class=\"hz\">三十度、二十五度</span>. Hỏi: <span class=\"hz\">今天多少度？</span>",
     "<span class=\"hz\">暖和</span> nuǎnhuo, <span class=\"hz\">凉快</span> liángkuai: âm tiết sau đọc nhẹ. <span class=\"hz\">雪</span> xuě: tròn môi, \"ue\" đọc gần \"uê\".",
     "<span class=\"hz\">会</span> còn dùng để đoán việc tương lai: <span class=\"hz\">明天会下雪吗？明天会更冷。</span>"
@@ -1856,7 +1856,7 @@ window.ZHV.l28 = {
   home:[
     "Mỗi sáng xem dự báo thời tiết và nói: <span class=\"hz\">今天……度，比昨天……</span>",
     "So sánh hai thành phố bạn biết: <span class=\"hz\">……比……热 / ……没有……冷</span>",
-    "So sánh người trong nhà: <span class=\"hz\">哥哥比我高，我没有妈妈忙。</span>"
+    "So sánh người trong nhà: <span class=\"hz\">姐姐比我高，我没有妈妈忙。</span>"
   ]
 };
 
@@ -2329,7 +2329,7 @@ window.ZHV.l36 = {
     ["我下个月就要回国了。","Wǒ xià ge yuè jiù yào huí guó le.","Tháng sau tôi về nước rồi."],
     ["时间过得真快！","Shíjiān guò de zhēn kuài!","Thời gian trôi nhanh thật!"],
     ["你在中国住了多长时间？","Nǐ zài Zhōngguó zhùle duō cháng shíjiān?","Bạn sống ở Trung Quốc bao lâu rồi?"],
-    ["我在这儿住了一年了。","Wǒ zài zhèr zhùle yì nián le.","Tôi sống ở đây được một năm rồi."],
+    ["我在这儿住了五个月了。","Wǒ zài zhèr zhùle wǔ ge yuè le.","Tôi sống ở đây được năm tháng rồi."],
     ["东西都准备好了吗？","Dōngxi dōu zhǔnbèi hǎo le ma?","Đồ đạc chuẩn bị xong hết chưa?"],
     ["还没有，我得去买点儿礼物。","Hái méiyǒu, wǒ děi qù mǎi diǎnr lǐwù.","Chưa, tôi phải đi mua ít quà."],
     ["我会想你们的。","Wǒ huì xiǎng nǐmen de.","Tôi sẽ nhớ các bạn lắm."],
@@ -2351,7 +2351,7 @@ window.ZHV.l36 = {
   talk:[
     ["李明，我下个月就要回国了。","Lǐ Míng, wǒ xià ge yuè jiù yào huí guó le.","Lý Minh, tháng sau mình về nước rồi.",1],
     ["真的吗？时间过得真快！你在中国住了多长时间？","Zhēn de ma? Shíjiān guò de zhēn kuài! Nǐ zài Zhōngguó zhùle duō cháng shíjiān?","Thật à? Thời gian trôi nhanh thật! Bạn sống ở Trung Quốc bao lâu rồi?",0],
-    ["我在这儿住了一年了。","Wǒ zài zhèr zhùle yì nián le.","Mình sống ở đây được một năm rồi.",1],
+    ["我在这儿住了五个月了。","Wǒ zài zhèr zhùle wǔ ge yuè le.","Mình sống ở đây được năm tháng rồi.",1],
     ["你什么时候走？机票买好了吗？","Nǐ shénme shíhou zǒu? Jīpiào mǎihǎo le ma?","Khi nào bạn đi? Mua vé máy bay chưa?",0],
     ["买好了，是十五号的。","Mǎihǎo le, shì shíwǔ hào de.","Mua rồi, ngày mười lăm.",1],
     ["东西都准备好了吗？","Dōngxi dōu zhǔnbèi hǎo le ma?","Đồ đạc chuẩn bị xong hết chưa?",0],
@@ -2359,14 +2359,14 @@ window.ZHV.l36 = {
     ["我周末陪你去买吧。","Wǒ zhōumò péi nǐ qù mǎi ba.","Cuối tuần mình đi mua cùng bạn nhé.",0],
     ["太好了，谢谢你！我会想你们的。","Tài hǎo le, xièxie nǐ! Wǒ huì xiǎng nǐmen de.","Hay quá, cảm ơn bạn! Mình sẽ nhớ các bạn lắm.",1],
     ["我们也会想你的。回国以后常给我们打电话。","Wǒmen yě huì xiǎng nǐ de. Huí guó yǐhòu cháng gěi wǒmen dǎ diànhuà.","Bọn mình cũng sẽ nhớ bạn. Về nước rồi nhớ hay gọi điện cho bọn mình nhé.",0],
-    ["一定！你们也来越南玩儿吧。","Yídìng! Nǐmen yě lái Yuènán wánr ba.","Nhất định rồi! Các bạn cũng sang Việt Nam chơi nhé.",1],
+    ["一定！你们也来胡志明市玩儿吧。","Yídìng! Nǐmen yě lái Húzhìmíng Shì wánr ba.","Nhất định rồi! Các bạn cũng đến Thành phố Hồ Chí Minh chơi nhé.",1],
     ["好啊，有机会一定去。","Hǎo a, yǒu jīhuì yídìng qù.","Được chứ, có dịp nhất định sẽ đi.",0]
   ],
   speech:{
     t:["回国以前","Huí guó yǐqián","Trước khi về nước"],
-    intro:["我在中国住了一年了，下个月就要回国了。","Wǒ zài Zhōngguó zhùle yì nián le, xià ge yuè jiù yào huí guó le.","Tôi sống ở Trung Quốc được một năm rồi, tháng sau sẽ về nước."],
+    intro:["我在中国住了五个月了，下个月就要回国了。","Wǒ zài Zhōngguó zhùle wǔ ge yuè le, xià ge yuè jiù yào huí guó le.","Tôi sống ở Trung Quốc được năm tháng rồi, tháng sau sẽ về nước."],
     lines:[
-      ["⏳","<b>时间</b>过得真快，一年过去了。","<b>Shíjiān</b> guò de zhēn kuài, yì nián guòqu le.","Thời gian trôi nhanh thật, một năm đã qua."],
+      ["⏳","<b>时间</b>过得真快，五个月过去了。","<b>Shíjiān</b> guò de zhēn kuài, wǔ ge yuè guòqu le.","Thời gian trôi nhanh thật, năm tháng đã qua."],
       ["🧳","这几天我在<b>准备行李</b>。","Zhè jǐ tiān wǒ zài <b>zhǔnbèi xíngli</b>.","Mấy hôm nay tôi đang chuẩn bị hành lý."],
       ["🎁","我还<b>得</b>给家人买一些<b>礼物</b>。","Wǒ hái <b>děi</b> gěi jiārén mǎi yìxiē <b>lǐwù</b>.","Tôi còn phải mua ít quà cho người nhà."],
       ["💭","回国<b>以后</b>，我会<b>想</b>我的中国朋友。","Huí guó <b>yǐhòu</b>, wǒ huì <b>xiǎng</b> wǒ de Zhōngguó péngyou.","Về nước rồi, tôi sẽ nhớ những người bạn Trung Quốc của tôi."]
@@ -2376,7 +2376,7 @@ window.ZHV.l36 = {
   tips:[
     "<span class=\"hz\">就要……了 / 快要……了</span> = sắp… rồi: <span class=\"hz\">我下个月就要回国了</span>. Khi có thời gian cụ thể (<span class=\"hz\">下个月、明天</span>) thì dùng <span class=\"hz\">就要</span>, không dùng <span class=\"hz\">快要</span>.",
     "Bổ ngữ trạng thái với <span class=\"hz\">得 de</span>: động từ + <span class=\"hz\">得</span> + lời nhận xét: <span class=\"hz\">过得真快、说得很好</span>.",
-    "<span class=\"hz\">住了一年了</span> (hai chữ 了) = đã ở một năm và VẪN đang ở. <span class=\"hz\">住了一年</span> (một chữ 了) thường là đã ở một năm, giờ không ở nữa.",
+    "<span class=\"hz\">住了五个月了</span> (hai chữ 了) = đã ở năm tháng và VẪN đang ở. <span class=\"hz\">住了五个月</span> (một chữ 了) thường là đã ở năm tháng, giờ không ở nữa.",
     "<span class=\"hz\">得 děi</span> = phải (khẩu ngữ): <span class=\"hz\">我得去买礼物</span>. Cùng chữ với <span class=\"hz\">得 de</span> trong <span class=\"hz\">过得快</span> nhưng khác âm, khác nghĩa.",
     "<span class=\"hz\">会……的</span> = chắc chắn sẽ…: <span class=\"hz\">我会想你们的</span>.",
     "<span class=\"hz\">想</span> có hai nghĩa: muốn (<span class=\"hz\">想吃</span>) và nhớ (<span class=\"hz\">想家、想你</span>). Đọc xiǎng: mặt lưỡi nâng cao, môi dẹt, thanh 3 hạ thấp."
@@ -2394,7 +2394,7 @@ window.ZHV.l37 = {
   keys:[
     ["真舍不得你走！","Zhēn shěbude nǐ zǒu!","Thật không nỡ để bạn đi!"],
     ["我也舍不得离开你们。","Wǒ yě shěbude líkāi nǐmen.","Mình cũng không nỡ xa các bạn."],
-    ["这一年你帮了我很多忙。","Zhè yì nián nǐ bāngle wǒ hěn duō máng.","Một năm qua bạn đã giúp mình rất nhiều."],
+    ["这几个月你帮了我很多忙。","Zhè jǐ ge yuè nǐ bāngle wǒ hěn duō máng.","Mấy tháng qua bạn đã giúp mình rất nhiều."],
     ["别客气，我们是好朋友嘛。","Bié kèqi, wǒmen shì hǎo péngyou ma.","Đừng khách sáo, chúng mình là bạn tốt mà."],
     ["我们一起拍张照吧。","Wǒmen yìqǐ pāi zhāng zhào ba.","Chúng mình cùng chụp một tấm ảnh nhé."],
     ["我们要常联系。","Wǒmen yào cháng liánxì.","Chúng mình phải thường xuyên liên lạc nhé."],
@@ -2415,7 +2415,7 @@ window.ZHV.l37 = {
   ],
   talk:[
     ["秋芽，你明天就走了。真舍不得你走！","Qiūyá, nǐ míngtiān jiù zǒu le. Zhēn shěbude nǐ zǒu!","Thu Ngà, mai bạn đi rồi. Thật không nỡ để bạn đi!",0],
-    ["我也舍不得离开你们。这一年你帮了我很多忙。","Wǒ yě shěbude líkāi nǐmen. Zhè yì nián nǐ bāngle wǒ hěn duō máng.","Mình cũng không nỡ xa các bạn. Một năm qua bạn đã giúp mình rất nhiều.",1],
+    ["我也舍不得离开你们。这几个月你帮了我很多忙。","Wǒ yě shěbude líkāi nǐmen. Zhè jǐ ge yuè nǐ bāngle wǒ hěn duō máng.","Mình cũng không nỡ xa các bạn. Mấy tháng qua bạn đã giúp mình rất nhiều.",1],
     ["别客气，我们是好朋友嘛。","Bié kèqi, wǒmen shì hǎo péngyou ma.","Đừng khách sáo, chúng mình là bạn tốt mà.",0],
     ["你看，我都要哭了。","Nǐ kàn, wǒ dōu yào kū le.","Bạn xem, mình sắp khóc rồi đây.",1],
     ["别难过，以后还有机会。","Bié nánguò, yǐhòu hái yǒu jīhuì.","Đừng buồn, sau này vẫn còn dịp mà.",0],
@@ -2432,7 +2432,7 @@ window.ZHV.l37 = {
     intro:["明天我就要离开中国了。","Míngtiān wǒ jiù yào líkāi Zhōngguó le.","Ngày mai tôi sẽ rời Trung Quốc."],
     lines:[
       ["🥺","我真<b>舍不得</b>我的中国朋友。","Wǒ zhēn <b>shěbude</b> wǒ de Zhōngguó péngyou.","Tôi thật không nỡ xa những người bạn Trung Quốc."],
-      ["🤝","这一年，李明和张丽<b>帮</b>了我很多<b>忙</b>。","Zhè yì nián, Lǐ Míng hé Zhāng Lì <b>bāng</b>le wǒ hěn duō <b>máng</b>.","Một năm qua, Lý Minh và Trương Lệ đã giúp tôi rất nhiều."],
+      ["🤝","这几个月，李明和张丽<b>帮</b>了我很多<b>忙</b>。","Zhè jǐ ge yuè, Lǐ Míng hé Zhāng Lì <b>bāng</b>le wǒ hěn duō <b>máng</b>.","Mấy tháng qua, Lý Minh và Trương Lệ đã giúp tôi rất nhiều."],
       ["📷","今天我们一起吃饭，还<b>拍照</b>了。","Jīntiān wǒmen yìqǐ chīfàn, hái <b>pāizhào</b> le.","Hôm nay chúng tôi cùng ăn cơm, còn chụp ảnh nữa."],
       ["📱","我们说好了，以后要常<b>联系</b>。","Wǒmen shuōhǎo le, yǐhòu yào cháng <b>liánxì</b>.","Chúng tôi đã hẹn nhau, sau này phải thường xuyên liên lạc."]
     ],
@@ -2616,7 +2616,7 @@ window.ZHV.l40 = {
     ["离起飞还有多长时间？","Lí qǐfēi hái yǒu duō cháng shíjiān?","Còn bao lâu nữa thì cất cánh?",0],
     ["离起飞还有一个小时。谢谢你来送我。","Lí qǐfēi hái yǒu yí ge xiǎoshí. Xièxie nǐ lái sòng wǒ.","Còn một tiếng nữa là cất cánh. Cảm ơn bạn đã đến tiễn mình.",1],
     ["别客气。到了越南，替我问你家人好。","Bié kèqi. Dàole Yuènán, tì wǒ wèn nǐ jiārén hǎo.","Đừng khách sáo. Về đến Việt Nam, cho mình gửi lời hỏi thăm gia đình bạn.",0],
-    ["好的。欢迎你们来越南！我带你们去下龙湾玩儿。","Hǎo de. Huānyíng nǐmen lái Yuènán! Wǒ dài nǐmen qù Xiàlóng Wān wánr.","Ừ. Chào đón các bạn sang Việt Nam! Mình sẽ dẫn các bạn đi vịnh Hạ Long chơi.",1],
+    ["好的。欢迎你们来越南！我带你们在胡志明市玩儿。","Hǎo de. Huānyíng nǐmen lái Yuènán! Wǒ dài nǐmen zài Húzhìmíng Shì wánr.","Ừ. Chào đón các bạn sang Việt Nam! Mình sẽ dẫn các bạn đi chơi ở Thành phố Hồ Chí Minh.",1],
     ["太好了！明年我们一定去。","Tài hǎo le! Míngnián wǒmen yídìng qù.","Tuyệt quá! Sang năm bọn mình nhất định sẽ đi.",0],
     ["李明呢？他出差回来了吗？","Lǐ Míng ne? Tā chūchāi huílai le ma?","Còn Lý Minh thì sao? Anh ấy đi công tác về chưa?",1],
     ["还没有。他让我对你说：多保重！","Hái méiyǒu. Tā ràng wǒ duì nǐ shuō: duō bǎozhòng!","Chưa. Anh ấy nhờ mình nói với bạn: giữ gìn sức khỏe nhé!",0],
@@ -2626,7 +2626,7 @@ window.ZHV.l40 = {
   ],
   speech:{
     t:["再见了，中国！","Zàijiàn le, Zhōngguó!","Tạm biệt Trung Quốc!"],
-    intro:["今天我要坐飞机回越南了。","Jīntiān wǒ yào zuò fēijī huí Yuènán le.","Hôm nay tôi đi máy bay về Việt Nam."],
+    intro:["今天我要坐飞机回胡志明市了。","Jīntiān wǒ yào zuò fēijī huí Húzhìmíng Shì le.","Hôm nay tôi đi máy bay về Thành phố Hồ Chí Minh."],
     lines:[
       ["🧳","在机场，我<b>托运</b>了行李，拿到了<b>登机牌</b>。","Zài jīchǎng, wǒ <b>tuōyùn</b>le xíngli, nádàole <b>dēngjīpái</b>.","Ở sân bay, tôi ký gửi hành lý, nhận thẻ lên máy bay."],
       ["👭","张丽来送我，她让我向家人<b>问好</b>。","Zhāng Lì lái sòng wǒ, tā ràng wǒ xiàng jiārén <b>wènhǎo</b>.","Trương Lệ đến tiễn tôi, bạn ấy nhờ tôi gửi lời hỏi thăm gia đình."],

@@ -24,8 +24,8 @@
     ["你好！我是熊猫。","Nǐ hǎo! Wǒ shì xióngmāo.","Xin chào! Tớ là gấu trúc.",0],
     ["你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?",0],
     ["我叫秋芽。","Wǒ jiào Qiūyá.","Tớ tên là Thu Ngà.",1],
-    ["你几岁？","Nǐ jǐ suì?","Bạn mấy tuổi?",0],
-    ["我五岁。","Wǒ wǔ suì.","Tớ năm tuổi.",1],
+    ["你多大？","Nǐ duō dà?","Bạn bao nhiêu tuổi?",0],
+    ["我二十七岁。","Wǒ èrshíqī suì.","Tớ 27 tuổi.",1],
     ["你好吗？","Nǐ hǎo ma?","Bạn có khỏe không?",0],
     ["我很好！我很高兴！","Wǒ hěn hǎo! Wǒ hěn gāoxìng!","Tớ khỏe! Tớ vui lắm!",1],
     ["再见！","Zàijiàn!","Tạm biệt!",0]
@@ -34,7 +34,7 @@
     intro:["今天我给大家介绍我自己！","Jīntiān wǒ gěi dàjiā jièshào wǒ zìjǐ!","Hôm nay tớ sẽ kể về tớ!"],
     lines:[
       ["🏷️","我叫<b>秋芽</b>。","Wǒ jiào <b>Qiūyá</b>.","Tớ tên là Thu Ngà."],
-      ["🖐️","我<b>五</b>岁。","Wǒ <b>wǔ</b> suì.","Tớ năm tuổi."],
+      ["🎂","我二十七岁。","Wǒ èrshíqī suì.","Tớ 27 tuổi."],
       ["😊","今天我很<b>高兴</b>！","Jīntiān wǒ hěn <b>gāoxìng</b>!","Hôm nay tớ đang vui!"],
       ["👍","我<b>很好</b>，谢谢！","Wǒ <b>hěn hǎo</b>, xièxie!","Tớ khỏe, cảm ơn!"],
       ["😋","我<b>饿</b>了！我想吃饭！","Wǒ <b>è</b> le! Wǒ xiǎng chī fàn!","Tớ đói rồi! Tớ muốn ăn cơm!"]
@@ -257,10 +257,10 @@ window.ZHV.a6 = { n:"Unit 6", zh:"有几个？", py:"Yǒu jǐ ge?", vi:"Số đ�
     ["1️⃣","一","yī","một","","<b>一</b>个苹果。","<b>Yí</b> ge píngguǒ.","Một quả táo."],
     ["2️⃣","二","èr","hai","","一、<b>二</b>、三，跳！","Yī, <b>èr</b>, sān, tiào!","Một, hai, ba, nhảy!"],
     ["3️⃣","三","sān","ba","","<b>三</b>颗糖。","<b>Sān</b> kē táng.","Ba viên kẹo."],
-    ["4️⃣","四","sì","bốn","","我家有<b>四</b>口人。","Wǒ jiā yǒu <b>sì</b> kǒu rén.","Nhà tớ có bốn người."],
+    ["4️⃣","四","sì","bốn","","他家有<b>四</b>口人。","Tā jiā yǒu <b>sì</b> kǒu rén.","Nhà bạn ấy có bốn người."],
     ["5️⃣","五","wǔ","năm","","<b>五</b>个气球。","<b>Wǔ</b> ge qìqiú.","Năm quả bóng bay."],
     ["6️⃣","六","liù","sáu","","<b>六</b>只小鸭子。","<b>Liù</b> zhī xiǎo yāzi.","Sáu chú vịt con."],
-    ["7️⃣","七","qī","bảy","","我哥哥<b>七</b>岁。","Wǒ gēge <b>qī</b> suì.","Anh trai tớ bảy tuổi."],
+    ["7️⃣","七","qī","bảy","","他哥哥<b>七</b>岁。","Tā gēge <b>qī</b> suì.","Anh trai bạn ấy bảy tuổi."],
     ["8️⃣","八","bā","tám","","章鱼有<b>八</b>条腿。","Zhāngyú yǒu <b>bā</b> tiáo tuǐ.","Bạch tuộc có tám cái chân."],
     ["9️⃣","九","jiǔ","chín","","<b>九</b>条鱼。","<b>Jiǔ</b> tiáo yú.","Chín con cá."],
     ["🔟","十","shí","mười","","我有<b>十</b>个手指。","Wǒ yǒu <b>shí</b> ge shǒuzhǐ.","Tớ có mười ngón tay."]
@@ -270,8 +270,8 @@ window.ZHV.a6 = { n:"Unit 6", zh:"有几个？", py:"Yǒu jǐ ge?", vi:"Số đ�
     ["三颗！","Sān kē!","Ba cái!",1],
     ["有几个苹果？","Yǒu jǐ ge píngguǒ?","Có mấy quả táo?",0],
     ["两个红苹果。","Liǎng ge hóng píngguǒ.","Hai quả táo đỏ.",1],
-    ["你几岁？","Nǐ jǐ suì?","Bạn mấy tuổi?",0],
-    ["我五岁。","Wǒ wǔ suì.","Tớ năm tuổi.",1],
+    ["你多大？","Nǐ duō dà?","Bạn bao nhiêu tuổi?",0],
+    ["我二十七岁。","Wǒ èrshíqī suì.","Tớ 27 tuổi.",1],
     ["一、二、三、四、五……十！太棒了！","Yī, èr, sān, sì, wǔ … shí! Tài bàng le!","Một, hai, ba, bốn, năm… mười! Siêu quá!",1]
   ],
   speech:{ t:["我会数数","Wǒ huì shǔ shù","Tớ biết đếm"],
@@ -407,7 +407,7 @@ window.ZHV.b1 = { n:"Unit 9", zh:"她是谁？", py:"Tā shì shéi?", vi:"Gia �
   w:[
     ["👩","妈妈","māma","mẹ","","这是我<b>妈妈</b>。","Zhè shì wǒ <b>māma</b>.","Đây là mẹ tớ."],
     ["👨","爸爸","bàba","bố","","我<b>爸爸</b>力气很大。","Wǒ <b>bàba</b> lìqi hěn dà.","Bố tớ rất khỏe."],
-    ["👦","哥哥","gēge","anh trai","","我<b>哥哥</b>七岁。","Wǒ <b>gēge</b> qī suì.","Anh trai tớ bảy tuổi."],
+    ["👦","哥哥","gēge","anh trai","","他是小安的<b>哥哥</b>。","Tā shì Xiǎo Ān de <b>gēge</b>.","Bạn ấy là anh trai Tiểu An."],
     ["👧","姐姐","jiějie","chị gái","","我<b>姐姐</b>喜欢紫色。","Wǒ <b>jiějie</b> xǐhuan zǐsè.","Chị gái tớ thích màu tím."],
     ["👶","宝宝","bǎobao","em bé","","<b>宝宝</b>在睡觉。","<b>Bǎobao</b> zài shuìjiào.","Em bé đang ngủ."],
     ["👵","奶奶","nǎinai","bà (bà nội)","","我爱我<b>奶奶</b>。","Wǒ ài wǒ <b>nǎinai</b>.","Tớ yêu bà nội."],
@@ -415,7 +415,7 @@ window.ZHV.b1 = { n:"Unit 9", zh:"她是谁？", py:"Tā shì shéi?", vi:"Gia �
     ["👪","家人","jiārén","gia đình, người nhà","","我爱我的<b>家人</b>。","Wǒ ài wǒ de <b>jiārén</b>.","Tớ yêu gia đình tớ."],
     ["❤️","爱","ài","yêu thương","","我<b>爱</b>妈妈。","Wǒ <b>ài</b> māma.","Tớ yêu mẹ."],
     ["🏠","家","jiā","nhà","","欢迎来我<b>家</b>！","Huānyíng lái wǒ <b>jiā</b>!","Chào mừng đến nhà tớ!"],
-    ["🧒","弟弟","dìdi","em trai","","我<b>弟弟</b>三岁。","Wǒ <b>dìdi</b> sān suì.","Em trai tớ ba tuổi."],
+    ["🧒","弟弟","dìdi","em trai","","小美的<b>弟弟</b>三岁。","Xiǎo Měi de <b>dìdi</b> sān suì.","Em trai Tiểu Mỹ ba tuổi."],
     ["👶","妹妹","mèimei","em gái","","<b>妹妹</b>喜欢粉色。","<b>Mèimei</b> xǐhuan fěnsè.","Em gái thích màu hồng."]
   ],
   talk:[
@@ -424,18 +424,18 @@ window.ZHV.b1 = { n:"Unit 9", zh:"她是谁？", py:"Tā shì shéi?", vi:"Gia �
     ["他是谁？","Tā shì shéi?","Chú ấy là ai?",0],
     ["他是我爸爸。他力气很大，像超人！","Tā shì wǒ bàba. Tā lìqi hěn dà, xiàng chāorén!","Đó là bố tớ. Bố khỏe như siêu anh hùng!",1],
     ["我爱我的家人。","Wǒ ài wǒ de jiārén.","Tớ yêu gia đình tớ.",1],
-    ["你哥哥几岁？","Nǐ gēge jǐ suì?","Anh trai bạn mấy tuổi?",0],
-    ["他七岁！一、二、三……七！","Tā qī suì! Yī, èr, sān … qī!","Anh ấy bảy tuổi! Một, hai, ba… bảy!",1]
+    ["你有哥哥姐姐吗？","Nǐ yǒu gēge jiějie ma?","Bạn có anh chị không?",0],
+    ["我有好几个姐姐！一、二、三……","Wǒ yǒu hǎo jǐ ge jiějie! Yī, èr, sān …","Tớ có mấy chị gái liền! Một, hai, ba…",1]
   ],
   speech:{ t:["我的家","Wǒ de jiā","Gia đình tớ"],
     intro:["今天我给大家介绍我的家。","Jīntiān wǒ gěi dàjiā jièshào wǒ de jiā.","Hôm nay tớ sẽ kể về gia đình tớ!"],
     lines:[
       ["👨","这是我<b>爸爸</b>。他像超人一样有力气！","Zhè shì wǒ <b>bàba</b>. Tā xiàng chāorén yíyàng yǒu lìqi!","Đây là bố tớ. Bố khỏe như siêu anh hùng!"],
       ["👩","这是我<b>妈妈</b>。她有一条<b>粉色</b>的裙子。","Zhè shì wǒ <b>māma</b>. Tā yǒu yì tiáo <b>fěnsè</b> de qúnzi.","Đây là mẹ tớ. Mẹ có cái váy màu hồng."],
-      ["👦","这是我<b>哥哥</b>。他<b>七</b>岁。他很有趣。","Zhè shì wǒ <b>gēge</b>. Tā <b>qī</b> suì. Tā hěn yǒuqù.","Đây là anh trai tớ. Anh bảy tuổi. Anh vui tính lắm."],
+      ["👭","我有好几个<b>姐姐</b>。她们都很有趣。","Wǒ yǒu hǎo jǐ ge <b>jiějie</b>. Tāmen dōu hěn yǒuqù.","Tớ có mấy chị gái. Các chị đều vui tính lắm."],
       ["👧","这是我<b>姐姐</b>。她喜欢<b>紫色</b>。我们一起玩。","Zhè shì wǒ <b>jiějie</b>. Tā xǐhuan <b>zǐsè</b>. Wǒmen yìqǐ wán.","Đây là chị gái tớ. Chị thích màu tím. Chúng tớ chơi cùng nhau."],
       ["👵👴","我爱我的<b>奶奶</b>和<b>爷爷</b>。","Wǒ ài wǒ de <b>nǎinai</b> hé <b>yéye</b>.","Tớ yêu bà và ông."],
-      ["🏠","我家有<b>六</b>口人。我们在<b>家</b>里很开心。","Wǒ jiā yǒu <b>liù</b> kǒu rén. Wǒmen zài <b>jiā</b> li hěn kāixīn.","Nhà tớ có sáu người. Cả nhà vui vẻ ở nhà."]
+      ["🏠","我家人很多。我们在<b>家</b>里很开心。","Wǒ jiārén hěn duō. Wǒmen zài <b>jiā</b> li hěn kāixīn.","Nhà tớ đông người. Cả nhà vui vẻ ở nhà."]
     ],
     end:["我<b>爱</b>我的家！谢谢大家！","Wǒ <b>ài</b> wǒ de jiā! Xièxie dàjiā!","Tớ yêu gia đình tớ! Cảm ơn mọi người!"] },
   tips:[
@@ -501,7 +501,7 @@ window.ZHV.b1 = { n:"Unit 9", zh:"她是谁？", py:"Tā shì shéi?", vi:"Gia �
       ["🥛","我喝<b>牛奶</b>。喝牛奶身体好！","Wǒ hē <b>niúnǎi</b>. Hē niúnǎi shēntǐ hǎo!","Tớ uống sữa. Uống sữa khỏe người!"],
       ["🍦","我最喜欢<b>粉色</b>的<b>冰淇淋</b>！","Wǒ zuì xǐhuan <b>fěnsè</b> de <b>bīngqílín</b>!","Món ngọt tớ thích nhất là kem màu hồng!"],
       ["🍬","我喜欢吃<b>糖</b>，可是只吃<b>一</b>颗！","Wǒ xǐhuan chī <b>táng</b>, kěshì zhǐ chī <b>yì</b> kē!","Tớ thích kẹo, nhưng chỉ một viên thôi!"],
-      ["🎂","过生日的时候，我有一个<b>蛋糕</b>，上面有<b>五</b>根蜡烛！","Guò shēngrì de shíhou, wǒ yǒu yí ge <b>dàngāo</b>, shàngmiàn yǒu <b>wǔ</b> gēn làzhú!","Sinh nhật, tớ có một cái bánh, trên bánh có năm cây nến!"],
+      ["🎂","过生日的时候，我有一个<b>蛋糕</b>，上面有<b>五</b>颗草莓！","Guò shēngrì de shíhou, wǒ yǒu yí ge <b>dàngāo</b>, shàngmiàn yǒu <b>wǔ</b> kē cǎoméi!","Sinh nhật, tớ có một cái bánh, trên bánh có năm quả dâu tây!"],
       ["😋","我<b>咬</b>一口苹果，<b>嚼</b>、<b>嚼</b>、<b>嚼</b>。我<b>吹</b>一<b>吹</b>热汤。","Wǒ <b>yǎo</b> yì kǒu píngguǒ, <b>jiáo</b>, <b>jiáo</b>, <b>jiáo</b>. Wǒ <b>chuī</b> yi <b>chuī</b> rè tāng.","Tớ cắn một miếng táo, nhai, nhai, nhai. Tớ thổi thổi canh nóng."],
       ["🐶","我的小狗<b>啃骨头</b>。小老鼠<b>啃</b>奶酪！","Wǒ de xiǎogǒu <b>kěn gǔtou</b>. Xiǎo lǎoshǔ <b>kěn</b> nǎilào!","Chó của tớ gặm xương. Chuột con gặm phô mai!"]
     ],
@@ -1322,7 +1322,7 @@ window.ZHV.d1 = { n:"Unit 27", zh:"我叫秋芽", py:"Wǒ jiào Qiūyá", vi:"B�
     ["🎂","岁","suì","tuổi","","小安六<b>岁</b>。","Xiǎo Ān liù <b>suì</b>.","Tiểu An sáu tuổi."],
     ["🏠","房子","fángzi","ngôi nhà","","这是我家的<b>房子</b>。","Zhè shì wǒ jiā de <b>fángzi</b>.","Đây là ngôi nhà của nhà tớ."],
     ["🛣️","街","jiē","đường phố","","我家在莲花<b>街</b>。","Wǒ jiā zài Liánhuā <b>Jiē</b>.","Nhà tớ ở đường Hoa Sen."],
-    ["🏙️","城市","chéngshì","thành phố","","河内是大<b>城市</b>。","Hénèi shì dà <b>chéngshì</b>.","Hà Nội là thành phố lớn."],
+    ["🏙️","城市","chéngshì","thành phố","","胡志明市是大<b>城市</b>。","Húzhìmíng Shì shì dà <b>chéngshì</b>.","Thành phố Hồ Chí Minh là thành phố lớn."],
     ["📞","电话号码","diànhuà hàomǎ","số điện thoại","","妈妈的<b>电话号码</b>是多少？","Māma de <b>diànhuà hàomǎ</b> shì duōshao?","Số điện thoại của mẹ là bao nhiêu?"],
     ["👪","家人","jiārén","gia đình, người nhà","","我爱我的<b>家人</b>。","Wǒ ài wǒ de <b>jiārén</b>.","Tớ yêu gia đình tớ."],
     ["🔢","数字","shùzì","con số","","我会写<b>数字</b>。","Wǒ huì xiě <b>shùzì</b>.","Tớ biết viết chữ số."]
@@ -1331,31 +1331,31 @@ window.ZHV.d1 = { n:"Unit 27", zh:"我叫秋芽", py:"Wǒ jiào Qiūyá", vi:"B�
     ["你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?",0],
     ["我叫秋芽。","Wǒ jiào Qiūyá.","Tớ tên là Thu Ngà.",1],
     ["你今年多大？","Nǐ jīnnián duō dà?","Năm nay bạn bao nhiêu tuổi?",0],
-    ["我二十七岁。","Wǒ èrshíqī suì.","Tớ hai mươi bảy tuổi.",1],
-    ["你住在哪儿？","Nǐ zhù zài nǎr?","Bạn sống ở đâu?",1],
-    ["我住在河内。河内是一个大城市。","Wǒ zhù zài Hénèi. Hénèi shì yí ge dà chéngshì.","Tớ sống ở Hà Nội. Đó là một thành phố lớn.",1]
+    ["我二十七岁。","Wǒ èrshíqī suì.","Tớ 27 tuổi.",1],
+    ["你住在哪儿？","Nǐ zhù zài nǎr?","Bạn sống ở đâu?",0],
+    ["我住在胡志明市。这是一个大城市。","Wǒ zhù zài Húzhìmíng Shì. Zhè shì yí ge dà chéngshì.","Tớ sống ở Thành phố Hồ Chí Minh. Đó là một thành phố lớn.",1]
   ],
   speech:{ t:["说说我自己","Shuōshuo wǒ zìjǐ","Về bản thân tớ"],
     intro:["今天我给大家介绍我自己！","Jīntiān wǒ gěi dàjiā jièshào wǒ zìjǐ!","Hôm nay tớ sẽ kể về bản thân tớ!"],
     lines:[
-      ["🎂","我二十七<b>岁</b>。","Wǒ èrshíqī <b>suì</b>.","Tớ hai mươi bảy tuổi."],
-      ["🏙️","我住在河内。河内是一个大<b>城市</b>。","Wǒ zhù zài Hénèi. Hénèi shì yí ge dà <b>chéngshì</b>.","Tớ sống ở Hà Nội. Đó là một thành phố lớn."],
+      ["🎂","我今年二十七岁。","Wǒ jīnnián èrshíqī suì.","Năm nay tớ 27 tuổi."],
+      ["🏙️","我住在胡志明市。这是一个大<b>城市</b>。","Wǒ zhù zài Húzhìmíng Shì. Zhè shì yí ge dà <b>chéngshì</b>.","Tớ sống ở Thành phố Hồ Chí Minh. Đó là một thành phố lớn."],
       ["🏠","我家的<b>房子</b>在莲花<b>街</b>。","Wǒ jiā de <b>fángzi</b> zài Liánhuā <b>Jiē</b>.","Nhà tớ ở đường Hoa Sen."],
-      ["👪","我家有四口人。我爱我的<b>家人</b>！","Wǒ jiā yǒu sì kǒu rén. Wǒ ài wǒ de <b>jiārén</b>!","Nhà tớ có bốn người. Tớ yêu gia đình tớ!"],
+      ["👪","我有好几个姐姐。我爱我的<b>家人</b>！","Wǒ yǒu hǎo jǐ ge jiějie. Wǒ ài wǒ de <b>jiārén</b>!","Tớ có mấy chị gái. Tớ yêu gia đình tớ!"],
       ["📞","我记得妈妈的<b>电话号码</b>！","Wǒ jìde māma de <b>diànhuà hàomǎ</b>!","Tớ thuộc số điện thoại của mẹ!"]
     ],
     end:["认识大家<b>很高兴</b>！","Rènshi dàjiā <b>hěn gāoxìng</b>!","Rất vui được gặp mọi người!"] },
   tips:[
     '<span class="hz">名字</span> míngzi: <span class="hz">字</span> đọc nhẹ; z gần “ch” đầu lưỡi, zi đọc gần “chư”.',
     '<span class="hz">岁</span> suì: s gần “x” tiếng Việt, ui đọc gần “uây”: gần “xuậy”. <span class="hz">你几岁？</span> dùng hỏi tuổi trẻ nhỏ; hỏi người lớn nói <span class="hz">你多大？</span> nǐ duō dà.',
-    'Hỏi tuổi trẻ con: <span class="hz">你几岁？</span> jǐ suì. Hỏi người lớn: <span class="hz">你今年多大？</span> jīnnián duō dà. Trả lời: <span class="hz">我二十七岁。</span> èrshíqī suì (27 = 二十七: hai mươi bảy).',
+    'Hỏi tuổi trẻ con: <span class="hz">你几岁？</span> jǐ suì. Hỏi người lớn: <span class="hz">你今年多大？</span> jīnnián duō dà. Trả lời: <span class="hz">我二十七岁。</span> èrshíqī suì.',
     '<span class="hz">住</span> zhù: zh uốn lưỡi, không bật hơi. <span class="hz">住在…</span> = sống ở… <span class="hz">城市</span> chéngshì: ch bật hơi, eng gần “âng”, shi uốn lưỡi đọc “sư”.',
     '<span class="hz">电话号码</span> diànhuà hàomǎ: ian đọc gần “iên”. Khi đọc số điện thoại, số 1 thường đọc yāo cho khỏi nhầm với số 7 <span class="hz">七</span> qī.',
     '<span class="hz">街</span> jiē: j gần “ch” mềm, ie đọc “iê”. <span class="hz">莲花</span> liánhuā = hoa sen, <span class="hz">莲花街</span> = đường Hoa Sen.',
     '<span class="hz">数字</span> shùzì: sh uốn lưỡi rồi z không uốn đứng liền nhau, tập chậm từng chữ. <span class="hz">家人</span> jiārén: r uốn lưỡi nhẹ.'
   ],
   home:[
-    'Tự giới thiệu trước gương: <span class="hz">我叫秋芽。我住在河内。认识大家很高兴！</span>',
+    'Tự giới thiệu trước gương: <span class="hz">我叫秋芽。我住在胡志明市。认识大家很高兴！</span>',
     'Đọc số điện thoại của mình bằng tiếng Trung, từng số một.',
     'Xem ảnh gia đình và nói <span class="hz">我家有…口人。我爱我的家人！</span>'
   ]
@@ -1510,7 +1510,7 @@ window.ZHV.d5 = { n:"Unit 31", zh:"数到二十！", py:"Shǔ dào èrshí!", vi
     ["13","十三","shísān","mười ba","","这里有<b>十三</b>只鸭子。","Zhèlǐ yǒu <b>shísān</b> zhī yāzi.","Ở đây có mười ba con vịt."],
     ["14","十四","shísì","mười bốn","","我有<b>十四</b>支笔。","Wǒ yǒu <b>shísì</b> zhī bǐ.","Tớ có mười bốn cây bút."],
     ["15","十五","shíwǔ","mười lăm","","今天是<b>十五</b>号。","Jīntiān shì <b>shíwǔ</b> hào.","Hôm nay là ngày mười lăm."],
-    ["16","十六","shíliù","mười sáu","","姐姐<b>十六</b>岁。","Jiějie <b>shíliù</b> suì.","Chị gái mười sáu tuổi."],
+    ["16","十六","shíliù","mười sáu","","小美的姐姐<b>十六</b>岁。","Xiǎo Měi de jiějie <b>shíliù</b> suì.","Chị gái Tiểu Mỹ mười sáu tuổi."],
     ["17","十七","shíqī","mười bảy","","树上有<b>十七</b>个苹果。","Shù shang yǒu <b>shíqī</b> ge píngguǒ.","Trên cây có mười bảy quả táo."],
     ["18","十八","shíbā","mười tám","","车上有<b>十八</b>个人。","Chē shang yǒu <b>shíbā</b> ge rén.","Trên xe có mười tám người."],
     ["19","十九","shíjiǔ","mười chín","","我数到<b>十九</b>了。","Wǒ shǔ dào <b>shíjiǔ</b> le.","Tớ đếm đến mười chín rồi."],

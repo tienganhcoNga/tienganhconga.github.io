@@ -259,3 +259,5 @@ body.zn-ready .nav{margin-top:12px}
 .zp-body input,.zp-body select{width:100%;min-width:0;box-sizing:border-box}
 .zp-row label{min-width:0}
 .zp-box .zp-body{overflow-x:hidden}
+/* pinyin luôn dùng phông chữ thường: phông tiêu đề (Baloo 2) thiếu ā ē ī ō ū, hiện thành "aˉ" */
+.py{font-family:var(--f-body)}
