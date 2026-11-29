@@ -33,6 +33,10 @@ lop-hoc/
 │   ├── on-tap-noi.html     ← Ôn tập nói lớp 4: sau Unit 3, rồi cứ 2 Unit một lần (5, 7, … 19), cuối năm Big Show; mỗi lần 5 kiểu bài nói
 │   ├── su-viet-ioe.html    ← Bài Sử Việt IOE lớp 4
 │   └── tieng-anh-ioe.html  ← Tiếng Anh IOE lớp 4 (từ vựng, ngữ pháp, hội thoại, luyện đề, tập chép)
+├── tieng-trung/           ← 🐼 Tiếng Trung từ đầu (trang riêng, không nằm trong menu tiếng Anh; link: /tieng-trung/). Chỉ có chữ Hán, pinyin, nghĩa tiếng Việt, không xen tiếng Anh
+│   ├── index.html          ← Dữ liệu window.ZH: Lộ trình (thanh điệu, pinyin dễ nhầm, lịch 8 tuần) và Giai đoạn 1: 8 Unit u1–u8, 70 từ. Mỗi Unit 5 bước 👂 Nghe → 🗣️ Nói theo (đóng vai) → 🎮 Chơi → 🎤 Tự nói (ẩn chữ) → 💡 Mẹo phát âm
+│   ├── zh.js               ← Phần chạy riêng (giọng đọc zh-CN, bỏ giọng Quảng Đông; trò pick/phrase/count/simon/match). Cách ghi dữ liệu ở đầu file
+│   └── zh.css              ← Giao diện riêng, dùng màu và khung chung của assets/course.css
 └── mau-giao/
     ├── giai-doan-1.html    ← Lộ trình 3 tháng đầu cho bé mới bắt đầu: 8 Unit, 24 buổi (#lo-trinh, #u1…#u8, #answers = cẩm nang)
     ├── giai-doan-2.html    ← Giai đoạn 2 (tháng 4–6): 8 Unit khó hơn, nhiều hội thoại

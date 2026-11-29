@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Trung từ đầu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261127tight">
+<link rel="stylesheet" href="zh.css?v=20261128a">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Tiếng Trung · Giai đoạn 1 · Học lại từ đầu</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+    <div class="stats" id="pStats"></div>
+    <div class="z-tools" id="zTools"></div>
+    <div class="z-warn" id="zWarn" hidden></div>
+  </header>
+</div>
+<nav class="nav" aria-label="Các phần"><div class="wrap" id="units"></div></nav>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer>🐼 Học cùng bạn Gấu Trúc · <a href="#lo-trinh">🗺️ Lộ trình</a></footer></div>
+
+<script>
+/* Dữ liệu: cách ghi xem đầu file zh.js. Từ: [hình, chữ Hán, pinyin, nghĩa, {s,sp}?]. Câu: [chữ Hán, pinyin, nghĩa, vai?]. */
+window.ZH={
+ title:'Tiếng Trung <span>từ đầu</span>',
+ lead:'Mỗi bài 7–10 từ, có chữ Hán, pinyin và giọng đọc. Học bằng cách nghe, nói theo, chơi trò chơi rồi tự nói một bài ngắn, cùng bạn Gấu Trúc 🐼.',
+ phase:'Giai đoạn 1', span:'8 tuần · 24 buổi · mỗi tuần 3 buổi, mỗi buổi khoảng 25 phút',
+ stats:[['8','bài'],['24','buổi'],['8','tuần'],['70','từ']],
+ goals:[
+  'Đọc đúng 4 thanh điệu và các âm pinyin người Việt hay nhầm (zh ch sh, j q x, ü).',
+  'Chào hỏi, giới thiệu tên, cảm ơn, xin lỗi: <span class="hz">你好！我叫小安。谢谢！对不起！</span>',
+  'Gọi tên 8 con vật, bắt chước tiếng kêu, hỏi con vật ở đâu: <span class="hz">鸭子在哪儿？在水里。</span>',
+  'Đếm 1–10, hỏi tuổi và số lượng: <span class="hz">你几岁？有几个苹果？</span>',
+  'Nói màu sắc, bộ phận cơ thể, người trong gia đình: <span class="hz">这是我妈妈。</span>',
+  'Nói muốn ăn gì, thích gì, làm được gì: <span class="hz">我想吃面条。我会游泳。</span>'],
+ knowNote:'Bạn đã biết khoảng 100 từ: Unit nào thấy chắc thì gộp 3 buổi thành 1, để dành thời gian cho <b>thanh điệu</b> và <b>nói thành câu</b> (bước 🗣️ và 🎤). Khi đã quen mặt chữ, bấm nút <b>Pinyin</b> ở đầu trang để ẩn pinyin, tập nhìn chữ Hán. Bấm nút <b>Nghĩa</b> để ẩn nghĩa, tự kiểm tra.',
+ tones:[
+  ['妈','mā','Thanh 1','Cao và phẳng, giữ giọng như hát một nốt cao. Gần thanh ngang tiếng Việt nhưng cao hơn.','ˉ'],
+  ['麻','má','Thanh 2','Đi từ giữa lên cao, như dấu sắc khi hỏi lại “hả?”.','ˊ'],
+  ['马','mǎ','Thanh 3','Xuống thấp rồi lên, như dấu hỏi kéo dài. Trong câu nói nhanh chỉ cần xuống thấp, gần dấu nặng.','ˇ'],
+  ['骂','mà','Thanh 4','Từ cao rơi mạnh xuống, dứt khoát như ra lệnh. Ngắn hơn dấu huyền.','ˋ'],
+  ['吗','ma','Thanh nhẹ','Ngắn, nhẹ, không dấu. Hay gặp ở chữ thứ hai: 爸爸, 谢谢.','·']],
+ toneDrill:['妈妈骂马吗？','Māma mà mǎ ma?','Mẹ mắng con ngựa à?'],
+ toneRules:[
+  'Hai thanh 3 đứng liền nhau: chữ đầu đọc thành thanh 2. <span class="hz">你好</span> nǐ hǎo → <b>ní</b> hǎo.',
+  '<span class="hz">不</span> bù đứng trước thanh 4 đọc thành bú: <span class="hz">不是</span> bú shì, <span class="hz">不会</span> bú huì.',
+  '<span class="hz">一</span> yī trước thanh 4 đọc yí (<span class="hz">一个</span> yí ge), trước thanh 1, 2, 3 đọc yì (<span class="hz">一只</span> yì zhī). Đếm số đứng riêng vẫn đọc yī.'],
+ pinyin:[
+  ['b – p','八 / 怕','bā / pà','b không bật hơi (gần “p” trong “pin” tiếng Việt). p bật hơi mạnh: để tờ giấy trước miệng, giấy phải rung.'],
+  ['d – t','大 / 他','dà / tā','d như “t” tiếng Việt, không bật hơi. t bật hơi mạnh như “th”.'],
+  ['g – k','哥 / 可','gē / kě','g như “c” tiếng Việt. k bật hơi mạnh.'],
+  ['j – q – x','鸡 / 七 / 西','jī / qī / xī','Miệng dẹt như đang cười. j gần “ch” mềm, q là “ch” bật hơi, x gần “x”. Không đọc j thành “gi”.'],
+  ['zh – ch – sh – r','猪 / 吃 / 书 / 热','zhū / chī / shū / rè','Uốn đầu lưỡi lên vòm miệng. zh gần “tr”, ch là “tr” bật hơi, sh gần “s” uốn lưỡi, r gần “r” nhẹ.'],
+  ['z – c – s','子 / 菜 / 四','zǐ / cài / sì','Lưỡi thẳng, chạm sau răng trên. z gần “ch” đầu lưỡi, c là z bật hơi (“ts”), s như “x”.'],
+  ['i sau z c s zh ch sh r','四 / 吃','sì / chī','Chữ i ở đây đọc như “ư”, không đọc “i”.'],
+  ['ü','绿 / 鱼','lǜ / yú','Tròn môi như nói “u” nhưng lưỡi đặt như nói “i”. Sau j q x y viết u nhưng vẫn đọc ü: 去 qù.'],
+  ['e','饿 / 喝','è / hē','Gần “ưa” hoặc “ơ”, không đọc “e” tiếng Việt.'],
+  ['er','二 / 耳','èr / ěr','Nói “ơ” rồi cuốn lưỡi lên.'],
+  ['-n – -ng','山 / 上','shān / shàng','-n như “an”, -ng như “ang” (âm mũi ở phía sau).']],
+ lessonPlan:[
+  [3,'Khởi động thanh điệu','Bấm 4 ô thanh điệu ở trên, đọc theo 妈 麻 马 骂 và câu 妈妈骂马吗？'],
+  [4,'Ôn bài cũ','Tắt nút Nghĩa, nhìn thẻ từ của Unit trước và nói to từng từ.'],
+  [8,'Từ mới','Bước 👂 Nghe: bấm từng thẻ, nói theo 3 lần, nhìn dấu thanh trên pinyin.'],
+  [5,'Nói theo','Bước 🗣️: nghe cả đoạn 2 lần, rồi đóng vai 🙂, sau đó đổi vai 🐼.'],
+  [5,'Trò chơi hoặc bài nói','Buổi B chơi 1–2 trò ở bước 🎮. Buổi C tập bước 🎤 đến khi ẩn chữ vẫn nói được cả bài.']],
+ sessionParts:['Làm quen từ mới','Mẫu câu và trò chơi','Tự nói và ôn'],
+ next:'Học xong Giai đoạn 1? Giai đoạn 2 (sắp có): thời gian, ngày tháng, trường học, mua sắm, thời tiết.',
+ units:[
+ {id:'u1',n:'Unit 1',zh:'你好！',py:'Nǐ hǎo!',vi:'Chào hỏi, tên, cảm ơn, xin lỗi',ic:'👋',
+  words:[["🤝","你好","nǐ hǎo","xin chào"],["👋","再见","zàijiàn","tạm biệt"],["🙏","谢谢","xièxie","cảm ơn"],["😊","不客气","bú kèqi","không có gì"],["😔","对不起","duìbuqǐ","xin lỗi"],["👌","没关系","méi guānxi","không sao"],["🙋","我","wǒ","tôi, tớ"],["👉","你","nǐ","bạn"],["🏷️","名字","míngzi","tên"],["😄","高兴","gāoxìng","vui"]],
+  talk:[["你好！我是熊猫。","Nǐ hǎo! Wǒ shì xióngmāo.","Xin chào! Tớ là gấu trúc.",0],["你好！","Nǐ hǎo!","Xin chào!",1],["你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?",0],["我叫小安。","Wǒ jiào Xiǎo Ān.","Tớ tên là Tiểu An.",1],["你好吗？","Nǐ hǎo ma?","Bạn có khỏe không?",0],["我很好，谢谢！","Wǒ hěn hǎo, xièxie!","Tớ khỏe, cảm ơn!",1],["认识你很高兴！","Rènshi nǐ hěn gāoxìng!","Rất vui được làm quen với bạn!",0],["我也很高兴！再见！","Wǒ yě hěn gāoxìng! Zàijiàn!","Tớ cũng rất vui! Tạm biệt!",1]],
+  speech:{t:["介绍我自己","Jièshào wǒ zìjǐ","Giới thiệu bản thân"],intro:["大家好！","Dàjiā hǎo!","Chào mọi người!"],
+   lines:[["🏷️","我叫<b>小安</b>。","Wǒ jiào <b>Xiǎo Ān</b>.","Tớ tên là Tiểu An."],["🌏","我是<b>越南人</b>。","Wǒ shì <b>Yuènán rén</b>.","Tớ là người Việt Nam."],["📚","我在学<b>中文</b>。","Wǒ zài xué <b>Zhōngwén</b>.","Tớ đang học tiếng Trung."],["😄","今天我很<b>高兴</b>！","Jīntiān wǒ hěn <b>gāoxìng</b>!","Hôm nay tớ rất vui!"]],
+   end:["<b>谢谢</b>大家！<b>再见</b>！","<b>Xièxie</b> dàjiā! <b>Zàijiàn</b>!","Cảm ơn mọi người! Tạm biệt!"]},
+  games:[{type:'pick',mode:'listen',name:'🎧 Nghe và chọn'},{type:'pick',mode:'read',name:'👀 Nhìn chữ, chọn hình'},
+   {type:'phrase',name:'💬 Nói gì nhỉ?',items:[
+    {pic:'🎁',ctx:'Bạn tặng quà cho mình. Mình nói:',o:[['🙏','谢谢！','Xièxie!','Cảm ơn!'],['😔','对不起！','Duìbuqǐ!','Xin lỗi!'],['👋','再见！','Zàijiàn!','Tạm biệt!']]},
+    {pic:'🙏',ctx:'Bạn cảm ơn mình. Mình đáp:',q:['谢谢！','Xièxie!','Cảm ơn!'],o:[['😊','不客气！','Bú kèqi!','Không có gì!'],['👋','再见！','Zàijiàn!','Tạm biệt!'],['😔','对不起！','Duìbuqǐ!','Xin lỗi!']]},
+    {pic:'💥',ctx:'Mình lỡ va vào bạn. Mình nói:',o:[['😔','对不起！','Duìbuqǐ!','Xin lỗi!'],['🤝','你好！','Nǐ hǎo!','Xin chào!'],['😊','不客气！','Bú kèqi!','Không có gì!']]},
+    {pic:'😔',ctx:'Bạn xin lỗi mình. Mình đáp:',q:['对不起！','Duìbuqǐ!','Xin lỗi!'],o:[['👌','没关系！','Méi guānxi!','Không sao!'],['🙏','谢谢！','Xièxie!','Cảm ơn!'],['🤝','你好！','Nǐ hǎo!','Xin chào!']]},
+    {pic:'🌞',ctx:'Gặp một bạn mới. Mình nói:',o:[['🤝','你好！','Nǐ hǎo!','Xin chào!'],['👋','再见！','Zàijiàn!','Tạm biệt!'],['👌','没关系！','Méi guānxi!','Không sao!']]},
+    {pic:'🏠',ctx:'Hết giờ, bạn về nhà. Mình nói:',o:[['👋','再见！','Zàijiàn!','Tạm biệt!'],['😊','不客气！','Bú kèqi!','Không có gì!'],['🤝','你好！','Nǐ hǎo!','Xin chào!']]},
+    {pic:'🙋',ctx:'Bạn hỏi tên mình:',q:['你叫什么名字？','Nǐ jiào shénme míngzi?','Bạn tên là gì?'],o:[['🏷️','我叫小安。','Wǒ jiào Xiǎo Ān.','Tớ tên là Tiểu An.'],['😄','我很高兴。','Wǒ hěn gāoxìng.','Tớ rất vui.'],['🙏','谢谢！','Xièxie!','Cảm ơn!']]},
+    {pic:'👍',ctx:'Bạn hỏi thăm sức khỏe:',q:['你好吗？','Nǐ hǎo ma?','Bạn có khỏe không?'],o:[['👍','我很好，谢谢！','Wǒ hěn hǎo, xièxie!','Tớ khỏe, cảm ơn!'],['🏷️','我叫小安。','Wǒ jiào Xiǎo Ān.','Tớ tên là Tiểu An.'],['👌','没关系！','Méi guānxi!','Không sao!']]}]}],
+  tips:['<span class="hz">你好</span> nǐ hǎo đọc thành <b>ní hǎo</b>: hai thanh 3 đi liền nhau thì chữ đầu đổi thành thanh 2. <span class="hz">你好吗</span>, <span class="hz">很好</span> hěn hǎo (→ hén hǎo) cũng vậy.',
+   '<span class="hz">谢谢</span> xièxie: chữ thứ hai đọc nhẹ, ngắn. x: miệng dẹt, đầu lưỡi chạm răng dưới, gần “xi” tiếng Việt.',
+   '<span class="hz">不客气</span> bú kèqi: 不 đứng trước thanh 4 nên đọc bú. 气 ở cuối đọc nhẹ.',
+   '<span class="hz">对不起</span> duìbuqǐ: q bật hơi mạnh (như “ch” có luồng hơi), 不 ở giữa đọc nhẹ.',
+   '<span class="hz">我</span> wǒ thanh 3: hạ giọng thấp. <span class="hz">叫</span> jiào: j không đọc thành “gi”.',
+   'Thay <span class="hz">小安</span> bằng tên của bạn. Không biết tên mình viết bằng chữ Hán thế nào thì cứ nói tên tiếng Việt: <span class="hz">我叫</span> Ngà.'],
+  home:['Mỗi sáng tự chào trong gương: <span class="hz">你好！我叫…。我很高兴！</span>','Mỗi lần nói “cảm ơn” trong ngày, nói thầm thêm <span class="hz">谢谢</span>.','Bấm từng câu ở bước 🗣️ Nói theo và nói đè lên giọng máy, mỗi câu 3 lần.']},
+
+ {id:'u2',n:'Unit 2',zh:'鸭子在哪儿？',py:'Yāzi zài nǎr?',vi:'Con vật ở nông trại',ic:'🐄',review:'Ôn Unit 1: <span class="hz">你好！谢谢！再见！</span>',
+  words:[["🐄","牛","niú","con bò",{s:"哞哞",sp:"mōu mōu"}],["🐖","猪","zhū","con lợn",{s:"哼哼",sp:"hēng hēng"}],["🦆","鸭子","yāzi","con vịt",{s:"嘎嘎",sp:"gā gā"}],["🐔","鸡","jī","con gà",{s:"咯咯",sp:"gē gē"}],["🐶","狗","gǒu","con chó",{s:"汪汪",sp:"wāng wāng"}],["🐱","猫","māo","con mèo",{s:"喵喵",sp:"miāo miāo"}],["🐑","羊","yáng","con cừu, con dê",{s:"咩咩",sp:"miē miē"}],["🐴","马","mǎ","con ngựa"]],
+  talk:[["这是什么？","Zhè shì shénme?","Đây là con gì?",0],["这是牛。","Zhè shì niú.","Đây là con bò.",1],["牛怎么叫？","Niú zěnme jiào?","Con bò kêu thế nào?",0],["哞哞！","Mōu mōu!","Ủm bò!",1],["鸭子在哪儿？","Yāzi zài nǎr?","Con vịt ở đâu?",0],["鸭子在水里。","Yāzi zài shuǐ li.","Con vịt ở dưới nước.",1],["猫在哪儿？","Māo zài nǎr?","Con mèo ở đâu?",0],["猫在箱子上。","Māo zài xiāngzi shang.","Con mèo ở trên cái hộp.",1]],
+  speech:{t:["农场里的动物","Nóngchǎng li de dòngwù","Con vật ở nông trại"],intro:["今天我给大家介绍农场里的动物。","Jīntiān wǒ gěi dàjiā jièshào nóngchǎng li de dòngwù.","Hôm nay tớ giới thiệu với mọi người các con vật ở nông trại."],
+   lines:[["🐄","这是<b>牛</b>。牛哞哞叫。","Zhè shì <b>niú</b>. Niú mōu mōu jiào.","Đây là con bò. Con bò kêu ủm bò."],["🐖","这是<b>猪</b>。猪哼哼叫。","Zhè shì <b>zhū</b>. Zhū hēng hēng jiào.","Đây là con lợn. Con lợn kêu ụt ịt."],["🦆","这是<b>鸭子</b>。鸭子在水里。","Zhè shì <b>yāzi</b>. Yāzi zài shuǐ li.","Đây là con vịt. Con vịt ở dưới nước."],["🐱","这是<b>猫</b>。猫在箱子上。","Zhè shì <b>māo</b>. Māo zài xiāngzi shang.","Đây là con mèo. Con mèo ở trên cái hộp."]],
+   end:["我喜欢<b>小动物</b>！谢谢大家！","Wǒ xǐhuan <b>xiǎo dòngwù</b>! Xièxie dàjiā!","Tớ thích các con vật nhỏ! Cảm ơn mọi người!"]},
+  games:[{type:'pick',mode:'sound',name:'🔊 Ai kêu thế?',prompt:['{s}！谁在叫？','{s}! Shéi zài jiào?','{s}! Ai đang kêu?'],after:['{w}{s}叫！','{w} {s} jiào!','{w} kêu {s}!']},
+   {type:'pick',mode:'listen',name:'🎧 Nghe và chọn',prompt:['这是{w}。','Zhè shì {w}.','Đây là {w}.']},
+   {type:'pick',mode:'read',name:'👀 Nhìn chữ, chọn hình'},
+   {type:'phrase',name:'📍 在哪儿？',items:[
+    {pic:'🦆💧',q:['鸭子在哪儿？','Yāzi zài nǎr?','Con vịt ở đâu?'],o:[['💧','在水里。','Zài shuǐ li.','Ở dưới nước.'],['📦','在箱子上。','Zài xiāngzi shang.','Ở trên cái hộp.'],['🏠','在家里。','Zài jiā li.','Ở trong nhà.']]},
+    {pic:'🐱📦',q:['猫在哪儿？','Māo zài nǎr?','Con mèo ở đâu?'],o:[['📦','在箱子上。','Zài xiāngzi shang.','Ở trên cái hộp.'],['💧','在水里。','Zài shuǐ li.','Ở dưới nước.'],['🏠','在家里。','Zài jiā li.','Ở trong nhà.']]},
+    {pic:'🐶🏠',q:['狗在哪儿？','Gǒu zài nǎr?','Con chó ở đâu?'],o:[['🏠','在家里。','Zài jiā li.','Ở trong nhà.'],['💧','在水里。','Zài shuǐ li.','Ở dưới nước.'],['📦','在箱子上。','Zài xiāngzi shang.','Ở trên cái hộp.']]},
+    {pic:'🐦🐄',q:['小鸟在哪儿？','Xiǎoniǎo zài nǎr?','Con chim ở đâu?'],o:[['🐄','在牛身上。','Zài niú shēn shang.','Ở trên lưng con bò.'],['🏠','在家里。','Zài jiā li.','Ở trong nhà.'],['💧','在水里。','Zài shuǐ li.','Ở dưới nước.']]},
+    {pic:'🐟💧',q:['鱼在哪儿？','Yú zài nǎr?','Con cá ở đâu?'],o:[['💧','在水里。','Zài shuǐ li.','Ở dưới nước.'],['📦','在箱子上。','Zài xiāngzi shang.','Ở trên cái hộp.'],['🐄','在牛身上。','Zài niú shēn shang.','Ở trên lưng con bò.']]}]}],
+  tips:['<span class="hz">猪</span> zhū: zh uốn đầu lưỡi lên, gần “tr” đọc chuẩn (trâu), không bật hơi.',
+   '<span class="hz">鸡</span> jī: j gần “ch” mềm (chi), miệng dẹt. Không đọc thành “gi”.',
+   '<span class="hz">鸭子</span> yāzi: chữ <span class="hz">子</span> đọc nhẹ, gần “chư” ngắn, không đọc “di”.',
+   '<span class="hz">狗</span> gǒu: g như “c” tiếng Việt, thanh 3 xuống thấp. <span class="hz">猫</span> māo thanh 1 giữ cao, phẳng.',
+   '<span class="hz">牛</span> niú: đọc liền “n-iêu”, thanh 2 đi lên. <span class="hz">马</span> mǎ thanh 3, đừng lẫn với <span class="hz">妈</span> mā.',
+   '<span class="hz">哪儿</span> nǎr: có âm cuốn lưỡi “r” ở cuối, kiểu nói miền Bắc Trung Quốc. Nói <span class="hz">哪里</span> nǎlǐ cũng được.',
+   '<span class="hz">在</span> zài + nơi chốn = ở đâu: <span class="hz">在水里</span> (ở trong nước), <span class="hz">在箱子上</span> (ở trên hộp). <span class="hz">里</span> = trong, <span class="hz">上</span> = trên.'],
+  home:['Xem tranh, đồ chơi hay ảnh con vật: hỏi <span class="hz">这是什么？</span> rồi tự trả lời.','Đặt một món đồ lên hộp, vào hộp, rồi tự nói <span class="hz">在箱子上 / 在箱子里</span>.','Đố người nhà: bạn kêu <span class="hz">汪汪</span>, người kia đoán <span class="hz">狗</span>.']},
+
+ {id:'u3',n:'Unit 3',zh:'你几岁？',py:'Nǐ jǐ suì?',vi:'Số đếm 1–10',ic:'🔢',review:'Ôn Unit 2: <span class="hz">这是牛。鸭子在水里。</span>',
+  words:[["n:1","一","yī","một"],["n:2","二","èr","hai"],["n:3","三","sān","ba"],["n:4","四","sì","bốn"],["n:5","五","wǔ","năm"],["n:6","六","liù","sáu"],["n:7","七","qī","bảy"],["n:8","八","bā","tám"],["n:9","九","jiǔ","chín"],["n:10","十","shí","mười"]],
+  talk:[["你几岁？","Nǐ jǐ suì?","Bạn mấy tuổi?",0],["我五岁。你呢？","Wǒ wǔ suì. Nǐ ne?","Tớ năm tuổi. Còn bạn?",1],["我八岁。","Wǒ bā suì.","Tớ tám tuổi.",0],["有几个苹果？","Yǒu jǐ ge píngguǒ?","Có mấy quả táo?",0],["一、二、三。三个！","Yī, èr, sān. Sān ge!","Một, hai, ba. Ba quả!",1],["有几只鸭子？","Yǒu jǐ zhī yāzi?","Có mấy con vịt?",0],["两只鸭子。","Liǎng zhī yāzi.","Hai con vịt.",1]],
+  speech:{t:["我会数数","Wǒ huì shǔ shù","Tớ biết đếm"],intro:["今天我数数给大家听。","Jīntiān wǒ shǔ shù gěi dàjiā tīng.","Hôm nay tớ đếm cho mọi người nghe."],
+   lines:[["🍎","<b>一</b>个苹果。","<b>Yí</b> ge píngguǒ.","Một quả táo."],["🦆🦆","<b>两</b>只鸭子。","<b>Liǎng</b> zhī yāzi.","Hai con vịt."],["🍬🍬🍬","<b>三</b>颗糖。","<b>Sān</b> kē táng.","Ba viên kẹo."],["🎈🎈🎈🎈🎈","<b>五</b>个气球。","<b>Wǔ</b> ge qìqiú.","Năm quả bóng bay."]],
+   end:["一、二、三……<b>十</b>！我会数到十！","Yī, èr, sān … <b>shí</b>! Wǒ huì shǔ dào shí!","Một, hai, ba… mười! Tớ đếm được đến mười!"]},
+  games:[{type:'count',name:'🍬 有几个？',max:10,rounds:6,items:['🍎','🍬','⭐','🎈','🐟','🦆']},
+   {type:'pick',mode:'listen',name:'🎧 Nghe số'},{type:'pick',mode:'read',name:'👀 Nhìn chữ, chọn số'}],
+  tips:['<span class="hz">二</span> èr: nói “ơ” rồi cuốn lưỡi lên.',
+   '<span class="hz">两</span> liǎng: đếm đồ vật thì “hai” dùng 两, không dùng 二: <span class="hz">两个</span> liǎng ge, <span class="hz">两只</span> liǎng zhī. Đếm số thì vẫn 一、二、三.',
+   '<span class="hz">四</span> sì và <span class="hz">十</span> shí dễ lẫn: sì lưỡi thẳng, thanh 4 (gần “xư”); shí uốn lưỡi, thanh 2.',
+   '<span class="hz">七</span> qī bật hơi mạnh, <span class="hz">九</span> jiǔ không bật hơi.',
+   '<span class="hz">一</span> đổi thanh: <span class="hz">一个</span> yí ge (trước thanh 4), <span class="hz">一只</span> yì zhī (trước thanh 1, 2, 3). Đếm số thì đọc yī.',
+   '<span class="hz">个</span> ge, <span class="hz">只</span> zhī, <span class="hz">颗</span> kē là lượng từ, giống “cái, con, viên” tiếng Việt. Giữa số và đồ vật luôn có lượng từ: <span class="hz">三个苹果</span>, không nói 三苹果.'],
+  home:['Đếm bậc cầu thang bằng tiếng Trung khi đi lên.','Đi chợ đếm quả: <span class="hz">一个、两个、三个</span>.','Đọc số điện thoại, biển số xe bằng tiếng Trung (số 0 là <span class="hz">零</span> líng).']},
+
+ {id:'u4',n:'Unit 4',zh:'这是什么颜色？',py:'Zhè shì shénme yánsè?',vi:'Màu sắc',ic:'🌈',review:'Ôn Unit 3: <span class="hz">三个苹果。两只鸭子。</span>',
+  words:[["c:#E53935","红色","hóngsè","màu đỏ"],["c:#FDD835","黄色","huángsè","màu vàng"],["c:#1E88E5","蓝色","lánsè","màu xanh dương"],["c:#43A047","绿色","lǜsè","màu xanh lá"],["c:#FB8C00","橙色","chéngsè","màu cam"],["c:#F48FB1","粉色","fěnsè","màu hồng"],["c:#8E24AA","紫色","zǐsè","màu tím"],["c:#FFFFFF","白色","báisè","màu trắng"],["c:#212121","黑色","hēisè","màu đen"]],
+  talk:[["这是什么颜色？","Zhè shì shénme yánsè?","Đây là màu gì?",0],["红色！","Hóngsè!","Màu đỏ!",1],["你喜欢什么颜色？","Nǐ xǐhuan shénme yánsè?","Bạn thích màu gì?",0],["我喜欢蓝色。","Wǒ xǐhuan lánsè.","Tớ thích màu xanh dương.",1],["熊猫是什么颜色的？","Xióngmāo shì shénme yánsè de?","Gấu trúc màu gì?",1],["熊猫是黑白的！","Xióngmāo shì hēi bái de!","Gấu trúc màu đen trắng!",0]],
+  speech:{t:["彩虹的颜色","Cǎihóng de yánsè","Màu của cầu vồng"],intro:["今天我给大家介绍颜色。","Jīntiān wǒ gěi dàjiā jièshào yánsè.","Hôm nay tớ giới thiệu với mọi người về màu sắc."],
+   lines:[["🍎","苹果是<b>红色</b>的。","Píngguǒ shì <b>hóngsè</b> de.","Quả táo màu đỏ."],["🍌","香蕉是<b>黄色</b>的。","Xiāngjiāo shì <b>huángsè</b> de.","Quả chuối màu vàng."],["🌊","大海是<b>蓝色</b>的。","Dàhǎi shì <b>lánsè</b> de.","Biển màu xanh dương."],["🌿","小草是<b>绿色</b>的。","Xiǎocǎo shì <b>lǜsè</b> de.","Cỏ màu xanh lá."],["🐼","熊猫是<b>黑白</b>的。","Xióngmāo shì <b>hēi bái</b> de.","Gấu trúc màu đen trắng."]],
+   end:["我最喜欢<b>红色</b>！谢谢大家！","Wǒ zuì xǐhuan <b>hóngsè</b>! Xièxie dàjiā!","Tớ thích nhất màu đỏ! Cảm ơn mọi người!"]},
+  games:[{type:'pick',mode:'listen',name:'🎈 Chạm vào màu',rounds:8,prompt:['哪个是{w}？','Nǎge shì {w}?','Cái nào {w}?'],after:['这是{w}。','Zhè shì {w}.','Đây là {w}.']},
+   {type:'pick',mode:'read',name:'👀 Nhìn chữ, chọn màu'},
+   {type:'phrase',name:'🍓 Nó màu gì?',items:[
+    {pic:'🍌',q:['香蕉是什么颜色的？','Xiāngjiāo shì shénme yánsè de?','Quả chuối màu gì?'],o:[['c:#FDD835','黄色的。','Huángsè de.','Màu vàng.'],['c:#8E24AA','紫色的。','Zǐsè de.','Màu tím.'],['c:#1E88E5','蓝色的。','Lánsè de.','Màu xanh dương.']]},
+    {pic:'🍓',q:['草莓是什么颜色的？','Cǎoméi shì shénme yánsè de?','Quả dâu tây màu gì?'],o:[['c:#E53935','红色的。','Hóngsè de.','Màu đỏ.'],['c:#43A047','绿色的。','Lǜsè de.','Màu xanh lá.'],['c:#212121','黑色的。','Hēisè de.','Màu đen.']]},
+    {pic:'🐸',q:['青蛙是什么颜色的？','Qīngwā shì shénme yánsè de?','Con ếch màu gì?'],o:[['c:#43A047','绿色的。','Lǜsè de.','Màu xanh lá.'],['c:#F48FB1','粉色的。','Fěnsè de.','Màu hồng.'],['c:#FB8C00','橙色的。','Chéngsè de.','Màu cam.']]},
+    {pic:'🍆',q:['茄子是什么颜色的？','Qiézi shì shénme yánsè de?','Quả cà tím màu gì?'],o:[['c:#8E24AA','紫色的。','Zǐsè de.','Màu tím.'],['c:#FDD835','黄色的。','Huángsè de.','Màu vàng.'],['c:#FFFFFF','白色的。','Báisè de.','Màu trắng.']]},
+    {pic:'🍊',q:['橙子是什么颜色的？','Chéngzi shì shénme yánsè de?','Quả cam màu gì?'],o:[['c:#FB8C00','橙色的。','Chéngsè de.','Màu cam.'],['c:#1E88E5','蓝色的。','Lánsè de.','Màu xanh dương.'],['c:#212121','黑色的。','Hēisè de.','Màu đen.']]},
+    {pic:'🐼',q:['熊猫是什么颜色的？','Xióngmāo shì shénme yánsè de?','Gấu trúc màu gì?'],o:[['🐼','黑白的。','Hēi bái de.','Đen trắng.'],['c:#F48FB1','粉色的。','Fěnsè de.','Màu hồng.'],['c:#E53935','红色的。','Hóngsè de.','Màu đỏ.']]}]}],
+  tips:['<span class="hz">绿</span> lǜ: tròn môi như nói “u” nhưng lưỡi đặt như nói “i”. Đừng đọc thành “lu”.',
+   '<span class="hz">色</span> sè: s lưỡi thẳng, e đọc gần “ưa” (giữa ư và ơ).',
+   '<span class="hz">红</span> hóng: h có hơi ở cổ họng, gần “kh” nhẹ; ong đọc gần “ung”, thanh 2 đi lên.',
+   '<span class="hz">紫</span> zǐ: z gần “ch” đầu lưỡi, i ở đây đọc như “ư”.',
+   '<span class="hz">橙</span> chéng: ch uốn lưỡi, bật hơi; eng gần “âng”.',
+   '<span class="hz">…是红色的</span>: tả màu của một vật thì thêm <span class="hz">的</span> ở cuối, đọc nhẹ.'],
+  home:['Đi đường, chỉ xe và nói màu: <span class="hz">红色的车</span> (xe màu đỏ).','Mở tủ quần áo, tự hỏi <span class="hz">这是什么颜色？</span>','Tô màu một bức tranh và nói tên từng màu.']},
+
+ {id:'u5',n:'Unit 5',zh:'拍拍手！',py:'Pāi pāi shǒu!',vi:'Cơ thể và vận động',ic:'🙆',review:'Ôn Unit 4: <span class="hz">我喜欢红色。</span>',
+  words:[["🧑","头","tóu","cái đầu"],["👀","眼睛","yǎnjing","mắt"],["👂","耳朵","ěrduo","tai"],["👃","鼻子","bízi","mũi"],["👄","嘴巴","zuǐba","miệng"],["🙌","手","shǒu","tay"],["🦶","脚","jiǎo","bàn chân"]],
+  talk:[["这是我的鼻子。","Zhè shì wǒ de bízi.","Đây là cái mũi của tớ.",1],["摸摸头！","Mō mō tóu!","Sờ đầu nào!",0],["拍拍手！","Pāi pāi shǒu!","Vỗ tay nào!",0],["跺跺脚！","Duò duò jiǎo!","Dậm chân nào!",0],["你有几只眼睛？","Nǐ yǒu jǐ zhī yǎnjing?","Bạn có mấy con mắt?",0],["我有两只眼睛。","Wǒ yǒu liǎng zhī yǎnjing.","Tớ có hai con mắt.",1]],
+  speech:{t:["我的身体","Wǒ de shēntǐ","Cơ thể của tớ"],intro:["今天我给大家介绍我的身体。","Jīntiān wǒ gěi dàjiā jièshào wǒ de shēntǐ.","Hôm nay tớ giới thiệu cơ thể của tớ."],
+   lines:[["🧑","这是我的<b>头</b>。","Zhè shì wǒ de <b>tóu</b>.","Đây là cái đầu của tớ."],["👀","我有两只<b>眼睛</b>，用来看。","Wǒ yǒu liǎng zhī <b>yǎnjing</b>, yòng lái kàn.","Tớ có hai mắt để nhìn."],["👂","我有两只<b>耳朵</b>，用来听。","Wǒ yǒu liǎng zhī <b>ěrduo</b>, yòng lái tīng.","Tớ có hai tai để nghe."],["👃👄","我有一个<b>鼻子</b>和一张<b>嘴巴</b>。","Wǒ yǒu yí ge <b>bízi</b> hé yì zhāng <b>zuǐba</b>.","Tớ có một cái mũi và một cái miệng."],["🙌","我用<b>手</b>拍拍拍！","Wǒ yòng <b>shǒu</b> pāi pāi pāi!","Tớ dùng tay vỗ bép bép!"]],
+   end:["我爱我的身体！谢谢大家！","Wǒ ài wǒ de shēntǐ! Xièxie dàjiā!","Tớ yêu cơ thể của tớ! Cảm ơn mọi người!"]},
+  games:[{type:'simon',name:'🐼 熊猫说',says:['熊猫说','Xióngmāo shuō','Gấu trúc nói'],cmds:[['👏','拍拍手','pāi pāi shǒu','vỗ tay'],['🥾','跺跺脚','duò duò jiǎo','dậm chân'],['☝️','摸摸鼻子','mō mō bízi','sờ mũi'],['🙆','摸摸头','mō mō tóu','sờ đầu'],['👋','挥挥手','huī huī shǒu','vẫy tay'],['😮','张开嘴巴','zhāngkāi zuǐba','há miệng'],['👂','摸摸耳朵','mō mō ěrduo','sờ tai'],['🙈','闭上眼睛','bìshang yǎnjing','nhắm mắt']]},
+   {type:'pick',mode:'listen',name:'🎧 摸摸…',prompt:['摸摸{w}！','Mō mō {w}!','Sờ vào {w}!'],after:['这是我的{w}。','Zhè shì wǒ de {w}.','Đây là {w} của tớ.']},
+   {type:'pick',mode:'read',name:'👀 Nhìn chữ, chọn hình'}],
+  tips:['<span class="hz">手</span> shǒu: sh uốn lưỡi, gần “s” đọc chuẩn (sương), thanh 3.',
+   '<span class="hz">脚</span> jiǎo: j không bật hơi, đọc liền “chi-ảo”.',
+   '<span class="hz">嘴巴</span> zuǐba: z lưỡi thẳng, không uốn; 巴 đọc nhẹ.',
+   '<span class="hz">耳朵</span> ěrduo: ěr cuốn lưỡi, 朵 đọc nhẹ. <span class="hz">眼睛</span> yǎnjing: 睛 đọc nhẹ.',
+   '<span class="hz">头</span> tóu: t bật hơi mạnh, ou đọc gần “âu”.',
+   '<span class="hz">摸摸、拍拍、跺跺</span>: lặp động từ để nói “làm một chút”, nghe nhẹ nhàng, hay dùng khi nói với trẻ.'],
+  home:['Chơi <span class="hz">熊猫说</span> với người nhà 2 phút: chỉ làm khi nghe có <span class="hz">熊猫说</span> ở đầu.','Rửa tay thì nói <span class="hz">洗洗手</span> (xǐ xǐ shǒu).','Soi gương, chỉ từng bộ phận và nói <span class="hz">这是我的…</span>']},
+
+ {id:'u6',n:'Unit 6',zh:'这是谁？',py:'Zhè shì shéi?',vi:'Gia đình',ic:'🏡',review:'Ôn Unit 5: <span class="hz">拍拍手！摸摸头！</span>',
+  words:[["👨","爸爸","bàba","bố"],["👩","妈妈","māma","mẹ"],["👴","爷爷","yéye","ông nội"],["👵","奶奶","nǎinai","bà nội"],["👦","哥哥","gēge","anh trai"],["👧","姐姐","jiějie","chị gái"],["🧒","弟弟","dìdi","em trai"],["👶","妹妹","mèimei","em gái"]],
+  talk:[["这是谁？","Zhè shì shéi?","Đây là ai?",0],["这是我妈妈。","Zhè shì wǒ māma.","Đây là mẹ tớ.",1],["你有哥哥吗？","Nǐ yǒu gēge ma?","Bạn có anh trai không?",0],["有！我有一个哥哥。","Yǒu! Wǒ yǒu yí ge gēge.","Có! Tớ có một anh trai.",1],["你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?","Nhà bạn có mấy người?",0],["我家有四口人。","Wǒ jiā yǒu sì kǒu rén.","Nhà tớ có bốn người.",1]],
+  speech:{t:["我的家","Wǒ de jiā","Gia đình tớ"],intro:["今天我给大家介绍我的家。","Jīntiān wǒ gěi dàjiā jièshào wǒ de jiā.","Hôm nay tớ giới thiệu gia đình tớ."],
+   lines:[["🏡","我家有<b>四</b>口人。","Wǒ jiā yǒu <b>sì</b> kǒu rén.","Nhà tớ có bốn người."],["👨👩👧","<b>爸爸</b>、<b>妈妈</b>、<b>姐姐</b>和我。","<b>Bàba</b>, <b>māma</b>, <b>jiějie</b> hé wǒ.","Bố, mẹ, chị gái và tớ."],["👨","爸爸很<b>高</b>。","Bàba hěn <b>gāo</b>.","Bố rất cao."],["👩","妈妈很<b>漂亮</b>。","Māma hěn <b>piàoliang</b>.","Mẹ rất xinh."],["👧","姐姐很<b>聪明</b>。","Jiějie hěn <b>cōngming</b>.","Chị rất thông minh."]],
+   end:["我爱我的家！谢谢大家！","Wǒ ài wǒ de jiā! Xièxie dàjiā!","Tớ yêu gia đình tớ! Cảm ơn mọi người!"]},
+  games:[{type:'pick',mode:'listen',name:'🎧 谁是…？',prompt:['谁是{w}？','Shéi shì {w}?','Ai là {w}?'],after:['这是{w}。','Zhè shì {w}.','Đây là {w}.']},
+   {type:'pick',mode:'read',name:'👀 Nhìn chữ, chọn hình'},
+   {type:'phrase',name:'🙋 这是谁？',items:[
+    {pic:'👴',q:['这是谁？','Zhè shì shéi?','Đây là ai?'],o:[['👴','这是我爷爷。','Zhè shì wǒ yéye.','Đây là ông nội tớ.'],['👦','这是我哥哥。','Zhè shì wǒ gēge.','Đây là anh trai tớ.'],['👶','这是我妹妹。','Zhè shì wǒ mèimei.','Đây là em gái tớ.']]},
+    {pic:'👵',q:['这是谁？','Zhè shì shéi?','Đây là ai?'],o:[['👵','这是我奶奶。','Zhè shì wǒ nǎinai.','Đây là bà nội tớ.'],['👩','这是我妈妈。','Zhè shì wǒ māma.','Đây là mẹ tớ.'],['🧒','这是我弟弟。','Zhè shì wǒ dìdi.','Đây là em trai tớ.']]},
+    {pic:'👧',q:['这是谁？','Zhè shì shéi?','Đây là ai?'],o:[['👧','这是我姐姐。','Zhè shì wǒ jiějie.','Đây là chị gái tớ.'],['👨','这是我爸爸。','Zhè shì wǒ bàba.','Đây là bố tớ.'],['👴','这是我爷爷。','Zhè shì wǒ yéye.','Đây là ông nội tớ.']]},
+    {pic:'🧒',q:['这是谁？','Zhè shì shéi?','Đây là ai?'],o:[['🧒','这是我弟弟。','Zhè shì wǒ dìdi.','Đây là em trai tớ.'],['👵','这是我奶奶。','Zhè shì wǒ nǎinai.','Đây là bà nội tớ.'],['👧','这是我姐姐。','Zhè shì wǒ jiějie.','Đây là chị gái tớ.']]},
+    {pic:'👦',q:['你有哥哥吗？','Nǐ yǒu gēge ma?','Bạn có anh trai không?'],o:[['👦','有！我有一个哥哥。','Yǒu! Wǒ yǒu yí ge gēge.','Có! Tớ có một anh trai.'],['👍','我很好。','Wǒ hěn hǎo.','Tớ khỏe.'],['🔢','我五岁。','Wǒ wǔ suì.','Tớ năm tuổi.']]}]}],
+  tips:['<span class="hz">爸爸、妈妈、哥哥、姐姐…</span>: chữ thứ hai luôn đọc nhẹ và ngắn.',
+   '<span class="hz">姐姐</span> jiějie, <span class="hz">爷爷</span> yéye: ie đọc gần “iê”.',
+   '<span class="hz">谁</span>: nói thường là shéi, đọc sách là shuí, cả hai đều đúng.',
+   '<span class="hz">口</span> kǒu: đếm người trong nhà dùng 口 (<span class="hz">几口人</span>); đếm người nói chung dùng 个 (<span class="hz">三个人</span>).',
+   '<span class="hz">爷爷、奶奶</span> là ông bà nội. Ông bà ngoại là <span class="hz">外公、外婆</span> wàigōng, wàipó.',
+   '<span class="hz">很</span> hěn trong <span class="hz">爸爸很高</span> không có nghĩa “rất” mạnh, chỉ để nối người với tính từ. Không nói 爸爸是高.'],
+  home:['Xem ảnh gia đình, chỉ từng người và nói <span class="hz">这是我爸爸</span>.','Gọi điện cho người nhà, mở đầu bằng <span class="hz">喂，妈妈！</span> (wèi, māma).','Viết tên các thành viên bằng chữ Hán, dán lên tủ lạnh.']},
+
+ {id:'u7',n:'Unit 7',zh:'我想吃面条。',py:'Wǒ xiǎng chī miàntiáo.',vi:'Đồ ăn, đồ uống',ic:'🍜',review:'Ôn Unit 6: <span class="hz">这是我妈妈。</span>',
+  words:[["🍎","苹果","píngguǒ","quả táo"],["🍌","香蕉","xiāngjiāo","quả chuối"],["🍉","西瓜","xīguā","dưa hấu"],["🍚","米饭","mǐfàn","cơm"],["🍜","面条","miàntiáo","mì sợi"],["🥚","鸡蛋","jīdàn","trứng gà"],["🍞","面包","miànbāo","bánh mì"],["🥛","牛奶","niúnǎi","sữa"],["💧","水","shuǐ","nước"]],
+  talk:[["你饿吗？","Nǐ è ma?","Bạn đói không?",0],["我饿了！","Wǒ è le!","Tớ đói rồi!",1],["你想吃什么？","Nǐ xiǎng chī shénme?","Bạn muốn ăn gì?",0],["我想吃面条。","Wǒ xiǎng chī miàntiáo.","Tớ muốn ăn mì.",1],["你想喝什么？","Nǐ xiǎng hē shénme?","Bạn muốn uống gì?",0],["我想喝水。","Wǒ xiǎng hē shuǐ.","Tớ muốn uống nước.",1],["给你。","Gěi nǐ.","Của bạn đây.",0],["谢谢！真好吃！","Xièxie! Zhēn hǎochī!","Cảm ơn! Ngon quá!",1]],
+  speech:{t:["我喜欢吃的东西","Wǒ xǐhuan chī de dōngxi","Món tớ thích ăn"],intro:["今天我给大家介绍我喜欢吃的东西。","Jīntiān wǒ gěi dàjiā jièshào wǒ xǐhuan chī de dōngxi.","Hôm nay tớ kể về những món tớ thích ăn."],
+   lines:[["🍎","我喜欢吃<b>苹果</b>。","Wǒ xǐhuan chī <b>píngguǒ</b>.","Tớ thích ăn táo."],["🍜","我也喜欢吃<b>面条</b>。","Wǒ yě xǐhuan chī <b>miàntiáo</b>.","Tớ cũng thích ăn mì."],["🥛","早上我喝<b>牛奶</b>。","Zǎoshang wǒ hē <b>niúnǎi</b>.","Buổi sáng tớ uống sữa."],["🥚","我不喜欢吃<b>鸡蛋</b>。","Wǒ bù xǐhuan chī <b>jīdàn</b>.","Tớ không thích ăn trứng."]],
+   end:["<b>好吃</b>！谢谢大家！","<b>Hǎochī</b>! Xièxie dàjiā!","Ngon quá! Cảm ơn mọi người!"]},
+  games:[{type:'pick',mode:'listen',name:'🎧 请给我…',prompt:['请给我{w}。','Qǐng gěi wǒ {w}.','Làm ơn cho tôi {w}.'],after:['给你{w}！','Gěi nǐ {w}!','{w} của bạn đây!']},
+   {type:'pick',mode:'read',name:'👀 Nhìn chữ, chọn hình'},
+   {type:'phrase',name:'🍽️ 吃还是喝？',items:[
+    {pic:'🥛',q:['牛奶，吃还是喝？','Niúnǎi, chī háishi hē?','Sữa: ăn hay uống?'],o:[['🥤','喝牛奶。','Hē niúnǎi.','Uống sữa.'],['🍴','吃牛奶。','Chī niúnǎi.','Ăn sữa.']]},
+    {pic:'🍚',q:['米饭，吃还是喝？','Mǐfàn, chī háishi hē?','Cơm: ăn hay uống?'],o:[['🍴','吃米饭。','Chī mǐfàn.','Ăn cơm.'],['🥤','喝米饭。','Hē mǐfàn.','Uống cơm.']]},
+    {pic:'💧',q:['水，吃还是喝？','Shuǐ, chī háishi hē?','Nước: ăn hay uống?'],o:[['🥤','喝水。','Hē shuǐ.','Uống nước.'],['🍴','吃水。','Chī shuǐ.','Ăn nước.']]},
+    {pic:'🍞',q:['面包，吃还是喝？','Miànbāo, chī háishi hē?','Bánh mì: ăn hay uống?'],o:[['🍴','吃面包。','Chī miànbāo.','Ăn bánh mì.'],['🥤','喝面包。','Hē miànbāo.','Uống bánh mì.']]},
+    {pic:'😋',q:['你饿吗？','Nǐ è ma?','Bạn đói không?'],o:[['😋','我饿了！我想吃米饭。','Wǒ è le! Wǒ xiǎng chī mǐfàn.','Tớ đói rồi! Tớ muốn ăn cơm.'],['👴','这是我爷爷。','Zhè shì wǒ yéye.','Đây là ông nội tớ.'],['🌈','我喜欢红色。','Wǒ xǐhuan hóngsè.','Tớ thích màu đỏ.']]},
+    {pic:'🍉',q:['好吃吗？','Hǎochī ma?','Có ngon không?'],o:[['😋','真好吃！','Zhēn hǎochī!','Ngon quá!'],['👌','没关系！','Méi guānxi!','Không sao!'],['👋','再见！','Zàijiàn!','Tạm biệt!']]}]}],
+  tips:['<span class="hz">吃</span> chī: ch uốn lưỡi và bật hơi mạnh, i đọc như “ư”: gần “chư” bật hơi.',
+   '<span class="hz">喝</span> hē: e gần “ưa”, h có hơi ở cổ họng.',
+   '<span class="hz">水</span> shuǐ: sh uốn lưỡi, uǐ đọc gần “uây” ngắn.',
+   '<span class="hz">苹果</span> píngguǒ: ing có âm mũi ở cuối như “inh”. <span class="hz">牛奶</span> niúnǎi.',
+   '<span class="hz">饿</span> è thanh 4 xuống mạnh. <span class="hz">我饿了</span>: 了 ở cuối câu nghĩa là “rồi”.',
+   '<span class="hz">想</span> xiǎng = muốn; <span class="hz">喜欢</span> xǐhuan = thích; <span class="hz">好吃</span> hǎochī = ngon (đồ ăn), <span class="hz">好喝</span> hǎohē = ngon (đồ uống).'],
+  home:['Mỗi bữa ăn, nói tên 2 món bằng tiếng Trung: <span class="hz">我吃米饭。我喝水。</span>','Trước khi ăn nói <span class="hz">我饿了！</span>, ăn xong nói <span class="hz">真好吃！</span>','Đi chợ, chỉ hoa quả và nói tên.']},
+
+ {id:'u8',n:'Unit 8',zh:'我会游泳！',py:'Wǒ huì yóuyǒng!',vi:'Hành động: việc tớ làm được',ic:'🤸',review:'Ôn Unit 7: <span class="hz">我想吃面条。</span>',
+  words:[["🏃","跑","pǎo","chạy"],["🤸","跳","tiào","nhảy"],["🚶","走","zǒu","đi bộ"],["🏊","游泳","yóuyǒng","bơi"],["🦸","飞","fēi","bay"],["🧗","爬","pá","leo"],["😴","睡觉","shuìjiào","ngủ"],["🎤","唱歌","chànggē","hát"],["💃","跳舞","tiàowǔ","nhảy múa"]],
+  talk:[["我会跳！","Wǒ huì tiào!","Tớ biết nhảy!",1],["鱼会游泳。","Yú huì yóuyǒng.","Cá biết bơi.",0],["小鸟会飞。","Xiǎoniǎo huì fēi.","Chim biết bay.",0],["你会飞吗？","Nǐ huì fēi ma?","Bạn có biết bay không?",0],["我不会飞。我会跑！","Wǒ bú huì fēi. Wǒ huì pǎo!","Tớ không biết bay. Tớ biết chạy!",1],["你会唱歌吗？","Nǐ huì chànggē ma?","Bạn có biết hát không?",0],["会！我还会跳舞！","Huì! Wǒ hái huì tiàowǔ!","Biết chứ! Tớ còn biết nhảy múa nữa!",1]],
+  speech:{t:["我会做什么","Wǒ huì zuò shénme","Những việc tớ làm được"],intro:["今天我告诉大家我会做什么。","Jīntiān wǒ gàosu dàjiā wǒ huì zuò shénme.","Hôm nay tớ kể cho mọi người những việc tớ làm được."],
+   lines:[["🏃","我会<b>跑</b>。","Wǒ huì <b>pǎo</b>.","Tớ biết chạy."],["🤸","我会<b>跳</b>。","Wǒ huì <b>tiào</b>.","Tớ biết nhảy."],["🎤","我会<b>唱歌</b>。","Wǒ huì <b>chànggē</b>.","Tớ biết hát."],["🐟","鱼会<b>游泳</b>。","Yú huì <b>yóuyǒng</b>.","Cá biết bơi."],["🐦","小鸟会<b>飞</b>。","Xiǎoniǎo huì <b>fēi</b>.","Chim biết bay."]],
+   end:["我不会飞，可是我会<b>跳舞</b>！","Wǒ bú huì fēi, kěshì wǒ huì <b>tiàowǔ</b>!","Tớ không biết bay, nhưng tớ biết nhảy múa!"]},
+  games:[{type:'match',name:'🔗 Con nào làm gì?',pairs:[
+    ["🐟","鱼","yú","🏊","游泳","yóuyǒng",["鱼会游泳。","Yú huì yóuyǒng.","Cá biết bơi."]],
+    ["🐦","小鸟","xiǎoniǎo","🦸","飞","fēi",["小鸟会飞。","Xiǎoniǎo huì fēi.","Chim biết bay."]],
+    ["🐒","猴子","hóuzi","🧗","爬","pá",["猴子会爬树。","Hóuzi huì pá shù.","Khỉ biết leo cây."]],
+    ["🐰","兔子","tùzi","🤸","跳","tiào",["兔子会跳。","Tùzi huì tiào.","Thỏ biết nhảy."]],
+    ["🐶","狗","gǒu","🏃","跑","pǎo",["狗跑得很快。","Gǒu pǎo de hěn kuài.","Chó chạy rất nhanh."]],
+    ["🐱","猫","māo","😴","睡觉","shuìjiào",["猫喜欢睡觉。","Māo xǐhuan shuìjiào.","Mèo thích ngủ."]]]},
+   {type:'pick',mode:'listen',name:'🎧 我会…',prompt:['我会{w}！','Wǒ huì {w}!','Tớ biết {w}!']},
+   {type:'phrase',name:'🙋 你会…吗？',items:[
+    {pic:'🐦',q:['小鸟会飞。你会飞吗？','Xiǎoniǎo huì fēi. Nǐ huì fēi ma?','Chim biết bay. Bạn có biết bay không?'],o:[['🏃','我不会飞。我会跑！','Wǒ bú huì fēi. Wǒ huì pǎo!','Tớ không biết bay. Tớ biết chạy!'],['🐦','我会飞！','Wǒ huì fēi!','Tớ biết bay!']]},
+    {pic:'🐟',q:['鱼会游泳。你会游泳吗？','Yú huì yóuyǒng. Nǐ huì yóuyǒng ma?','Cá biết bơi. Bạn có biết bơi không?'],o:[['🏊','会！我会游泳。','Huì! Wǒ huì yóuyǒng.','Biết! Tớ biết bơi.'],['😴','我想睡觉。','Wǒ xiǎng shuìjiào.','Tớ muốn ngủ.']]},
+    {pic:'🎤',q:['你会唱歌吗？','Nǐ huì chànggē ma?','Bạn có biết hát không?'],o:[['🎤','会！啦啦啦！','Huì! Lā lā lā!','Biết! La la la!'],['🍜','我想吃面条。','Wǒ xiǎng chī miàntiáo.','Tớ muốn ăn mì.']]},
+    {pic:'🐒',q:['猴子会做什么？','Hóuzi huì zuò shénme?','Con khỉ biết làm gì?'],o:[['🧗','猴子会爬树。','Hóuzi huì pá shù.','Khỉ biết leo cây.'],['🦸','猴子会飞。','Hóuzi huì fēi.','Khỉ biết bay.']]},
+    {pic:'😴',q:['你想做什么？','Nǐ xiǎng zuò shénme?','Bạn muốn làm gì?'],o:[['😴','我想睡觉。','Wǒ xiǎng shuìjiào.','Tớ muốn ngủ.'],['🔢','我五岁。','Wǒ wǔ suì.','Tớ năm tuổi.']]}]}],
+  tips:['<span class="hz">会</span> huì = biết (làm được nhờ học, tập). <span class="hz">不会</span> đọc bú huì (不 trước thanh 4).',
+   '<span class="hz">跳</span> tiào và <span class="hz">跑</span> pǎo: t và p bật hơi mạnh, để tờ giấy trước miệng thì giấy phải rung.',
+   '<span class="hz">游泳</span> yóuyǒng: hai chữ đều tròn môi; yǒng gần “dủng” kéo âm mũi.',
+   '<span class="hz">睡觉</span> shuìjiào: sh uốn lưỡi, j không bật hơi.',
+   '<span class="hz">唱歌</span> chànggē: ch uốn lưỡi, bật hơi; ang có âm mũi phía sau.',
+   '<span class="hz">还</span> hái = còn, nữa: <span class="hz">我还会跳舞</span> = tớ còn biết nhảy múa nữa.'],
+  home:['Làm gì thì nói luôn việc đó: <span class="hz">我走。我跑。我睡觉。</span>','Xem video con vật, nói con đó <span class="hz">会</span> làm gì.','Đố người nhà <span class="hz">你会…吗？</span>']}
+ ]};
+</script>
+<script src="zh.js?v=20261128a"></script>
+</body>
+</html>
