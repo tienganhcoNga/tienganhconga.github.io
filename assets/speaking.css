@@ -350,3 +350,16 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .sk-mode .e{font-size:1.4rem}
 .sk-mode b{white-space:nowrap}
 .sk-mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Bước Talk gọn hơn:
+   - thẻ chọn bài nói giữ loại bài + tên bài (không tràn ra ngoài); tiêu đề to bên dưới đã bỏ vì trùng với thẻ đang chọn.
+   - Song ngữ: nghĩa tiếng Việt trên thẻ và trên các nút Listen / Be Mom / On stage xuống dòng riêng, không bị cắt. */
+.sk-tab{min-width:0;transition:transform .15s}
+/* thẻ bài nói đang mở to hơn một chút, nhìn vào là biết đang ở bài nào */
+.sk-tab[aria-selected="true"]{transform:scale(1.04);position:relative;z-index:1;border-width:3px}
+.sk-tab[aria-selected="true"] b{font-size:1.15rem}
+.sk-tabs{gap:16px;padding:8px 10px 6px}
+@media (prefers-reduced-motion:reduce){ .sk-tab{transition:none} }
+.sk-tab .e{grid-row:span 3}
+.sk-tab > *{min-width:0}
+html.bi .sk-mode b .vi-t{display:block;margin:0;font-size:.75em}
+.sk-mode.m-stage .vi-t{color:#fff}
