@@ -540,9 +540,12 @@ let openGrade=null, cur=null, tab='lesson';  // cur = {g,l,t}
 
 function find(gid,lid,tid){
   const g=GRADES.find(x=>x.id===gid);if(!g)return null;
-  const l=g.lessons.find(x=>x.id===lid)||g.lessons[0];
+  let l=g.lessons.find(x=>x.id===lid)||g.lessons[0];
   if(l.alias&&l.alias[tid])tid=l.alias[tid];
-  const t=(l.topics.find(x=>x[0]===tid)||l.topics[0])[0];
+  /* Ôn tập nói và Bài tập về nhà dùng chung một file: mục không thuộc bài này thì tìm ở bài kia cùng file */
+  if(tid&&!l.topics.some(x=>x[0]===tid)){const o=g.lessons.find(x=>x.file===l.file&&x.topics.some(y=>y[0]===tid));if(o)l=o;}
+  /* mục lạ (không có trong topics) vẫn giữ nguyên để link gửi đi mở đúng chỗ đang xem */
+  const t=l.topics.some(x=>x[0]===tid)||!/^[\w-]+$/.test(tid||'')?(l.topics.find(x=>x[0]===tid)||l.topics[0])[0]:tid;
   return {g,l,t};
 }
 const topicName=(l,t)=>(l.topics.find(x=>x[0]===t)||[])[1]||'';
@@ -828,10 +831,13 @@ if(PIN)PIN.onChange(()=>{updateChrome();renderMenu();renderGrades();
 frame.addEventListener('load',()=>{
   try{
     const w=frame.contentWindow;
-    const sync=()=>{if(!cur)return;const h=w.location.hash.slice(1);
+    /* Đường link trên thanh địa chỉ luôn theo đúng phần bé đang xem, để copy gửi người khác mở ra đúng chỗ */
+    const sync=()=>{if(!cur)return;const h=w.location.hash.slice(1);if(!h)return;
       if(h==='answers'){if(tab!=='answers'){tab='answers';renderMenu();updateChrome();}return;}
-      if(cur.l.topics.some(x=>x[0]===h)&&(h!==cur.t||tab!=='lesson')){cur.t=h;tab='lesson';history.replaceState(null,'',`#${cur.g.id}/${cur.l.id}/${h}`);reveal();renderMenu();updateChrome();scrollCur();}};
-    w.addEventListener('hashchange',sync);
+      let l=cur.l;
+      if(!l.topics.some(x=>x[0]===h)){const o=cur.g.lessons.find(x=>x.file===l.file&&x.topics.some(y=>y[0]===h));if(o)l=o;}
+      if(l!==cur.l||h!==cur.t||tab!=='lesson'){cur.l=l;cur.t=h;tab='lesson';history.replaceState(null,'',`#${cur.g.id}/${cur.l.id}/${h}`);reveal();renderMenu();updateChrome();scrollCur();}};
+    w.addEventListener('hashchange',sync);sync();
   }catch(e){}
 });
 

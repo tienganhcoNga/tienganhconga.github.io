@@ -603,31 +603,65 @@
     for (var k = 0; k < (n || 70); k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4600);
   }
+  /* Ghi âm trên sân khấu.
+     - Chọn định dạng mà chính máy này phát lại được (iPhone/iPad thường là mp4, máy khác webm).
+     - Ghi từng đoạn 0,5 giây để không bị mất tiếng; xong thì trả tiếng về loa ngoài
+       (iPhone/iPad sau khi dùng micro hay phát ra loa nghe gọi, rất nhỏ, tưởng như không chạy).
+     - Phát lại không được thì thử cách thứ hai (giải mã rồi phát bằng Web Audio). */
+  function recType() {
+    var T = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"], a = document.createElement("audio");
+    for (var i = 0; i < T.length; i++) { try { if (MediaRecorder.isTypeSupported(T[i]) && a.canPlayType(T[i].split(";")[0])) return T[i]; } catch (e) {} }
+    return "";
+  }
+  function audioSession(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} }
   function recStart(cb) {
+    audioSession("play-and-record");
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       SP.stream = stream; SP.chunks = [];
-      var r = SP.rec = new MediaRecorder(stream);
+      var ty = recType(), r;
+      try { r = ty ? new MediaRecorder(stream, { mimeType: ty }) : new MediaRecorder(stream); } catch (e) { r = new MediaRecorder(stream); }
+      SP.rec = r;
       r.ondataavailable = function (e) { if (e.data && e.data.size) SP.chunks.push(e.data); };
       r.onstop = function () {
-        stream.getTracks().forEach(function (t) { t.stop(); });
+        stream.getTracks().forEach(function (t) { t.stop(); }); if (SP.stream === stream) SP.stream = null;
+        audioSession("playback");
         if (SP.url) URL.revokeObjectURL(SP.url);
-        SP.url = URL.createObjectURL(new Blob(SP.chunks, { type: r.mimeType || "audio/webm" }));
-        var b = $("#spPlay"); if (b) b.hidden = false;
+        SP.url = SP.chunks.length ? URL.createObjectURL(new Blob(SP.chunks, { type: (SP.chunks[0].type || r.mimeType || ty || "audio/webm") })) : null;
+        var b = $("#spPlay"); if (b) { b.hidden = false; if (!SP.url) { b.disabled = true; b.textContent = "🎙️ No sound – try ↺ Again"; } }
       };
-      r.start(); cb(true);
-    }).catch(function () { cb(false); });
+      r.start(500); cb(true);
+    }).catch(function () { audioSession("auto"); cb(false); });
   }
   function recStop() { if (SP.rec && SP.rec.state !== "inactive") SP.rec.stop(); SP.rec = null; }
   /* nghe lại bản thu: bấm lần nữa (⏹ Stop), ✕ Close hoặc ↺ Again là dừng */
   function playStop() {
     if (SP.audio) { SP.audio.onended = null; SP.audio.pause(); SP.audio = null; }
-    var b = $("#spPlay"); if (b) b.textContent = "▶ Hear my voice";
+    var b = $("#spPlay"); if (b && !b.disabled) b.textContent = "▶ Hear my voice";
   }
   function playRec(b) {
     if (SP.audio) { playStop(); return; }
     if (hasSpeech) speechSynthesis.cancel();
-    var au = SP.audio = new Audio(SP.url); au.onended = playStop; b.textContent = "⏹ Stop";
-    try { var p = au.play(); if (p && p.catch) p.catch(playStop); } catch (err) { playStop(); }
+    audioSession("playback");
+    var au = SP.audio = new Audio(); au.setAttribute("playsinline", ""); au.preload = "auto"; au.src = SP.url;
+    au.onended = playStop; b.textContent = "⏹ Stop";
+    var fail = function () { if (SP.audio !== au) return; au.onerror = null; SP.audio = null; playBuf(b); };
+    au.onerror = fail;
+    try { var p = au.play(); if (p && p.catch) p.catch(fail); } catch (err) { fail(); }
+  }
+  /* cách thứ hai: giải mã bản thu rồi phát bằng Web Audio */
+  function playBuf(b) {
+    var me = { onended: null, pause: function () { me.dead = true; try { if (me.src) me.src.stop(); } catch (e) {} } };
+    SP.audio = me; b.textContent = "⏹ Stop";
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume();
+      fetch(SP.url).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+        return new Promise(function (ok, no) { var pr = actx.decodeAudioData(ab, ok, no); if (pr && pr.then) pr.then(ok, no); });
+      }).then(function (buf) {
+        if (me.dead || SP.audio !== me) return;
+        var s = me.src = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination);
+        s.onended = function () { if (SP.audio === me) playStop(); }; s.start(0);
+      }).catch(function () { if (SP.audio === me) playStop(); b.textContent = "😕 Can't play here"; });
+    } catch (e) { playStop(); b.textContent = "😕 Can't play here"; }
   }
   function stageOpen() {
     spStop(); closeStage();
