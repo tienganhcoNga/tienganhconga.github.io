@@ -358,3 +358,13 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 /* biển báo chữ (Giai đoạn 4, trò Read the sign!): STOP đỏ hình bát giác, GO xanh */
 .sign{display:inline-grid;place-items:center;min-width:3.2em;height:3.2em;padding:0 .3em;font-family:var(--f-display);font-weight:800;font-style:normal;color:#fff;background:#D32F2F;letter-spacing:.04em;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
 .sign.go{background:#2E7D32;clip-path:none;border-radius:.4em}
+/* Bước Speak gọn lại (để iPad thấy được nhiều nội dung bài nói hơn): 4 nút chọn cách học trên một hàng,
+   mỗi nút chỉ còn hình + tên (dòng giải thích nhỏ vẫn còn cho máy đọc màn hình), ẩn dòng nhắc "Speak loud…" (sân khấu đã nhắc). */
+.speech .sp-tip{display:none}
+.sp-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 8px}
+.sp-mode{display:flex;justify-content:center;gap:6px;padding:6px 8px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 #1d2a44}
+.sp-mode .e{font-size:1.5rem}
+.sp-mode b{font-size:1rem;white-space:nowrap}
+.sp-mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sp-bar{margin-bottom:10px}
+@media (max-width:560px){ .sp-modes{grid-template-columns:repeat(2,minmax(0,1fr))} .sp-mode b{font-size:.92rem} }

@@ -141,3 +141,22 @@ body.in-unit .review{margin:-2px 0 8px;padding:6px 12px}
 body.in-unit nav.steps{margin:0 0 8px;padding:8px 4px}
 body.in-unit .stp{padding:5px 4px}
 body.in-unit .stp .e{font-size:1.9rem}
+
+/* ===== Nút kêu gọi bé hành động (CTA): Start ▶, Next ▶, Play again, 🔊 Listen, 🎤 Say it, nút sang bước tiếp…
+   Mỗi lúc chỉ MỘT nút nhún: nút bé cần bấm tiếp, assets/cta.js gắn lớp .cta-now (trái → phải, trên → dưới;
+   nút sang Unit khác chỉ nhún ở bước cuối của Unit). Cứ khoảng 2,4 giây nút nhún một cái và có vệt sáng lướt qua.
+   Mọi nút chính đều lún xuống khi bấm (phản hồi ngay). Độ ưu tiên cao (.cta-now) để speaking.css / preschool.css
+   nạp sau không xóa mất vệt sáng. */
+.go-next{animation:none}
+.cta-now.cta-now.cta-now{
+  background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+  background-size:260% 100%;background-repeat:no-repeat;background-position:130% 0;
+  animation:ctaHop 2.4s ease-in-out infinite,ctaShine 2.4s ease-in-out infinite;will-change:transform}
+.go-next.cta-now.cta-now.cta-now{animation:goNudge 1.8s ease-in-out infinite,ctaShine 2.4s ease-in-out infinite}
+@keyframes ctaHop{0%,58%,100%{transform:none}68%{transform:translateY(-5px) scale(1.07)}78%{transform:translateY(0) scale(.97)}88%{transform:translateY(-2px) scale(1.03)}}
+@keyframes ctaShine{0%,45%{background-position:130% 0}75%,100%{background-position:-30% 0}}
+.btn.primary,.sk-sbtn.go,.sp-btn.go,.go-next{transition:transform .12s ease}
+.cta-now.cta-now.cta-now:hover{animation-play-state:paused}
+.btn.primary:not(:disabled):hover,.sk-sbtn.go:not(:disabled):hover,.sp-btn.go:not(:disabled):hover,.go-next:hover{transform:translateY(-2px) scale(1.04)}
+.btn.primary:not(:disabled):active,.sk-sbtn.go:not(:disabled):active,.sp-btn.go:not(:disabled):active,.go-next:active{animation:none;transform:translateY(3px) scale(.95)}
+@media (prefers-reduced-motion:reduce){ .cta-now{animation:none!important} }

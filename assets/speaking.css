@@ -343,3 +343,10 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .sk-opt.bad{border-color:#F4A259;background:#FFE9D2}
 @media (max-width:560px){ .sk-wcards{grid-template-columns:repeat(2,minmax(0,1fr))} .sk-wc{padding:10px 6px} }
 .sk-mc:not(.up):not(.ok) .vi-t{visibility:hidden} /* Song ngữ không lộ nghĩa trên thẻ chưa lật */
+/* Bước Talk gọn lại (iPad thấy được nhiều lời thoại hơn): nút chọn cách học chỉ còn hình + tên trên một hàng,
+   dòng giải thích nhỏ vẫn còn cho máy đọc màn hình. */
+.sk-modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-bottom:8px}
+.sk-mode{display:flex;justify-content:center;gap:6px;padding:6px 8px}
+.sk-mode .e{font-size:1.4rem}
+.sk-mode b{white-space:nowrap}
+.sk-mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
