@@ -585,13 +585,13 @@
        (iPhone/iPad sau khi dùng micro hay phát ra loa nghe gọi, rất nhỏ, tưởng như không chạy).
      - Phát lại không được thì thử cách thứ hai (giải mã rồi phát bằng Web Audio). */
   function recType() {
-    var T = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"], a = document.createElement("audio");
+    var T = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"], a = document.createElement("audio");
     for (var i = 0; i < T.length; i++) { try { if (MediaRecorder.isTypeSupported(T[i]) && a.canPlayType(T[i].split(";")[0])) return T[i]; } catch (e) {} }
     return "";
   }
   function audioSession(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} }
   function recStart(cb) {
-    audioSession("play-and-record");
+    REC.err = "";
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       REC.stream = stream; REC.chunks = [];
       var ty = recType(), r;
@@ -603,10 +603,10 @@
         audioSession("playback");
         if (REC.url) URL.revokeObjectURL(REC.url);
         REC.url = REC.chunks.length ? URL.createObjectURL(new Blob(REC.chunks, { type: (REC.chunks[0].type || r.mimeType || ty || "audio/webm") })) : null;
-        var b = $("#skPlay"); if (b) { b.hidden = false; if (!REC.url) { b.disabled = true; b.textContent = "🎙️ No sound – try ↺ Again"; } }
+        var b = $("#skPlay"); if (b) { b.hidden = false; if (!REC.url) { b.disabled = true; b.innerHTML = "🎙️ No sound – try ↺ Again" + '<span class="vi-t" lang="vi">Chưa thu được tiếng, bấm ↺ Again để thử lại</span>'; } }
       };
-      r.start(500); cb(true);
-    }).catch(function () { audioSession("auto"); cb(false); });
+      r.start(); cb(true);
+    }).catch(function (e) { REC.err = "mic: " + ((e && (e.name || e.message)) || "?"); cb(false); });
   }
   function recStop() { if (REC.rec && REC.rec.state !== "inactive") REC.rec.stop(); REC.rec = null; }
   /* nghe lại bản thu: bấm lần nữa (⏹ Stop), ✕ Close hoặc ↺ Again là dừng */
@@ -620,9 +620,13 @@
     audioSession("playback");
     var au = REC.audio = new Audio(); au.setAttribute("playsinline", ""); au.preload = "auto"; au.src = REC.url;
     au.onended = playStop; b.textContent = "⏹ Stop";
-    var fail = function () { if (REC.audio !== au) return; au.onerror = null; REC.audio = null; playBuf(b); };
+    var fail = function (e) { if (REC.audio !== au) return; au.onerror = null; REC.audio = null; REC.err = "audio: " + ((e && (e.name || e.message)) || (au.error && "code " + au.error.code) || "?"); playBuf(b); };
     au.onerror = fail;
     try { var p = au.play(); if (p && p.catch) p.catch(fail); } catch (err) { fail(); }
+  }
+  /* không phát được: báo trên nút, kèm dòng nhỏ ghi định dạng và lý do (để cô chụp gửi lại khi cần sửa) */
+  function cantPlay(b, why) {
+    b.disabled = true; b.innerHTML = "😕 Can't play here" + '<span class="vi-t" lang="vi">Máy này chưa phát lại được</span><small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(((REC.chunks[0] && REC.chunks[0].type) || "?") + " · " + why) + "</small>";
   }
   /* cách thứ hai: giải mã bản thu rồi phát bằng Web Audio */
   function playBuf(b) {
@@ -636,8 +640,8 @@
         if (me.dead || REC.audio !== me) return;
         var s = me.src = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination);
         s.onended = function () { if (REC.audio === me) playStop(); }; s.start(0);
-      }).catch(function () { if (REC.audio === me) playStop(); b.textContent = "😕 Can't play here"; });
-    } catch (e) { playStop(); b.textContent = "😕 Can't play here"; }
+      }).catch(function (e) { if (REC.audio === me) playStop(); cantPlay(b, (REC.err ? REC.err + " · " : "") + "decode: " + ((e && (e.name || e.message)) || "?")); });
+    } catch (e) { playStop(); cantPlay(b, (e && (e.name || e.message)) || "?"); }
   }
   var CARD_C = ["c1", "c2", "c3", "c4", "c5", "c6"];
   function stageOpen() {
@@ -663,7 +667,7 @@
   function stageStart() {
     var go = function () { ST.i = 0; stageShow(); };
     var box = $("#skRecBox");
-    if (box && box.checked) recStart(function (ok) { ST.rec = ok; $("#skRecOn").hidden = !ok; go(); });
+    if (box && box.checked) recStart(function (ok) { ST.rec = ok; ST.recFail = !ok; $("#skRecOn").hidden = !ok; go(); });
     else go();
   }
   function whoTag(g) {
@@ -689,7 +693,9 @@
     $("#skDots").innerHTML = ST.L.map(function () { return '<i class="ok"></i>'; }).join("");
     var c = $("#skCard"); c.className = "sk-scard c3 enter";
     c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">Wonderful!</p><p class="sk-ssub">Everyone, clap your hands! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
-    $("#skCtl").innerHTML = (ST.rec ? '<button class="sk-sbtn go" type="button" data-sk="st-play" id="skPlay" hidden>▶ Hear my voice</button>' : "") +
+    $("#skCtl").innerHTML = (ST.rec ? '<button class="sk-sbtn go" type="button" data-sk="st-play" id="skPlay" hidden>▶ Hear my voice</button>' :
+      /* đã tick ghi âm mà micro không mở được: báo rõ, kèm lý do */
+      ST.recFail ? '<button class="sk-sbtn" type="button" disabled>🎙️ No recording<span class="vi-t" lang="vi">Chưa ghi âm được</span><small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(REC.err || "?") + "</small></button>" : "") +
       '<button class="sk-sbtn" type="button" data-sk="st-again">↺ Again</button><button class="sk-sbtn" type="button" data-sk="st-close">✕ Close</button>';
     applause(3.5); confetti(110); markStep("talk"); setTimeout(function () { if (ST && !REC.audio) speak("Wonderful! Great job!"); }, 900);
   }
