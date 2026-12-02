@@ -363,3 +363,25 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .sk-tab > *{min-width:0}
 html.bi .sk-mode b .vi-t{display:block;margin:0;font-size:.75em}
 .sk-mode.m-stage .vi-t{color:#fff}
+/* Listen (kho từ) cho bé: hàng nút ➕ More words / 🗂️ All topics; NEW ghi một lần cạnh tên nhóm */
+.wb-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 4px}
+.wb-bar .chip[aria-pressed="true"] .vi-t{color:inherit;opacity:.9}
+.wb-secs + .wb-topic,.wb-bar + .wb-secs{margin-top:6px}
+.wb-th .sk-new{margin-left:6px}
+/* mỗi nhóm từ là một khung nền nhạt, bo góc, cách nhau rõ (thay đường kẻ mảnh) */
+.sk-bank .wb-topic{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:10px 12px 12px;margin:0 0 12px}
+.sk-bank .wb-th{margin-bottom:8px}
+.sk-bank .wb-th b{font-size:1.12rem}
+.sk-bank .wb-topic .sk-chips{margin:0}
+/* nút 🎮 Play của nhóm: màu nổi, nhún nhẹ, tay cầm lắc; các nút lệch nhịp để không nhún cùng lúc */
+.wb-play{background:var(--accent);border-color:var(--accent);color:#fff;border-radius:999px;font-weight:800;padding:6px 16px;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 60%,#000);animation:wbHop 3s ease-in-out infinite}
+.wb-play .vi-t{color:inherit;opacity:.9}
+.wb-play:hover{filter:brightness(1.08)}
+.wb-play:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 60%,#000);animation:none}
+.wb-pi{display:inline-block;animation:wbWiggle 3s ease-in-out infinite;transform-origin:50% 60%}
+.wb-topic:nth-child(3n+2) .wb-play,.wb-topic:nth-child(3n+2) .wb-pi{animation-delay:1s}
+.wb-topic:nth-child(3n) .wb-play,.wb-topic:nth-child(3n) .wb-pi{animation-delay:2s}
+@keyframes wbHop{0%,70%,100%{transform:none}78%{transform:translateY(-4px) scale(1.06)}86%{transform:translateY(0) scale(.98)}92%{transform:translateY(-1px)}}
+@keyframes wbWiggle{0%,70%,100%{transform:none}76%{transform:rotate(-14deg)}82%{transform:rotate(12deg)}88%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){ .wb-play,.wb-pi{animation:none} }

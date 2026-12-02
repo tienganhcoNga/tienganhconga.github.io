@@ -241,10 +241,51 @@
     });
     return a.concat(b, c);
   }
-  var BK = { view: (function () { try { return localStorage.getItem("lophoc.wb.view") || "topic"; } catch (e) { return "topic"; } })(), sec: null, more: true };
+  /* Màn hình của bé (bước 👂 Listen) cho dễ hiểu:
+     - mặc định chỉ hiện TỪ CỦA BÀI (view "lesson"): từ của Unit mới (fresh) và từ có trong bài nói, xếp theo nhóm nhỏ
+       (Numbers 0–10, Numbers 11–20…); NEW ghi một lần ở tên nhóm; không có số đếm, chấm, chú thích;
+     - ➕ More words (mặc định tắt): thêm từ mở rộng của các nhóm đang hiện;
+     - 🗂️ All topics (view "all"): lưới mọi chủ đề, chọn một chủ đề để xem các từ đã học của nó;
+     - xem từ theo Unit thì nằm trong 📒 Cẩm nang (khóa PIN) cho cô và ba mẹ. */
+  var BK = { view: "lesson", sec: null, more: false, shown: {} };
   function wbChip(x) {
     return '<button class="sk-chip wb-c ' + x.st + '" type="button" data-say="' + esc(x.w) + '"><span class="ic" aria-hidden="true">' + icon(x.ic) + "</span>" + esc(x.w) +
-      (x.fresh ? ' <span class="sk-new">NEW</span>' : "") + vi(x.vi, true) + "</button>";
+      vi(x.vi, true) + "</button>";
+  }
+  /* các từ hiện trong một nhóm: view "lesson" chỉ lấy từ mới của bài và từ có trong bài nói (+ từ mở rộng khi bật More words) */
+  function shownWords(r, t) { return BK.shown[t.id] ? BK.shown[t.id].W : topicWords(r, t, BK.more); }
+  function wbBlock(t, W, play) {
+    var pics = {}; W.forEach(function (x) { pics[x.ic] = 1; });
+    BK.shown[t.id] = { t: t, W: W }; /* 🎮 Play chơi đúng các từ đang hiện trong nhóm */
+    return '<div class="wb-topic" id="wb-' + t.id + '"><div class="wb-th"><div><b>' + esc(t.en) + "</b>" + /* không có hình ở tên nhóm: hình đã có trên từng từ */
+      (W.some(function (x) { return x.fresh; }) ? ' <span class="sk-new">NEW</span>' : "") + vi(t.vi) + "</div>" +
+      (play && Object.keys(pics).length >= 4 ? '<button class="btn wb-play" type="button" data-wb="play" data-t="' + t.id + '"><span class="wb-pi" aria-hidden="true">🎮</span> Play' + vi("Chơi", true) + "</button>" : "") + "</div>" +
+      '<div class="sk-chips">' + W.map(wbChip).join("") + "</div></div>";
+  }
+  function wbBar() {
+    return '<div class="wb-bar">' +
+      '<button class="chip" type="button" data-wb="more" aria-pressed="' + BK.more + '">➕ More words' + vi("Thêm từ mở rộng", true) + "</button>" +
+      (BK.view === "all" ? (BK.none ? "" : '<button class="chip" type="button" data-wb="view" data-v="lesson">📖 Lesson words' + vi("Từ của bài", true) + "</button>")
+        : '<button class="chip" type="button" data-wb="view" data-v="all">🗂️ All topics' + vi("Tất cả chủ đề", true) + "</button>") + "</div>";
+  }
+  function lessonView(r) {
+    /* nhóm có từ mới của bài: hiện đủ cả nhóm (cả từ đã học ở bài trước, vd. one…nine cạnh zero, ten);
+       từ lẻ chỉ có trong bài nói (star, cookie…): gom một nhóm 💬 ở cuối, không rải thành nhiều nhóm một từ */
+    /* nhóm chỉ có MỘT từ mới (vd. "body" trong bài Toán) thì không kéo cả nhóm Body parts vào: từ đó vào 📌 Other words */
+    var B = bankData(r), html = "", seen = {}, talk = [], lone = [];
+    var fresh = function (x) { return !seen[x.w] && (seen[x.w] = 1); };
+    var isNew = function (x) { return x.fresh; };
+    WBT.sections.forEach(function (s) { s.topics.forEach(function (t) {
+      var W = topicWords(r, t, BK.more).filter(function (x) { return !seen[x.w]; });
+      if (W.filter(isNew).length >= 2) { W = W.filter(fresh); html += wbBlock(t, W, true); return; }
+      W.forEach(function (x) { if (x.fresh) lone.push(x); else if (x.st === "s") talk.push(x); });
+    }); });
+    talk = talk.filter(fresh);
+    if (talk.length) html += wbBlock({ id: "talk", ic: "💬", en: "Words in our talks", vi: "Từ có trong bài nói" }, talk, true);
+    var oth = lone.concat(B.other.filter(isNew).map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, st: "l", fresh: true }; })).filter(fresh);
+    if (oth.length) html += wbBlock({ id: "other", ic: "📌", en: "Other words", vi: "Từ khác trong bài" }, oth, true);
+    if (!html) { BK.view = "all"; BK.none = true; return topicView(r); } /* bài không có từ mới, không có từ trong bài nói: mở luôn tất cả chủ đề */
+    return html + wbBar();
   }
   function unitGroups(r) {
     return r.units.map(function (id) {
@@ -269,48 +310,34 @@
       var best = secs.slice().sort(function (a, b) { return b.fresh - a.fresh || b.got - a.got; })[0]; BK.sec = best.s.id;
     }
     var cs = secs.filter(function (x) { return x.s.id === BK.sec; })[0].s;
-    var html = '<div class="wb-secs">' + secs.map(function (x) {
-      return '<button class="wb-sec" type="button" data-wb="sec" data-id="' + x.s.id + '" aria-pressed="' + (x.s.id === BK.sec) + '"><span class="e" aria-hidden="true">' + x.s.ic + "</span><b>" + esc(x.s.en) + "</b>" + vi(x.s.vi) +
-        '<small>' + (x.got ? "✓ " + x.got : "&nbsp;") + (x.fresh ? ' <i class="wb-dot" title="NEW"></i>' : "") + "</small></button>";
-    }).join("") + "</div>" +
-      '<div class="wb-legend"><span class="wb-k l">✓ Learned' + vi("Đã học", true) + '</span><span class="wb-k s">💬 In our talks' + vi("Có trong bài nói", true) + '</span>' +
-      '<button class="chip wb-k m" type="button" data-wb="more" aria-pressed="' + BK.more + '">➕ More words' + vi("Từ mở rộng", true) + "</button></div>";
-    if (cs.id === "other") return html + '<div class="wb-topic"><div class="sk-chips">' + B.other.map(function (x) { return wbChip({ ic: x.ic, w: x.w, vi: x.vi, st: "l", fresh: x.fresh }); }).join("") + "</div></div>";
+    var html = wbBar() + '<div class="wb-secs">' + secs.map(function (x) {
+      return '<button class="wb-sec" type="button" data-wb="sec" data-id="' + x.s.id + '" aria-pressed="' + (x.s.id === BK.sec) + '"><span class="e" aria-hidden="true">' + x.s.ic + "</span><b>" + esc(x.s.en) + "</b>" + vi(x.s.vi) + "</button>";
+    }).join("") + "</div>";
+    if (cs.id === "other") return html + wbBlock({ id: "other", ic: "📌", en: "Other words", vi: "Từ khác trong bài" }, B.other.map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, st: "l", fresh: x.fresh }; }), false);
     var shown = 0;
     html += cs.topics.map(function (t) {
-      var W = topicWords(r, t, BK.more); if (!W.length) return "";
+      var W = shownWords(r, t); if (!W.length) return "";
       shown++;
-      var got = W.filter(function (x) { return x.st !== "m"; }).length, pics = {};
-      W.forEach(function (x) { pics[x.ic] = 1; });
-      return '<div class="wb-topic" id="wb-' + t.id + '"><div class="wb-th"><span class="e" aria-hidden="true">' + t.ic + "</span><div><b>" + esc(t.en) + "</b>" + vi(t.vi) + "</div>" +
-        '<span class="muted">' + (got ? "✓ " + got + (BK.more ? " / " + W.length : "") : W.length + " words") + "</span>" +
-        (Object.keys(pics).length >= 4 ? '<button class="btn wb-play" type="button" data-wb="play" data-t="' + t.id + '">🎮 Play' + vi("Chơi", true) + "</button>" : "") + "</div>" +
-        '<div class="sk-chips">' + W.map(wbChip).join("") + "</div></div>";
+      return wbBlock(t, W, true);
     }).join("");
     if (!shown) html += '<p class="muted wb-empty">No words yet. Tap ➕ More words!' + vi("Chưa có từ đã học. Bấm ➕ More words để xem thêm từ.") + "</p>";
     return html;
   }
-  function bankInner(r) { return BK.view === "unit" || !wbParse() ? unitGroups(r) : topicView(r); }
+  function bankInner(r) { BK.shown = {}; return !wbParse() ? unitGroups(r) : BK.view === "all" ? topicView(r) : lessonView(r); }
   function bank(r) {
-    var total = 0; r.units.forEach(function (id) { if (D.units[id]) total += D.units[id].w.length; });
-    if (wbParse()) total = bankData(r).n;
-    return { cls: "sk-bank", id: "wbank", extra: '<span class="muted">📚 ' + total + " words</span>", body:
-      (WB ? '<div class="wb-views" role="group" aria-label="View">' +
-        '<button class="chip" type="button" data-wb="view" data-v="topic" aria-pressed="' + (BK.view !== "unit") + '">🗂️ Topics' + vi("Theo chủ đề", true) + "</button>" +
-        '<button class="chip" type="button" data-wb="view" data-v="unit" aria-pressed="' + (BK.view === "unit") + '">📘 Units' + vi("Theo Unit", true) + "</button></div>" : "") +
+    return { cls: "sk-bank", id: "wbank", body:
       '<p class="muted sk-hint">Tap a word to hear it. Use these words in your talk!</p><div id="wbBody">' + bankInner(r) + "</div>" +
       '<div class="wb-game" id="wbGame" hidden></div>' };
   }
   function bankRefresh() {
     var el = $("#wbBody"); if (!el || !cur.r) return;
     el.innerHTML = bankInner(cur.r);
-    $$("[data-wb=view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === (BK.view === "unit" ? "unit" : "topic"))); });
     var g = $("#wbGame"); if (g) { g.hidden = true; g.innerHTML = ""; } if (G && G.wb) G = null;
   }
   function wbTopic(id) { var t = null; WBT.sections.forEach(function (s) { s.topics.forEach(function (x) { if (x.id === id) t = x; }); }); return t; }
   function bankPlay(id) {
-    var t = wbTopic(id), box = $("#wbGame"); if (!t || !box || !cur.r) return;
-    GP = topicWords(cur.r, t, BK.more).map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, ex: "", exVi: "", st: x.st }; });
+    var t = BK.shown[id] ? BK.shown[id].t : wbTopic(id), box = $("#wbGame"); if (!t || !box || !cur.r) return;
+    GP = shownWords(cur.r, t).map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, ex: "", exVi: "", st: x.st }; });
     box.hidden = false;
     box.innerHTML = '<div class="wb-gh"><span class="e" aria-hidden="true">' + t.ic + "</span><h4>🎮 " + esc(t.en) + vi(t.vi, true) + '</h4><button class="btn" type="button" data-wb="gclose">✕</button></div>' +
       '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill"; }).map(function (g) {
@@ -323,7 +350,7 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-wb]"); if (!b || !cur.r) return;
     var a = b.getAttribute("data-wb");
-    if (a === "view") { BK.view = b.getAttribute("data-v"); try { localStorage.setItem("lophoc.wb.view", BK.view); } catch (err) {} bankRefresh(); }
+    if (a === "view") { BK.view = b.getAttribute("data-v"); bankRefresh(); var wb = $("#wbBody"); if (wb) wb.scrollIntoView({ block: "start", behavior: "smooth" }); }
     if (a === "sec") { BK.sec = b.getAttribute("data-id"); bankRefresh(); }
     if (a === "more") { BK.more = !BK.more; bankRefresh(); }
     if (a === "play") bankPlay(b.getAttribute("data-t"));
@@ -473,6 +500,8 @@
     box.innerHTML = '<div class="sk-nchips">' + D.reviews.map(function (r) { return '<a class="chip" href="#n-' + r.id + '">' + r.ic + " " + esc(r.n) + "</a>"; }).join("") + "</div>" +
       D.reviews.map(function (r) {
         return '<div class="block sk-notes" id="n-' + r.id + '"><div class="b-head"><h3>' + r.ic + " " + esc(r.n) + ": " + esc(r.title) + '</h3><span class="muted">' + esc(r.when) + " · " + esc(r.span) + "</span></div>" +
+          /* từ của bài xếp theo Unit (màn hình của bé chỉ xếp theo chủ đề) */
+          (r.units.length ? '<details class="sk-nt"><summary>📘 <b>Từ theo Unit</b>: ' + r.units.filter(function (id) { return D.units[id]; }).length + " Unit</summary>" + unitGroups(r) + "</details>" : "") +
           r.tasks.map(function (t) {
             var T = TYPES[t.type];
             return '<details class="sk-nt"><summary>' + T.ic + " <b>" + T.vi + "</b>: " + fill(t.title) + (t.level ? " · " + esc(t.level) + (t.levelNote ? " (" + esc(t.levelNote) + ")" : "") : "") + "</summary>" +
@@ -496,7 +525,7 @@
     navMode(hwPage);
     document.body.classList.toggle("in-unit", !!r || hwPage); /* đang học một bài: ẩn phần giới thiệu, thu gọn đầu bài (course.css) */
     if (hwPage) { cur.r = null; main.innerHTML = HW.page(hw.g); window.scrollTo(0, 0); }
-    else if (r) { if (cur.r !== r) { cur.ti = 0; BK.sec = null; STEP = null; } cur.r = r; main.innerHTML = reviewView(r); showStep(STEP, false); }
+    else if (r) { if (cur.r !== r) { cur.ti = 0; BK.sec = null; BK.view = "lesson"; BK.more = false; BK.none = false; STEP = null; } cur.r = r; main.innerHTML = reviewView(r); showStep(STEP, false); }
     else if (id === "answers") {
       cur.r = null; main.innerHTML = notesView();
       if (window.LopHocPIN) window.LopHocPIN.guard($("#notesBox"), notesBody); else notesBody($("#notesBox"));
