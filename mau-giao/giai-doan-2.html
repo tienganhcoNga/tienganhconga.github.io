@@ -25,7 +25,7 @@
 <main class="wrap" id="view"></main>
 <div class="wrap"><footer><a href="../index.html">← Về trang chủ</a></footer></div>
 
-<script src="../assets/pos-art.js?v=20261127b"></script>
+<script src="../assets/pos-art.js?v=20261202scn"></script>
 <script src="../assets/vocab.js?v=20261128voc"></script>
 <script src="../assets/vocab/mau-giao.js?v=20261202nat"></script>
 <script>
@@ -79,10 +79,10 @@ window.PRESCHOOL={
     {pic:'👶😢',vi:'Em bé đang khóc.',en:"The baby is crying.",o:[['🤗',"Don't cry, baby!"],['😋',"I'm hungry."],['🎉','Good job!']],a:0},
     {pic:'👩❤️',vi:'Trước khi ngủ, bé muốn nói với mẹ.',en:"Bedtime. What do you say to Mom?",o:[['❤️','I love you, Mom!'],['🔴',"It's red."],['🏃','I can run!']],a:0}]},
    {type:'phrase',name:"📍 Hide and seek!",items:[
-    {pic:'👴🚪',vi:'Ông trốn sau cánh cửa.',en:"Where is Grandpa?",o:[['🚪',"He's behind the door!"],['🛏️',"He's in the bed!"],['🪑',"He's under the table!"]],a:0},
-    {pic:'👶🛏️',vi:'Em bé đang ngủ trên giường.',en:"Where is the baby?",o:[['🛏️',"She's in the bed."],['🚪',"She's behind the door."],['🌳',"She's in the tree."]],a:0},
-    {pic:'👧🪑',vi:'Chị gái trốn dưới gầm bàn.',en:"Where is my sister?",say:'Where is your sister?',o:[['🪑',"She's under the table!"],['🚪',"She's behind the door!"],['🛏️',"She's on the bed!"]],a:0},
-    {pic:'👨🌳',vi:'Bố đứng sau cái cây.',en:"Where is Dad?",o:[['🌳',"He's behind the tree!"],['🛏️',"He's in the bed!"],['🪑',"He's under the chair!"]],a:0}]},
+    {pic:POS.scene('👴','behind','door'),vi:'Ông trốn sau cánh cửa.',en:"Where is Grandpa?",o:[[POS.scene('👴','behind','door'),"He's behind the door!"],[POS.scene('👴','in','bed'),"He's in bed!"],[POS.scene('👴','under','table'),"He's under the table!"]],a:0},
+    {pic:POS.scene('👶','in','bed'),vi:'Em bé đang ngủ trên giường.',en:"Where is the baby?",o:[[POS.scene('👶','in','bed'),"She's in bed."],[POS.scene('👶','behind','door'),"She's behind the door."],[POS.scene('👶','in','tree'),"She's in the tree."]],a:0},
+    {pic:POS.scene('👧','under','table'),vi:'Chị gái trốn dưới gầm bàn.',en:"Where is my sister?",say:'Where is your sister?',o:[[POS.scene('👧','under','table'),"She's under the table!"],[POS.scene('👧','behind','door'),"She's behind the door!"],[POS.scene('👧','on','bed'),"She's on the bed!"]],a:0},
+    {pic:POS.scene('👨','behind','tree'),vi:'Bố đứng sau cái cây.',en:"Where is Dad?",o:[[POS.scene('👨','behind','tree'),"He's behind the tree!"],[POS.scene('👨','in','bed'),"He's in bed!"],[POS.scene('👨','under','chair'),"He's under the chair!"]],a:0}]},
    {type:'count',name:"🔢 How many?",max:10,rounds:5,items:["👶","👧","👦","👵","❤️"]}],
   hw:{"e":["Grandma!","Yes! It's Grandma. Grandma loves you!"],"s":["Xem ảnh gia đình, lấy tay che một người, chờ bé đoán.","It's Daddy!"],"c":["Mommy or Daddy?","Mommy!"],"b":["Where is the baby?","In bed!"],"x":"hug, help, share, cute, behind"},
   guide:{answers:['Tìm người thân: <i>mom</i> 👩, <i>dad</i> 👨, <i>brother</i> 👦, <i>sister</i> 👧, <i>baby</i> 👶, <i>grandma</i> 👵, <i>grandpa</i> 👴.','Bé nói gì: bà cho bánh → <i>Thank you, Grandma!</i>; bố về → <i>Hello, Dad!</i>; em khóc → <i>Don\'t cry, baby!</i>; trước khi ngủ → <i>I love you, Mom!</i>'],
@@ -133,10 +133,10 @@ window.PRESCHOOL={
     {pic:'🤹❓',vi:'Bé muốn chơi cùng các bạn.',en:"You want to play with your friends.",o:[['🙋','Can I play?'],['😴',"I'm sleepy."],['🍌',"It's a banana."]],a:0},
     {pic:'🏫❓',vi:'Cô hỏi: Ở trường con làm gì?',en:"Teacher asks: What do you do at school?",say:'What do you do at school?',o:[['🎤','I sing and draw.'],['🛏️','I go to bed.'],['🐄','The cow says moo.']],a:0}]},
    {type:'phrase',name:"📍 Where is it?",items:[
-    {pic:'🎒🪑',vi:'Cái cặp để dưới gầm ghế.',en:"Where is your bag?",o:[['🪑',"It's under my chair."],['📚',"It's on the desk."],['🚪',"It's behind the door."]],a:0},
-    {pic:'🧒👦',vi:'Bạn Tom ngồi cạnh bé.',en:"Who is next to you?",o:[['👦',"Tom is next to me."],['🛏️',"Tom is in the bed."],['🌳',"Tom is in the tree."]],a:0},
-    {pic:'🖍️📚',vi:'Bút sáp để trên bàn học.',en:"Where is the crayon?",o:[['📚',"It's on the desk."],['🎒',"It's in my bag."],['🪑',"It's under my chair."]],a:0},
-    {pic:'📕🎒',vi:'Quyển sách ở trong cặp.',en:"Where is your book?",o:[['🎒',"It's in my bag."],['📚',"It's on the desk."],['🚪',"It's next to the door."]],a:0}]},
+    {pic:POS.scene('🎒','under','chair'),vi:'Cái cặp để dưới gầm ghế.',en:"Where is your bag?",o:[[POS.scene('🎒','under','chair'),"It's under my chair."],[POS.scene('🎒','on','desk'),"It's on the desk."],[POS.scene('🎒','behind','door'),"It's behind the door."]],a:0},
+    {pic:POS.scene('👦','next to','🧒'),vi:'Bạn Tom ngồi cạnh bé.',en:"Who is next to you?",o:[[POS.scene('👦','next to','🧒'),"Tom is next to me."],[POS.scene('👦','in','bed'),"Tom is in the bed."],[POS.scene('👦','in','tree'),"Tom is in the tree."]],a:0},
+    {pic:POS.scene('🖍️','on','desk'),vi:'Bút sáp để trên bàn học.',en:"Where is the crayon?",o:[[POS.scene('🖍️','on','desk'),"It's on the desk."],[POS.scene('🖍️','in','bag'),"It's in my bag."],[POS.scene('🖍️','under','chair'),"It's under my chair."]],a:0},
+    {pic:POS.scene('📕','in','bag'),vi:'Quyển sách ở trong cặp.',en:"Where is your book?",o:[[POS.scene('📕','in','bag'),"It's in my bag."],[POS.scene('📕','on','desk'),"It's on the desk."],[POS.scene('📕','next to','door'),"It's next to the door."]],a:0}]},
    {type:'count',name:"🔢 How many?",max:10,rounds:5,items:["🖍️","📖","🎒","✏️","🧒"]}],
   hw:{"e":["Friend!","Yes! Your friend Tom. He's funny!"],"s":["Đưa giấy vẽ, giữ lại bút sáp, chờ bé xin.","Can I have a crayon, please?"],"c":["Book or bag?","Bag!"],"b":["Who is next to the bear?","The rabbit!"],"x":"share, wait, please, next to"},
   guide:{answers:['Teacher says: không có đáp án. Cô quan sát bé làm đúng lệnh chưa.','Đồ dùng: book 📖, crayon 🖍️, bag 🎒, chair 🪑.','Kể về bạn: tên bạn → <i>My friend is Tom.</i>; cho mượn → <i>Here you are!</i>; muốn chơi cùng → <i>Can I play?</i>; ở trường làm gì → <i>I sing and draw.</i>'],
@@ -148,10 +148,10 @@ window.PRESCHOOL={
   speech:{t:"Shapes Around Me",intro:["Today, I will tell you about shapes!","Hôm nay tớ sẽ kể về các hình!"],lines:[["☀️","The sun is a <b>yellow</b> <b>circle</b>.","Ông mặt trời là một hình tròn màu vàng."],["🍕","A slice of pizza is a <b>triangle</b>.","Miếng pizza là hình tam giác."],["🖼️","My picture is a <b>square</b>.","Bức tranh của tớ là hình vuông."],["⭐","I see <b>three</b> <b>stars</b> in the sky.","Tớ thấy ba ngôi sao trên trời."],["❤️","I draw a big <b>red</b> <b>heart</b> for my mom.","Tớ vẽ một trái tim to màu đỏ tặng mẹ."],["🐘🐭","An elephant is <b>big</b>. A mouse is <b>small</b>.","Con voi thì to. Con chuột thì nhỏ."]],end:["I love shapes!","Tớ thích các hình!"]},
   games:[{type:'pick',name:"🎧 Find the shape",prompt:'Find the {w}!',only:[0,1,2,3,4,5],options:3,after:"It's {a} {w}!"},{type:'pick',name:"🐘 Big or small?",prompt:"It's {w}!",only:[6,7,8],options:3,after:"It's {w}!"},
    {type:'phrase',name:"📍 Where is the shape?",items:[
-    {pic:'⭐📦',vi:'Ngôi sao ở phía trước cái hộp.',en:"Where is the star?",o:[[POS('in front of'),"It's in front of the box."],[POS('behind'),"It's behind the box."],[POS('in'),"It's in the box."]],a:0},
-    {pic:'⭕📦',vi:'Hình tròn ở trong hộp.',en:"Where is the circle?",o:[[POS('in'),"It's in the box."],[POS('on'),"It's on the box."],[POS('next to'),"It's next to the box."]],a:0},
-    {pic:'❤️📦',vi:'Trái tim ở bên cạnh cái hộp.',en:"Where is the heart?",o:[[POS('next to'),"It's next to the box."],[POS('under'),"It's under the table."],[POS('on'),"It's on the box."]],a:0},
-    {pic:'🔺📦',vi:'Hình tam giác ở phía sau cái hộp.',en:"Where is the triangle?",o:[[POS('behind'),"It's behind the box."],[POS('in front of'),"It's in front of the box."],[POS('in'),"It's in the box."]],a:0}]},
+    {pic:POS.scene('⭐','in front of','box'),vi:'Ngôi sao ở phía trước cái hộp.',en:"Where is the star?",o:[[POS.scene('⭐','in front of','box'),"It's in front of the box."],[POS.scene('⭐','behind','box'),"It's behind the box."],[POS.scene('⭐','in','box'),"It's in the box."]],a:0},
+    {pic:POS.scene('⭕','in','box'),vi:'Hình tròn ở trong hộp.',en:"Where is the circle?",o:[[POS.scene('⭕','in','box'),"It's in the box."],[POS.scene('⭕','on','box'),"It's on the box."],[POS.scene('⭕','next to','box'),"It's next to the box."]],a:0},
+    {pic:POS.scene('❤️','next to','box'),vi:'Trái tim ở bên cạnh cái hộp.',en:"Where is the heart?",o:[[POS.scene('❤️','next to','box'),"It's next to the box."],[POS.scene('❤️','under','table'),"It's under the table."],[POS.scene('❤️','on','box'),"It's on the box."]],a:0},
+    {pic:POS.scene('🔺','behind','box'),vi:'Hình tam giác ở phía sau cái hộp.',en:"Where is the triangle?",o:[[POS.scene('🔺','behind','box'),"It's behind the box."],[POS.scene('🔺','in front of','box'),"It's in front of the box."],[POS.scene('🔺','in','box'),"It's in the box."]],a:0}]},
    {type:'count',name:"🔢 How many?",max:10,rounds:5,items:["⭐","❤️","🔺","🔷","🟢"]}],
   hw:{"e":["Circle!","Yes! A big circle. It's round like the sun!"],"s":["Ghép hình còn thiếu một mảnh, mẹ giữ mảnh đó, chờ bé xin.","Triangle, please!"],"c":["Big or small?","Small!"],"b":["What shape is the window?","A square!"],"x":"round, long, in front of"},
   guide:{answers:['Tìm hình: circle ⭕, square 🟥, triangle 🔺, star ⭐, heart ❤️, diamond 🔷.','To hay nhỏ: big → voi 🐘, small → chuột 🐭, long → rắn 🐍.'],
@@ -209,7 +209,7 @@ window.PRESCHOOL={
 <script src="../assets/bilingual.js?v=20261202nat"></script>
 <script src="../assets/voice.js?v=20261127stop"></script>
 <script src="../assets/steps.js?v=20261202cheer"></script>
-<script src="../assets/preschool.js?v=20261202slim"></script>
+<script src="../assets/preschool.js?v=20261202lsn"></script>
 <script src="../assets/kidnav.js?v=20261128hero"></script>
 </body>
 </html>

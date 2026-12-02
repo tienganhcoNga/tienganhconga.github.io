@@ -368,3 +368,7 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .sp-mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sp-bar{margin-bottom:10px}
 @media (max-width:560px){ .sp-modes{grid-template-columns:repeat(2,minmax(0,1fr))} .sp-mode b{font-size:.92rem} }
+/* 👂 Listen and find (bậc nghe của trò vị trí): loa to thay cho hình câu hỏi, đáp án chỉ có hình */
+.situ.lis .big-ear{font-size:3rem;width:5.2rem;height:5.2rem;border-radius:50%;padding:0;display:grid;place-items:center}
+.opt.ph.lis{padding:10px}
+.opt.ph.lis .ic .pos.scn{width:4em;height:3.2em}

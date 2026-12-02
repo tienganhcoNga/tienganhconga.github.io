@@ -499,17 +499,19 @@ $('#bodySvg').addEventListener('keydown',e=>{const l=e.target.closest('.lbl');if
 const POS=['in','on','under','next to','between','in front of','behind'];
 const em=(x,y,s,ch,extra)=>`<text class="emoji" x="${x}" y="${y}" font-size="${s}" text-anchor="middle" ${extra||''}>${ch}</text>`;
 const arrow=(x,y)=>`<path d="M${x} ${y-26} v16 h-7 l9 12 l9 -12 h-7 v-16 z" fill="#2B2B2B" transform="translate(-2 0)"/>`;
+/* mũi tên ngang, mũi chỉ sang trái vào con vật (dùng khi chỉ từ trên xuống sẽ đè lên vật khác) */
+const arrowL=(x,y)=>`<path d="M${x} ${y} l12 -10 v7 h16 v6 h-16 v7 z" fill="#2B2B2B"/>`;
 const ground='<rect x="0" y="118" width="220" height="22" fill="var(--jade)" opacity=".25"/>';
 const box=`<rect x="70" y="86" width="80" height="34" rx="3" fill="#F2D649" stroke="#8a7a1a" stroke-width="2"/>`;
 const table=`<rect x="44" y="58" width="132" height="10" rx="3" fill="var(--wood)"/><rect x="52" y="68" width="8" height="52" fill="var(--wood)"/><rect x="160" y="68" width="8" height="52" fill="var(--wood)"/>${em(70,56,16,'📚')}${em(150,56,16,'⏰')}`;
 const SCENES=[
- {ex:true,q:'Where is the dog?',ans:'in front of',obj:'the tree',svg:ground+em(110,108,90,'🌳')+em(118,128,44,'🐕')+arrow(156,104)},
- {q:'Where is the carrot?',ans:'next to',obj:'the rabbit',svg:ground+em(80,118,60,'🐇')+em(140,118,40,'🥕')+arrow(140,80)},
- {q:'Where is the dog?',ans:'on',obj:'the box',svg:ground+box+em(110,86,50,'🐕')+arrow(78,40)},
- {q:'Where is the monkey?',ans:'between',obj:'the trees',svg:ground+em(46,118,70,'🌳')+em(174,118,70,'🌳')+em(110,116,46,'🐒')+arrow(110,72)},
+ {ex:true,q:'Where is the dog?',ans:'in front of',obj:'the tree',svg:ground+em(110,108,90,'🌳')+em(118,128,44,'🐕')+arrow(118,86)},
+ {q:'Where is the carrot?',ans:'next to',obj:'the rabbit',svg:ground+em(80,118,60,'🐇')+em(140,118,40,'🥕')+arrow(140,76)},
+ {q:'Where is the dog?',ans:'on',obj:'the box',svg:ground+box+em(110,86,50,'🐕')+arrow(110,38)},
+ {q:'Where is the monkey?',ans:'between',obj:'the trees',svg:ground+em(46,118,70,'🌳')+em(174,118,70,'🌳')+em(110,116,46,'🐒')+arrow(110,70)},
  {q:'Where is the rabbit?',ans:'next to',obj:'the house',svg:ground+em(92,118,80,'🏠')+em(168,118,40,'🐇')+arrow(168,78)},
- {q:'Where is the tree?',ans:'in front of',obj:'the house',svg:ground+em(110,108,86,'🏠')+em(110,132,58,'🌲')+arrow(60,124)},
- {q:'Where is the dog?',ans:'under',obj:'the table',svg:ground+table+em(110,118,40,'🐕')+arrow(150,110)}];
+ {q:'Where is the tree?',ans:'in front of',obj:'the house',svg:ground+em(110,108,86,'🏠')+em(110,132,58,'🌲')+arrowL(140,116)},
+ {q:'Where is the dog?',ans:'under',obj:'the table',svg:ground+table+em(110,118,40,'🐕')+arrowL(134,104)}];
 $('#scenes').innerHTML=SCENES.map((s,i)=>{
   const full=`It is ${s.ans} ${s.obj}.`;
   return `<div class="scene ${s.ex?'done':''}" data-i="${i}">

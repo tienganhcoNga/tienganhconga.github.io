@@ -271,14 +271,28 @@
   /* ---------- games ---------- */
   var G = null, cur = null;
   /* Mỗi bài có thêm trò "Lật thẻ đoán từ" (giống thẻ "Đoán nhân vật" ở trang Sử Việt). */
-  function gamesOf(u) { return u.games.concat([{ type: "flip", name: "🃏 Look and say" }]); }
+  function gamesOf(u) {
+    if (!u._gs) {
+      u._gs = [];
+      u.games.forEach(function (g) {
+        u._gs.push(g);
+        /* Trò vị trí có tranh cảnh (POS.scene) thì thêm bậc khó "👂 Listen and find": không có hình câu hỏi, không có chữ ở đáp án.
+           Máy đọc câu hỏi kèm câu trả lời ("Where is the cat? On the box!"), bé nghe rồi bấm đúng hình (bé chưa biết chữ). */
+        if (g.type !== "phrase" || g.listen) return;
+        var its = (g.items || []).filter(function (it) { return /class="pos scn"/.test(it.pic) && it.o.every(function (o) { return /class="pos scn"/.test(o[0]); }); });
+        if (its.length >= 2) u._gs.push({ type: "phrase", listen: true, name: "👂 Listen and find", items: its });
+      });
+      u._gs.push({ type: "flip", name: "🃏 Look and say" });
+    }
+    return u._gs;
+  }
   var ROUND = { pick: 1, count: 1, scene: 1, basket: 1, phrase: 1 };
   /* lời hướng dẫn máy đọc khi bé mở trò chơi (bé chưa đọc được chữ) */
   var GI = { pick: "Listen and tap the picture!", count: "Count and tap the number!", scene: "Listen and find it!", basket: "Listen and put it in the basket!",
     match: "Tap an animal. Then tap what it can do!", phrase: "What do you say?", simon: "Stand up! Listen and do it!", flip: "Look at the picture and say the word!" };
   function gameIntro() {
     if (!G) return;
-    speak(GI[G.cfg.type] || "Let's play!");
+    speak(G.cfg.listen ? "Listen and find it!" : GI[G.cfg.type] || "Let's play!");
     if (G.say && ROUND[G.cfg.type]) speak(G.say, { queue: true });
   }
   function startGame(k) {
@@ -319,7 +333,7 @@
   function renderRound() { var box = $("#game"), t = G.cfg.type; ({ pick: pick, count: count, scene: scene, basket: basket, phrase: phrase })[t](box); }
   function retryWrong() {
     var w = wrongs(); if (!w.length) return;
-    G = { cfg: G.cfg, k: G.k, i: 0, ok: 0, miss: false, res: [], order: shuffle(w) };
+    G = { cfg: G.cfg, k: G.k, i: 0, ok: 0, miss: false, res: [], order: shuffle(w), heard: true };
     if (G.cfg.type === "basket") G.left = idx(G.cfg).slice();
     renderRound();
   }
@@ -420,8 +434,16 @@
     if (G.i >= G.order.length) return done(box);
     var it = G.cfg.items[G.order[G.i]]; G.ans = it.a; G.miss = false; G.say = it.say || it.en || "";
     var opts = shuffle(it.o.map(function (_, j) { return j; }));
+    if (G.cfg.listen) {
+      /* bậc nghe: chỉ có loa và các hình; máy tự đọc câu hỏi kèm câu trả lời */
+      G.say = (it.say || it.en || "") + " " + it.o[it.a][1];
+      box.innerHTML = top() + '<div class="situ lis"><button class="btn primary big-ear" type="button" data-act="hear" aria-label="Listen again">🔊</button><span class="sv">' + esc(it.say || it.en || "") + "</span></div>" +
+        '<p class="muted center">Listen and tap the picture.</p><div class="phr lis">' + opts.map(function (j) { return '<button class="opt ph lis" type="button" data-p="' + j + '" aria-label="' + esc(it.o[j][1]) + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span></button>"; }).join("") + "</div>";
+      if (G.heard) speak(G.say); G.heard = true;
+      return;
+    }
     /* dãy hình dài (quy luật, phép cộng trừ) thu nhỏ để nằm trên một dòng */
-    var n = Array.from(String(it.pic).replace(/[\s️‍]/g, "")).length;
+    var n = /<svg/.test(it.pic) ? 1 : Array.from(String(it.pic).replace(/[\s️‍]/g, "")).length; /* tranh cảnh vị trí (POS.scene) là một hình */
     box.innerHTML = top() + '<div class="situ"><span class="big' + (n > 8 ? " xl" : n > 3 ? " lg" : "") + '" aria-hidden="true">' + it.pic + '</span><span class="sv">' + esc(it.en || "") + "</span>" + (it.say ? '<span class="sv said">“' + esc(it.say) + "”</span>" : "") + '<button class="btn primary" type="button" data-act="hear">🔊 Listen</button></div>' +
       '<p class="muted center">What do you say? Tap to listen.</p><div class="phr">' + opts.map(function (j) { return '<button class="opt ph" type="button" data-p="' + j + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span>" + esc(it.o[j][1]) + "</button>"; }).join("") + "</div>";
   }
