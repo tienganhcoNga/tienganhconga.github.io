@@ -66,6 +66,24 @@
       return '<div class="block kstep' + (o.cls ? " " + o.cls : "") + (key === CUR ? " on" : "") + '"' + (o.id ? ' id="' + o.id + '"' : "") + ' data-step="' + key + '">' +
         K.head(s, o.extra) + (o.body || "") + K.next(key) + "</div>";
     },
+    /* Chấm sao cuối trò chơi (dùng chung speaking.js, homework.js, preschool.js; course.js và units.js chép cùng luật):
+       đúng hết = ⭐⭐⭐ · sai quá 70% = ⭐ kèm lời động viên · còn lại = ⭐⭐. "Đúng" = đúng ngay lần đầu.
+       o = { ok, n, res: [true/false từng câu] (vẽ hàng ✅ 🔁), stars: ép số sao (Memory), count: dòng đếm thay cho "ok / n correct" }
+       Trả về { stars, say, html }. */
+    score: function (o) {
+      var n = Math.max(1, o.n || 0), ok = Math.max(0, Math.min(n, o.ok || 0));
+      var st = o.stars || (ok >= n ? 3 : (n - ok) / n > 0.7 ? 1 : 2);
+      var L = st === 3 ? ["Perfect! All correct!", "Tuyệt vời! Đúng hết!"] : st === 2 ? ["Great job!", "Giỏi lắm!"]
+        : ["Good try! Let's play again. You can do it!", "Con cố gắng lắm! Mình chơi lại nhé, con làm được mà!"];
+      var vi = function (t) { return '<span class="vi-t" lang="vi">' + esc(t) + "</span>"; };
+      var cnt = o.count || ["✅ " + ok + " / " + n + " correct", ok + "/" + n + " câu đúng"];
+      var dots = o.res && o.res.length ? '<p class="k-dots" aria-hidden="true" style="margin:0;font-size:1.5rem;letter-spacing:3px;line-height:1.4">' +
+        o.res.map(function (r) { return r ? "✅" : "🔁"; }).join("") + "</p>" : "";
+      return { stars: st, say: L[0],
+        html: '<div class="k-stars" aria-label="' + st + ' stars" style="font-size:2.8rem;line-height:1.1;letter-spacing:4px">' + "⭐".repeat(st) + '<span style="opacity:.35">' + "☆".repeat(3 - st) + "</span></div>" +
+          '<p class="k-line" style="margin:0;font-weight:800;font-size:1.5rem;line-height:1.25;text-wrap:balance">' + esc(L[0]) + vi(L[1]) + "</p>" +
+          '<p class="k-count" style="margin:0;font-weight:800;font-size:1.25rem">' + esc(cnt[0]) + vi(cnt[1]) + "</p>" + dots };
+    },
     show: function (key, talk) {
       var s = find(key) || STEPS[0]; if (!s) return;
       CUR = s.k;

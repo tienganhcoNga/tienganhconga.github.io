@@ -715,7 +715,7 @@
     if (wb && !GP) return;
     var pool = wb ? GP : poolOf(r);
     if (type === "fill") pool = pool.filter(function (x) { return x.ex; });
-    G = { type: type, wb: !!wb, pool: pool, list: (wb ? learnedFirst(pool) : shuffle(pool)).slice(0, Math.min(8, pool.length)), i: 0, score: 0, miss: false };
+    G = { type: type, wb: !!wb, pool: pool, list: (wb ? learnedFirst(pool) : shuffle(pool)).slice(0, Math.min(8, pool.length)), i: 0, score: 0, miss: false, res: [] };
     $$((wb ? ".wb-gtabs" : ".sk-gtabs:not(.wb-gtabs)") + " .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-gt") === type ? "true" : "false"); });
     speak(GI[type] || "Let's play!");
     if (type === "memory") return memStart();
@@ -749,7 +749,7 @@
   function gameAnswer(btn) {
     var it = G.list[G.i], ok = btn.getAttribute("data-w") === it.w;
     if (!ok) { btn.classList.add("bad"); btn.disabled = true; G.miss = true; chime(false); return; }
-    if (!G.miss) G.score++;
+    if (!G.miss) G.score++; G.res[G.i] = !G.miss;
     btn.classList.add("ok"); $$(".sk-opt").forEach(function (b) { b.disabled = true; }); chime(true);
     var next = function () { G.i++; gameShow(); };
     if (G.type === "fill") { var s = $(".sk-gsent"); if (s) s.innerHTML = fill(it.ex); speak(plain(fill(it.ex)), { onend: function () { setTimeout(next, 500); } }); }
@@ -757,7 +757,7 @@
   }
   function sayResult(ok) {
     var it = G.list[G.i], m = $("#gMsg"), w = $("#gWord"); if (w) w.hidden = false;
-    if (ok) { if (!G.miss) G.score++; chime(true); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; gameShow(); }, 1200); }
+    if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; chime(true); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; gameShow(); }, 1200); }
     else { G.miss = true; chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; speak(it.w, { rate: 0.75 }); }
   }
   function micListen() {
@@ -789,16 +789,17 @@
     var a = G.open[0], b = G.open[1];
     if (G.cards[a.i].k === G.cards[b.i].k) {
       a.el.classList.add("ok"); b.el.classList.add("ok"); G.open = []; G.done++; chime(true);
-      if (G.done === G.pairs) { G.score = Math.max(0, G.pairs * 2 - G.moves + G.pairs); G.list = new Array(G.pairs * 2); setTimeout(gameEnd, 700); }
+      if (G.done === G.pairs) setTimeout(gameEnd, 700);
     } else setTimeout(function () { a.el.classList.remove("up"); b.el.classList.remove("up"); G.open = []; }, 900);
   }
   function gameEnd() {
-    var n = G.type === "memory" ? G.pairs * 2 : G.list.length, ratio = Math.min(1, G.score / Math.max(1, n));
-    var stars = ratio >= 0.9 ? "⭐⭐⭐" : ratio >= 0.6 ? "⭐⭐" : "⭐";
-    gbox().innerHTML = '<div class="sk-gend"><div class="sk-stars">' + stars + "</div><p class=\"sk-sline\">" + (ratio >= 0.6 ? "Great job!" : "Good try!") + "</p>" +
-      (G.type === "memory" ? '<p class="muted">' + G.moves + " moves</p>" : "") +
+    /* luật sao: KID.score trong assets/steps.js. Memory: lật mỗi cặp đúng = 1 lượt; tối đa gấp đôi số cặp vẫn 3 sao */
+    var S = G.type === "memory" ? KID.score({ ok: G.pairs, n: G.moves, stars: (G.moves - G.pairs) / G.moves > 0.7 ? 1 : G.moves <= G.pairs * 2 ? 3 : 2,
+        count: ["✅ " + G.pairs + " pairs · " + G.moves + " moves", G.pairs + " cặp · " + G.moves + " lượt lật"] })
+      : KID.score({ ok: G.score, n: G.list.length, res: G.res });
+    gbox().innerHTML = '<div class="sk-gend">' + S.html +
       '<button class="btn primary" type="button" data-g="start"' + (G.wb ? ' data-wbp="1"' : "") + ' data-gt="' + G.type + '">↺ Play again</button></div>';
-    speak(ratio >= 0.6 ? "Great job!" : "Good try!"); if (ratio >= 0.9) confetti(); if (!G.wb) markStep("games");
+    speak(S.say); if (S.stars === 3) confetti(); if (!G.wb) markStep("games");
   }
   document.addEventListener("click", function (e) {
     var card = e.target.closest("[data-card]");

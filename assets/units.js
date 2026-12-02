@@ -273,8 +273,10 @@
   function round() {
     var box = $("#game"); if (!box) return;
     if (game.i >= game.order.length) {
-      var n = game.order.length, stars = game.ok === n ? "⭐⭐⭐" : game.ok >= n * 0.6 ? "⭐⭐" : "⭐";
-      box.innerHTML = '<div class="done"><div class="stars">' + stars + '</div><p>' + (game.ok >= n * 0.6 ? "Great job!" : "Good try!") + ' <b>' + game.ok + "/" + n + '</b></p><button class="btn primary" type="button" id="again">↺ Play again</button></div>';
+      var n = game.order.length; var _n = Math.max(1, n), _st = game.ok >= _n ? 3 : (_n - game.ok) / _n > 0.7 ? 1 : 2, _ln = _st === 3 ? "Perfect! All correct!" : _st === 2 ? "Great job!" : "Good try! Let's play again. You can do it!";
+      /* cùng luật sao với KID.score (assets/steps.js): đúng hết 3 sao, sai quá 70% 1 sao kèm lời động viên */
+      box.innerHTML = '<div class="done"><div class="stars">' + "⭐".repeat(_st) + '<span style="opacity:.35">' + "☆".repeat(3 - _st) + '</span></div><p><b>' + _ln + '</b></p><p>✅ <b>' + game.ok + " / " + n + '</b> correct</p><button class="btn primary" type="button" id="again">↺ Play again</button></div>';
+      speak(_ln);
       return;
     }
     var k = game.order[game.i], top = '<div class="g-top"><span class="g-count">' + (game.i + 1) + "/" + game.order.length + '</span><span class="g-score">⭐ ' + game.ok + "</span></div>";

@@ -277,7 +277,7 @@
       K.stop();
       var t = typesFor(g).filter(function (x) { return x.id === tid; })[0]; if (!t) return;
       var P = words(g), S = P.filter(isSpell);
-      G = { g: g, t: t, P: P, i: 0, score: 0, miss: false, list: [] };
+      G = { g: g, t: t, P: P, i: 0, score: 0, miss: false, list: [], res: [] };
       if (t.extra) G.list = t.x.items.slice();
       else if (t.id === "listen") G.list = pickN(uniqPics(P), N);
       else if (t.id === "look" || t.id === "say") G.list = pickN(P, N);
@@ -356,7 +356,7 @@
       var inp = $("#hwIn"); if (inp) inp.focus();
     }
     function right(btn, say, wait) {
-      if (!G.miss) G.score++;
+      if (!G.miss) G.score++; G.res[G.i] = !G.miss;
       if (btn) btn.classList.add("ok");
       $$("#hwBox [data-hw=ans]").forEach(function (b) { b.disabled = true; });
       K.chime(true);
@@ -420,7 +420,7 @@
     }
     function sayResult(ok) {
       var it = G.list[G.i], m = $("#hwMsg"), w = $("#hwWord"); if (w) w.hidden = false;
-      if (ok) { if (!G.miss) G.score++; K.chime(true); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; show(); }, 1100); }
+      if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; K.chime(true); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; show(); }, 1100); }
       else { G.miss = true; K.chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; speak(it.w, { rate: 0.75 }); }
     }
     function micListen() {
@@ -453,7 +453,7 @@
       var a = G.open[0], b = G.open[1];
       if (G.cards[a.i].k === G.cards[b.i].k) {
         a.el.classList.add("ok"); b.el.classList.add("ok"); G.open = []; G.done++; K.chime(true);
-        if (G.done === G.list.length) { G.score = Math.max(0, Math.min(G.list.length, G.list.length * 2 - G.moves + 2)); G.i = G.list.length; setTimeout(end, 700); }
+        if (G.done === G.list.length) { G.i = G.list.length; setTimeout(end, 700); }
       } else setTimeout(function () { a.el.classList.remove("up"); b.el.classList.remove("up"); G.open = []; }, 900);
     }
     /* 💬 Talk at home: ba mẹ nói câu của ba mẹ, bé nói câu của bé (che sẵn) */
@@ -510,15 +510,17 @@
       right(btn, it.say != null ? String(it.say) : String(it.a));
     }
     function end() {
-      var n = G.t.id === "match" ? G.list.reduce(function (s, x) { return s + x.length; }, 0) : G.list.length, ratio = Math.min(1, G.score / Math.max(1, n));
-      var stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
-      saveStars(G.g, G.t.id, stars); refreshTiles();
+      /* luật sao: KID.score trong assets/steps.js (đúng hết 3 sao, sai quá 70% 1 sao) */
+      var n = G.t.id === "match" ? G.list.reduce(function (s, x) { return s + x.length; }, 0) : G.list.length, pairs = G.list.length;
+      var S = G.t.id === "memory" ? window.KID.score({ ok: pairs, n: G.moves, stars: (G.moves - pairs) / G.moves > 0.7 ? 1 : G.moves <= pairs * 2 ? 3 : 2,
+          count: ["✅ " + pairs + " pairs · " + G.moves + " moves", pairs + " cặp · " + G.moves + " lượt lật"] })
+        : window.KID.score({ ok: G.score, n: n, res: G.res.length === n ? G.res : null });
+      saveStars(G.g, G.t.id, S.stars); refreshTiles();
       var T = typesFor(G.g), k = T.map(function (t) { return t.id; }).indexOf(G.t.id), nx = T[k + 1];
-      $("#hwBox").innerHTML = gh(false) + '<div class="sk-gend"><div class="sk-stars">' + new Array(stars + 1).join("⭐") + '</div><p class="sk-sline">' + (ratio >= 0.6 ? "Great job!" : "Good try!") + "</p>" +
-        (G.t.id === "memory" ? '<p class="muted">' + G.moves + " moves</p>" : '<p class="muted">' + G.score + " / " + n + "</p>") +
+      $("#hwBox").innerHTML = gh(false) + '<div class="sk-gend">' + S.html +
         '<div class="sk-ctl"><button class="btn" type="button" data-hw="open" data-u="' + G.g + '" data-t="' + G.t.id + '">↺ Play again</button>' +
         (nx ? '<button class="btn primary" type="button" data-hw="open" data-u="' + G.g + '" data-t="' + nx.id + '">' + nx.ic + " " + esc(nx.t) + " →</button>" : "") + "</div></div>";
-      speak(ratio >= 0.6 ? "Great job!" : "Good try!"); if (stars === 3) K.confetti();
+      speak(S.say); if (S.stars === 3) K.confetti();
     }
 
     /* ---------- 🖨️ phiếu in ---------- */
@@ -617,7 +619,7 @@
       if (a === "flip") memFlip(b);
       if (a === "mic") micListen();
       if (a === "shint") { G.miss = true; var w = $("#hwWord"); if (w) w.hidden = false; speak(G.list[G.i].w, { rate: 0.75 }); }
-      if (a === "said") { if (G.t.extra) { G.score++; K.chime(true); G.i++; show(); } else sayResult(true); }
+      if (a === "said") { if (G.t.extra) { G.score++; G.res[G.i] = true; K.chime(true); G.i++; show(); } else sayResult(true); }
       if (a === "sall") { var L = G.list[G.i].lines; K.speak(L[0]); L.slice(1).forEach(function (l) { K.speak(l, { queue: true }); }); }
       if (a === "peek") { var t = b.parentNode.querySelector(".t"); if (t) t.classList.remove("hid"); }
       if (a === "tdone") { $$("#hwBox .t.hid").forEach(function (t) { t.classList.remove("hid"); }); G.score = G.list.length; G.i = G.list.length; end(); }

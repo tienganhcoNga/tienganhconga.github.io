@@ -324,11 +324,13 @@
     renderRound();
   }
   function done(box) {
-    var w = wrongs().length;
-    box.innerHTML = '<div class="done"><div class="big">🎉</div><p>Great job!</p><div class="stars">' + "⭐".repeat(Math.max(1, G.ok)) + "</div>" +
+    /* luật sao: KID.score trong assets/steps.js (đúng hết 3 sao, sai quá 70% 1 sao kèm lời động viên) */
+    var w = G.order ? wrongs().length : 0, n = G.order ? G.order.length : G.ok;
+    var S = KID.score({ ok: G.ok, n: n, res: G.order ? G.order.map(function (_, i) { return G.res[i] !== false; }) : null });
+    box.innerHTML = '<div class="done"><div class="big">' + (S.stars === 1 ? "💪" : "🎉") + "</div>" + S.html +
       '<div class="row-tools center">' + (w ? '<button class="btn primary big" type="button" data-act="g-wrong" aria-label="Try the missed ones again">🔁 Try again</button>' : "") +
       '<button class="btn big' + (w ? "" : " primary") + '" type="button" data-act="replay" aria-label="Play again">↺ Again</button></div></div>';
-    side(); chime(true); speak(w ? "Well done! Let's try again!" : "Well done! Great job!"); markStep("games");
+    side(); chime(true); speak(S.say + (w && S.stars > 1 ? " Let's try the missed ones!" : "")); if (S.stars === 3) confetti(); markStep("games");
   }
   /* flip: lật thẻ đoán từ */
   function flip(box) {
