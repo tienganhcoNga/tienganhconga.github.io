@@ -540,7 +540,7 @@
     var slow = mode === "listen" ? (D.rate || 0.85) : (D.rate || 0.85) - 0.1;
     (function step() {
       els.forEach(function (n) { n.classList.remove("on", "turn"); });
-      if (i >= L.length) { stop(); if (mode !== "listen") { chime(true); status("🎉 Great job!"); } return; }
+      if (i >= L.length) { stop(); if (mode !== "listen") { applause(); confetti(); status("🎉 Great job!"); speak("Great job!"); } return; }
       var n = els[i], g = L[i]; n.classList.add("on"); n.scrollIntoView({ block: "nearest", behavior: "smooth" });
       var yourTurn = function () {
         var w = waitFor(g); n.style.setProperty("--wait", w + "ms"); n.classList.add("turn"); status("🎤 Your turn!");
@@ -559,11 +559,12 @@
   }
 
   /* ---------- sân khấu ---------- */
-  function applause() {
+  /* vỗ tay: len = số giây (mặc định 2,6; một tràng ngắn sau mỗi câu nói dùng 1) */
+  function applause(len) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      var len = 2.6, sr = actx.sampleRate, buf = actx.createBuffer(1, Math.floor(sr * len), sr), d = buf.getChannelData(0);
-      for (var c = 0; c < 140; c++) {
+      len = len || 2.6; var sr = actx.sampleRate, buf = actx.createBuffer(1, Math.floor(sr * len), sr), d = buf.getChannelData(0);
+      for (var c = 0; c < Math.round(54 * len); c++) {
         var t0 = Math.floor(Math.pow(Math.random(), 1.6) * (len - 0.1) * sr), amp = 0.25 + Math.random() * 0.4;
         for (var j = 0; j < sr * 0.03 && t0 + j < d.length; j++) d[t0 + j] += (Math.random() * 2 - 1) * amp * Math.exp(-j / (sr * 0.005));
       }
@@ -572,9 +573,10 @@
       src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
     } catch (e) {}
   }
-  function confetti() {
-    var em = ["🎉", "⭐", "🎊", "✨", "🌟", "💖", "🎈"], box = document.createElement("div"); box.className = "sk-confetti";
-    for (var k = 0; k < 36; k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
+  /* mưa sao: n = số hình rơi (mặc định 70, cuối bài 110, sau mỗi câu nói 24); phần lớn là sao */
+  function confetti(n) {
+    var em = ["⭐", "🌟", "✨", "⭐", "🎉", "🌟", "👏", "⭐", "💖", "🌟"], box = document.createElement("div"); box.className = "sk-confetti";
+    for (var k = 0; k < (n || 70); k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4600);
   }
   function recStart(cb) {
@@ -652,10 +654,10 @@
     recStop(); $("#skRecOn").hidden = true;
     $("#skDots").innerHTML = ST.L.map(function () { return '<i class="ok"></i>'; }).join("");
     var c = $("#skCard"); c.className = "sk-scard c3 enter";
-    c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">Wonderful!</p><p class="sk-ssub">Everyone, clap your hands! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐</div>';
+    c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">Wonderful!</p><p class="sk-ssub">Everyone, clap your hands! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
     $("#skCtl").innerHTML = (ST.rec ? '<button class="sk-sbtn go" type="button" data-sk="st-play" id="skPlay" hidden>▶ Hear my voice</button>' : "") +
       '<button class="sk-sbtn" type="button" data-sk="st-again">↺ Again</button><button class="sk-sbtn" type="button" data-sk="st-close">✕ Close</button>';
-    applause(); confetti(); markStep("talk"); setTimeout(function () { if (ST && !REC.audio) speak("Wonderful! Great job!"); }, 900);
+    applause(3.5); confetti(110); markStep("talk"); setTimeout(function () { if (ST && !REC.audio) speak("Wonderful! Great job!"); }, 900);
   }
   function closeStage() {
     playStop(); recStop(); if (REC.stream) { REC.stream.getTracks().forEach(function (t) { t.stop(); }); REC.stream = null; }
@@ -757,7 +759,7 @@
   }
   function sayResult(ok) {
     var it = G.list[G.i], m = $("#gMsg"), w = $("#gWord"); if (w) w.hidden = false;
-    if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; chime(true); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; gameShow(); }, 1200); }
+    if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; chime(true); applause(1); confetti(24); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; gameShow(); }, 1200); }
     else { G.miss = true; chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; speak(it.w, { rate: 0.75 }); }
   }
   function micListen() {
@@ -788,7 +790,7 @@
     G.moves++; var mv = $("#gMoves"); if (mv) mv.textContent = G.moves + " moves";
     var a = G.open[0], b = G.open[1];
     if (G.cards[a.i].k === G.cards[b.i].k) {
-      a.el.classList.add("ok"); b.el.classList.add("ok"); G.open = []; G.done++; chime(true);
+      a.el.classList.add("ok"); b.el.classList.add("ok"); KID.pairColor(a.el, b.el); G.open = []; G.done++; chime(true);
       if (G.done === G.pairs) setTimeout(gameEnd, 700);
     } else setTimeout(function () { a.el.classList.remove("up"); b.el.classList.remove("up"); G.open = []; }, 900);
   }
@@ -849,7 +851,7 @@
     if (a === "st-again") stageOpen();
     if (a === "st-play" && REC.url) playRec(b);
     if (!ST || ST.i < 0) return;
-    if (a === "st-next") { if (ST.i >= ST.L.length - 1) stageEnd(); else { ST.i++; stageShow(); } }
+    if (a === "st-next") { if (ST.i >= ST.L.length - 1) stageEnd(); else { applause(1); confetti(24); ST.i++; stageShow(); } }
     if (a === "st-prev" && ST.i > 0) { ST.i--; stageShow(); }
     if (a === "st-hint") { var g = ST.L[ST.i], v = VOICE[g.who] || VOICE.N; speak(g.say, { rate: (D.rate || 0.85) - 0.1, voice: v.voice, pitch: v.pitch }); }
     if (a === "st-text") { ST.text = !ST.text; stageShow(); }
@@ -869,7 +871,7 @@
   document.addEventListener("change", function (e) { if (e.target.id === "skName" && cur.r) showTask(cur.ti); });
 
   /* Bài tập về nhà theo Unit (assets/homework.js, nạp trước file này; chỉ bật khi trang có SPEAK.homework) */
-  var HW = D.homework && window.SpeakHomework ? window.SpeakHomework({ D: D, speak: speak, chime: chime, icon: icon, esc: esc, plain: plain, fill: fill, vi: vi, shuffle: shuffle, confetti: confetti, stop: stop }) : null;
+  var HW = D.homework && window.SpeakHomework ? window.SpeakHomework({ D: D, speak: speak, chime: chime, icon: icon, esc: esc, plain: plain, fill: fill, vi: vi, shuffle: shuffle, confetti: confetti, applause: applause, stop: stop }) : null;
 
   head();
   route();

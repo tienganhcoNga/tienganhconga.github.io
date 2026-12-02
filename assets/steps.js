@@ -25,6 +25,10 @@
     speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; speechSynthesis.speak(u);
   }
 
+  /* màu cho từng cặp đúng (Memory, Nối): nền nhạt + viền đậm, chữ tối để đọc được cả khi máy ở chế độ tối */
+  var PAIRS = [["#ffd6e0", "#e91e63"], ["#d4e9ff", "#1e88e5"], ["#fff0b8", "#f9a825"], ["#d6f5d1", "#43a047"], ["#ead9ff", "#8e24aa"],
+    ["#ffdcc7", "#f4511e"], ["#cff4f1", "#00897b"], ["#e2e6ff", "#3949ab"], ["#f6e0c8", "#8d6e63"], ["#f1f9c4", "#9e9d24"]], PAL = [], LASTC = null;
+
   var K = window.KID = {
     setup: function (o) { cfg = o || {}; },
     use: function (steps, want, end) {
@@ -83,6 +87,12 @@
         html: '<div class="k-stars" aria-label="' + st + ' stars" style="font-size:2.8rem;line-height:1.1;letter-spacing:4px">' + "⭐".repeat(st) + '<span style="opacity:.35">' + "☆".repeat(3 - st) + "</span></div>" +
           '<p class="k-line" style="margin:0;font-weight:800;font-size:1.5rem;line-height:1.25;text-wrap:balance">' + esc(L[0]) + vi(L[1]) + "</p>" +
           '<p class="k-count" style="margin:0;font-weight:800;font-size:1.25rem">' + esc(cnt[0]) + vi(cnt[1]) + "</p>" + dots };
+    },
+    /* tô màu một cặp đúng: mỗi cặp một màu ngẫu nhiên, hai cặp liền nhau không trùng màu */
+    pairColor: function () {
+      if (!PAL.length) { PAL = PAIRS.slice().sort(function () { return Math.random() - 0.5; }); if (PAL[0] === LASTC) PAL.push(PAL.shift()); }
+      var c = LASTC = PAL.shift();
+      Array.prototype.forEach.call(arguments, function (el) { if (!el) return; el.style.background = c[0]; el.style.borderColor = c[1]; el.style.color = "#1d1d1d"; el.style.opacity = "1"; el.style.boxShadow = "0 0 0 2px " + c[1]; });
     },
     show: function (key, talk) {
       var s = find(key) || STEPS[0]; if (!s) return;

@@ -491,7 +491,7 @@
       if (G.sel === null) { speak(G.pairs[+mi.getAttribute("data-r")][3]); return; }
       var r = +mi.getAttribute("data-r");
       if (r === G.sel) {
-        var l = $('.mi[data-l="' + r + '"]'); l.classList.remove("sel"); l.classList.add("paired"); mi.classList.add("paired"); l.disabled = mi.disabled = true;
+        var l = $('.mi[data-l="' + r + '"]'); l.classList.remove("sel"); l.classList.add("paired"); mi.classList.add("paired"); KID.pairColor(l, mi); l.disabled = mi.disabled = true;
         burst(mi); praise(G.pairs[r][4]); G.sel = null; G.done++;
         if (G.done === G.pairs.length) setTimeout(function () { G.ok = G.pairs.length; done($("#game")); }, 1900);
       } else oops(mi);
@@ -583,11 +583,12 @@
     if (on) speak("Now you try! Look at the pictures.");
   }
   /* ---- sân khấu ---- */
-  function applause() {
+  /* vỗ tay: len = số giây (mặc định 2,6; một tràng ngắn sau mỗi câu nói dùng 1) */
+  function applause(len) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      var len = 2.6, sr = actx.sampleRate, buf = actx.createBuffer(1, Math.floor(sr * len), sr), d = buf.getChannelData(0);
-      for (var c = 0; c < 140; c++) {
+      len = len || 2.6; var sr = actx.sampleRate, buf = actx.createBuffer(1, Math.floor(sr * len), sr), d = buf.getChannelData(0);
+      for (var c = 0; c < Math.round(54 * len); c++) {
         var t0 = Math.floor(Math.pow(Math.random(), 1.6) * (len - 0.1) * sr), amp = 0.25 + Math.random() * 0.4;
         for (var j = 0; j < sr * 0.03 && t0 + j < d.length; j++) d[t0 + j] += (Math.random() * 2 - 1) * amp * Math.exp(-j / (sr * 0.005));
       }
@@ -596,9 +597,10 @@
       src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
     } catch (e) {}
   }
-  function confetti() {
-    var em = ["🎉", "⭐", "🎊", "✨", "🌟", "💖", "🎈"], box = document.createElement("div"); box.className = "sp-confetti";
-    for (var k = 0; k < 36; k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
+  /* mưa sao: n = số hình rơi (mặc định 70, cuối bài 110, sau mỗi câu nói 24); phần lớn là sao */
+  function confetti(n) {
+    var em = ["⭐", "🌟", "✨", "⭐", "🎉", "🌟", "👏", "⭐", "💖", "🌟"], box = document.createElement("div"); box.className = "sp-confetti";
+    for (var k = 0; k < (n || 70); k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4600);
   }
   function recStart(cb) {
@@ -667,11 +669,11 @@
     var st = SP.st; recStop(); $("#spRecOn").hidden = true;
     $("#spDots").innerHTML = st.S.map(function () { return '<i class="ok"></i>'; }).join("");
     var c = $("#spCard"); c.className = "sp-card c-pink enter";
-    c.innerHTML = '<span class="sp-big" aria-hidden="true">🏆</span><p class="sp-line">Wonderful speech!</p><p class="sp-sub">Everyone, clap your hands! 👏👏👏</p><div class="sp-stars" aria-hidden="true">⭐⭐⭐</div>';
+    c.innerHTML = '<span class="sp-big" aria-hidden="true">🏆</span><p class="sp-line">Wonderful speech!</p><p class="sp-sub">Everyone, clap your hands! 👏👏👏</p><div class="sp-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
     /* nút nghe lại hiện ra khi bản thu đã lưu xong (recorder.onstop) */
     $("#spCtl").innerHTML = (st.rec ? '<button class="sp-btn go" type="button" data-sp="st-play" id="spPlay" hidden>▶ Hear my voice</button>' : "") +
       '<button class="sp-btn" type="button" data-sp="st-again">↺ Again</button><button class="sp-btn" type="button" data-sp="st-close">✕ Close</button>';
-    applause(); confetti(); markStep("speech"); setTimeout(function () { if (SP.st && !SP.audio) speak("Wonderful! Great job!"); }, 900);
+    applause(3.5); confetti(110); markStep("speech"); setTimeout(function () { if (SP.st && !SP.audio) speak("Wonderful! Great job!"); }, 900);
   }
   function closeStage() {
     playStop(); recStop(); if (SP.stream) { SP.stream.getTracks().forEach(function (t) { t.stop(); }); SP.stream = null; }
@@ -704,7 +706,7 @@
     if (a === "st-again") { closeStage(); stageOpen(); }
     if (a === "st-play" && SP.url) playRec(b);
     if (!st || st.i < 0) return;
-    if (a === "st-next") { if (st.i >= st.S.length - 1) stageEnd(); else { st.i++; stageShow(); } }
+    if (a === "st-next") { if (st.i >= st.S.length - 1) stageEnd(); else { applause(1); confetti(24); st.i++; stageShow(); } }
     if (a === "st-prev" && st.i > 0) { st.i--; stageShow(); }
     if (a === "st-hint") speak(st.S[st.i].say, { rate: 0.75 });
     if (a === "st-text") { st.text = !st.text; $(".sp-line").classList.toggle("hid", !st.text); b.textContent = st.text ? "🙈 Hide words" : "👀 Show words"; }

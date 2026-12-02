@@ -364,6 +364,8 @@
       if (say) { speak(say, { rate: 0.85, onend: function () { setTimeout(go, 400); } }); setTimeout(go, 1200 + String(say).split(" ").length * 700); }
       else setTimeout(go, wait || 900);
     }
+    /* sau mỗi phần bé nói: vỗ tay và mưa sao (big = xong cả bài nói) */
+    function cheer(big) { if (K.applause) K.applause(big ? 2.6 : 1); K.confetti(big ? 90 : 24); }
     function wrong(btn) { G.miss = true; K.chime(false); if (btn) { btn.classList.add("bad"); btn.disabled = true; } }
     function shake(el) { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); setTimeout(function () { el.classList.remove("bad"); }, 400); }
     function answer(btn) {
@@ -413,14 +415,14 @@
       }
       var a = G.sel.el; G.sel = null; a.classList.remove("sel");
       if (a.getAttribute("data-v") === btn.getAttribute("data-v")) {
-        a.classList.add("ok"); btn.classList.add("ok"); a.disabled = btn.disabled = true; K.chime(true); speak(btn.getAttribute("data-v"));
+        a.classList.add("ok"); btn.classList.add("ok"); window.KID.pairColor(a, btn); a.disabled = btn.disabled = true; K.chime(true); speak(btn.getAttribute("data-v"));
         if (!G.miss) G.score++; G.miss = false; G.left--;
         if (G.left <= 0) setTimeout(function () { G.i++; show(); }, 900);
       } else { G.miss = true; K.chime(false); shake(btn); shake(a); }
     }
     function sayResult(ok) {
       var it = G.list[G.i], m = $("#hwMsg"), w = $("#hwWord"); if (w) w.hidden = false;
-      if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; K.chime(true); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; show(); }, 1100); }
+      if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; K.chime(true); cheer(); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; show(); }, 1100); }
       else { G.miss = true; K.chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; speak(it.w, { rate: 0.75 }); }
     }
     function micListen() {
@@ -452,7 +454,7 @@
       G.moves++; var mv = $("#hwMoves"); if (mv) mv.textContent = G.moves + " moves";
       var a = G.open[0], b = G.open[1];
       if (G.cards[a.i].k === G.cards[b.i].k) {
-        a.el.classList.add("ok"); b.el.classList.add("ok"); G.open = []; G.done++; K.chime(true);
+        a.el.classList.add("ok"); b.el.classList.add("ok"); window.KID.pairColor(a.el, b.el); G.open = []; G.done++; K.chime(true);
         if (G.done === G.list.length) { G.i = G.list.length; setTimeout(end, 700); }
       } else setTimeout(function () { a.el.classList.remove("up"); b.el.classList.remove("up"); G.open = []; }, 900);
     }
@@ -619,10 +621,10 @@
       if (a === "flip") memFlip(b);
       if (a === "mic") micListen();
       if (a === "shint") { G.miss = true; var w = $("#hwWord"); if (w) w.hidden = false; speak(G.list[G.i].w, { rate: 0.75 }); }
-      if (a === "said") { if (G.t.extra) { G.score++; G.res[G.i] = true; K.chime(true); G.i++; show(); } else sayResult(true); }
+      if (a === "said") { if (G.t.extra) { G.score++; G.res[G.i] = true; K.chime(true); cheer(); G.i++; show(); } else sayResult(true); }
       if (a === "sall") { var L = G.list[G.i].lines; K.speak(L[0]); L.slice(1).forEach(function (l) { K.speak(l, { queue: true }); }); }
       if (a === "peek") { var t = b.parentNode.querySelector(".t"); if (t) t.classList.remove("hid"); }
-      if (a === "tdone") { $$("#hwBox .t.hid").forEach(function (t) { t.classList.remove("hid"); }); G.score = G.list.length; G.i = G.list.length; end(); }
+      if (a === "tdone") { $$("#hwBox .t.hid").forEach(function (t) { t.classList.remove("hid"); }); cheer(true); G.score = G.list.length; G.i = G.list.length; end(); }
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "hwIn" && G) { e.preventDefault(); writeCheck(); } });
 

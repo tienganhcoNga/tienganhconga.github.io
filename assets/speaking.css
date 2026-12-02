@@ -342,3 +342,4 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .sk-prog i.c{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.3)}
 .sk-opt.bad{border-color:#F4A259;background:#FFE9D2}
 @media (max-width:560px){ .sk-wcards{grid-template-columns:repeat(2,minmax(0,1fr))} .sk-wc{padding:10px 6px} }
+.sk-mc:not(.up):not(.ok) .vi-t{visibility:hidden} /* Song ngữ không lộ nghĩa trên thẻ chưa lật */
