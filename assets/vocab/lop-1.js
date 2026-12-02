@@ -425,7 +425,9 @@ LopHocVocab.add("lop-1", {
     ["n:=","equal to","bằng","Four is <b>equal to</b> four.","Bốn bằng bốn."],
     ["➕","more","nhiều hơn","Five cats, two dogs. There are <b>more</b> cats.","Năm con mèo, hai con chó. Mèo nhiều hơn."],
     ["➖","fewer","ít hơn","There are <b>fewer</b> dogs.","Chó ít hơn."],
-    ["⚖️","the same","bằng nhau","Three apples, three cakes. They are <b>the same</b>!","Ba quả táo, ba cái bánh. Bằng nhau!"]
+    ["⚖️","the same","bằng nhau","Three apples, three cakes. They are <b>the same</b>!","Ba quả táo, ba cái bánh. Bằng nhau!"],
+    ["n:+","plus","dấu cộng","One <b>plus</b> one is two.","Một cộng một bằng hai."],
+    ["n:−","minus","dấu trừ","Three <b>minus</b> one is two.","Ba trừ một bằng hai."]
   ]},
   ma4: { n:"Math 4", en:"Addition and subtraction", ic:"➕", w:[
     ["➕","addition","phép cộng","Two plus three is five. That's <b>addition</b>.","Hai cộng ba bằng năm. Đó là phép cộng."],
