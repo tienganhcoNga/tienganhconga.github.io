@@ -164,7 +164,8 @@
     /* Hỏi – đáp (HD.qa(g) → [[câu hỏi, câu trả lời, nghĩa hỏi, nghĩa đáp]]) */
     function qaPool(g) { return HD.qa ? (HD.qa(g) || []) : []; }
     function uniqPics(P) { var s = {}; return P.filter(function (x) { if (s[x.ic]) return false; s[x.ic] = 1; return true; }); }
-    function reviewOf(g) { return D.reviews.filter(function (r) { return (r.fresh || []).indexOf(g) >= 0; })[0] || D.reviews.filter(function (r) { return r.units.indexOf(g) >= 0; })[0]; }
+    /* bài ôn ghi noHome (vd. ôn nói Toán, Khoa học của Lớp 1) không tính: Unit chỉ nằm trong bài đó thì không có Bài tập về nhà */
+    function reviewOf(g) { var R = D.reviews.filter(function (r) { return !r.noHome; }); return R.filter(function (r) { return (r.fresh || []).indexOf(g) >= 0; })[0] || R.filter(function (r) { return r.units.indexOf(g) >= 0; })[0]; }
 
     var BASE = [
       ["listen", "👂", "Listen and choose", "Nghe rồi chọn hình đúng", "Listen. Tap the right picture.", "Nghe từ, bấm vào hình đúng."],

@@ -442,7 +442,7 @@
       words: D.cards && !r.noCards && hasEx(r) ? cardsBlock(r) : bank(r),
       games: D.games && !r.noGames ? gamesBlock(r) : null,
       talk: r.tasks.length ? { cls: "sk-talk", body: "" } : null,
-      home: HW ? HW.parts(r) : null
+      home: HW && !r.noHome ? HW.parts(r) : null /* noHome: bài ôn theo chủ đề (Toán, Khoa học…) không có khối Bài tập về nhà */
     };
     STEP = KID.use(["words", "games", "talk", "home"].filter(function (k) { return parts[k]; }).map(function (k) { return STEP_INFO[k]; }), STEP,
       nr ? { href: "#" + nr.id, ic: nr.ic, label: "Next: " + nr.n } : null);

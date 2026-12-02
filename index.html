@@ -494,7 +494,8 @@ const GRADES=[
    ['tales','Story Time: Fairy tales','🏰'],['speeches','Speeches: Animals','🎤']]},
   {id:'on-noi',ic:'🎤',name:'Ôn tập nói (Speaking)',en:'Speaking',file:'lop-1/on-tap-noi.html',answers:true,topics:[
    ['lo-trinh','🗺️ Cách ôn và lịch ôn'],['r1','Speaking 1: Units 1–3','🛒'],['r2','Speaking 2: Units 1–5','🍟'],['r3','Speaking 3: Units 1–7','🌷'],['r4','Speaking 4: Units 1–9','🎂'],
-   ['r5','Speaking 5: Units 1–11','🦒'],['r6','Speaking 6: Units 1–13','🏞️'],['r7','Speaking 7: Units 1–15','⚽'],['r8','Big Show: all 16 units','🌟']]},
+   ['r5','Speaking 5: Units 1–11','🦒'],['r6','Speaking 6: Units 1–13','🏞️'],['r7','Speaking 7: Units 1–15','⚽'],['r8','Big Show: all 16 units','🌟'],
+   ['sp-math','Math Talk: Toán (Math 1–5)','🔢'],['sp-sci','Science Talk: Khoa học (Science 1–6)','🔬'],['sp-topics','Topic Talk: Chủ đề thêm','📅'],['sp-tales','Story Talk: Truyện và thuyết trình','🏰']]},
   /* Bài tập về nhà nằm ở cuối mỗi bài Ôn tập nói (cùng file), chia theo 16 Unit. alias: link cũ của trang bai-tap-ve-nha.html */
   {id:'bai-tap',ic:'🏠',name:'Bài tập về nhà (theo Unit)',en:'Homework',file:'lop-1/on-tap-noi.html',answers:true,
    alias:{plan:'hw','home-talk':'hw',numbers:'hw-g16',animals:'hw-g10',talk:'hw-g10'},topics:[
@@ -564,6 +565,9 @@ function groupOf(tid){
   if(/^sci\d/.test(tid))return 'Khoa học (Science)';
   if(/^(days|dirs|opp|tastes|seasons)$/.test(tid))return 'Chủ đề thêm';
   if(/^(tales|speeches)$/.test(tid))return 'Truyện và thuyết trình';
+  /* Ôn tập nói Lớp 1: 8 bài theo Unit + 4 bài theo chủ đề (Toán, Khoa học, Chủ đề thêm, Truyện) */
+  if(/^r\d+$/.test(tid))return 'Theo Unit';
+  if(/^sp-/.test(tid))return 'Toán, Khoa học, Chủ đề, Truyện';
   return '';
 }
 const grouped=l=>new Set(l.topics.map(t=>groupOf(t[0])).filter(Boolean)).size>1;
