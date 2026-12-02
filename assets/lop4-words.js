@@ -10,7 +10,7 @@ window.L4 = {
    ["👋","hello","xin chào"],["🙂","Nice to meet you","rất vui được gặp bạn"],["🚶","goodbye","tạm biệt"],["👋","See you later","hẹn gặp lại"],
    ["📖","open your book","mở sách ra"],["📕","close your book","gấp sách lại"],["🙋","raise your hand","giơ tay lên"],["🧍","stand up","đứng lên"],["🪑","sit down","ngồi xuống"],
    ["👂","listen","nghe"],["📚","read","đọc"],["✍️","write","viết"],["⚽","play football","đá bóng"],["🏀","play basketball","chơi bóng rổ"],["🙈","play hide-and-seek","chơi trốn tìm"],["🤸","skip","nhảy dây"]],
-   p:[["Hello. I'm Nam. Nice to meet you.","Xin chào. Tớ là Nam. Rất vui được gặp bạn."],["How are you? – I'm fine, thank you.","Bạn khỏe không? – Tớ khỏe, cảm ơn bạn."],["Let's play football! – OK, let's go!","Cùng đá bóng nhé! – Được, đi thôi!"]]},
+   p:[["Hello. I'm Nam. Nice to meet you.","Xin chào. Tớ là Nam. Rất vui được gặp bạn."],["How are you? – I'm fine, thank you. And you?","Bạn khỏe không? – Tớ khỏe, cảm ơn bạn. Còn bạn?"],["Let's play football! – OK, let's go!","Cùng đá bóng nhé! – Được, đi thôi!"]]},
 
   u1:{n:"Unit 1",en:"My friends",vi:"Bạn bè của tớ",ic:"🌏",w:[
    ["🇺🇸","America","nước Mỹ"],["🇦🇺","Australia","nước Úc"],["🇬🇧","Britain","nước Anh"],["🇯🇵","Japan","Nhật Bản"],
@@ -46,7 +46,7 @@ window.L4 = {
    ["🏙️","city","thành phố"],["🏘️","town","thị trấn"],["🏘️","village","làng"],["⛰️","mountains","vùng núi"],
    ["🏢","building","tòa nhà"],["🌳","garden","vườn trường"],["🎠","playground","sân chơi"],["💻","computer room","phòng máy tính"],
    ["📚","library","thư viện"],["🏫","classroom","phòng học"],["🤸","gym","phòng thể chất"]],
-   p:[["Where's your school? – It's in the village.","Trường bạn ở đâu? – Ở trong làng."],["How many buildings are there at your school? – There are three.","Trường bạn có bao nhiêu tòa nhà? – Có ba tòa."],["There is one computer room. There are two gardens.","Có một phòng máy tính. Có hai khu vườn."]]},
+   p:[["Where's your school? – It's in the village.","Trường bạn ở đâu? – Ở trong làng."],["How many buildings are there at your school? – There are three.","Trường bạn có bao nhiêu tòa nhà? – Có ba tòa."],["There's one computer room. There are two gardens.","Có một phòng máy tính. Có hai khu vườn."]]},
 
   u7:{n:"Unit 7",en:"Our timetables",vi:"Thời khóa biểu của chúng mình",ic:"🗓️",w:[
    ["🔤","English","môn Tiếng Anh"],["🇻🇳","Vietnamese","môn Tiếng Việt"],["➗","maths","môn Toán"],["🔬","science","môn Khoa học"],

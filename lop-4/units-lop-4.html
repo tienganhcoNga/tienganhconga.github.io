@@ -140,8 +140,8 @@ window.L4_PLAN=[
 window.L4_SPEAK={r1:'Speaking 1',r2:'Speaking 2',r3:'Speaking 3',r4:'Speaking 4',r5:'Speaking 5',r6:'Speaking 6',r7:'Speaking 7',r8:'Speaking 8',r9:'Speaking 9',r10:'Big Show'};
 </script>
 <script src="../assets/steps.js?v=20261202cheer"></script>
-<script src="../assets/lop4-words.js?v=20261127a"></script>
-<script src="../assets/lop4-dialogues.js?v=20261127a"></script>
+<script src="../assets/lop4-words.js?v=20261202nat"></script>
+<script src="../assets/lop4-dialogues.js?v=20261202nat"></script>
 <script>
 (function(){
 "use strict";
@@ -239,7 +239,7 @@ var G={id:null,type:"listen",qs:[],i:0,score:0,tries:0};
    Mỗi lần chỉ hiện một bước (data-step), vào bước nào máy đọc lời hướng dẫn, cuối bước có nút ▶ to, xong bước được ⭐ (localStorage). */
 var KID=window.KID, STEP=null;
 var STEP_INFO={words:{k:"words",ic:"📚",t:"Words",say:"Tap a word and listen!",vi:"Bấm vào từ để nghe"},pats:{k:"pats",ic:"💬",t:"Say",say:"Listen and say the sentences!",vi:"Nghe rồi nói theo các mẫu câu"},
-  dlg:{k:"dlg",ic:"🗣️",t:"Talk",say:"Listen to the dialogue. Then play a role!",vi:"Nghe hội thoại rồi đóng vai"},play:{k:"play",ic:"🎮",t:"Play",say:"Let's play with the words!",vi:"Cùng chơi với từ"}};
+  dlg:{k:"dlg",ic:"🗣️",t:"Talk",say:"Listen to the dialogue. Then act it out!",vi:"Nghe hội thoại rồi đóng vai"},play:{k:"play",ic:"🎮",t:"Play",say:"Let's play with the words!",vi:"Cùng chơi với từ"}};
 KID.setup({store:"lophoc.l4.steps",id:function(){return G.id},say:function(t){speak(t)},stop:function(){dStop();if(hasSpeech)speechSynthesis.cancel()},talk:function(st){STEP=st.k;speak(st.say)}});
 function markStep(key){KID.mark(key)}
 function showStep(key,talk){KID.show(key,talk);STEP=KID.cur()}
@@ -392,7 +392,7 @@ window.addEventListener("hashchange",function(){route();var m=$("#unit");if(m&&d
 </script>
 <script src="../assets/pin.js?v=20261127e"></script>
 <script src="../assets/voice.js?v=20261127stop"></script>
-<script src="../assets/bilingual.js?v=20261127vi19"></script>
+<script src="../assets/bilingual.js?v=20261202nat"></script>
 <script src="../assets/kidnav.js?v=20261128hero"></script>
 </body>
 </html>

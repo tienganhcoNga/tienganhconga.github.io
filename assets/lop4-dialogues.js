@@ -48,7 +48,7 @@ u2:[
   ["A","What time is it?","Mấy giờ rồi?"],["B","It's three fifteen. Let's go into the classroom.","Ba giờ mười lăm. Mình vào lớp thôi."]]},
  {t:'Lesson 1 · Listen (bài nghe)',k:'listen',lines:[
   ["A","Let's play a game.","Mình chơi một trò chơi nhé."],["B","OK!","Được!"],["A","Look. What time is it?","Nhìn này. Mấy giờ rồi?"],["B","It's nine fifteen.","Chín giờ mười lăm."],["A","Very good!","Giỏi lắm!"],
-  ["A","Now what time is it?","Bây giờ là mấy giờ?"],["B","It's four o'clock.","Bốn giờ đúng."],["A","No it isn't. It's four thirty.","Không phải. Bốn giờ rưỡi cơ."]]},
+  ["A","Now what time is it?","Bây giờ là mấy giờ?"],["B","It's four o'clock.","Bốn giờ đúng."],["A","No, it isn't. It's four thirty.","Không phải. Bốn giờ rưỡi cơ."]]},
  {t:'Lesson 2 · a',k:'book',lines:[
   ["A","What time do you get up?","Bạn thức dậy lúc mấy giờ?"],["B","I get up at six o'clock. And you?","Tớ dậy lúc sáu giờ. Còn bạn?"],["A","At five forty-five.","Lúc năm giờ bốn mươi lăm."]]},
  {t:'Lesson 2 · b',k:'book',lines:[
@@ -101,7 +101,7 @@ u4:[
   ["A","Would you like some chips?","Bạn có muốn ăn khoai tây chiên không?"],["B","No, thanks.","Không, cảm ơn bạn."],["A","What do you want to eat?","Bạn muốn ăn gì?"],["B","I want some grapes.","Tớ muốn ăn nho."],
   ["A","What do you want to eat?","Bạn muốn ăn gì?"],["B","I want some jam.","Tớ muốn ăn mứt."],["A","What do you want to drink?","Bạn muốn uống gì?"],["B","I want some lemonade.","Tớ muốn uống nước chanh."]]},
  {t:'Lesson 3 · Listen (bài nghe)',k:'listen',lines:[
-  ["","I want some water.","Tớ muốn uống nước."],["","There is some jam on the table.","Có ít mứt ở trên bàn."]]}
+  ["","I want some water.","Tớ muốn uống nước."],["","There's some jam on the table.","Có ít mứt ở trên bàn."]]}
 ],
 u5:[
  {t:'Lesson 1 · a',k:'book',lines:[
@@ -110,13 +110,13 @@ u5:[
   ["Nam","Can you ride a bike?","Các bạn có biết đi xe đạp không?"],["Mary","Yes, I can.","Có, tớ biết."],["Mai","No, I can't.","Không, tớ không biết."]]},
  {t:'Lesson 1 · Listen (bài nghe)',k:'listen',lines:[
   ["A","What's she doing?","Bạn ấy đang làm gì?"],["B","She's riding a horse.","Bạn ấy đang cưỡi ngựa."],["A","Can you ride a horse?","Bạn có biết cưỡi ngựa không?"],["B","Yes, I can.","Có, tớ biết."],
-  ["A","Can you play the piano?","Bạn có biết chơi pi-a-nô không?"],["B","No, I can't.","Không, tớ không biết."],["A","Can you play the guitar?","Bạn có biết chơi ghi-ta không?"],["B","Yes, I can. I can do it well.","Có, tớ biết. Tớ chơi giỏi lắm."]]},
+  ["A","Can you play the piano?","Bạn có biết chơi pi-a-nô không?"],["B","No, I can't.","Không, tớ không biết."],["A","Can you play the guitar?","Bạn có biết chơi ghi-ta không?"],["B","Yes, I can. I'm really good at it!","Có, tớ biết. Tớ chơi giỏi lắm!"]]},
  {t:'Lesson 2 · a',k:'book',lines:[
   ["Teacher","Can Linh play badminton?","Linh có biết chơi cầu lông không?"],["Ben","Yes, she can.","Có, bạn ấy biết."]]},
  {t:'Lesson 2 · b',k:'book',lines:[
   ["Teacher","Can she play football?","Bạn ấy có biết đá bóng không?"],["Ben","No, she can't, but she can swim.","Không, bạn ấy không biết, nhưng bạn ấy biết bơi."]]},
  {t:'Lesson 2 · Listen (bài nghe)',k:'listen',lines:[
-  ["A","Is that your brother?","Đó là anh trai bạn à?"],["B","Yes, it is. My brother can cook.","Đúng vậy. Anh tớ biết nấu ăn."],
+  ["A","Is that your brother?","Đó là anh trai bạn à?"],["B","Yes, it is. He can cook.","Đúng vậy. Anh ấy biết nấu ăn."],
   ["A","Can your sister roller skate?","Chị gái bạn có biết trượt pa-tanh không?"],["B","Yes, she can.","Có, chị ấy biết."],
   ["A","Can your sister ride a bike?","Chị gái bạn có biết đi xe đạp không?"],["B","No, she can't, but she can swim.","Không, chị ấy không biết, nhưng chị ấy biết bơi."],
   ["A","Can your brother play badminton?","Anh trai bạn có biết chơi cầu lông không?"],["B","No, he can't, but he can draw.","Không, anh ấy không biết, nhưng anh ấy biết vẽ."]]},
@@ -140,7 +140,7 @@ u6:[
   ["A","How many buildings are there at your school?","Trường bạn có bao nhiêu tòa nhà?"],["Bill","There are three.","Có ba tòa."]]},
  {t:'Lesson 2 · Listen (bài nghe)',k:'listen',lines:[
   ["A","This is my school.","Đây là trường của tớ."],["B","Oh, it's big! How many buildings are there at your school?","Ồ, to quá! Trường bạn có bao nhiêu tòa nhà?"],["A","There are two. One is red and one is green.","Có hai tòa. Một tòa màu đỏ và một tòa màu xanh lá."],
-  ["A","This is my school.","Đây là trường của tớ."],["B","It's small. How many computer rooms are there at your school?","Trường nhỏ nhỉ. Trường bạn có bao nhiêu phòng máy tính?"],["A","There is one. But it's very big.","Có một phòng. Nhưng phòng rất rộng."]]},
+  ["A","This is my school.","Đây là trường của tớ."],["B","It's small. How many computer rooms are there at your school?","Trường nhỏ nhỉ. Trường bạn có bao nhiêu phòng máy tính?"],["A","There's one, but it's very big.","Có một phòng, nhưng phòng rất rộng."]]},
  {t:'Lesson 3 · Listen (bài nghe)',k:'listen',lines:[
   ["","Our school is near two villages.","Trường chúng tớ ở gần hai ngôi làng."],["","There are two towns not far from my school.","Có hai thị trấn không xa trường tớ."]]}
 ],
@@ -188,7 +188,7 @@ u8:[
 ],
 u9:[
  {t:'Lesson 1 · a',k:'book',lines:[
-  ["A","Our sports day is in May. We play many sports and games.","Ngày hội thể thao của chúng tớ vào tháng Năm. Chúng tớ chơi nhiều môn thể thao và trò chơi."],["B","Great! I like sports.","Tuyệt! Tớ thích thể thao."]]},
+  ["A","Our sports day is in May. We play lots of sports and games.","Ngày hội thể thao của chúng tớ vào tháng Năm. Chúng tớ chơi nhiều môn thể thao và trò chơi."],["B","Great! I like sports.","Tuyệt! Tớ thích thể thao."]]},
  {t:'Lesson 1 · b',k:'book',lines:[
   ["A","Is your sports day in May too?","Ngày hội thể thao của bạn cũng vào tháng Năm à?"],["B","No, it isn't. It's in April.","Không phải. Vào tháng Tư."]]},
  {t:'Lesson 1 · Listen (bài nghe)',k:'listen',lines:[
@@ -201,7 +201,7 @@ u9:[
   ["A","When's your sports day?","Ngày hội thể thao của bạn vào khi nào?"],["B","It's in October.","Vào tháng Mười."]]},
  {t:'Lesson 2 · Listen (bài nghe)',k:'listen',lines:[
   ["A","Is your sports day in December?","Ngày hội thể thao của bạn vào tháng Mười Hai à?"],["B","No, it isn't.","Không phải."],["A","When's your sports day?","Vậy vào khi nào?"],["B","It's in October.","Vào tháng Mười."],
-  ["A","When's your sports day? In November?","Ngày hội thể thao của bạn vào khi nào? Tháng Mười Một à?"],["B","No, it isn't. It's in September.","Không phải. Vào tháng Chín."],["A","Oh, it's soon.","Ồ, sắp đến rồi."]]},
+  ["A","When's your sports day? In November?","Ngày hội thể thao của bạn vào khi nào? Tháng Mười Một à?"],["B","No, it isn't. It's in September.","Không phải. Vào tháng Chín."],["A","Oh, that's soon!","Ồ, sắp đến rồi!"]]},
  {t:'Lesson 3 · Listen (bài nghe)',k:'listen',lines:[
   ["","Is your sports day in July?","Ngày hội thể thao của bạn vào tháng Bảy à?"],["","I like January.","Tớ thích tháng Một."]]}
 ],
@@ -227,7 +227,7 @@ u10:[
 ]
 ,
  u11:[
-  {t:'Lesson 1 · a', k:'book', lines:[["A","My birthday party is on Sunday. Can you come to my party?","Chủ nhật này là tiệc sinh nhật tớ. Bạn đến dự được không?"],["B","Yes, I can.","Được chứ."]]},
+  {t:'Lesson 1 · a', k:'book', lines:[["A","My birthday party is on Sunday. Can you come?","Chủ nhật này là tiệc sinh nhật tớ. Bạn đến dự được không?"],["B","Yes, I can.","Được chứ."]]},
   {t:'Lesson 1 · b', k:'book', lines:[["A","Where do you live?","Bạn sống ở đâu?"],["B","I live in Tran Hung Dao Street.","Tớ sống ở phố Trần Hưng Đạo."]]},
   {t:'Lesson 1 · Listen', k:'listen', lines:[["A","Where do you live?","Bạn sống ở đâu?"],["B","I live at 12 Le Loi Street.","Tớ sống ở số 12 phố Lê Lợi."],["A","Where do you live?","Bạn sống ở đâu?"],["B","I live in To Hieu Road.","Tớ sống ở đường Tô Hiệu."],["A","Where do you live?","Bạn sống ở đâu?"],["B","I live at 50 Hoa Binh Road.","Tớ sống ở số 50 đường Hòa Bình."],["A","50 Hoa Binh Road.","Số 50 đường Hòa Bình."],["A","I live in Quang Trung Road.","Tớ sống ở đường Quang Trung."],["B","Quang Trung Street?","Phố Quang Trung à?"],["A","No. Quang Trung Road.","Không. Đường Quang Trung."]]},
   {t:'Lesson 2 · a', k:'book', lines:[["A","Where do you live?","Bạn sống ở đâu?"],["B","I live in Hai Ba Trung Street.","Tớ sống ở phố Hai Bà Trưng."]]},
@@ -235,7 +235,7 @@ u10:[
   {t:'Lesson 2 · Listen', k:'listen', lines:[["A","Where do you live?","Bạn sống ở đâu?"],["B","I live in a city.","Tớ sống ở một thành phố."],["A","What's the city like?","Thành phố đó thế nào?"],["B","It's a big city.","Đó là một thành phố lớn."],["A","Where do you live?","Bạn sống ở đâu?"],["B","I live in High Street.","Tớ sống ở phố High."],["A","What's the street like?","Con phố đó thế nào?"],["B","It's a quiet street.","Đó là một con phố yên tĩnh."]]}
  ],
  u12:[
-  {t:'Lesson 1 · a', k:'book', lines:[["A","How many people are there in your family?","Gia đình bạn có mấy người?"],["B","There are four.","Có bốn người."]]},
+  {t:'Lesson 1 · a', k:'book', lines:[["A","How many people are there in your family?","Gia đình bạn có mấy người?"],["B","There are four of us.","Nhà tớ có bốn người."]]},
   {t:'Lesson 1 · b', k:'book', lines:[["B","This is my father.","Đây là bố tớ."],["A","What does he do?","Bố bạn làm nghề gì?"],["B","He's a policeman.","Bố tớ là công an."]]},
   {t:'Lesson 1 · Listen', k:'listen', lines:[["A","What does your mother do?","Mẹ bạn làm nghề gì?"],["B","She's a farmer.","Mẹ tớ là nông dân."],["A","What does your father do?","Bố bạn làm nghề gì?"],["B","He's a policeman.","Bố tớ là công an."],["A","Is your mother an office worker?","Mẹ bạn là nhân viên văn phòng à?"],["B","Yes, she is.","Đúng vậy."],["A","What does your father do?","Bố bạn làm nghề gì?"],["B","He's a farmer.","Bố tớ là nông dân."]]},
   {t:'Lesson 1 · Song: My lovely family', k:'chant', lines:[["","There are four people in my family.","Gia đình tớ có bốn người."],["","My father is a farmer.","Bố tớ là nông dân."],["","My mother is a teacher.","Mẹ tớ là giáo viên."],["","My brother and I are pupils.","Anh trai tớ và tớ là học sinh."],["","There are four people in my family.","Gia đình tớ có bốn người."],["","My father is a worker.","Bố tớ là công nhân."],["","My mother is a doctor.","Mẹ tớ là bác sĩ."],["","My sister and I are pupils.","Chị gái tớ và tớ là học sinh."]]},
@@ -286,7 +286,7 @@ u10:[
  u18:[
   {t:'Lesson 1 · a', k:'book', lines:[["A","Excuse me!","Cô ơi, cho cháu hỏi!"],["Woman","Yes?","Gì vậy cháu?"]]},
   {t:'Lesson 1 · b', k:'book', lines:[["A","Where's the bakery, please?","Tiệm bánh ở đâu ạ?"],["Woman","It's near the gift shop.","Ở gần cửa hàng quà tặng."]]},
-  {t:'Lesson 1 · Listen', k:'listen', lines:[["A","Excuse me. Where's the gift shop?","Xin lỗi. Cửa hàng quà tặng ở đâu ạ?"],["B","It's over there. Can you see it?","Ở đằng kia. Cháu thấy không?"],["A","Yes. I can see it now. The gift shop is opposite the bookshop.","Có ạ. Giờ cháu thấy rồi. Cửa hàng quà tặng ở đối diện hiệu sách."],["B","That's right.","Đúng rồi."],["A","I want to buy some cakes. Where's the bakery?","Cháu muốn mua bánh. Tiệm bánh ở đâu ạ?"],["B","Go straight and turn right. It's between the sports shop and the shoe shop.","Đi thẳng rồi rẽ phải. Nó ở giữa cửa hàng thể thao và cửa hàng giày."]]},
+  {t:'Lesson 1 · Listen', k:'listen', lines:[["A","Excuse me. Where's the gift shop?","Xin lỗi. Cửa hàng quà tặng ở đâu ạ?"],["B","It's over there. Can you see it?","Ở đằng kia. Cháu thấy không?"],["A","Yes, I can see it now. It's opposite the bookshop.","Có ạ, giờ cháu thấy rồi. Nó ở đối diện hiệu sách."],["B","That's right.","Đúng rồi."],["A","I want to buy some cakes. Where's the bakery?","Cháu muốn mua bánh. Tiệm bánh ở đâu ạ?"],["B","Go straight and turn right. It's between the sports shop and the shoe shop.","Đi thẳng rồi rẽ phải. Nó ở giữa cửa hàng thể thao và cửa hàng giày."]]},
   {t:'Lesson 2 · a', k:'book', lines:[["Mum","How much is the T-shirt, Linh?","Cái áo phông giá bao nhiêu hả Linh?"],["Linh","It's sixty thousand dong.","Sáu mươi nghìn đồng mẹ ạ."]]},
   {t:'Lesson 2 · b', k:'book', lines:[["Linh","How much is the skirt, Mum?","Cái chân váy giá bao nhiêu hả mẹ?"],["Mum","It's seventy thousand dong.","Bảy mươi nghìn đồng."]]},
   {t:'Lesson 2 · Listen', k:'listen', lines:[["A","How much is the school bag?","Cái cặp sách giá bao nhiêu ạ?"],["B","It's seventy thousand dong.","Bảy mươi nghìn đồng."],["A","How much is the T-shirt, please?","Cái áo phông giá bao nhiêu ạ?"],["B","It's forty thousand dong.","Bốn mươi nghìn đồng."],["A","How much is the hat, please?","Cái mũ giá bao nhiêu ạ?"],["B","It's twenty thousand dong.","Hai mươi nghìn đồng."],["A","Excuse me. How much is the skirt?","Xin lỗi, cái chân váy giá bao nhiêu ạ?"],["B","It's thirty thousand dong.","Ba mươi nghìn đồng."]]},
@@ -303,7 +303,7 @@ u10:[
  u20:[
   {t:'Lesson 1 · a', k:'book', lines:[["A","Hi, Mai. Is Nam there?","Chào Mai. Nam có ở đó không?"],["Mai","Yes, he is.","Có."]]},
   {t:'Lesson 1 · b', k:'book', lines:[["A","What's he doing?","Bạn ấy đang làm gì?"],["Mai","He's building a campfire.","Bạn ấy đang đốt lửa trại."]]},
-  {t:'Lesson 1 · Listen', k:'listen', lines:[["A","What is Mai doing?","Mai đang làm gì?"],["B","She's telling a story.","Bạn ấy đang kể chuyện."],["A","What is Ben doing?","Ben đang làm gì?"],["B","He's putting up a tent.","Bạn ấy đang dựng lều."],["A","What is Lucy doing?","Lucy đang làm gì?"],["B","She's taking a photo.","Bạn ấy đang chụp ảnh."],["A","What is Nam doing?","Nam đang làm gì?"],["B","He's building a campfire.","Bạn ấy đang đốt lửa trại."]]},
+  {t:'Lesson 1 · Listen', k:'listen', lines:[["A","What's Mai doing?","Mai đang làm gì?"],["B","She's telling a story.","Bạn ấy đang kể chuyện."],["A","What's Ben doing?","Ben đang làm gì?"],["B","He's putting up a tent.","Bạn ấy đang dựng lều."],["A","What's Lucy doing?","Lucy đang làm gì?"],["B","She's taking a photo.","Bạn ấy đang chụp ảnh."],["A","What's Nam doing?","Nam đang làm gì?"],["B","He's building a campfire.","Bạn ấy đang đốt lửa trại."]]},
   {t:'Lesson 2 · a', k:'book', lines:[["A","Hello, Bill. Are Mary and Lucy at the campsite?","Chào Bill. Mary và Lucy có ở khu cắm trại không?"],["Bill","Yes, they are.","Có."]]},
   {t:'Lesson 2 · b', k:'book', lines:[["A","What are they doing?","Các bạn ấy đang làm gì?"],["Bill","They're playing card games.","Các bạn ấy đang chơi bài."]]},
   {t:'Lesson 2 · Listen', k:'listen', lines:[["A","Where are Mary and Mai?","Mary và Mai đang ở đâu?"],["B","They're at the campsite.","Các bạn ấy ở khu cắm trại."],["A","What are they doing?","Các bạn ấy đang làm gì?"],["B","They're dancing around the campfire.","Các bạn ấy đang nhảy quanh lửa trại."],["A","Are Nam and Ben at the campsite?","Nam và Ben có ở khu cắm trại không?"],["B","Yes, they are.","Có."],["A","What are they doing?","Các bạn ấy đang làm gì?"],["B","They're playing tug of war.","Các bạn ấy đang chơi kéo co."]]}

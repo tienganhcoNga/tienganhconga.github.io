@@ -57,7 +57,7 @@ window.WORDBANK = { sections: [
   { ic: "🧑", en: "Body parts", vi: "Các bộ phận cơ thể", w:
     "🧍 body=cơ thể; 🧑 head=cái đầu; 💇 hair=tóc; 😀 face=khuôn mặt; 👀 eyes=đôi mắt; 👂 ears=đôi tai; 👃 nose=cái mũi; 👄 mouth=cái miệng; 🦷 teeth=răng; 👅 tongue=cái lưỡi; 🦒 neck=cái cổ; 🤷 shoulders=đôi vai; 💪 arm=cánh tay; ✋ hand=bàn tay; 🙌 hands=đôi tay; ☝️ finger=ngón tay; 🦵 leg=cái chân; 🦵 legs=đôi chân; 🦵 knee=đầu gối^2; 🦶 foot=bàn chân; 🦶 feet=đôi bàn chân; 🦶 toes=ngón chân; 🦶 ten toes=mười ngón chân; 😋 tummy=cái bụng; ❤️ heart=trái tim" },
   { ic: "👏", en: "Move my body", vi: "Vận động cơ thể", w:
-    "👏 clap hands=vỗ tay; 👏 clap=vỗ tay; 🥾 stomp feet=dậm chân; 🥾 stomp=dậm chân; ☝️ touch nose=chạm mũi; 👋 wave hands=vẫy tay; 😮 open mouth=há miệng; 🙂 nod=gật đầu; 🙃 shake=lắc; 🙆 stretch=vươn vai; 🩰 tiptoe=đi nhón chân; 🔄 turn around=quay một vòng" },
+    "👏 clap your hands=vỗ tay; 👏 clap=vỗ tay; 🥾 stomp your feet=dậm chân; 🥾 stomp=dậm chân; ☝️ touch your nose=chạm mũi; 👋 wave your hands=vẫy tay; 😮 open your mouth=há miệng; 🙂 nod=gật đầu; 🙃 shake=lắc; 🙆 stretch=vươn vai; 🩰 tiptoe=đi nhón chân; 🔄 turn around=quay một vòng" },
   { ic: "🧼", en: "Healthy habits", vi: "Thói quen tốt cho sức khỏe", w:
     "🧼 wash my hands=rửa tay; 🦷 brush my teeth=đánh răng; 🧼 wash my face=rửa mặt; 🛁 take a bath=tắm; 😴 sleep=ngủ; 🥦 eat vegetables=ăn rau; 💧 drink water=uống nước; 🏃 exercise=tập thể dục; 🤧 tissue=khăn giấy; 🤒 sick=bị ốm; 🤕 hurt=bị đau; 🩹 plaster=băng dán vết thương^2; 💊 medicine=thuốc; 🧑‍⚕️ doctor=bác sĩ; 🧼 soap=xà phòng; 🦷 toothbrush=bàn chải đánh răng; 🧺 towel=khăn tắm" }
 ]},

@@ -42,11 +42,11 @@ LopHocVocab.add("mau-giao", {
     ["👄","mouth","cái miệng","","Cơ thể"],
     ["🙌","hands","đôi tay","","Cơ thể"],
     ["🦶","feet","đôi bàn chân","","Cơ thể"],
-    ["👏","clap hands","vỗ tay","","Hành động"],
-    ["🥾","stomp feet","dậm chân","","Hành động"],
-    ["☝️","touch nose","chạm mũi","","Hành động"],
-    ["👋","wave hands","vẫy tay","","Hành động"],
-    ["😮","open mouth","há miệng","","Hành động"]
+    ["👏","clap your hands","vỗ tay","","Hành động"],
+    ["🥾","stomp your feet","dậm chân","","Hành động"],
+    ["☝️","touch your nose","chạm mũi","","Hành động"],
+    ["👋","wave your hands","vẫy tay","","Hành động"],
+    ["😮","open your mouth","há miệng","","Hành động"]
   ]},
   a5: { n:"Stage 1 · Unit 5", en:"Colors: What Color Is It?", vi:"Màu sắc", ic:"🌈", w:[
     ["🔴","red","màu đỏ",{"color":"#E53935"},"Màu cầu vồng"],
