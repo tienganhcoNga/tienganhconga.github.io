@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="fan">
+<!-- Quạt giấy xòe màu đỏ vàng (thay emoji 🪭, Windows 10 không hiện). Dùng: i:fan.svg hoặc <img src="../assets/img/fan.svg"> -->
+<g stroke="#5A2A10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M64 108 L10 56 C26 30 46 20 64 20 C82 20 102 30 118 56 Z" fill="#E8504F"/>
+<path d="M64 108 L22 44 C34 34 48 28 64 28 C80 28 94 34 106 44 Z" fill="#F2C94C" stroke-width="0"/>
+<path d="M64 108 L10 56 M64 108 L22 40 M64 108 L40 26 M64 108 L64 20 M64 108 L88 26 M64 108 L106 40 M64 108 L118 56" fill="none" stroke-width="3"/>
+<path d="M64 108 L10 56 C26 30 46 20 64 20 C82 20 102 30 118 56 Z" fill="none"/>
+<circle cx="64" cy="108" r="7" fill="#8A5A2B"/>
+</g>
+</svg>

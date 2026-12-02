@@ -3,6 +3,22 @@
 (function () {
   "use strict";
   var P = window.PRESCHOOL; if (!P) return;
+  /* Hình tự vẽ thay emoji Windows 10 không hiện: ghi "i:feather.svg" (cả chuỗi, hoặc chen trong chuỗi như "⬅️i:rock.svg")
+     → <img> lấy từ assets/img/. Đổi một lần cho toàn bộ dữ liệu trang trước khi vẽ. */
+  (function () {
+    var IMG = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") + "img/", seen = [];
+    var rx = /(^|[^A-Za-z0-9_])i:([a-z0-9-]+\.svg)/g;
+    function fix(o) {
+      if (!o || typeof o !== "object" || seen.indexOf(o) >= 0) return; seen.push(o);
+      Object.keys(o).forEach(function (k) {
+        var v = o[k];
+        if (typeof v === "string") { if (v.indexOf("i:") >= 0) o[k] = v.replace(rx, function (m, a, f) { return a + '<img class="ps-img" src="' + IMG + f + '" alt="" draggable="false">'; }); }
+        else fix(v);
+      });
+    }
+    fix(P);
+    var s = document.createElement("style"); s.textContent = ".ps-img{height:1.1em;width:auto;vertical-align:-.15em}"; document.head.appendChild(s);
+  })();
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -443,7 +459,7 @@
       return;
     }
     /* dãy hình dài (quy luật, phép cộng trừ) thu nhỏ để nằm trên một dòng */
-    var n = /<svg/.test(it.pic) ? 1 : Array.from(String(it.pic).replace(/[\s️‍]/g, "")).length; /* tranh cảnh vị trí (POS.scene) là một hình */
+    var n = /<svg/.test(it.pic) ? 1 : Array.from(String(it.pic).replace(/<img[^>]*>/g, "x").replace(/[\s️‍]/g, "")).length; /* tranh cảnh vị trí (POS.scene) là một hình */
     box.innerHTML = top() + '<div class="situ"><span class="big' + (n > 8 ? " xl" : n > 3 ? " lg" : "") + '" aria-hidden="true">' + it.pic + '</span><span class="sv">' + esc(it.en || "") + "</span>" + (it.say ? '<span class="sv said">“' + esc(it.say) + "”</span>" : "") + '<button class="btn primary" type="button" data-act="hear">🔊 Listen</button></div>' +
       '<p class="muted center">What do you say? Tap to listen.</p><div class="phr">' + opts.map(function (j) { return '<button class="opt ph" type="button" data-p="' + j + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span>" + esc(it.o[j][1]) + "</button>"; }).join("") + "</div>";
   }

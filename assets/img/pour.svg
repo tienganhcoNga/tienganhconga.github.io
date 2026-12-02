@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="pour">
+<!-- Ấm nước nghiêng, dòng nước chảy từ vòi ấm xuống cái cốc (động từ "pour", thay emoji 🫖, Windows 10 không hiện). Dùng: i:pour.svg -->
+<g stroke="#1D2A44" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(24 40 50)">
+<path d="M14 36 H62 V62 C62 74 54 80 44 80 H32 C22 80 14 74 14 62 Z" fill="#E8504F"/>
+<path d="M62 48 L84 36 L86 42 L62 60 Z" fill="#E8504F"/>
+<path d="M14 44 C2 44 2 66 14 66" fill="none"/>
+<path d="M22 36 C22 26 54 26 54 36 Z" fill="#C93C3B"/>
+<circle cx="38" cy="24" r="4" fill="#C93C3B"/>
+</g>
+</g>
+<path d="M80 62 C88 66 92 76 93 96" fill="none" stroke="#2F8FD8" stroke-width="7" stroke-linecap="round"/>
+<g stroke="#1D2A44" stroke-width="5" stroke-linejoin="round">
+<path d="M76 90 H112 L106 120 H82 Z" fill="#FFFFFF"/>
+</g>
+<path d="M81 100 H107 L104 116 H84 Z" fill="#8FD0F5"/>
+</svg>

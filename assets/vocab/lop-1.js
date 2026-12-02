@@ -60,7 +60,7 @@ LopHocVocab.add("lop-1", {
     ["🥰","cute","đáng yêu","My baby sister is so <b>cute</b>!","Em gái tớ đáng yêu quá!"],
     ["😋","chew","nhai","<b>Chew</b> your food, please.","Nhai kỹ thức ăn nhé."],
     ["🍗","bite","cắn","Take a big <b>bite</b>! Yummy!","Cắn một miếng to nào! Ngon quá!"],
-    ["🫖","pour","rót","<b>Pour</b> some water in my cup, please.","Rót nước vào cốc cho tớ với."],
+    ["i:pour.svg","pour","rót","<b>Pour</b> some water in my cup, please.","Rót nước vào cốc cho tớ với."],
     ["🌬️","blow","thổi","It's hot! <b>Blow</b> on your soup.","Nóng đấy! Thổi canh đi."],
     ["🍦","lick","liếm","I <b>lick</b> my ice cream. Yum!","Tớ liếm cây kem. Ngon quá!"],
     ["🥤","sip","nhấp, uống từng ngụm","<b>Sip</b> your hot milk slowly.","Uống sữa nóng từng ngụm nhỏ thôi."],
@@ -182,7 +182,7 @@ LopHocVocab.add("lop-1", {
     ["💨","wind","gió","The <b>wind</b> blows the leaves.","Gió thổi lá bay."],
     ["🐔","peck","mổ","The bird <b>pecks</b> at the seeds.","Con chim mổ hạt."],
     ["🐥","beak","cái mỏ","The bird has a yellow <b>beak</b>.","Con chim có cái mỏ màu vàng."],
-    ["🪶","feather","lông vũ","Look! A blue <b>feather</b>.","Nhìn này! Một chiếc lông chim màu xanh."]
+    ["i:feather.svg","feather","lông vũ","Look! A blue <b>feather</b>.","Nhìn này! Một chiếc lông chim màu xanh."]
   ]},
   g8: { n:"Unit 8", en:"In the park", ic:"🌳", w:[
     ["🌳","park","công viên","Let's play in the <b>park</b>!","Mình ra công viên chơi nhé!"],
@@ -378,7 +378,7 @@ LopHocVocab.add("lop-1", {
     ["🎹","play the piano","chơi đàn piano","Mia can <b>play the piano</b>.","Mia biết chơi đàn piano."],
     ["🎸","play the guitar","chơi đàn ghi-ta","Dad can <b>play the guitar</b>.","Bố biết chơi đàn ghi-ta."],
     ["🧹","do housework","làm việc nhà","I help Mom <b>do housework</b>.","Tớ giúp mẹ làm việc nhà."],
-    ["🪥","toothbrush","bàn chải đánh răng","My <b>toothbrush</b> is blue.","Bàn chải của tớ màu xanh."],
+    ["i:toothbrush.svg","toothbrush","bàn chải đánh răng","My <b>toothbrush</b> is blue.","Bàn chải của tớ màu xanh."],
     ["🧼","soap","xà phòng","Wash your hands with <b>soap</b>.","Rửa tay bằng xà phòng nhé."],
     ["🧺","towel","khăn tắm","Dry your face with a <b>towel</b>.","Lau mặt bằng khăn nhé."],
     ["🧦","smelly","hôi","Eww! My socks are <b>smelly</b>!","Eo! Tất của tớ hôi quá!"]

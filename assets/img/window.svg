@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="window">
+<!-- Cửa sổ bốn ô, nhìn ra trời xanh có mây (thay emoji 🪟, Windows 10 không hiện). Dùng: i:window.svg -->
+<g stroke="#1D2A44" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="18" y="14" width="92" height="92" rx="4" fill="#9BD3F5"/>
+<path d="M34 46 C34 38 46 36 50 42 C54 34 68 36 66 46 C72 46 72 54 66 54 H36 C30 54 30 46 34 46 Z" fill="#FFFFFF" stroke-width="3"/>
+<path d="M76 82 C76 76 84 74 88 78 C90 72 100 74 98 82 C102 82 102 88 98 88 H78 C74 88 74 82 76 82 Z" fill="#FFFFFF" stroke-width="3"/>
+<path d="M64 14 V106 M18 60 H110" fill="none" stroke="#8A5A2B" stroke-width="7"/>
+<rect x="18" y="14" width="92" height="92" rx="4" fill="none"/>
+<rect x="10" y="106" width="108" height="10" rx="3" fill="#B97A3F"/>
+</g>
+</svg>

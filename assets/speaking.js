@@ -55,6 +55,7 @@
   function chime(up) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended" && actx.resume) actx.resume(); /* iPad: sau khi dùng micro, âm thanh hay bị tạm dừng */
       var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
       o.frequency.setValueAtTime(up ? 660 : 520, t); o.frequency.exponentialRampToValueAtTime(up ? 990 : 780, t + 0.15);
       g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
@@ -592,6 +593,7 @@
   function applause(len) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended" && actx.resume) actx.resume();
       len = len || 2.6; var sr = actx.sampleRate, buf = actx.createBuffer(1, Math.floor(sr * len), sr), d = buf.getChannelData(0);
       for (var c = 0; c < Math.round(54 * len); c++) {
         var t0 = Math.floor(Math.pow(Math.random(), 1.6) * (len - 0.1) * sr), amp = 0.25 + Math.random() * 0.4;
@@ -826,22 +828,41 @@
     if (G.type === "fill") { var s = $(".sk-gsent"); if (s) s.innerHTML = fill(it.ex); speak(plain(fill(it.ex)), { onend: function () { setTimeout(next, 500); } }); }
     else { speak(it.w, { rate: 0.8 }); setTimeout(next, 1300); }
   }
+  /* Say it: bé nói xong LUÔN có âm thanh. Đúng: chuông → máy đọc lại từ đúng → vỗ tay → câu sau.
+     Sai: máy đọc mẫu để bé nói lại. Máy không nghe được gì: máy cũng đọc mẫu. */
   function sayResult(ok) {
-    var it = G.list[G.i], m = $("#gMsg"), w = $("#gWord"); if (w) w.hidden = false;
-    if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; chime(true); applause(1); confetti(24); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; gameShow(); }, 1200); }
-    else { G.miss = true; chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; speak(it.w, { rate: 0.75 }); }
+    var it = G.list[G.i], m = $("#gMsg"), w = $("#gWord"), at = G.i; if (w) w.hidden = false;
+    if (ok) {
+      if (!G.miss) G.score++; G.res[G.i] = !G.miss; chime(true); confetti(24); if (m) m.textContent = "🎉 Great! " + it.w + "!";
+      var done = false, fin = function () { if (done || !G || G.i !== at) return; done = true; applause(1); setTimeout(function () { if (G && G.i === at) { G.i++; gameShow(); } }, 1000); };
+      setTimeout(function () { speak(it.w, { rate: 0.8, onend: fin }); }, 250); setTimeout(fin, 3000);
+    }
+    else { G.miss = true; chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; setTimeout(function () { speak(it.w, { rate: 0.75 }); }, 250); }
   }
   function micListen() {
-    var it = G.list[G.i], m = $("#gMsg"), rec;
+    var it = G.list[G.i], m = $("#gMsg"), rec, heard = null, over = false;
     try { rec = new SR(); } catch (e) { return; }
     rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 5;
     if (m) m.textContent = "👂 Listening…";
+    /* chỉ phát âm thanh khi micro đã tắt hẳn (onend): iPad đang ghi âm thì không phát ra loa */
+    function finish() {
+      if (over) return; over = true;
+      if (heard) {
+        var target = it.w.toLowerCase();
+        sayResult(heard.some(function (h) { return h.indexOf(target) >= 0 || target.indexOf(h) >= 0 && h.length > 2; }));
+      } else {
+        chime(false); if (m) m.textContent = "I can't hear you. Listen: " + it.w + ". Tap 🎤 and say it again!";
+        setTimeout(function () { speak(it.w, { rate: 0.75 }); }, 250);
+      }
+    }
     rec.onresult = function (e) {
-      var target = it.w.toLowerCase(), heard = [];
-      for (var i = 0; i < e.results[0].length; i++) heard.push(e.results[0][i].transcript.toLowerCase());
-      sayResult(heard.some(function (h) { return h.indexOf(target) >= 0 || target.indexOf(h.trim()) >= 0 && h.trim().length > 2; }));
+      heard = [];
+      for (var i = 0; i < e.results[0].length; i++) heard.push(e.results[0][i].transcript.toLowerCase().trim());
+      try { rec.stop(); } catch (x) {}
     };
-    rec.onerror = function () { if (m) m.textContent = "Tap 🎤 and say it again!"; };
+    rec.onend = finish;
+    rec.onerror = function () { setTimeout(finish, 300); };
+    setTimeout(function () { if (!over) { try { rec.abort(); } catch (x) {} setTimeout(finish, 400); } }, 9000);
     rec.start();
   }
   function memStart() {

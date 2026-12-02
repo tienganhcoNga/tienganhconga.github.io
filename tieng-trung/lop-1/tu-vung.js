@@ -97,7 +97,7 @@ window.ZHV.g2 = { n:"Unit 2", zh:"在饭厅", py:"Zài fàntīng", vi:"Ở phòn
     ["🥰","可爱","kě'ài","đáng yêu","我妹妹真<b>可爱</b>！","Wǒ mèimei zhēn <b>kě'ài</b>!","Em gái tớ đáng yêu quá!"],
     ["😋","嚼","jiáo","nhai","吃饭要慢慢<b>嚼</b>。","Chī fàn yào mànmàn <b>jiáo</b>.","Ăn cơm phải nhai từ từ nhé."],
     ["🍗","咬","yǎo","cắn","<b>咬</b>一大口！真好吃！","<b>Yǎo</b> yí dà kǒu! Zhēn hǎochī!","Cắn một miếng to nào! Ngon quá!"],
-    ["🫖","倒","dào","rót","请给我<b>倒</b>一杯水。","Qǐng gěi wǒ <b>dào</b> yì bēi shuǐ.","Rót cho tớ một cốc nước với."],
+    ["i:pour.svg","倒","dào","rót","请给我<b>倒</b>一杯水。","Qǐng gěi wǒ <b>dào</b> yì bēi shuǐ.","Rót cho tớ một cốc nước với."],
     ["🌬️","吹","chuī","thổi","汤很烫，<b>吹</b>一下！","Tāng hěn tàng, <b>chuī</b> yíxià!","Canh nóng đấy, thổi đi!"],
     ["🍦","舔","tiǎn","liếm","我<b>舔</b>冰淇淋。真好吃！","Wǒ <b>tiǎn</b> bīngqílín. Zhēn hǎochī!","Tớ liếm cây kem. Ngon quá!"],
     ["🥤","小口喝","xiǎo kǒu hē","nhấp, uống từng ngụm","热牛奶要<b>小口喝</b>。","Rè niúnǎi yào <b>xiǎo kǒu hē</b>.","Sữa nóng phải uống từng ngụm nhỏ."],
@@ -409,7 +409,7 @@ window.ZHV.g7 = {
     ["💨","风","fēng","gió","<b>风</b>很大，树叶飞了。","<b>Fēng</b> hěn dà, shùyè fēi le.","Gió to quá, lá cây bay rồi."],
     ["🐔","啄","zhuó","mổ","小鸟在<b>啄</b>种子。","Xiǎo niǎo zài <b>zhuó</b> zhǒngzi.","Chú chim đang mổ hạt."],
     ["🐥","嘴","zuǐ","cái mỏ","小鸟有黄色的<b>嘴</b>。","Xiǎo niǎo yǒu huángsè de <b>zuǐ</b>.","Chú chim có cái mỏ màu vàng."],
-    ["🪶","羽毛","yǔmáo","lông vũ","看！一根蓝色的<b>羽毛</b>。","Kàn! Yì gēn lánsè de <b>yǔmáo</b>.","Nhìn này! Một chiếc lông chim màu xanh."]
+    ["i:feather.svg","羽毛","yǔmáo","lông vũ","看！一根蓝色的<b>羽毛</b>。","Kàn! Yì gēn lánsè de <b>yǔmáo</b>.","Nhìn này! Một chiếc lông chim màu xanh."]
   ],
   talk:[
     ["你家有花园吗？","Nǐ jiā yǒu huāyuán ma?","Nhà bạn có vườn không?",0],
@@ -965,7 +965,7 @@ window.ZHV.g16 = {
     ["🎹","弹钢琴","tán gāngqín","chơi đàn pi-a-nô","小美会<b>弹钢琴</b>。","Xiǎo Měi huì <b>tán gāngqín</b>.","Tiểu Mỹ biết chơi đàn pi-a-nô."],
     ["🎸","弹吉他","tán jítā","chơi đàn ghi-ta","爸爸会<b>弹吉他</b>。","Bàba huì <b>tán jítā</b>.","Bố biết chơi đàn ghi-ta."],
     ["🧹","做家务","zuò jiāwù","làm việc nhà","我帮妈妈<b>做家务</b>。","Wǒ bāng māma <b>zuò jiāwù</b>.","Tớ giúp mẹ làm việc nhà."],
-    ["🪥","牙刷","yáshuā","bàn chải đánh răng","我的<b>牙刷</b>是蓝色的。","Wǒ de <b>yáshuā</b> shì lánsè de.","Bàn chải của tớ màu xanh."],
+    ["i:toothbrush.svg","牙刷","yáshuā","bàn chải đánh răng","我的<b>牙刷</b>是蓝色的。","Wǒ de <b>yáshuā</b> shì lánsè de.","Bàn chải của tớ màu xanh."],
     ["🧼","肥皂","féizào","xà phòng","用<b>肥皂</b>洗手吧。","Yòng <b>féizào</b> xǐ shǒu ba.","Rửa tay bằng xà phòng nhé."],
     ["🧺","毛巾","máojīn","khăn tắm","用<b>毛巾</b>擦擦脸。","Yòng <b>máojīn</b> cāca liǎn.","Lau mặt bằng khăn nhé."],
     ["🧦","臭","chòu","hôi","哎呀！我的袜子好<b>臭</b>！","Āiyā! Wǒ de wàzi hǎo <b>chòu</b>!","Eo! Tất của tớ hôi quá!"]

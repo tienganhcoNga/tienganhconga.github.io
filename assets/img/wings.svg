@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="wings">
+<!-- Chú chim nhìn ngang đang dang đôi cánh to màu vàng (từ "wings", thay emoji 🪶, Windows 10 không hiện). Cánh tô màu nổi để bé chỉ vào cánh. Dùng: i:wings.svg -->
+<g stroke="#1D2A44" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 78 L8 66 L12 86 Z" fill="#5B8DD6"/>
+<ellipse cx="56" cy="80" rx="32" ry="22" fill="#7FB3F0"/>
+<circle cx="92" cy="62" r="16" fill="#7FB3F0"/>
+<path d="M106 58 L122 64 L106 70 Z" fill="#F5A623"/>
+<path d="M50 74 C40 50 30 30 14 18 C40 18 62 30 74 52 C76 30 88 14 104 8 C100 30 92 56 70 80 Z" fill="#FFD34D"/>
+<path d="M46 102 L42 116 M62 102 L62 116" fill="none"/>
+</g>
+<circle cx="96" cy="58" r="3.2" fill="#1D2A44"/>
+<path d="M28 26 C40 32 50 44 56 58 M86 20 C82 34 76 48 68 62" stroke="#FFF1B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

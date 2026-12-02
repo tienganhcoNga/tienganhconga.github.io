@@ -421,22 +421,39 @@
         if (G.left <= 0) setTimeout(function () { G.i++; show(); }, 900);
       } else { G.miss = true; K.chime(false); shake(btn); shake(a); }
     }
+    /* Say it: bé nói xong LUÔN có âm thanh (giống trò Say it trong speaking.js) */
     function sayResult(ok) {
-      var it = G.list[G.i], m = $("#hwMsg"), w = $("#hwWord"); if (w) w.hidden = false;
-      if (ok) { if (!G.miss) G.score++; G.res[G.i] = !G.miss; K.chime(true); cheer(); if (m) m.textContent = "🎉 Great!"; setTimeout(function () { G.i++; show(); }, 1100); }
-      else { G.miss = true; K.chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; speak(it.w, { rate: 0.75 }); }
+      var it = G.list[G.i], m = $("#hwMsg"), w = $("#hwWord"), at = G.i; if (w) w.hidden = false;
+      if (ok) {
+        if (!G.miss) G.score++; G.res[G.i] = !G.miss; K.chime(true); if (m) m.textContent = "🎉 Great! " + it.w + "!";
+        var done = false, fin = function () { if (done || G.i !== at) return; done = true; cheer(); setTimeout(function () { if (G.i === at) { G.i++; show(); } }, 1000); };
+        setTimeout(function () { speak(it.w, { rate: 0.8, onend: fin }); }, 250); setTimeout(fin, 3000);
+      }
+      else { G.miss = true; K.chime(false); if (m) m.textContent = "Try again! Listen: " + it.w; setTimeout(function () { speak(it.w, { rate: 0.75 }); }, 250); }
     }
     function micListen() {
-      var it = G.list[G.i], m = $("#hwMsg"), rec;
+      var it = G.list[G.i], m = $("#hwMsg"), rec, heard = null, over = false;
       try { rec = new SR(); } catch (e) { return; }
       rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 5;
       if (m) m.textContent = "👂 Listening…";
+      function finish() {
+        if (over) return; over = true;
+        if (heard) {
+          var target = it.w.toLowerCase();
+          sayResult(heard.some(function (h) { return h.indexOf(target) >= 0 || (target.indexOf(h) >= 0 && h.length > 2); }));
+        } else {
+          K.chime(false); if (m) m.textContent = "I can't hear you. Listen: " + it.w + ". Tap 🎤 and say it again!";
+          setTimeout(function () { speak(it.w, { rate: 0.75 }); }, 250);
+        }
+      }
       rec.onresult = function (e) {
-        var target = it.w.toLowerCase(), heard = [];
+        heard = [];
         for (var i = 0; i < e.results[0].length; i++) heard.push(e.results[0][i].transcript.toLowerCase().trim());
-        sayResult(heard.some(function (h) { return h.indexOf(target) >= 0 || (target.indexOf(h) >= 0 && h.length > 2); }));
+        try { rec.stop(); } catch (x) {}
       };
-      rec.onerror = function () { if (m) m.textContent = "Tap 🎤 and say it again!"; };
+      rec.onend = finish;
+      rec.onerror = function () { setTimeout(finish, 300); };
+      setTimeout(function () { if (!over) { try { rec.abort(); } catch (x) {} setTimeout(finish, 400); } }, 9000);
       rec.start();
     }
     /* Memory: 6 cặp hình – chữ */

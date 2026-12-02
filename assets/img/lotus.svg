@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="lotus">
+<!-- Bông sen hồng nở trên lá xanh (thay emoji 🪷, Windows 10 không hiện). Dùng: i:lotus.svg hoặc <img src="../assets/img/lotus.svg"> -->
+<g stroke="#5A1F3A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="64" cy="104" rx="52" ry="12" fill="#4CAF50" stroke="#1F5E25"/>
+<path d="M64 98 C40 98 20 84 14 62 C30 62 48 72 64 98 Z" fill="#F7A8C4"/>
+<path d="M64 98 C88 98 108 84 114 62 C98 62 80 72 64 98 Z" fill="#F7A8C4"/>
+<path d="M64 98 C44 88 32 64 38 40 C52 50 62 70 64 98 Z" fill="#EE7FA8"/>
+<path d="M64 98 C84 88 96 64 90 40 C76 50 66 70 64 98 Z" fill="#EE7FA8"/>
+<path d="M64 98 C52 80 50 46 64 20 C78 46 76 80 64 98 Z" fill="#F7A8C4"/>
+</g>
+<path d="M64 34 V84" stroke="#FFD6E5" stroke-width="3" stroke-linecap="round"/>
+</svg>

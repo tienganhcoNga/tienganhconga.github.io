@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="toothbrush">
+<!-- Bàn chải đánh răng xanh, đầu lông trắng có kem đánh răng (thay emoji 🪥, Windows 10 không hiện). Dùng: i:toothbrush.svg -->
+<g stroke="#1D2A44" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M14 108 L84 38 C88 34 94 34 98 38 C100 40 100 44 98 46 L28 116 C24 120 18 120 14 116 C10 112 10 108 14 108 Z" fill="#3B8FE0"/>
+<path d="M80 30 L100 10 L118 28 L98 48 Z" fill="#FFFFFF"/>
+<path d="M86 24 L104 42 M92 18 L110 36 M98 12 L114 28" stroke="#9EC9F0" stroke-width="3"/>
+<path d="M84 22 C90 12 104 6 112 14 C108 18 100 20 96 26 Z" fill="#7ED6C4"/>
+</g>
+</svg>
