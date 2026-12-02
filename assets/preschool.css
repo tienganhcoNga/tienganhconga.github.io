@@ -170,24 +170,6 @@
 .feedback .en{font-weight:700}
 .row-tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
 .row-tools.center{justify-content:center}
-.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.fcard{position:relative;cursor:pointer;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 10px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.fcard:hover{border-color:var(--gold)}
-.fcard .fc-front,.fcard .fc-back{display:flex;flex-direction:column;align-items:center;gap:6px}
-.fcard .fc-back{display:none}
-.fcard.open{background:var(--gold-soft);border-color:var(--gold)}
-.fcard.open .fc-front{display:none}
-.fcard.open .fc-back{display:flex}
-.fcard .q{font-size:2.6rem;line-height:1}
-.fcard .fvi{font-weight:700;font-size:1.02rem}
-.fcard .fs{font-style:italic;color:var(--muted)}
-.fcard .hint{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:4px}
-.fcard .ic{font-size:3rem;line-height:1}
-.fcard .ball{width:56px;height:56px}
-.fcard .en{font-family:var(--f-display);font-size:1.45rem;font-weight:800;color:var(--lacquer);line-height:1.1}
-.fcard.open .fvi{font-weight:500;font-size:.88rem;color:var(--muted)}
-@media (prefers-reduced-motion: no-preference){ .fcard.open{animation:flipIn .35s ease} }
-@keyframes flipIn{0%{transform:rotateY(70deg)}100%{transform:none}}
 @media (max-width:760px){ .gq.has-side{grid-template-columns:minmax(0,1fr)} .gs-dots{grid-template-columns:repeat(8,1fr)} }
 
 /* ---------- Bé thuyết trình: giấy nhớ trên trang vở (luôn sáng, như một tấm áp phích lớp học) ---------- */
@@ -299,8 +281,6 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 /* ---------- Bài học chỉ tiếng Anh ---------- */
 /* ẩn phần giới thiệu khi đang học (body.in-unit): course.css */
 .grp-gap{height:12px}
-.fcard .q{display:grid;place-items:center;min-height:64px}
-.fcard .fq{font-family:var(--f-display);font-weight:800;font-size:1.6rem;color:var(--gold);line-height:1}
 .situ .sv.said{font-style:italic;font-weight:700}
 .gmean{grid-column:1/-1;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 .gmean summary{cursor:pointer;font-weight:700}

@@ -70,7 +70,7 @@ window.LOPHOC_VI = {
   "Speak loud. Look at your friends. Smile!": "Nói to. Nhìn các bạn. Mỉm cười nhé!",
   "Try the red ones": "Làm lại các câu sai (màu đỏ)",
   "Who says that?": "Con nào kêu thế?", "Where is it?": "Nó ở đâu?", "Look and say": "Nhìn và nói",
-  "Listen and find": "Nghe và tìm", "Listen and tap the picture.": "Nghe rồi bấm vào hình đúng.",
+  "Mystery box": "Hộp quà bí mật", "Listen and find": "Nghe và tìm", "Listen and tap the picture.": "Nghe rồi bấm vào hình đúng.",
   "Are you ready?": "Con sẵn sàng chưa?", "Ready? Let's go!": "Sẵn sàng chưa? Bắt đầu nào!", "Choose a speech": "Chọn một bài nói",
   "Hide all": "Ẩn hết", "Show all": "Hiện hết", "How many?": "Có bao nhiêu?", "Simon says": "Simon bảo",
   "Look at the picture. Say the word! Tap to check.": "Nhìn hình. Nói từ đó! Bấm để kiểm tra.", "Tap to check": "Bấm để kiểm tra",

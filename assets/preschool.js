@@ -286,7 +286,7 @@
 
   /* ---------- games ---------- */
   var G = null, cur = null;
-  /* Mỗi bài có thêm trò "Lật thẻ đoán từ" (giống thẻ "Đoán nhân vật" ở trang Sử Việt). */
+  /* Mỗi bài có thêm trò "🎁 Mystery box" (assets/mystery.js): hộp quà bí mật, bé nói to tên hình thì hộp mở. */
   function gamesOf(u) {
     if (!u._gs) {
       u._gs = [];
@@ -298,16 +298,16 @@
         var its = (g.items || []).filter(function (it) { return /class="pos scn"/.test(it.pic) && it.o.every(function (o) { return /class="pos scn"/.test(o[0]); }); });
         if (its.length >= 2) u._gs.push({ type: "phrase", listen: true, name: "👂 Listen and find", items: its });
       });
-      u._gs.push({ type: "flip", name: "🃏 Look and say" });
+      if (window.MysteryBox) u._gs.push({ type: "mystery", name: "🎁 Mystery box" });
     }
     return u._gs;
   }
-  var ROUND = { pick: 1, count: 1, scene: 1, basket: 1, phrase: 1 };
+  var ROUND = { pick: 1, count: 1, scene: 1, basket: 1, phrase: 1, mystery: 1 };
   /* lời hướng dẫn máy đọc khi bé mở trò chơi (bé chưa đọc được chữ) */
   var GI = { pick: "Listen and tap the picture!", count: "Count and tap the number!", scene: "Listen and find it!", basket: "Listen and put it in the basket!",
-    match: "Tap an animal. Then tap what it can do!", phrase: "What do you say?", simon: "Stand up! Listen and do it!", flip: "Look at the picture and say the word!" };
+    match: "Tap an animal. Then tap what it can do!", phrase: "What do you say?", simon: "Stand up! Listen and do it!" };
   function gameIntro() {
-    if (!G) return;
+    if (!G || G.cfg.type === "mystery") return; /* Mystery box tự hỏi "What's in the box?" */
     speak(G.cfg.listen ? "Listen and find it!" : GI[G.cfg.type] || "Let's play!");
     if (G.say && ROUND[G.cfg.type]) speak(G.say, { queue: true });
   }
@@ -315,9 +315,10 @@
     $$(".gtabs .chip").forEach(function (c) { c.setAttribute("aria-pressed", +c.getAttribute("data-g") === k); });
     var cfg = gamesOf(cur)[k];
     G = { cfg: cfg, k: k, i: 0, ok: 0, miss: false, res: [] };
+    if (window.MysteryBox) MysteryBox.stop();
     var box = $("#game");
     side();
-    if (cfg.type === "flip") return flip(box);
+    if (cfg.type === "mystery") { G.order = pickN(cur.words.map(function (_, j) { return j; }), 8); return mystery(box); }
     if (cfg.type === "simon") return simon(box, cfg);
     if (cfg.type === "match") return match(box, cfg);
     if (cfg.type === "scene") { G.order = shuffle(idx(cfg)); return scene(box); }
@@ -346,7 +347,7 @@
     box.insertAdjacentHTML("beforeend", ok ? '<div class="feedback good"><b>✅ Yes!</b> <span class="en">' + esc(text || "") + "</span></div>"
       : '<div class="feedback bad"><b>🤔 Try again!</b></div>');
   }
-  function renderRound() { var box = $("#game"), t = G.cfg.type; ({ pick: pick, count: count, scene: scene, basket: basket, phrase: phrase })[t](box); }
+  function renderRound() { var box = $("#game"), t = G.cfg.type; ({ pick: pick, count: count, scene: scene, basket: basket, phrase: phrase, mystery: mystery })[t](box); }
   function retryWrong() {
     var w = wrongs(); if (!w.length) return;
     G = { cfg: G.cfg, k: G.k, i: 0, ok: 0, miss: false, res: [], order: shuffle(w), heard: true };
@@ -362,19 +363,17 @@
       '<button class="btn big' + (w ? "" : " primary") + '" type="button" data-act="replay" aria-label="Play again">↺ Again</button></div></div>';
     side(); chime(true); speak(S.say + (w && S.stars > 1 ? " Let's try the missed ones!" : "")); if (S.stars === 3) confetti(); markStep("games");
   }
-  /* flip: lật thẻ đoán từ */
-  function flip(box) {
-    var ws = shuffle(cur.words.map(function (_, j) { return j; }));
-    box.innerHTML = '<p class="muted">Look at the picture. Say the word! Tap to check.</p>' +
-      '<div class="row-tools"><button class="btn" type="button" data-act="flip-all">Show all</button><button class="btn" type="button" data-act="flip-none">Hide all</button></div>' +
-      '<div class="flips">' + ws.map(function (j) {
-        var o = W(cur.words[j]);
-        return '<button class="fcard" type="button" data-f="' + j + '" aria-pressed="false"><span class="fc-front"><span class="q" aria-hidden="true">' + vis(o) + "</span><span class=\"fq\">?</span>" +
-          (o.x && o.x.sound ? '<span class="fs">“' + esc(o.x.sound) + "”</span>" : "") + '<span class="hint">Tap to check</span></span>' +
-          '<span class="fc-back">' + vis(o) + '<span class="en">' + esc(o.en) + "</span>" + vi(o.vi) + "</span></button>";
-      }).join("") + "</div>";
+  /* 🎁 Mystery box: mỗi lượt một hộp quà, hình ló lên một nửa, bé nói to tên hình thì hộp mở (assets/mystery.js) */
+  function mystery(box) {
+    G.i = 0; G.ok = 0; G.res = [];
+    MysteryBox.start(box, {
+      items: G.order.map(function (j) { var w = cur.words[j], o = W(w); return { pic: vis(o, true), word: o.en, say: w[1].replace(/ \/ /g, ", ") }; }),
+      speak: speak, chime: chime, confetti: confetti,
+      head: function (i) { G.i = i; return top(); },
+      onResult: function (i, ok) { G.res[i] = ok; if (ok) G.ok++; side(); },
+      onEnd: function () { G.i = G.order.length; done($("#game")); }
+    });
   }
-  function flipCard(c, on) { c.classList.toggle("open", on); c.setAttribute("aria-pressed", on ? "true" : "false"); }
   /* pick: nghe rồi chọn 1 trong 3 hình */
   function pick(box) {
     if (G.i >= G.order.length) return done(box);
@@ -472,7 +471,6 @@
       if (act === "hear") speak(G.say);
       if (act === "replay") { startGame(G ? G.k : 0); gameIntro(); }
       if (act === "g-wrong") retryWrong();
-      if (act === "flip-all" || act === "flip-none") $$(".fcard").forEach(function (c) { flipCard(c, act === "flip-all"); });
       if (act === "cmd") nextCmd(false);
       if (act === "cmd-again" && G.i >= 0) nextCmd(true);
       if (act === "all-words") { if (hasSpeech) speechSynthesis.cancel(); var cards = $$(".card"); cur.words.forEach(function (w, k) { speak(w[1].replace(/ \/ /g, ", "), { queue: true, onstart: function () { cards.forEach(function (c) { c.classList.remove("on"); }); cards[k].classList.add("on"); }, onend: function () { cards[k].classList.remove("on"); } }); }); }
@@ -489,8 +487,6 @@
       if (!$$(".card:not(.heard)").length && !KID.done().words) { markStep("words"); setTimeout(function () { burst(card); chime(true); }, 700); }
       var w = cur.words[+card.getAttribute("data-w")]; card.classList.add("on", "zoom"); speak(w[1].replace(/ \/ /g, ", "), { onend: function () { card.classList.remove("on"); } }); setTimeout(function () { card.classList.remove("zoom"); }, 450); return; }
     var bb = t.closest(".bb"); if (bb) { var x = cur.talk[+bb.getAttribute("data-t")]; speak(x[0], { voice: x[2] || 0 }); return; }
-    var fc = t.closest(".fcard");
-    if (fc) { var open = !fc.classList.contains("open"); flipCard(fc, open); if (open) { speak(cur.words[+fc.getAttribute("data-f")][1].replace(/ \/ /g, ", ")); burst(fc); } return; }
     if (!G) return;
     var type = G.cfg.type;
     var opt = t.closest(".opt");

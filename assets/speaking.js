@@ -763,6 +763,8 @@
 
   /* ---------- trò chơi với từ của bài (D.games) ---------- */
   var GAMES = [["listen", "👂", "Listen and choose"], ["look", "👀", "Look and choose"], ["fill", "✏️", "Fill the gap"], ["memory", "🎴", "Memory"], ["say", "🎤", "Say it!"]];
+  /* 🎁 Mystery box (assets/mystery.js): chỉ trang nào nạp mystery.js mới có (Mầm non, Lớp 1) */
+  if (window.MysteryBox) GAMES.push(["mystery", "🎁", "Mystery box"]);
   var G = null, GP = null; /* GP: từ của chủ đề đang chơi trong Word bank */
   function gbox() { return $(G && G.wb ? "#wbGameBox" : "#gameBox"); }
   /* game của Word bank: hỏi từ đã học trước, rồi mới đến từ mở rộng */
@@ -790,6 +792,8 @@
     if (type === "fill") pool = pool.filter(function (x) { return x.ex; });
     G = { type: type, wb: !!wb, pool: pool, list: (wb ? learnedFirst(pool) : shuffle(pool)).slice(0, Math.min(8, pool.length)), i: 0, score: 0, miss: false, res: [] };
     $$((wb ? ".wb-gtabs" : ".sk-gtabs:not(.wb-gtabs)") + " .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-gt") === type ? "true" : "false"); });
+    if (window.MysteryBox) MysteryBox.stop();
+    if (type === "mystery") return mysStart(); /* trò này tự hỏi "What's in the box?" */
     speak(GI[type] || "Let's play!");
     if (type === "memory") return memStart();
     gameShow();
@@ -883,6 +887,16 @@
       a.el.classList.add("ok"); b.el.classList.add("ok"); KID.pairColor(a.el, b.el); G.open = []; G.done++; chime(true);
       if (G.done === G.pairs) setTimeout(gameEnd, 700);
     } else setTimeout(function () { a.el.classList.remove("up"); b.el.classList.remove("up"); G.open = []; }, 900);
+  }
+  /* 🎁 Mystery box: hộp quà bí mật, bé nói to tên hình thì hộp mở, chú vẹt nhại lại giọng bé */
+  function mysStart() {
+    MysteryBox.start(gbox(), {
+      items: G.list.map(function (it) { return { pic: icon(it.ic), word: it.w }; }),
+      speak: speak, chime: chime, confetti: confetti,
+      head: function (i) { G.i = i; return gTop(); },
+      onResult: function (i, ok) { G.res[i] = ok; if (ok) G.score++; },
+      onEnd: function () { G.i = G.list.length; gameEnd(); }
+    });
   }
   function gameEnd() {
     /* luật sao: KID.score trong assets/steps.js. Memory: lật mỗi cặp đúng = 1 lượt; tối đa gấp đôi số cặp vẫn 3 sao */
