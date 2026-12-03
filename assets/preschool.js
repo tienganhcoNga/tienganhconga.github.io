@@ -101,7 +101,9 @@
     if (P.extra) {
       var KI = { game: "🎮", video: "📺", song: "🎵" };
       var lk = function (L) { return '<ul class="ex-links">' + L.map(function (x) { return '<li><span aria-hidden="true">' + (KI[x[0]] || "🔗") + '</span> <a href="' + esc(x[2]) + '" target="_blank" rel="noopener">' + esc(x[1]) + "</a></li>"; }).join("") + "</ul>"; };
-      h += '<div class="block"><h3>🎬 Tuần đầu: làm quen trước khi vào Unit 1</h3>' + (P.extra.start.note ? "<p>" + P.extra.start.note + "</p>" : "") + lk(P.extra.start.links) + "</div>";
+      var st = P.extra.start;
+      h += '<div class="block"><h3>🎬 ' + (st.weeks ? st.weeks.length + " tuần đầu" : "Tuần đầu") + ': xem video, chơi game để làm quen trước Unit 1</h3>' + (st.note ? "<p>" + st.note + "</p>" : "") +
+        (st.weeks ? st.weeks.map(function (w) { return "<p><b>" + esc(w[0]) + "</b><br><span class=\"muted\">🎯 " + esc(w[1]) + "</span></p>" + lk(w[2]); }).join("") : lk(st.links)) + "</div>";
       h += '<div class="block"><h3>🎮 Xem và chơi thêm ở nhà theo từng Unit</h3><p class="muted">' + esc(P.extra.note || "") + "</p>" +
         P.extra.units.map(function (r) { var u = unitById(r[0]); return "<p><b>" + (u ? '<a href="#' + u.id + '">' + u.ic + " " + esc(u.n) + ": " + esc(u.en) + "</a>" : esc(r[0])) + "</b></p>" + lk(r[1]); }).join("") + "</div>";
     }
