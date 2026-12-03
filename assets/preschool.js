@@ -96,6 +96,15 @@
     var S = P.sessionParts, total = P.units.length * S.length, perWeek = 2, weeks = total / perWeek;
     var h = '<div class="v-head"><span class="v-ic" aria-hidden="true">🗺️</span><div><span class="v-n">' + esc(P.phase) + "</span><h2>Lộ trình " + esc(P.span) + '</h2><span class="v-vi">' + weeks + " tuần · " + total + " buổi · mỗi tuần 2 buổi · mỗi buổi 30–45 phút</span></div></div>";
     h += '<div class="block"><h3>Mục tiêu sau giai đoạn này</h3><ul class="goals">' + P.goals.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul></div>";
+    /* Xem và chơi thêm (P.extra): video làm quen cho tuần đầu, rồi game Wordwall, video YouTube theo từng Unit.
+       start:{ note, links:[[kiểu,"tên","url"]] }, units:[[mã Unit, [[kiểu,"tên","url"]]]] (kiểu: "game" | "video" | "song") */
+    if (P.extra) {
+      var KI = { game: "🎮", video: "📺", song: "🎵" };
+      var lk = function (L) { return '<ul class="ex-links">' + L.map(function (x) { return '<li><span aria-hidden="true">' + (KI[x[0]] || "🔗") + '</span> <a href="' + esc(x[2]) + '" target="_blank" rel="noopener">' + esc(x[1]) + "</a></li>"; }).join("") + "</ul>"; };
+      h += '<div class="block"><h3>🎬 Tuần đầu: làm quen trước khi vào Unit 1</h3>' + (P.extra.start.note ? "<p>" + P.extra.start.note + "</p>" : "") + lk(P.extra.start.links) + "</div>";
+      h += '<div class="block"><h3>🎮 Xem và chơi thêm ở nhà theo từng Unit</h3><p class="muted">' + esc(P.extra.note || "") + "</p>" +
+        P.extra.units.map(function (r) { var u = unitById(r[0]); return "<p><b>" + (u ? '<a href="#' + u.id + '">' + u.ic + " " + esc(u.n) + ": " + esc(u.en) + "</a>" : esc(r[0])) + "</b></p>" + lk(r[1]); }).join("") + "</div>";
+    }
     if (P.units.some(function (u) { return u.pre; })) h += prePlans();
     if (P.classPlans) h += classPlans();
     /* Đối chiếu với sách học trên lớp (nếu trang có P.book): mỗi dòng [mã Unit, phần sách tương ứng, giới từ và mẫu câu lồng vào] */

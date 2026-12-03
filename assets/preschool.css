@@ -352,3 +352,4 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .situ.lis .big-ear{font-size:3rem;width:5.2rem;height:5.2rem;border-radius:50%;padding:0;display:grid;place-items:center}
 .opt.ph.lis{padding:10px}
 .opt.ph.lis .ic .pos.scn{width:4em;height:3.2em}
+.ex-links{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}.ex-links a{font-weight:600}
