@@ -5986,6 +5986,8 @@ Object.assign(window.LOPHOC_VI.more = window.LOPHOC_VI.more || {}, {
  "Clap, stamp, clap, stamp": "Vỗ tay, dậm chân, vỗ tay, dậm chân…",
  "Clap!": "Vỗ tay!",
  "Stamp!": "Dậm chân!",
+ "Stomp!": "Dậm chân!",
+ "Clap, stomp, clap, stomp": "Vỗ tay, dậm chân, vỗ tay, dậm chân…",
  "How many sides?": "Mấy cạnh?",
  "Look at the triangle.": "Nhìn hình tam giác.",
  "How many sides does it have?": "Nó có mấy cạnh?",
