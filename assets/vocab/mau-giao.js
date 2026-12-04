@@ -381,10 +381,19 @@ LopHocVocab.add("mau-giao", {
     ["🐯","tiger","con hổ","","Wild animals"],
     ["🐒","monkey","con khỉ","","Wild animals"],
     ["🐻","bear","con gấu","","Wild animals"],
-    ["🐝","bee","con ong","","Insects"],
-    ["🦋","butterfly","con bướm","","Insects"],
-    ["🐜","ant","con kiến","","Insects"],
-    ["🐞","ladybug","bọ rùa","","Insects"]
+    ["🐝","bee","con ong","","Bugs"],
+    ["🦋","butterfly","con bướm","","Bugs"],
+    ["🐜","ant","con kiến","","Bugs"],
+    ["🐞","ladybug","bọ rùa","","Bugs"],
+    ["🦁","lion","sư tử","","Wild animals"],
+    ["🐘","elephant","con voi","","Wild animals"],
+    ["🦒","giraffe","hươu cao cổ","","Wild animals"],
+    ["🦓","zebra","ngựa vằn","","Wild animals"],
+    ["🐍","snake","con rắn","","Wild animals"],
+    ["🐊","crocodile","cá sấu","","Wild animals"],
+    ["🦛","hippo","hà mã","","Wild animals"],
+    ["🦘","kangaroo","chuột túi","","Wild animals"],
+    ["🕷️","spider","con nhện","","Bugs"]
   ]},
   d5: { n:"Stage 4 · Unit 5", en:"Count to Twenty!", vi:"Đếm đến 20, đếm ngược, nhiều hơn – ít hơn", ic:"🔢", w:[
     ["11","eleven","mười một","","11 to 15"],
