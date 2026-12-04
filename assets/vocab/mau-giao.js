@@ -25,11 +25,13 @@ LopHocVocab.add("mau-giao", {
     ["🐱","cat","con mèo",{"sound":"Meow"}],
     ["🐑","sheep","con cừu",{"sound":"Baa baa"}],
     ["🐴","horse","con ngựa",{"sound":"Neigh"}],
-    ["🐐","goat","con dê",{"sound":"Maa maa"}],
+    ["🐐","goat","con dê",{"sound":"Meh meh"}],
     ["🐓","rooster","con gà trống",{"sound":"Cock-a-doodle-doo"}],
     ["🐤","chick","gà con",{"sound":"Cheep cheep"}],
     ["🦃","turkey","gà tây",{"sound":"Gobble gobble"}],
-    ["🐇","rabbit","con thỏ",""]
+    ["🐇","rabbit","con thỏ",""],
+    ["🐭","mouse","con chuột",{"sound":"Squeak squeak"}],
+    ["i:donkey.svg","donkey","con lừa",{"sound":"Hee-haw"}]
   ]},
   a3: { n:"Stage 1 · Unit 3", en:"Under the Sea: Look! A Big Whale!", vi:"Con vật dưới biển", ic:"🐳", w:[
     ["🐟","fish","con cá"],
@@ -393,7 +395,11 @@ LopHocVocab.add("mau-giao", {
     ["🐊","crocodile","cá sấu","","Wild animals"],
     ["🦛","hippo","hà mã","","Wild animals"],
     ["🦘","kangaroo","chuột túi","","Wild animals"],
-    ["🕷️","spider","con nhện","","Bugs"]
+    ["🕷️","spider","con nhện","","Bugs"],
+    ["🐺","wolf","chó sói","","Wild animals"],
+    ["🦉","owl","con cú","","Wild animals"],
+    ["🐸","frog","con ếch","","Wild animals"],
+    ["🦝","raccoon","gấu mèo","","Wild animals"]
   ]},
   d5: { n:"Stage 4 · Unit 5", en:"Count to Twenty!", vi:"Đếm đến 20, đếm ngược, nhiều hơn – ít hơn", ic:"🔢", w:[
     ["11","eleven","mười một","","11 to 15"],
