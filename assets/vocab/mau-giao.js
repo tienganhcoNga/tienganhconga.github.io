@@ -55,8 +55,8 @@ LopHocVocab.add("mau-giao", {
     ["🟢","green","màu xanh lá",{"color":"#43A047"},"Màu cầu vồng"],
     ["🟠","orange","màu cam",{"color":"#FB8C00"},"Màu cầu vồng"],
     ["🟣","purple","màu tím",{"color":"#8E44AD"},"Màu cầu vồng"],
-    ["🌸","pink","màu hồng",{"color":"#F06FA6"},"Thêm màu nữa"],
-    ["🐘","gray","màu xám",{"color":"#9E9E9E"},"Thêm màu nữa"],
+    ["i:pink.svg","pink","màu hồng",{"color":"#F06FA6"},"Thêm màu nữa"],
+    ["i:gray.svg","gray","màu xám",{"color":"#9E9E9E"},"Thêm màu nữa"],
     ["🟤","brown","màu nâu",{"color":"#8D5A3B"},"Thêm màu nữa"],
     ["⚫","black","màu đen",{"color":"#222222"},"Thêm màu nữa"],
     ["⚪","white","màu trắng",{"color":"#FFFFFF"},"Thêm màu nữa"]
