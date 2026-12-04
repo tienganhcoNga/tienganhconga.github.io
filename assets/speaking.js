@@ -132,6 +132,7 @@
       if (t.type === "story") out.push({ who: "N", ic: "📕", html: "The end!", vi: "Hết truyện!", extra: true });
       else if (!t.own) out.push({ who: "N", ic: "🙇", html: "Thank you for listening!", vi: "Cảm ơn mọi người đã lắng nghe!", extra: true });
     }
+    if (t.sub) out.forEach(function (g) { g.html = subWord(g.html, t.sub); });
     out.forEach(function (g, k) { g.k = k; g.html = fill(g.html); g.say = plain(g.html); g.vi = ageVi(String(g.vi || "").replace(/\{name\}/g, nameOf()), g.say); });
     return out;
   }
@@ -691,6 +692,25 @@
     $$(".sk-tab").forEach(function (b) { b.setAttribute("aria-selected", sameGroup(cur.r, +b.getAttribute("data-ti"), ti) ? "true" : "false"); });
   }
   function curTask() { return cur.r && cur.r.tasks[cur.ti]; }
+  /* 🎨 Picture talk → bài nói: từ bé chọn thay cho từ cùng nhóm (cảm xúc, con vật…) trong bài nói đang mở */
+  function wre(w) { return new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi"); }
+  function subWord(h, sub) {
+    return h.replace(wre(sub.from), function (m) { return m[0] === m[0].toUpperCase() ? sub.to[0].toUpperCase() + sub.to.slice(1) : sub.to; })
+      .replace(/\b([Aa])n? (<b>)?([a-z])/g, function (m, a, b, c) { return (/[aeiou]/.test(c) ? a + "n " : a + " ") + (b || "") + c; });
+  }
+  document.addEventListener("pictalk", function (e) {
+    var t = curTask(); if (!t || !t.lines || !e.detail) return;
+    var set = e.detail.set.map(function (x) { return x.toLowerCase(); }), to = e.detail.word.toLowerCase();
+    if (!t.sub) { /* từ đầu tiên in đậm trong bài thuộc nhóm từ này */
+      var L = lines(t), from = null;
+      L.some(function (g) { var m, re = /<b>([^<]+)<\/b>/g; while ((m = re.exec(g.html))) if (set.indexOf(m[1].toLowerCase()) >= 0) { from = m[1].toLowerCase(); return true; } });
+      if (!from) return;
+      t.sub = { from: from, to: to, set: set };
+    } else if (t.sub.set.join() !== set.join()) return;
+    t.sub.to = to;
+    if (t.sub.to === t.sub.from) delete t.sub;
+    showTask(cur.ti);
+  });
 
   /* ---------- chạy mẫu: nghe / nói theo / đóng vai ---------- */
   function later(fn, ms) { RUN.timers.push(setTimeout(fn, ms)); }

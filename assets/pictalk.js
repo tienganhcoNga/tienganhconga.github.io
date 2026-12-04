@@ -78,5 +78,7 @@
     if (a === "dice") { var n = D[b.u][b.p].fills.length, k = b.k; if (n > 1) while (k === b.k) k = Math.floor(Math.random() * n); b.k = k; }
     box.querySelector(".pt-in").innerHTML = body(b);
     if (speakNow) say(plain(sentence(b)));
+    /* báo cho trang: bé vừa chọn từ nào trong nhóm từ nào, để bài nói bên dưới đổi theo */
+    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].en, set: pt.fills.map(function (x) { return x.en; }) } })); }
   });
 })();
