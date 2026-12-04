@@ -568,15 +568,42 @@
       '<button class="btn primary sk-mg-new" type="button" data-mg="new">🎲 New questions' + vi("Đổi đề mới", true) + "</button></div>";
   }
   (D.reviews || []).forEach(function (r) { (r.tasks || []).forEach(function (t) { if (t.gen === "math") mathGen(t); }); });
-  /* Mầm non: thêm bài thuyết trình tự dựng từ mẫu câu Picture talk của các Unit mới (PicTalk.speeches), để bé bấm hình là bài đổi theo */
-  if (window.PicTalk && PicTalk.speeches) (D.reviews || []).forEach(function (r) {
+  /* Bài Show and tell tự dựng cho các Unit mới của mỗi bài (cô dặn 2026-12-05, theo khuôn Mầm non):
+     Mầm non lấy mẫu câu Picture talk (PicTalk.speeches); Lớp 1 lấy câu ví dụ của từng từ; Lớp 4 lấy mẫu câu p của Unit.
+     Mở đầu "Today, I'm going to tell you about <chủ đề>." Bài chỉ có một Unit mới thì đủ 7 bài nói, nhiều Unit thì 2–3 bài mỗi Unit. */
+  function topicOf(U) {
+    var en = String(U.en || "").replace(/[!?.]+$/, "").split(/[:!?]/)[0].trim(), low = en.charAt(0).toLowerCase() + en.slice(1);
+    if (/^(in|at|on|under|around|out|after|before|with)\b/i.test(en)) low = "what I do " + low.toLowerCase();
+    else if (/^(my|our|the|a|an)\b/i.test(en)) low = low.toLowerCase();
+    return ["Today, I'm going to tell you about " + low + ".", "Hôm nay tớ sẽ kể cho mọi người nghe về " + String(U.vi || "").toLowerCase() + "."];
+  }
+  function autoSpeeches(id, want) {
+    var U = D.units[id]; if (!U) return [];
+    var ic = {}; (U.w || []).forEach(function (w) { if (!ic[w[1]]) ic[w[1]] = w[0]; });
+    if (window.PicTalk && PicTalk.speeches && (window.PICTALK || {})[id]) return PicTalk.speeches(id, function (w) { return ic[w] || U.ic; }, want).map(function (s) { return { t: s.t, lines: [[U.ic, s.intro[0], s.intro[1]]].concat(s.lines) }; });
+    var all = [];
+    (U.w || []).forEach(function (w) { if (w[3]) all.push([w[0], w[3], w[4] || ""]); });
+    /* mẫu câu hỏi – đáp: bài thuyết trình chỉ giữ câu trả lời */
+    var ans = function (s) { var k = String(s).split(/\s+[–-]\s+/); return k[k.length - 1]; };
+    (U.p || []).forEach(function (x) { all.push([U.ic, ans(x[0]), ans(x[1] || "")]); });
+    if (all.length < 2) return [];
+    var tp = topicOf(U), out = [], name = String(U.en || U.n || "").replace(/[!?.]+$/, "").split(":")[0].replace(/(^|\s)([a-z])/g, function (m, s, c) { return s + c.toUpperCase(); }).replace(/ (And|Of|The|On|In|At|To|A) /g, function (m, w) { return " " + w.toLowerCase() + " "; });
+    var size = all.length <= 6 ? all.length : Math.ceil(all.length / Math.ceil(all.length / 5));
+    for (var i = 0; i < all.length; i += size) { var part = all.slice(i, i + size); if (part.length < 2 && out.length) out[out.length - 1].ls = out[out.length - 1].ls.concat(part); else out.push({ ls: part }); }
+    for (var r = 1; out.length < want && r <= 8; r++) {
+      var k = (r * 3) % all.length, rot = all.slice(k).concat(all.slice(0, k)); if (r % 2) rot.reverse();
+      out.push({ ls: rot.slice(0, Math.min(5, all.length)), mix: 1 });
+    }
+    var n = 0, m = 0;
+    return out.map(function (o) { return { t: name + (o.mix ? " Mix " + (++m) : " " + (++n)), lines: [[U.ic, tp[0], tp[1]]].concat(o.ls) }; });
+  }
+  (D.reviews || []).forEach(function (r) {
     if (r.teach || !(r.tasks || []).length) return;
-    (r.fresh || []).forEach(function (id) {
+    var fr = r.fresh || [], one = fr.length === 1;
+    fr.forEach(function (id) {
       var U = D.units[id]; if (!U) return;
-      var ic = {}; (U.w || []).forEach(function (w) { if (!ic[w[1]]) ic[w[1]] = w[0]; });
-      var n = ((window.PICTALK || {})[id] || []).length;
-      PicTalk.speeches(id, function (w) { return ic[w] || U.ic; }, 0).slice(0, Math.max(2, Math.min(3, n))).forEach(function (s) {
-        r.tasks.push({ type: "show", auto: 1, ic: U.ic, title: s.t, lines: [[U.ic, s.intro[0], s.intro[1]]].concat(s.lines) });
+      autoSpeeches(id, one ? 7 : 0).slice(0, one ? 7 : 3).forEach(function (s) {
+        r.tasks.push({ type: "show", auto: 1, ic: U.ic, title: s.t, lines: s.lines });
       });
     });
   });
