@@ -848,11 +848,23 @@
     if (t.type === "compare") return '<span class="sk-swho side-' + g.who + '">' + (g.who === "B" ? "👫 Together!" : (g.who === "L" ? icon(t.left[0]) + " " + fill(t.left[1]) : icon(t.right[0]) + " " + fill(t.right[1]))) + "</span>";
     return "";
   }
+  /* trình chiếu cho bé 4–8 tuổi: mỗi câu một dòng; nhiều hình thì thu nhỏ để mắt bé vẫn nhìn vào chữ */
+  function sentLines(h) {
+    return String(h).replace(/([.!?]+(?:<\/(?:b|span)>)*)[ \t]+(?=\S)/g, function (m, p, off, s) {
+      return /\b(Mr|Mrs|Ms|Dr|St)$/.test(s.slice(Math.max(0, off - 4), off)) ? m : p + "<br>";
+    });
+  }
+  function bigFit(el) {
+    var b = el && el.querySelector(".sk-big"); if (!b) return;
+    var n = b.querySelectorAll("img,svg,.sk-nb,.sk-m-g>span,.sk-m-op").length;
+    var t = Array.from((b.textContent || "").replace(/[\s\uFE0F\u200D]|[\u{1F3FB}-\u{1F3FF}]/gu, "")).length;
+    if (n + t > 3) b.classList.add("many");
+  }
   function stageShow() {
     var g = ST.L[ST.i], c = $("#skCard");
     if (hasSpeech) speechSynthesis.cancel();
     c.className = "sk-scard " + CARD_C[ST.i % CARD_C.length]; void c.offsetWidth; c.classList.add("enter");
-    c.innerHTML = whoTag(g) + '<span class="sk-big" aria-hidden="true">' + icon(g.ic || (ST.t.type === "talk" ? ST.t.roles[g.who][0] : "🎤")) + '</span><p class="sk-sline' + (ST.text ? "" : " hid") + '">' + g.html + "</p>";
+    c.innerHTML = whoTag(g) + '<span class="sk-big" aria-hidden="true">' + icon(g.ic || (ST.t.type === "talk" ? ST.t.roles[g.who][0] : "🎤")) + '</span><p class="sk-sline' + (ST.text ? "" : " hid") + '">' + sentLines(g.html) + "</p>"; bigFit(c);
     $("#skDots").innerHTML = ST.L.map(function (_, k) { return '<i class="' + (k < ST.i ? "ok" : k === ST.i ? "now" : "") + '"></i>'; }).join("");
     $("#skCtl").innerHTML = '<button class="sk-sbtn" type="button" data-sk="st-prev"' + (ST.i ? "" : " disabled") + ' aria-label="Back">◀</button>' +
       '<button class="sk-sbtn" type="button" data-sk="st-hint">🔊 Help</button>' +

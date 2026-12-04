@@ -581,6 +581,18 @@
     out.forEach(function (g) { g.html = ageFill(g.html); g.vi = ageVi(g.vi || "", g.html); g.say = plain(g.html).replace(/[^.!?]*_____[^.!?]*[.!?]\s*/g, "").trim(); });
     return out;
   }
+  /* trình chiếu cho bé 4–8 tuổi: mỗi câu một dòng; nhiều hình thì thu nhỏ để mắt bé vẫn nhìn vào chữ */
+  function sentLines(h) {
+    return String(h).replace(/([.!?]+(?:<\/(?:b|span)>)*)[ \t]+(?=\S)/g, function (m, p, off, s) {
+      return /\b(Mr|Mrs|Ms|Dr|St)$/.test(s.slice(Math.max(0, off - 4), off)) ? m : p + "<br>";
+    });
+  }
+  function bigFit(el) {
+    var b = el && el.querySelector(".sp-big"); if (!b) return;
+    var n = b.querySelectorAll("img,svg,.sk-nb,.sk-m-g>span,.sk-m-op").length;
+    var t = Array.from((b.textContent || "").replace(/[\s\uFE0F\u200D]|[\u{1F3FB}-\u{1F3FF}]/gu, "")).length;
+    if (n + t > 3) b.classList.add("many");
+  }
   var cueTag = function (c) { return c ? '<span class="sp-cue">' + esc(c) + "</span>" : ""; };
   function speechBlock(u) {
     if (!u.speech) return "";
@@ -751,7 +763,7 @@
     var st = SP.st, g = st.S[st.i], c = $("#spCard");
     if (hasSpeech) speechSynthesis.cancel();
     c.className = "sp-card c-" + NOTE_C[st.i % NOTE_C.length]; void c.offsetWidth; c.classList.add("enter");
-    c.innerHTML = '<span class="sp-big" aria-hidden="true">' + g.ic + '</span><p class="sp-line' + (st.text ? "" : " hid") + '">' + g.html + "</p>" + cueTag(g.cue);
+    c.innerHTML = '<span class="sp-big" aria-hidden="true">' + g.ic + '</span><p class="sp-line' + (st.text ? "" : " hid") + '">' + sentLines(g.html) + "</p>" + cueTag(g.cue); bigFit(c);
     $("#spDots").innerHTML = st.S.map(function (_, k) { return '<i class="' + (k < st.i ? "ok" : k === st.i ? "now" : "") + '"></i>'; }).join("");
     $("#spCtl").innerHTML = '<button class="sp-btn" type="button" data-sp="st-prev"' + (st.i ? "" : " disabled") + ' aria-label="Back">◀</button>' +
       '<button class="sp-btn" type="button" data-sp="st-hint">🔊 Help</button>' +

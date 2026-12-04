@@ -353,3 +353,6 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .opt.ph.lis{padding:10px}
 .opt.ph.lis .ic .pos.scn{width:4em;height:3.2em}
 .ex-links{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}.ex-links a{font-weight:600}
+/* trình chiếu: nhiều hình thì nhỏ lại, câu xuống dòng có khoảng thở */
+.sp-big.many{font-size:clamp(1.8rem,4.5vw,2.8rem);word-break:normal}
+.sp-line{line-height:1.35}

@@ -399,3 +399,6 @@ html.bi .sk-mode b .vi-t{display:block;margin:0;font-size:.75em}
 .sk-mg-c .vi-t{display:block;font-size:.75em;font-weight:500}
 .sk-mg-c[aria-pressed="true"]{border-color:#E53935;background:#FFEBEE}
 .sk-mg-new{margin-left:auto}
+/* trình chiếu: nhiều hình thì nhỏ lại, câu xuống dòng có khoảng thở */
+.sk-big.many{font-size:clamp(1.8rem,4.5vw,2.8rem)}
+.sk-sline{line-height:1.35}
