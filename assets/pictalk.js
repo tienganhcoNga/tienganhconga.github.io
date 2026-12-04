@@ -31,6 +31,8 @@
   var put = function (fr, x) { return fr.replace("{x}", x); };
   var plain = function (h) { return String(h).replace(/<[^>]+>/g, ""); };
 
+  /* nghĩa tiếng Việt của mọi từ trong Unit (kho từ: [hình, từ, nghĩa]) */
+  function viOf(b) { var o = {}; (b.opt.words[b.u] || []).forEach(function (w) { if (w[1] && w[2]) o[String(w[1]).toLowerCase()] = w[2]; }); return o; }
   function has(units) { return (units || []).some(function (id) { return D[id] && D[id].length; }); }
 
   function picOf(b, w) {
@@ -69,7 +71,13 @@
     dog: ["chó", ["gâu gâu"]], cat: ["mèo", ["meo meo", "meo"]], horse: ["ngựa", ["hí hí"]], goat: ["dê", ["be he"]], rooster: ["gà trống", ["ò ó o"]], chick: ["gà con", ["chiếp chiếp"]], turkey: ["gà tây", ["gộp gộp"]], donkey: ["lừa", ["hí ho"]], mouse: ["chuột", ["chít chít"]], rabbit: ["thỏ"], frog: ["ếch", ["ộp ộp"]], bird: ["chim", ["chíp chíp"]],
     fish: ["cá"], crab: ["cua"], whale: ["cá voi"], shark: ["cá mập"], turtle: ["rùa"], octopus: ["bạch tuộc"], starfish: ["sao biển"],
     happy: ["vui"], sad: ["buồn"], hungry: ["đói"], sleepy: ["buồn ngủ"], good: ["khỏe"], angry: ["tức"], scared: ["sợ"], surprised: ["ngạc nhiên"], shy: ["ngại"] };
-  function viRe(w) { return new RegExp("(^|[^\\p{L}])(" + w + ")(?![\\p{L}]| (ngủ|voi|mập|biển|bò|trống|con|tây))", "giu"); }
+  /* phần chính của nghĩa trong kho từ: "cái mũi" → "mũi", "màu đỏ" → "đỏ", "anh, em trai" → "anh" */
+  function core(v) { return String(v || "").split(/[,;(]/)[0].trim().toLowerCase().replace(/^(con|cái|chiếc|đôi bàn|đôi|quả|màu|bông|cây|tờ|quyển|ngón) /, ""); }
+  /* không đổi khi từ nằm trong từ dài hơn: "kẹo" không đụng "kẹo mút", "buồn" không đụng "buồn ngủ" */
+  function viRe(w, longer) {
+    var tails = ["ngủ", "voi", "mập", "biển", "bò", "trống", "con", "tây"].concat((longer || []).filter(function (x) { return x.indexOf(w + " ") === 0; }).map(function (x) { return esc2(x.slice(w.length + 1)); }));
+    return new RegExp("(^|[^\\p{L}])(" + esc2(w) + ")(?![\\p{L}]| (" + tails.join("|") + ")(?![\\p{L}]))", "giu");
+  }
   /* QUY LUẬT ĐỔI (cô Ngà duyệt 2026-12-04):
      1. Chỉ đổi MỘT từ chính: từ đầu tiên trong bài thuộc nhóm hình bé bấm (sub.from).
      2. Câu có từ khác cùng nhóm (vd "The duck says quack quack!") giữ nguyên cả câu (sub.fixed).
@@ -105,11 +113,13 @@
   function subVi(h, sub) {
     if (sub.to === sub.from || !h) return h;
     h = subPhr(h, sub, 1);
-    var a = VI[sub.from], b = VI[sub.to]; if (!a || !b) return h;
+    var vw = sub.viw || {}, a = VI[sub.from] || (vw[sub.from] && [core(vw[sub.from])]), b = VI[sub.to] || (vw[sub.to] && [core(vw[sub.to])]);
+    if (!a || !b || !a[0] || !b[0]) return h;
+    var longer = Object.keys(vw).map(function (k) { return core(vw[k]); });
     /* tiếng kêu: chỉ khớp khi đứng riêng (không đụng chữ "bò"), cách viết dài thử trước; đổi một lượt cho cả câu */
     if (a[1]) { var snd = a[1].slice().sort(function (x, y) { return y.length - x.length; }).join("|");
       if (b[1]) h = h.replace(new RegExp("(^|[^\\p{L}])(" + snd + ")(?![\\p{L}])", "giu"), function (m, p, s) { return p + keepCase(s, b[1][0]); }); }
-    return h.replace(viRe(a[0]), function (m, p, w) { return p + keepCase(w, b[0]); });
+    return h.replace(viRe(a[0], longer), function (m, p, w) { return p + keepCase(w, b[0]); });
   }
   /* đổi một câu (tiếng Anh + tiếng Việt); câu có từ cố định thì giữ nguyên */
   function subLine(en, vi, sub) {
@@ -117,7 +127,9 @@
     /* câu có tiếng kêu mà con mới không kêu (thỏ, cá…): giữ nguyên câu cho khỏi cụt */
     var a = ANI[sub.from], b = ANI[sub.to];
     if (a && a[1] && !(b && b[1]) && new RegExp("(^|[^A-Za-z])" + esc2(a[1]) + "(?![A-Za-z])", "i").test(en)) return [en, vi];
-    return [subWord(en, sub), subVi(vi, sub)];
+    /* một bên là từ đơn, một bên là cả cụm (see ↔ brush my teeth): đổi sẽ ra câu vô nghĩa nên giữ nguyên */
+    if (/ /.test(sub.from) !== / /.test(sub.to)) return [en, vi];
+    return [subWord(en, sub).replace(/!{2,}/g, "!"), subVi(vi, sub)];
   }
   window.PicTalk = {
     has: has, subWord: subWord, subVi: subVi, subLine: subLine, fixedOf: fixedOf, ANI: ANI,
@@ -140,6 +152,6 @@
     box.querySelector(".pt-in").innerHTML = body(b);
     if (speakNow) say(plain(sentence(b)));
     /* báo cho trang: bé vừa chọn từ nào trong nhóm từ nào, để bài nói bên dưới đổi theo */
-    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }), phr: pt.fills.map(function (x) { return [x.en, x.vi]; }), k: b.k } })); }
+    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }), viw: viOf(b), phr: pt.fills.map(function (x) { return [x.en, x.vi]; }), k: b.k } })); }
   });
 })();

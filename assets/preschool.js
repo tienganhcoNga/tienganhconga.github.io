@@ -319,7 +319,7 @@
       s = u.sub = { from: from, set: set, fixed: PicTalk.fixedOf(u.talk0.map(function (x) { return x[0]; }), set, from) };
     }
     if (s.fixed.indexOf(to) >= 0) to = s.from; /* chọn trúng từ đã có câu riêng: giữ nguyên bài */
-    s.to = to; s.phr = e.detail.phr; s.k = e.detail.k;
+    s.to = to; s.phr = e.detail.phr; s.k = e.detail.k; s.viw = e.detail.viw;
     u.talk = u.talk0.map(function (x) { var y = x.slice(), r = PicTalk.subLine(x[0], x[1], s); y[0] = r[0]; y[1] = r[1]; return y; });
     u.talk.forEach(function (x, k) {
       var b = document.querySelector('.bb[data-t="' + k + '"]'); if (!b) return;

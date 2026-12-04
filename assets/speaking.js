@@ -704,7 +704,7 @@
       t.sub = { from: from, to: to, set: set, fixed: PicTalk.fixedOf(L.map(function (g) { return g.html; }), set, from) };
     } else if (t.sub.set.join() !== set.join()) return;
     if (t.sub.fixed.indexOf(to) >= 0) to = t.sub.from; /* chọn trúng từ đã có câu riêng: giữ nguyên bài */
-    t.sub.to = to; t.sub.phr = e.detail.phr; t.sub.k = e.detail.k;
+    t.sub.to = to; t.sub.phr = e.detail.phr; t.sub.k = e.detail.k; t.sub.viw = e.detail.viw;
     var keep = t.sub.to === t.sub.from;
     if (t.roles) { /* tên vai và hình vai đổi theo */
       if (!t.roles0) t.roles0 = JSON.parse(JSON.stringify(t.roles));
