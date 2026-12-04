@@ -206,7 +206,11 @@
     /* câu trùng câu mẫu: thay nguyên câu mẫu (mọi mẫu câu của Unit khi đổi từ, chỉ mẫu đang bấm khi không) */
     var fr = subFrames(en, vi, sub, (sub.mode === "word" ? sub.pats : [sub.P]) || []);
     var tidy = function (s) { return String(s).replace(/!{2,}/g, "!").replace(/([!?])(["”])( nào)?[!.]/g, "$1$2"); };
-    if (fr) return [tidy(fr[0]), tidy(fr[1])];
+    if (fr) {
+      /* câu mẫu xong mà câu còn nhắc lại từ cũ ("I can see a whale. Hello, whale!"): đổi nốt */
+      if (sub.mode === "word" && !hasWord(sub.to, sub.from) && hasWord(fr[0], sub.from) && !(sub.fixed || []).some(function (w) { return hasWord(fr[0], w); })) fr = [subWord(fr[0], sub), subVi(fr[1], sub)];
+      return [tidy(fr[0]), tidy(fr[1])];
+    }
     if (sub.mode === "fixed") return [en, vi]; /* chỉ thay câu mẫu (ở trên), không đổi gì thêm */
     if (sub.mode !== "word") {
       var e2 = subPhr(en, sub, 0, sub.mode === "phrase");
@@ -277,7 +281,7 @@
     if (a === "dice") { var n = D[b.u][b.p].fills.length, k = b.k; if (n > 1) while (k === b.k) k = Math.floor(Math.random() * n); b.k = k; }
     box.querySelector(".pt-in").innerHTML = body(b);
     if (speakNow) say(plain(sentence(b)));
-    /* báo cho trang: bé vừa chọn từ nào trong nhóm từ nào, để bài nói bên dưới đổi theo */
-    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }), viw: viOf(b), pats: D[b.u], pi: b.p, phr: pt.fills.map(function (x) { return [x.en, x.vi]; }), k: b.k } })); }
+    /* báo cho trang: bé vừa chọn từ nào trong nhóm từ nào, để bài nói bên dưới đổi theo (cả khi đổi mẫu câu: hình đầu được chọn) */
+    if (a === "k" || a === "dice" || a === "p") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }), viw: viOf(b), pats: D[b.u], pi: b.p, phr: pt.fills.map(function (x) { return [x.en, x.vi]; }), k: b.k } })); }
   });
 })();
