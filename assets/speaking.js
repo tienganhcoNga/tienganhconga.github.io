@@ -458,15 +458,27 @@
   /* ---------- 🎲 Math Maker: bài nói Toán tự sinh, cô chọn phép tính và đồ vật, bấm 🎲 ra đề mới ----------
      Trong reviews: { type:"talk", gen:"math", title:"Math Maker", ops:["count","cmp","order","add","sub"] } */
   var MG = {
-    ops: [["count", "🔢", "Count", "Đếm"], ["cmp", "⚖️", "> < =", "So sánh"], ["order", "↔️", "Before / after", "Trước / sau"], ["add", "➕", "Plus", "Cộng"], ["sub", "➖", "Minus", "Trừ"]],
+    ops: [["count", "🔢", "Count", "Đếm"], ["cmp", "⚖️", "> < =", "So sánh"], ["order", "↔️", "Before / after", "Trước / sau"], ["add", "➕", "Plus", "Cộng"], ["sub", "➖", "Minus", "Trừ"], ["mul", "✖️", "Times", "Nhân"], ["div", "➗", "Divide", "Chia"], ["tens", "🔟", "Tens and ones", "Chục và đơn vị"]],
     things: [
       ["🍎", "apple", "apples", "quả", "táo", "eat"], ["🍌", "banana", "bananas", "quả", "chuối", "eat"], ["🍊", "orange", "oranges", "quả", "cam", "eat"],
       ["🍪", "cookie", "cookies", "cái", "bánh quy", "eat"], ["🐱", "cat", "cats", "con", "mèo", "run"], ["🐶", "dog", "dogs", "con", "chó", "run"],
       ["🦆", "duck", "ducks", "con", "vịt", "swim"], ["🐦", "bird", "birds", "con", "chim", "fly"], ["🐸", "frog", "frogs", "con", "ếch", "hop"],
       ["🎈", "balloon", "balloons", "quả", "bóng bay", "fly"], ["🚗", "car", "cars", "chiếc", "ô tô", "drive"], ["✏️", "pencil", "pencils", "cái", "bút chì", "give"]
     ],
-    en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
-    vi: ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"],
+    en: (function () {
+      var o = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+        t = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+      for (var n = 20; n < 100; n++) o.push(t[Math.floor(n / 10)] + (n % 10 ? "-" + o[n % 10] : ""));
+      o.push("one hundred"); return o;
+    })(),
+    vi: (function () {
+      var o = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"];
+      for (var n = 11; n < 100; n++) {
+        var t = Math.floor(n / 10), u = n % 10;
+        o.push((t === 1 ? "mười" : o[t] + " mươi") + (u === 0 ? "" : u === 5 ? " lăm" : u === 1 && t > 1 ? " mốt" : " " + o[u]));
+      }
+      o.push("một trăm"); return o;
+    })(),
     go: { eat: ["We eat {n}.", "Mình ăn {n}."], run: ["{n} {v} away.", "{n} chạy mất."], swim: ["{n} {v} away.", "{n} bơi đi mất."], fly: ["{n} {v} away.", "{n} bay mất."],
       hop: ["{n} {v} away.", "{n} nhảy đi mất."], drive: ["{n} {v} away.", "{n} chạy đi mất."], give: ["We give away {n}.", "Mình cho đi {n}."] }
   };
@@ -484,7 +496,7 @@
     var nv = function (x, n) { return V[n] + " " + x[3] + " " + x[4]; };
     var A = function (h, v, ic) { L.push(["A", h, v, ic]); }, B = function (h, v, ic) { L.push(["B", h, v, ic]); };
     var order = ops.slice().sort(function () { return Math.random() - 0.5; });
-    for (var q = 0; q < 4; q++) {
+    for (var q = 0; q < Math.min(6, Math.max(4, ops.length)); q++) {
       var op = order[q % order.length], x = pick(), p = x[0], a, b;
       if (op === "count") {
         a = rnd(2, 10);
@@ -514,6 +526,25 @@
           "Có " + nv(x, a) + ". Thêm " + V[b] + " " + x[3] + " nữa. Tất cả có bao nhiêu " + x[3] + " " + x[4] + "?", "m:" + p + "*" + a + " + " + p + "*" + b + " = ❓");
         B(cap(E[a]) + " <b>plus</b> " + E[b] + " <b>equals</b> " + E[a + b] + ". " + cap(nm(x, a + b)) + "!",
           cap(V[a]) + " cộng " + V[b] + " bằng " + V[a + b] + ". " + cap(nv(x, a + b)) + " ạ!", "m:" + p + "*" + a + " + " + p + "*" + b + " = n:" + (a + b));
+      } else if (op === "mul") {
+        a = rnd(2, 5); b = rnd(2, 5); var grp = [];
+        for (var i = 0; i < a; i++) grp.push(p + "*" + b);
+        A("There are " + E[a] + " groups. Each group has " + nm(x, b) + ". How many " + x[2] + " <b>altogether</b>?",
+          "Có " + V[a] + " nhóm, mỗi nhóm có " + nv(x, b) + ". Tất cả có bao nhiêu " + x[3] + " " + x[4] + "?", "m:" + grp.join(" ") + " = ❓");
+        B(cap(E[a]) + " <b>times</b> " + E[b] + " equals " + E[a * b] + ". " + cap(nm(x, a * b)) + "!",
+          cap(V[a]) + " nhân " + V[b] + " bằng " + V[a * b] + ". " + cap(nv(x, a * b)) + " ạ!", "m:" + grp.join(" ") + " = n:" + (a * b));
+      } else if (op === "div") {
+        b = rnd(2, 4); var each = rnd(2, 5), tot = b * each, gq = [];
+        for (var j = 0; j < b; j++) gq.push(p + "*" + each);
+        A("Let's put " + nm(x, tot) + " into " + E[b] + " equal groups. How many " + x[2] + " are in <b>each group</b>?",
+          "Mình chia " + nv(x, tot) + " thành " + V[b] + " nhóm bằng nhau. Mỗi nhóm có mấy " + x[3] + "?", "m:" + p + "*" + tot + " ➗ n:" + b + " = ❓");
+        B(cap(E[tot]) + " <b>divided by</b> " + E[b] + " equals " + E[each] + ". There are " + nm(x, each) + " in each group!",
+          cap(V[tot]) + " chia " + V[b] + " bằng " + V[each] + ". Mỗi nhóm có " + nv(x, each) + " ạ!", "m:" + gq.join(" ") + " = n:" + each);
+      } else if (op === "tens") {
+        a = rnd(1, 9); b = rnd(1, 9); var N = a * 10 + b;
+        A("Look at the sticks. How many <b>tens</b> and how many <b>ones</b>?", "Nhìn các que tính nhé. Có mấy chục và mấy đơn vị?", "m:🔟*" + a + " 🟡*" + b);
+        B(cap(E[a]) + (a === 1 ? " ten" : " tens") + " and " + E[b] + (b === 1 ? " one" : " ones") + " make " + E[N] + "!",
+          cap(V[a]) + " chục và " + V[b] + " đơn vị là " + V[N] + " ạ!", "m:🔟*" + a + " + 🟡*" + b + " = n:" + N);
       } else {
         a = rnd(3, 10); b = rnd(1, a - 1);
         var g = MG.go[x[5]], vb = { run: "run", swim: "swim", fly: "fly", hop: "hop", drive: "drive" }[x[5]] || "";
