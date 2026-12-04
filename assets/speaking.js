@@ -445,11 +445,99 @@
     }).join("") + "</div>";
   }
 
+  /* ---------- 🎲 Math Maker: bài nói Toán tự sinh, cô chọn phép tính và đồ vật, bấm 🎲 ra đề mới ----------
+     Trong reviews: { type:"talk", gen:"math", title:"Math Maker", ops:["count","cmp","order","add","sub"] } */
+  var MG = {
+    ops: [["count", "🔢", "Count", "Đếm"], ["cmp", "⚖️", "> < =", "So sánh"], ["order", "↔️", "Before / after", "Trước / sau"], ["add", "➕", "Plus", "Cộng"], ["sub", "➖", "Minus", "Trừ"]],
+    things: [
+      ["🍎", "apple", "apples", "quả", "táo", "eat"], ["🍌", "banana", "bananas", "quả", "chuối", "eat"], ["🍊", "orange", "oranges", "quả", "cam", "eat"],
+      ["🍪", "cookie", "cookies", "cái", "bánh quy", "eat"], ["🐱", "cat", "cats", "con", "mèo", "run"], ["🐶", "dog", "dogs", "con", "chó", "run"],
+      ["🦆", "duck", "ducks", "con", "vịt", "swim"], ["🐦", "bird", "birds", "con", "chim", "fly"], ["🐸", "frog", "frogs", "con", "ếch", "hop"],
+      ["🎈", "balloon", "balloons", "quả", "bóng bay", "fly"], ["🚗", "car", "cars", "chiếc", "ô tô", "drive"], ["✏️", "pencil", "pencils", "cái", "bút chì", "give"]
+    ],
+    en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    vi: ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"],
+    go: { eat: ["We eat {n}.", "Mình ăn {n}."], run: ["{n} {v} away.", "{n} chạy mất."], swim: ["{n} {v} away.", "{n} bơi đi mất."], fly: ["{n} {v} away.", "{n} bay mất."],
+      hop: ["{n} {v} away.", "{n} nhảy đi mất."], drive: ["{n} {v} away.", "{n} chạy đi mất."], give: ["We give away {n}.", "Mình cho đi {n}."] }
+  };
+  var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  function mathGen(t) {
+    var o = t.opt || (t.opt = { ops: (t.ops || ["count", "cmp", "add", "sub"]).slice(), th: "mix" });
+    var ops = o.ops.length ? o.ops : ["count"], L = [], used = {};
+    var pick = function () {
+      if (o.th !== "mix") return MG.things.filter(function (x) { return x[0] === o.th; })[0];
+      var free = MG.things.filter(function (x) { return !used[x[0]]; }); var x = free[rnd(0, free.length - 1)]; used[x[0]] = 1; return x;
+    };
+    var E = MG.en, V = MG.vi;
+    var nm = function (x, n) { return E[n] + " " + (n === 1 ? x[1] : x[2]); };
+    var nv = function (x, n) { return V[n] + " " + x[3] + " " + x[4]; };
+    var A = function (h, v, ic) { L.push(["A", h, v, ic]); }, B = function (h, v, ic) { L.push(["B", h, v, ic]); };
+    var order = ops.slice().sort(function () { return Math.random() - 0.5; });
+    for (var q = 0; q < 4; q++) {
+      var op = order[q % order.length], x = pick(), p = x[0], a, b;
+      if (op === "count") {
+        a = rnd(2, 10);
+        A("<b>How many</b> " + x[2] + " are there?", "Có bao nhiêu " + x[3] + " " + x[4] + "?", "m:" + p + "*" + a);
+        B("Let me <b>count</b>… There are " + nm(x, a) + "!", "Để con đếm… Có " + nv(x, a) + " ạ!", "m:" + p + "*" + a + " = n:" + a);
+      } else if (op === "cmp") {
+        a = rnd(1, 10); b = Math.random() < 0.2 ? a : rnd(1, 10);
+        var s = a > b ? ">" : a < b ? "<" : "=";
+        A("Look at " + E[a] + " and " + E[b] + ". Is " + E[a] + " <b>greater than</b>, <b>less than</b> or <b>equal to</b> " + E[b] + "?",
+          "Nhìn số " + V[a] + " và số " + V[b] + ". " + cap(V[a]) + " lớn hơn, bé hơn hay bằng " + V[b] + "?", "m:" + p + "*" + a + " ❓ " + p + "*" + b);
+        B(s === ">" ? cap(E[a]) + " is <b>greater than</b> " + E[b] + "!" : s === "<" ? cap(E[a]) + " is <b>less than</b> " + E[b] + "!" : cap(E[a]) + " is <b>equal to</b> " + E[b] + ". They're <b>the same</b>!",
+          s === ">" ? cap(V[a]) + " lớn hơn " + V[b] + " ạ!" : s === "<" ? cap(V[a]) + " bé hơn " + V[b] + " ạ!" : cap(V[a]) + " bằng " + V[b] + " ạ. Bằng nhau!",
+          "m:" + p + "*" + a + " " + s + " " + p + "*" + b);
+      } else if (op === "order") {
+        if (Math.random() < 0.5) {
+          a = rnd(0, 9);
+          A("Which number comes <b>after</b> " + E[a] + "?", "Số nào đứng liền sau số " + V[a] + "?", "m:n:" + a + " ➡️ ❓");
+          B(cap(E[a + 1]) + " comes after " + E[a] + ".", "Số " + V[a + 1] + " đứng liền sau số " + V[a] + " ạ.", "m:n:" + a + " ➡️ n:" + (a + 1));
+        } else {
+          a = rnd(1, 10);
+          A("Which number comes <b>before</b> " + E[a] + "?", "Số nào đứng liền trước số " + V[a] + "?", "m:❓ ⬅️ n:" + a);
+          B(cap(E[a - 1]) + " comes before " + E[a] + ".", "Số " + V[a - 1] + " đứng liền trước số " + V[a] + " ạ.", "m:n:" + (a - 1) + " ⬅️ n:" + a);
+        }
+      } else if (op === "add") {
+        a = rnd(1, 6); b = rnd(1, 10 - a);
+        A("There " + (a === 1 ? "is " : "are ") + nm(x, a) + ". Here " + (b === 1 ? "is " : "are ") + E[b] + " more. How many " + x[2] + " <b>altogether</b>?",
+          "Có " + nv(x, a) + ". Thêm " + V[b] + " " + x[3] + " nữa. Tất cả có bao nhiêu " + x[3] + " " + x[4] + "?", "m:" + p + "*" + a + " + " + p + "*" + b + " = ❓");
+        B(cap(E[a]) + " <b>plus</b> " + E[b] + " <b>equals</b> " + E[a + b] + ". " + cap(nm(x, a + b)) + "!",
+          cap(V[a]) + " cộng " + V[b] + " bằng " + V[a + b] + ". " + cap(nv(x, a + b)) + " ạ!", "m:" + p + "*" + a + " + " + p + "*" + b + " = n:" + (a + b));
+      } else {
+        a = rnd(3, 10); b = rnd(1, a - 1);
+        var g = MG.go[x[5]], vb = { run: "run", swim: "swim", fly: "fly", hop: "hop", drive: "drive" }[x[5]] || "";
+        if (b === 1) vb = vb === "fly" ? "flies" : vb + "s";
+        var goEn = g[0].replace("{n}", E[b]).replace("{v}", vb), goVi = g[1].replace("{n}", V[b] + " " + x[3]);
+        A("There are " + nm(x, a) + ". " + cap(goEn) + " How many are <b>left</b>?",
+          "Có " + nv(x, a) + ". " + cap(goVi) + " Còn lại mấy " + x[3] + "?", "m:" + p + "*" + (a - b) + " " + p + "/" + b + " = ❓");
+        B(cap(E[a]) + " <b>minus</b> " + E[b] + " equals " + E[a - b] + ". " + cap(nm(x, a - b)) + (a - b === 1 ? " is" : " are") + " left!",
+          cap(V[a]) + " trừ " + V[b] + " bằng " + V[a - b] + ". Còn lại " + nv(x, a - b) + " ạ!", "m:" + p + "*" + (a - b) + " " + p + "/" + b + " = n:" + (a - b));
+      }
+    }
+    A("Great job, {name}! You're a math star!", "Giỏi lắm, {name}! Con là ngôi sao toán học!", "⭐");
+    t.lines = L;
+  }
+  function mgBar(t) {
+    var o = t.opt, chip = function (k, v, on, ic, en, vv) { return '<button class="sk-mg-c" type="button" data-mg="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + on + '">' + ic + (en ? " " + esc(en) : "") + (vv ? vi(vv) : "") + "</button>"; };
+    return '<div class="sk-mg"><div class="sk-mg-r">' + MG.ops.map(function (x) { return chip("op", x[0], o.ops.indexOf(x[0]) >= 0, x[1], x[2], x[3]); }).join("") + "</div>" +
+      '<div class="sk-mg-r">' + chip("th", "mix", o.th === "mix", "🎲", "Mix", "Trộn") + MG.things.map(function (x) { return chip("th", x[0], o.th === x[0], x[0], "", ""); }).join("") + "</div>" +
+      '<button class="btn primary sk-mg-new" type="button" data-mg="new">🎲 New questions' + vi("Đổi đề mới", true) + "</button></div>";
+  }
+  (D.reviews || []).forEach(function (r) { (r.tasks || []).forEach(function (t) { if (t.gen === "math") mathGen(t); }); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mg]"), t = curTask(); if (!b || !t || !t.opt) return;
+    var k = b.getAttribute("data-mg"), v = b.getAttribute("data-v");
+    if (k === "op") { var i = t.opt.ops.indexOf(v); if (i >= 0) { if (t.opt.ops.length > 1) t.opt.ops.splice(i, 1); } else t.opt.ops.push(v); }
+    if (k === "th") t.opt.th = v;
+    mathGen(t); showTask(cur.ti);
+  });
+
   function taskView(r, ti) {
     var t = r.tasks[ti], T = TYPES[t.type], L = lines(t), pi = prevTi(r, ti), ni = nextTi(r, ti);
     /* tên bài nói đã ghi trên nút chọn bài (.sk-tab) nên không lặp lại tiêu đề ở đây */
     return '<div class="sk-task type-' + t.type + '" id="task">' +
-      levelBar(r, ti) + modeBtns(t) +
+      levelBar(r, ti) + (t.gen === "math" ? mgBar(t) : "") + modeBtns(t) +
       '<div class="sk-bar"><label>✏️ My name: <input id="skName" type="text" maxlength="24" placeholder="' + esc(D.kid || "Bin") + '" autocomplete="off" value="' + esc(kidName()) + '"></label>' + speedBar() +
       '<button class="btn" type="button" data-sk="stop" id="skStop" hidden>⏹ Stop</button><span class="sk-status" id="skStatus" aria-live="polite"></span></div>' +
       '<div class="sk-area" id="skArea">' + content(t, L) + "</div>" + extras(t) +

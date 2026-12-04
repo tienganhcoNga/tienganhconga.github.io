@@ -391,3 +391,11 @@ html.bi .sk-mode b .vi-t{display:block;margin:0;font-size:.75em}
 @keyframes wbHop{0%,70%,100%{transform:none}78%{transform:translateY(-4px) scale(1.06)}86%{transform:translateY(0) scale(.98)}92%{transform:translateY(-1px)}}
 @keyframes wbWiggle{0%,70%,100%{transform:none}76%{transform:rotate(-14deg)}82%{transform:rotate(12deg)}88%{transform:rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){ .wb-play,.wb-pi{animation:none} }
+
+/* Math Maker */
+.sk-mg{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin:0 0 .6rem;padding:.5rem .6rem;border-radius:12px;background:rgba(229,57,53,.06)}
+.sk-mg-r{display:flex;flex-wrap:wrap;gap:.3rem}
+.sk-mg-c{border:2px solid #ddd;background:#fff;border-radius:999px;padding:.2rem .6rem;font:inherit;font-weight:700;cursor:pointer}
+.sk-mg-c .vi-t{display:block;font-size:.75em;font-weight:500}
+.sk-mg-c[aria-pressed="true"]{border-color:#E53935;background:#FFEBEE}
+.sk-mg-new{margin-left:auto}
