@@ -12,6 +12,8 @@
       if (!o || typeof o !== "object" || seen.indexOf(o) >= 0) return; seen.push(o);
       Object.keys(o).forEach(function (k) {
         var v = o[k];
+        /* hình vị trí ghi dạng chuỗi (bài nói viết tay lưu JSON): "pos:in" → POS('in'), "scene:🐱|in|box" → POS.scene('🐱','in','box') */
+        if (typeof v === "string" && window.POS && /^(pos|scene):/.test(v)) { var q = v.split(":"), r = q.slice(1).join(":"); v = o[k] = q[0] === "pos" ? POS(r) : POS.scene.apply(null, r.split("|")); }
         if (typeof v === "string") { if (v.indexOf("i:") >= 0) o[k] = v.replace(rx, function (m, a, f) { return a + '<img class="ps-img" src="' + IMG + f + '" alt="" draggable="false">'; }); }
         else fix(v);
       });

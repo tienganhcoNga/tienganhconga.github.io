@@ -108,7 +108,7 @@ window.SPEAK={
  reviews:[
 
  /* ===================== ÔN 1: GĐ1 Unit 1–3 (Chào hỏi · Nông trại · Biển) ===================== */
- {id:'r1',n:'Review 1',ic:'🐮',title:'Hello, Animals!',span:'Stage 1 · Units 1–3',when:'Học sau Giai đoạn 1, Unit 3',
+ {id:'r1',auto:0,n:'Review 1',ic:'🐮',title:'Hello, Animals!',span:'Stage 1 · Units 1–3',when:'Học sau Giai đoạn 1, Unit 3',
   units:['a1','a2','a3'],fresh:['a1','a2','a3'],
   tasks:[
   {type:'talk',title:'Hello, Cow!',ic:'🐄',
@@ -188,10 +188,15 @@ window.SPEAK={
     ["❤️","I love farm animals!","Tớ yêu các con vật ở nông trại!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["<b>horse</b> → dog / cat","It runs fast → It says “woof woof”"],
-   ask:["What does a cow say?","Which animal lays eggs?","What's your favorite farm animal?"]}]},
+   ask:["What does a cow say?","Which animal lays eggs?","What's your favorite farm animal?"]},
+  {"type":"show","title":"My Shy Little Chick","ic":"🐥","tip":"Bé làm gà con nhút nhát: cúi đầu, rồi ngẩng lên kêu Cheep cheep. Cả lớp chào lại: Hello!","lines":[["🐥","Today, I'm going to tell you about my <b>chick</b>.","Hôm nay tớ sẽ kể về chú gà con của tớ."],["😳","My chick is very <b>shy</b>.","Gà con của tớ nhút nhát lắm."],["🐓","It doesn't say <b>hello</b> to the <b>rooster</b>.","Nó không chào chú gà trống."],["🐰","Is it <b>scared</b> of the <b>rabbit</b>? Yes!","Nó có sợ chú thỏ không? Có!"],["🐥","Now it says: Cheep, cheep! <b>Hello</b>!","Giờ nó kêu: Chíp chíp! Xin chào!"],["😊","My little chick is <b>happy</b> now!","Giờ gà con của tớ vui rồi!"]]},
+  {"type":"show","title":"Under the Sea Friends","ic":"🐬","tip":"Bé làm mặt theo từng con: cá nóc phồng má giận dữ, cá hề cười tươi. Câu hỏi để cả lớp cùng trả lời.","lines":[["🐬","Today, I'm going to tell you about a <b>dolphin</b>.","Hôm nay tớ sẽ kể về một chú cá heo."],["🐬","The <b>dolphin</b> swims to a <b>seahorse</b>.","Cá heo bơi đến chỗ cá ngựa."],["🐡","The <b>pufferfish</b> is <b>angry</b>. Puff!","Cá nóc đang giận. Phồng!"],["🐠","Is the <b>clownfish</b> <b>scared</b>? No, it isn't!","Cá hề có sợ không? Không!"],["😊","The clownfish says: <b>Hello</b>, dolphin!","Cá hề nói: Chào cá heo!"],["👋","<b>Bye</b>, dolphin! I'm so <b>happy</b>!","Tạm biệt cá heo! Tớ vui quá!"]]},
+  {"type":"show","title":"Where Is the Mouse?","ic":"🐭","tip":"Bé hỏi cả lớp từng câu Is it with…? Cả lớp lắc đầu: No! Đến con mèo, cả lớp làm mặt sợ.","lines":[["🐭","Today, I'm going to tell you about a little <b>mouse</b>.","Hôm nay tớ sẽ kể về một chú chuột nhỏ."],["😋","The <b>mouse</b> is <b>hungry</b>.","Chú chuột đang đói."],["🐐","Is it with the <b>goat</b>? No, it isn't.","Nó ở cùng con dê à? Không phải."],["🐖","Is it with the <b>pig</b>? No!","Nó ở cùng con lợn à? Không!"],["🐱","Oh! A <b>cat</b>! The mouse is <b>scared</b>!","Ôi! Một con mèo! Chú chuột sợ quá!"],["🏠","It runs home. <b>Bye</b> bye, mouse!","Nó chạy về nhà. Tạm biệt chuột nhé!"]]},
+  {"type":"show","title":"Good Night, Farm","ic":"🌙","tip":"Bé nói nhỏ dần như ru ngủ. Đến chú gà tây, bé kêu Gobble gobble thật to cho cả lớp cười.","lines":[["🌙","Today, I'm going to tell you about night on the farm.","Hôm nay tớ sẽ kể về buổi tối ở nông trại."],["🐴","The <b>horse</b> is <b>sleepy</b>.","Con ngựa buồn ngủ."],["🐑","The <b>sheep</b> is sleepy, too.","Con cừu cũng buồn ngủ."],["🦃","But the <b>turkey</b> isn't sleepy! Gobble!","Nhưng con gà tây không buồn ngủ! Gộp gộp!"],["🦃","Are you sleepy, turkey? No!","Gà tây ơi, bạn buồn ngủ chưa? Chưa!"],["😴","Good night, everyone! <b>Bye</b> bye!","Chúc cả nhà ngủ ngon! Tạm biệt!"]]}
+]},
 
  /* ===================== ÔN 2: GĐ1 Unit 1–5 (+ Cơ thể · Màu sắc) ===================== */
- {id:'r2',n:'Review 2',ic:'🌈',title:'Colorful Animals, My Body',span:'Stage 1 · Units 1–5',when:'Học sau Giai đoạn 1, Unit 5',
+ {id:'r2',auto:0,n:'Review 2',ic:'🌈',title:'Colorful Animals, My Body',span:'Stage 1 · Units 1–5',when:'Học sau Giai đoạn 1, Unit 5',
   units:['a1','a2','a3','a4','a5'],fresh:['a4','a5'],
   tasks:[
   {type:'talk',title:'What Color Is It?',ic:'🎨',
@@ -275,10 +280,15 @@ window.SPEAK={
     ["🌈","Animals are so colorful!","Các con vật thật nhiều màu sắc!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["The <b>frog</b> → The leaf","The <b>crab</b> is red → The apple is red"],
-   ask:["What color is the elephant?","What color is the whale?","What's your favorite color?"]}]},
+   ask:["What color is the elephant?","What color is the whale?","What's your favorite color?"]},
+  {"type":"show","title":"My Teeth","ic":"🦷","tip":"Bé nhe răng, thè lưỡi, há miệng theo từng câu. Câu hỏi có màu nâu: cả lớp lắc đầu No!","lines":[["🦷","Today, I'm going to tell you about my <b>teeth</b>.","Hôm nay tớ sẽ kể về hàm răng của tớ."],["😁","My <b>teeth</b> are <b>white</b>.","Răng của tớ màu trắng."],["🍫","Are they <b>brown</b>? No!","Răng có màu nâu không? Không!"],["👅","This is my <b>tongue</b>. It's <b>pink</b>.","Đây là lưỡi của tớ. Nó màu hồng."],["😬","I don't have <b>black</b> teeth!","Tớ không có răng đen!"],["😄","<b>Open your mouth</b>. Look! Ha ha!","Há miệng ra nào. Nhìn này! Ha ha!"]]},
+  {"type":"show","title":"The Funny Clown","ic":"🤡","tip":"Bé chỉ vào tóc, mũi, chân của mình khi nói về chú hề. Câu cuối cả lớp cùng vỗ tay.","lines":[["🤡","Today, I'm going to tell you about a funny clown.","Hôm nay tớ sẽ kể về một chú hề vui nhộn."],["🤡","He has <b>orange</b> <b>hair</b>.","Chú có mái tóc màu cam."],["👃","His <b>nose</b> is big and <b>red</b>.","Mũi chú to và màu đỏ."],["🦶","Does he have small <b>feet</b>? No! Big feet!","Chú có bàn chân nhỏ không? Không! Chân to!"],["👞","His shoes aren't <b>black</b>. They're <b>purple</b>!","Giày của chú không màu đen. Màu tím!"],["👏","<b>Clap your hands</b> for the clown!","Vỗ tay cho chú hề nào!"]]},
+  {"type":"show","title":"Move My Body","ic":"🙆","tip":"Bài thuyết trình vận động: bé làm động tác và mời cả lớp làm theo từng câu.","lines":[["🙆","Today, I'm going to tell you about my <b>arms</b> and <b>legs</b>.","Hôm nay tớ sẽ kể về tay và chân của tớ."],["💪","I have two <b>arms</b>.","Tớ có hai cánh tay."],["🦵","I have two <b>legs</b>, too.","Tớ cũng có hai cái chân."],["🙌","<b>Wave your hands</b>! Can you do it?","Vẫy tay nào! Bạn làm được không?"],["🦶","<b>Stomp your feet</b>! Stomp, stomp!","Dậm chân nào! Dậm, dậm!"],["🙅","Don't touch your <b>tummy</b>. Touch your <b>knees</b>!","Đừng chạm bụng. Chạm đầu gối nào!"]]},
+  {"type":"show","title":"My Green Frog","ic":"🐸","tip":"Bé làm ếch: mắt to, thè lưỡi dài. Cô hỏi thêm: What color is your frog?","lines":[["🐸","Today, I'm going to tell you about my frog.","Hôm nay tớ sẽ kể về chú ếch của tớ."],["🐸","My frog is <b>green</b> and <b>yellow</b>.","Ếch của tớ màu xanh lá và vàng."],["🟤","It isn't <b>brown</b>.","Nó không màu nâu."],["👀","It has big <b>eyes</b>.","Nó có đôi mắt to."],["🦷","Does it have <b>teeth</b>? No, it doesn't!","Nó có răng không? Không có!"],["👅","But it has a long <b>pink</b> <b>tongue</b>!","Nhưng nó có cái lưỡi dài màu hồng!"]]}
+]},
 
  /* ===================== ÔN 3: GĐ1 Unit 1–7 (+ Số đếm · Vận động) ===================== */
- {id:'r3',n:'Review 3',ic:'🐳',title:'Count, Swim and Move!',span:'Stage 1 · Units 1–7',when:'Học sau Giai đoạn 1, Unit 7',
+ {id:'r3',auto:0,n:'Review 3',ic:'🐳',title:'Count, Swim and Move!',span:'Stage 1 · Units 1–7',when:'Học sau Giai đoạn 1, Unit 7',
   units:['a1','a2','a3','a4','a5','a6','a7'],fresh:['a6','a7'],
   tasks:[
   {type:'talk',title:'Hello, Octopus!',ic:'🐙',
@@ -358,10 +368,15 @@ window.SPEAK={
     ["🌊","I love the sea!","Tớ yêu biển!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["<b>whale</b> → shark","It swims slowly → It can swim fast"],
-   ask:["How many arms does an octopus have?","How does a crab walk?","Which animal is very big?"]}]},
+   ask:["How many arms does an octopus have?","How does a crab walk?","Which animal is very big?"]},
+  {"type":"show","title":"Hop, Hop, Bunny","ic":"🐰","tip":"Bé nhảy lò cò như thỏ và đếm số cà rốt bằng ngón tay. Câu Can it fly? cả lớp lắc đầu.","lines":[["🐰","Today, I'm going to tell you about my bunny.","Hôm nay tớ sẽ kể về chú thỏ của tớ."],["🐰","My bunny can <b>hop</b>. Hop, hop!","Thỏ của tớ biết nhảy. Nhảy, nhảy!"],["🐦","Can it <b>fly</b>? No, it can't!","Nó biết bay không? Không biết!"],["🥕","It eats <b>four</b> carrots. Crunch!","Nó ăn bốn củ cà rốt. Rộp rộp!"],["🥕","<b>One</b>, <b>two</b>, <b>three</b>, <b>four</b>!","Một, hai, ba, bốn!"],["😴","Now it can't hop. It wants to <b>sleep</b>!","Giờ nó không nhảy nữa. Nó muốn ngủ!"]]},
+  {"type":"show","title":"Our Baby Can Crawl","ic":"👶","tip":"Bé bò, đi, vỗ tay theo từng câu. Đến câu tuổi, bé giơ ngón tay: một ngón cho em, năm ngón cho mình.","lines":[["👶","Today, I'm going to tell you about our baby.","Hôm nay tớ sẽ kể về em bé nhà tớ."],["👶","Our baby can <b>crawl</b>.","Em bé nhà tớ biết bò."],["🚶","Can she <b>walk</b>? Not yet!","Em biết đi chưa? Chưa!"],["🗣️","She can't <b>talk</b>. She says: Ba ba!","Em chưa biết nói. Em bảo: Ba ba!"],["👏","But she can <b>clap</b>! Clap, clap!","Nhưng em biết vỗ tay! Bốp, bốp!"],["🎂","She is <b>one</b>. I'm <b>five</b>!","Em một tuổi. Tớ năm tuổi!"]]},
+  {"type":"show","title":"Jump Like a Kangaroo","ic":"🦘","tip":"Cả lớp đứng lên nhảy cùng bé và đếm to từ sáu đến mười.","lines":[["🦘","Today, I'm going to tell you about a kangaroo.","Hôm nay tớ sẽ kể về một chú chuột túi."],["🦘","The kangaroo can <b>jump</b>! Boing!","Chuột túi biết nhảy! Tưng!"],["🌊","Can it <b>swim</b>? No, it can't.","Nó biết bơi không? Không biết."],["🙋","Can you jump? Jump with me!","Bạn biết nhảy không? Nhảy cùng tớ nào!"],["🔢","<b>Six</b>, <b>seven</b>, <b>eight</b>, <b>nine</b>, <b>ten</b>!","Sáu, bảy, tám, chín, mười!"],["🎉","Ten jumps! Hooray!","Mười cú nhảy! Hoan hô!"]]},
+  {"type":"show","title":"My Dance Party","ic":"🥳","tip":"Bé hát, nhảy, dậm chân thật. Đến chú mèo, bé làm mèo nằm ngủ: cả lớp cười.","lines":[["🥳","Today, I'm going to tell you about my party.","Hôm nay tớ sẽ kể về bữa tiệc của tớ."],["🎤","We <b>sing</b> and <b>dance</b>!","Chúng tớ hát và nhảy múa!"],["🧒","<b>Ten</b> friends come to my party.","Mười bạn đến dự tiệc của tớ."],["🐱","My cat doesn't dance. It wants to <b>sleep</b>!","Mèo nhà tớ không nhảy. Nó muốn ngủ!"],["🎂","Do you want to <b>eat</b> cake? Yes!","Bạn muốn ăn bánh không? Có!"],["👏","Let's <b>stomp</b> and <b>clap</b>!","Cùng dậm chân và vỗ tay nào!"]]}
+]},
 
  /* ===================== ÔN 4: GĐ1 cả 8 Unit + GĐ2 Unit 1 ===================== */
- {id:'r4',n:'Review 4',ic:'🧸',title:'Toys and My Family',span:'Stage 1 + Stage 2 · Unit 1',when:'Học sau Giai đoạn 2, Unit 1 (đã học xong 9 Unit)',
+ {id:'r4',auto:0,n:'Review 4',ic:'🧸',title:'Toys and My Family',span:'Stage 1 + Stage 2 · Unit 1',when:'Học sau Giai đoạn 2, Unit 1 (đã học xong 9 Unit)',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1'],fresh:['a8','b1'],
   tasks:[
   {type:'talk',title:'This Is My Family',ic:'🖼️',
@@ -442,10 +457,15 @@ window.SPEAK={
     [DZ.fig_hands,"These are my two <b>hands</b>, and these are my two <b>legs</b> to walk around with my friends.","Đây là hai bàn tay của tớ, còn đây là hai cái chân để tớ đi chơi cùng các bạn."],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["<b>five years old</b> → your age","<b>Viet Tri</b> → your town","with my parents → with my mom, my dad and my sister"],
-   ask:["How old are you?","Who do you live with?","How many ears do you have?"]}]},
+   ask:["How old are you?","Who do you live with?","How many ears do you have?"]},
+  {"type":"show","title":"Grandpa's Book","ic":"📖","tip":"Cô giấu một quyển sách dưới ghế. Bé hỏi cả lớp từng chỗ rồi tìm thấy sách.","lines":[["📖","Today, I'm going to tell you about Grandpa's book.","Hôm nay tớ sẽ kể về quyển sách của ông."],["👴","My <b>grandpa</b> has a big <b>book</b>.","Ông tớ có một quyển sách to."],["🛏️","Is it <b>on</b> the <b>bed</b>? No, it isn't.","Nó ở trên giường à? Không phải."],["💺","Is it <b>under</b> the <b>chair</b>? Yes!","Nó ở dưới ghế à? Đúng rồi!"],["📖","Grandpa reads the book to me.","Ông đọc sách cho tớ nghe."],["❤️","I <b>love</b> my grandpa!","Tớ yêu ông!"]]},
+  {"type":"show","title":"My Brother's Ball","ic":"⚽","tip":"Bé làm mặt buồn của anh trai, rồi chạy đi tìm bóng. Đưa bóng: Here you are!","lines":[["⚽","Today, I'm going to tell you about my brother's ball.","Hôm nay tớ sẽ kể về quả bóng của anh tớ."],["👦","My <b>brother</b> has a red <b>ball</b>.","Anh tớ có một quả bóng đỏ."],["😢","He can't find it. He's sad.","Anh không tìm thấy bóng. Anh buồn."],["🚗","Is it <b>in</b> the <b>car</b>? No, it isn't.","Nó ở trong ô tô à? Không phải."],["🛏️","Look! It's <b>under</b> the <b>bed</b>!","Nhìn kìa! Nó ở dưới gầm giường!"],["😊","Here you are! Now he's happy.","Của anh đây! Giờ anh vui rồi."]]},
+  {"type":"show","title":"Tidy Up Time","ic":"🧹","tip":"Bé cất đồ chơi thật vào đúng chỗ khi nói: in, on, under. Cả lớp chỉ theo.","lines":[["🧹","Today, I'm going to tell you about tidy up time.","Hôm nay tớ sẽ kể về giờ dọn đồ chơi."],["👩","<b>Mom</b> says: Put your toys away!","Mẹ bảo: Cất đồ chơi đi con!"],["🧸","My <b>teddy bear</b> goes <b>on</b> the <b>bed</b>.","Gấu bông lên giường."],["📦","My <b>doll</b> goes <b>in</b> the box.","Búp bê vào trong hộp."],["🦸","Where's my <b>superhero</b>? I don't know!","Siêu nhân của tớ đâu? Tớ không biết!"],["💺","Oh! It's <b>under</b> the <b>chair</b>! Thanks, Mom!","Ồ! Nó ở dưới ghế! Cảm ơn mẹ!"]]},
+  {"type":"show","title":"Baby's Bedtime","ic":"👶","tip":"Bé ru búp bê như ru em. Nói nhỏ nhẹ, câu cuối thì thầm.","lines":[["👶","Today, I'm going to tell you about our baby.","Hôm nay tớ sẽ kể về em bé nhà tớ."],["😴","Our <b>baby</b> is sleepy.","Em bé nhà tớ buồn ngủ."],["👨","<b>Dad</b> puts her <b>in</b> the <b>bed</b>.","Bố đặt em vào giường."],["📖","Does she want a <b>book</b>? No!","Em có muốn nghe sách không? Không!"],["🧸","She wants her <b>teddy bear</b>.","Em muốn gấu bông của em."],["❤️","Good night, baby. We <b>love</b> you!","Chúc em ngủ ngon. Cả nhà yêu em!"]]}
+]},
 
  /* ===================== ÔN 5: + GĐ2 Unit 2–3 (11 Unit) ===================== */
- {id:'r5',n:'Review 5',ic:'☀️',title:'Yummy Food and Weather',span:'Stage 1 + Stage 2 · Units 1–3',when:'Học sau Giai đoạn 2, Unit 3 (đã học xong 11 Unit)',
+ {id:'r5',auto:0,n:'Review 5',ic:'☀️',title:'Yummy Food and Weather',span:'Stage 1 + Stage 2 · Units 1–3',when:'Học sau Giai đoạn 2, Unit 3 (đã học xong 11 Unit)',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3'],fresh:['b2','b3'],
   tasks:[
   {type:'talk',title:'Let\'s Go Out!',ic:'👒',
@@ -527,10 +547,15 @@ window.SPEAK={
     [DZ.me,"And this is me, <b>{name}</b>!","Và đây là tớ, …!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["<b>dog</b> → cat / rabbit","<b>the Hulk</b> → Spider-Man","<b>candy</b> → ice cream / cake"],
-   ask:["What's your favorite color?","What's your favorite food?","What's your favorite number?"]}]},
+   ask:["What's your favorite color?","What's your favorite food?","What's your favorite number?"]},
+  {"type":"show","title":"A Windy Day","ic":"🌬️","tip":"Bé làm gió thổi phù phù, giữ mũ trên đầu. Câu cuối bé giả vờ uống sữa ấm.","lines":[["🌬️","Today, I'm going to tell you about a windy day.","Hôm nay tớ sẽ kể về một ngày nhiều gió."],["🌬️","It's <b>windy</b> and <b>cold</b>.","Trời có gió và lạnh."],["🧥","I put on my <b>jacket</b> and <b>hat</b>.","Tớ mặc áo khoác và đội mũ."],["👒","Whoosh! My hat! Where is it?","Vù! Mũ của tớ! Nó đâu rồi?"],["🌳","It isn't on my head. Look, the tree!","Nó không ở trên đầu tớ. Nhìn kìa, trên cây!"],["🥛","Let's go home and drink warm <b>milk</b>!","Về nhà uống sữa ấm thôi!"]]},
+  {"type":"show","title":"Picnic in the Sun","ic":"🧺","tip":"Bày đồ ăn đồ chơi ra khăn. Bé mời bạn uống nước ép và liếm kem thật vui.","lines":[["🧺","Today, I'm going to tell you about our picnic.","Hôm nay tớ sẽ kể về buổi dã ngoại của chúng tớ."],["☀️","It's <b>sunny</b> and <b>hot</b>.","Trời nắng và nóng."],["🍌","I have a <b>banana</b> and some <b>bread</b>.","Tớ có một quả chuối và ít bánh mì."],["🧃","Do you want some <b>juice</b>? Yes, please!","Bạn uống nước ép không? Có, cho tớ với!"],["🍦","I don't want <b>cake</b>. I want <b>ice cream</b>!","Tớ không muốn bánh. Tớ muốn kem!"],["😋","<b>Lick</b>, lick! Yummy!","Liếm, liếm! Ngon quá!"]]},
+  {"type":"show","title":"Rainy Day Shoes","ic":"☔","tip":"Bé mở ô thật hoặc giả vờ. Đến câu Do you?, bé hỏi cả lớp và đếm bạn giơ tay.","lines":[["☔","Today, I'm going to tell you about a rainy day.","Hôm nay tớ sẽ kể về một ngày mưa."],["🌧️","It's <b>rainy</b>. Get your <b>umbrella</b>!","Trời mưa. Lấy ô đi!"],["👟","Oh no! My <b>shoes</b> are wet.","Ôi không! Giày của tớ ướt rồi."],["🧦","My <b>socks</b> are wet, too!","Tất của tớ cũng ướt!"],["🙅","I don't like rainy days. Do you?","Tớ không thích ngày mưa. Còn bạn?"],["🥛","Mom gives me hot <b>milk</b>. Yay!","Mẹ cho tớ sữa nóng. Yeah!"]]},
+  {"type":"show","title":"My Birthday","ic":"🎂","tip":"Bé thổi nến thật (hoặc giả vờ) và đưa kẹo mút cho bạn: Here you are!","lines":[["🎂","Today, I'm going to tell you about my birthday.","Hôm nay tớ sẽ kể về sinh nhật của tớ."],["👗","I wear my pretty pink <b>dress</b>.","Tớ mặc chiếc váy hồng xinh xắn."],["🎂","Here's my <b>cake</b>. <b>Blow</b>, blow!","Bánh của tớ đây. Thổi, thổi!"],["🍭","Do you want a <b>lollipop</b>? Here you are!","Bạn muốn kẹo mút không? Của bạn đây!"],["🍬","I don't want <b>candy</b>. I'm full!","Tớ không ăn kẹo nữa. Tớ no rồi!"],["😊","What a happy day!","Thật là một ngày vui!"]]}
+]},
 
  /* ===================== ÔN 6: + GĐ2 Unit 4–5 (13 Unit) ===================== */
- {id:'r6',n:'Review 6',ic:'🔺',title:'School, Friends and Shapes',span:'Stage 1 + Stage 2 · Units 1–5',when:'Học sau Giai đoạn 2, Unit 5 (đã học xong 13 Unit)',
+ {id:'r6',auto:0,n:'Review 6',ic:'🔺',title:'School, Friends and Shapes',span:'Stage 1 + Stage 2 · Units 1–5',when:'Học sau Giai đoạn 2, Unit 5 (đã học xong 13 Unit)',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5'],fresh:['b4','b5'],
   tasks:[
   {type:'talk',title:'Let\'s Draw Together!',ic:'🖍️',
@@ -614,10 +639,15 @@ window.SPEAK={
     ["🤩","Animals are amazing!","Các con vật thật tuyệt vời!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["<b>long ears</b> → big ears","A <b>bird</b> → A duck / A chicken"],
-   ask:["Which animal has a long neck?","How many wings does a bird have?","Does a fish have legs?"]}]},
+   ask:["Which animal has a long neck?","How many wings does a bird have?","Does a fish have legs?"]},
+  {"type":"show","title":"My Crayons","ic":"🖍️","tip":"Bé vẽ hình tròn, ngôi sao bằng bút sáp thật, rồi đưa bút cho bạn bên cạnh.","lines":[["🖍️","Today, I'm going to tell you about my <b>crayons</b>.","Hôm nay tớ sẽ kể về hộp bút sáp của tớ."],["🖍️","I have red and blue <b>crayons</b>.","Tớ có bút sáp đỏ và xanh."],["🔴","I <b>draw</b> a red <b>circle</b>.","Tớ vẽ một hình tròn đỏ."],["⭐","Can I draw a <b>star</b>? Yes, I can!","Tớ vẽ ngôi sao được không? Được chứ!"],["😟","My <b>friend</b> doesn't have crayons.","Bạn tớ không có bút sáp."],["🤝","I <b>share</b> my crayons with her!","Tớ chia bút sáp cho bạn!"]]},
+  {"type":"show","title":"A Heart for My Teacher","ic":"❤️","tip":"Bé cắt một trái tim giấy, giấu trong cặp, rồi lấy ra tặng cô ở câu cuối.","lines":[["❤️","Today, I'm going to tell you about my <b>teacher</b>.","Hôm nay tớ sẽ kể về cô giáo của tớ."],["👩‍🏫","My <b>teacher</b> is kind and <b>funny</b>.","Cô giáo tớ hiền và vui tính."],["🎒","In my <b>bag</b>, I have a card.","Trong cặp, tớ có một tấm thiệp."],["❤️","It's a big red <b>heart</b>!","Đó là một trái tim to màu đỏ!"],["👩","Is it for my mom? No!","Thiệp cho mẹ à? Không phải!"],["🎁","It's for my teacher! I love you!","Thiệp cho cô! Con yêu cô!"]]},
+  {"type":"show","title":"Shapes at School","ic":"🏫","tip":"Bé chỉ vào đồ thật trong lớp: cửa sổ, đồng hồ. Cả lớp cùng tìm hình thoi.","lines":[["🏫","Today, I'm going to tell you about shapes at <b>school</b>.","Hôm nay tớ sẽ kể về các hình ở trường."],["⬜","The window is a <b>square</b>.","Cửa sổ là hình vuông."],["🕐","The clock is a <b>circle</b>.","Đồng hồ là hình tròn."],["🔺","Is the roof a circle? No! A <b>triangle</b>!","Mái nhà là hình tròn à? Không! Hình tam giác!"],["💎","Can you find a <b>diamond</b>?","Bạn tìm được hình thoi không?"],["😊","Yes! Here it is!","Có! Nó đây rồi!"]]},
+  {"type":"show","title":"Play Time","ic":"🎵","tip":"Cả lớp ngồi thành vòng tròn. Một bạn đóng vai Tom buồn, bé mời bạn chơi cùng.","lines":[["🎵","Today, I'm going to tell you about play time.","Hôm nay tớ sẽ kể về giờ ra chơi."],["⭕","We sit in a <b>big</b> <b>circle</b>.","Chúng tớ ngồi thành một vòng tròn to."],["🎤","We <b>sing</b> and <b>play</b>.","Chúng tớ hát và chơi."],["😢","Tom doesn't play. He's sad.","Tom không chơi. Bạn ấy buồn."],["🙋","Tom, do you want to play with us?","Tom ơi, bạn muốn chơi cùng chúng tớ không?"],["😊","Yes! Now Tom is my <b>friend</b>!","Có! Giờ Tom là bạn của tớ!"]]}
+]},
 
  /* ===================== ÔN 7: + GĐ2 Unit 6–7 (15 Unit) ===================== */
- {id:'r7',n:'Review 7',ic:'🦸',title:'Superheroes and My Day',span:'Stage 1 + Stage 2 · Units 1–7',when:'Học sau Giai đoạn 2, Unit 7 (đã học xong 15 Unit)',
+ {id:'r7',auto:0,n:'Review 7',ic:'🦸',title:'Superheroes and My Day',span:'Stage 1 + Stage 2 · Units 1–7',when:'Học sau Giai đoạn 2, Unit 7 (đã học xong 15 Unit)',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7'],fresh:['b6','b7'],
   tasks:[
   {type:'talk',title:'Superhero Interview',ic:'🎙️',
@@ -704,10 +734,15 @@ window.SPEAK={
     ["🌟","I can do lots of things!","Tớ làm được nhiều việc lắm!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["<b>ride a bike</b> → dance / climb","<b>fly</b> like a bird → swim like a fish"],
-   ask:["Can you swim?","Can you fly?","What can you do?"]}]},
+   ask:["Can you swim?","Can you fly?","What can you do?"]},
+  {"type":"show","title":"Superhero Morning","ic":"⏰","tip":"Bé làm từng việc buổi sáng thật nhanh như siêu nhân, rồi giơ cơ tay ở câu strong.","lines":[["⏰","Today, I'm going to tell you about my morning.","Hôm nay tớ sẽ kể về buổi sáng của tớ."],["⏰","I <b>wake up</b> at six.","Tớ thức dậy lúc sáu giờ."],["🦸","Am I sleepy? No! I'm a <b>superhero</b>!","Tớ có buồn ngủ không? Không! Tớ là siêu nhân!"],["😁","I <b>brush my teeth</b>. I'm <b>fast</b>!","Tớ đánh răng. Tớ nhanh lắm!"],["🍳","I <b>eat breakfast</b>. I'm <b>strong</b>!","Tớ ăn sáng. Tớ khỏe lắm!"],["🏫","Now I <b>go to school</b>. Bye!","Giờ tớ đi học đây. Tạm biệt!"]]},
+  {"type":"show","title":"The Brave Spider","ic":"🕷️","tip":"Bé dùng ngón tay làm nhện bò và vẽ mạng nhện trong không khí. Câu cuối bé hỏi cả lớp.","lines":[["🕷️","Today, I'm going to tell you about a little <b>spider</b>.","Hôm nay tớ sẽ kể về một chú nhện nhỏ."],["🕸️","It makes a big <b>web</b>.","Nó giăng một cái mạng to."],["🌧️","Oh no! Rain! The web is broken.","Ôi không! Mưa! Mạng nhện rách rồi."],["💪","Is the <b>spider</b> sad? No! It's <b>brave</b>.","Nhện có buồn không? Không! Nó dũng cảm."],["🕸️","It makes a new web. Hooray!","Nó giăng mạng mới. Hoan hô!"],["🙋","I can't make a web. Can you?","Tớ không giăng mạng được. Bạn thì sao?"]]},
+  {"type":"show","title":"My Night","ic":"🌙","tip":"Bé giả vờ tắm, đọc sách với bố, ngáp dài rồi nằm ngủ.","lines":[["🌙","Today, I'm going to tell you about my night.","Hôm nay tớ sẽ kể về buổi tối của tớ."],["🛁","It's <b>night</b>. I <b>take a bath</b>.","Trời tối rồi. Tớ đi tắm."],["🦆","My toy duck can't <b>fly</b>. It swims!","Vịt đồ chơi của tớ không biết bay. Nó bơi!"],["📖","We <b>read a book</b> about a <b>superhero</b>.","Bố con tớ đọc truyện về siêu nhân."],["🛏️","Do I want to <b>go to bed</b>? No!","Tớ có muốn đi ngủ không? Không!"],["😴","But I'm sleepy. Good night!","Nhưng tớ buồn ngủ rồi. Chúc ngủ ngon!"]]},
+  {"type":"show","title":"Super Me!","ic":"🦸","tip":"Bé đeo mặt nạ giấy, đứng kiểu siêu nhân. Đến câu Can I fly?, cả lớp trả lời No!","lines":[["🦸","Today, I'm going to tell you about Super Me!","Hôm nay tớ sẽ kể về Siêu nhân Tớ!"],["💪","I'm not big, but I'm <b>strong</b>!","Tớ không to, nhưng tớ khỏe!"],["👵","I <b>help</b> Grandma carry her bag.","Tớ giúp bà xách túi."],["🐱","Kitty is up in the tree. I <b>climb</b>!","Mèo con ở trên cây. Tớ trèo lên!"],["🐦","Can I <b>fly</b>? No, I can't!","Tớ biết bay không? Không biết!"],["😊","But I can <b>help</b>. I'm <b>brave</b>!","Nhưng tớ biết giúp đỡ. Tớ dũng cảm!"]]}
+]},
 
  /* ===================== ÔN 8: cả 16 Unit — Big Show ===================== */
- {id:'r8',n:'Big Show',ic:'🏆',title:'Big Show: Everything I Know!',span:'All 16 units',when:'Học xong Giai đoạn 2 (cả 16 Unit): bài ôn cuối',
+ {id:'r8',auto:0,n:'Big Show',ic:'🏆',title:'Big Show: Everything I Know!',span:'All 16 units',when:'Học xong Giai đoạn 2 (cả 16 Unit): bài ôn cuối',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7','b8'],fresh:['b8'],
   tasks:[
   {type:'talk',title:'Can I Play?',ic:'🤝',
@@ -798,9 +833,14 @@ window.SPEAK={
     ["🎉","Animals can do lots of things!","Các con vật làm được nhiều việc lắm!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["A <b>bird</b> can fly → A superhero can fly","A <b>frog</b> → A kangaroo"],
-   ask:["What can a fish do?","Can a turtle fly?","What can you do like a monkey?"]}]},
+   ask:["What can a fish do?","Can a turtle fly?","What can you do like a monkey?"]},
+  {"type":"show","title":"My Block Tower","ic":"🧱","tip":"Hai bé diễn: một bé xây tháp, một bé hỏi xin chơi rồi làm đổ. Tập nói Sorry và That's okay.","lines":[["🧱","Today, I'm going to tell you about my block tower.","Hôm nay tớ sẽ kể về tòa tháp xếp hình của tớ."],["🧱","I'm building a tall tower.","Tớ đang xây một tòa tháp cao."],["👧","Na asks: <b>Can I play?</b>","Na hỏi: Tớ chơi cùng được không?"],["🙂","Yes! <b>Let's play!</b>","Được chứ! Cùng chơi nào!"],["💥","Oops! It falls down. Na says: <b>Sorry</b>!","Ối! Tháp đổ rồi. Na nói: Xin lỗi!"],["🤗","I'm not angry. <b>That's okay</b>!","Tớ không giận. Không sao đâu!"]]},
+  {"type":"show","title":"My Turn, Your Turn","ic":"🔄","tip":"Hai bé chơi đổi lượt một đồ chơi thật, vừa chơi vừa nói My turn / Your turn.","lines":[["🔄","Today, I'm going to tell you about the swing.","Hôm nay tớ sẽ kể về cái xích đu."],["🌳","Tom and I want the swing.","Tom và tớ đều muốn chơi xích đu."],["🙋","Tom says: <b>My turn</b>!","Tom nói: Đến lượt tớ!"],["⏳","I don't cry. I wait.","Tớ không khóc. Tớ chờ."],["😊","Then Tom says: <b>Your turn</b>! Ready?","Rồi Tom nói: Đến lượt cậu! Sẵn sàng chưa?"],["🙏","<b>Thank you</b>, Tom!","Cảm ơn Tom!"]]},
+  {"type":"show","title":"Are You Okay?","ic":"🤕","tip":"Một bạn giả vờ ngã. Bé chạy đến hỏi Are you okay? và đỡ bạn dậy.","lines":[["🤕","Today, I'm going to tell you about my friend Na.","Hôm nay tớ sẽ kể về bạn Na của tớ."],["🏃","Na runs fast. Oh no! She falls!","Na chạy nhanh. Ôi không! Bạn ấy ngã!"],["🙋","<b>Are you okay?</b> Does it hurt?","Bạn có sao không? Có đau không?"],["😢","Na says: I'm not okay. My knee!","Na nói: Tớ đau. Đầu gối tớ!"],["🤝","I help her up. <b>Here you are</b>!","Tớ đỡ bạn dậy. Đây này!"],["😊","Na says: <b>Thank you</b>! I'm okay now.","Na nói: Cảm ơn cậu! Giờ tớ ổn rồi."]]},
+  {"type":"show","title":"Snack Time","ic":"🍪","tip":"Bé đóng vai xin bánh, làm đổ sữa giả vờ, rồi cùng lau dọn. Cô khen Good job!","lines":[["🍪","Today, I'm going to tell you about snack time.","Hôm nay tớ sẽ kể về giờ ăn nhẹ."],["🍪","Can I have a cookie, <b>please</b>?","Cho tớ một cái bánh quy nhé?"],["👩","Mom says: <b>Here you are</b>! <b>Thank you</b>!","Mẹ nói: Của con đây! Con cảm ơn mẹ!"],["🥛","Oops! I spill my milk. <b>Sorry</b>!","Ối! Tớ làm đổ sữa. Con xin lỗi!"],["👩","Mom isn't angry. <b>That's okay</b>!","Mẹ không giận. Không sao đâu!"],["🧽","We clean up. <b>Good job!</b>","Hai mẹ con lau dọn. Giỏi lắm!"]]}
+]},
  /* ===================== ÔN 9: GĐ3 Unit 1–3 (Vị trí · Phương hướng · To nhỏ) ===================== */
- {id:'r9',n:'Review 9',ic:'📦',title:'Where Is It? Big and Small',span:'Stage 1–3 · Stage 3 Units 1–3',when:'Học sau Giai đoạn 3, Unit 3 (đã học xong 19 Unit)',
+ {id:'r9',auto:0,n:'Review 9',ic:'📦',title:'Where Is It? Big and Small',span:'Stage 1–3 · Stage 3 Units 1–3',when:'Học sau Giai đoạn 3, Unit 3 (đã học xong 19 Unit)',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7','b8','c1','c2','c3'],fresh:['c1','c2','c3'],
   tasks:[
   {type:'talk',title:'Where Is My Teddy?',ic:'🧸',
@@ -883,10 +923,15 @@ window.SPEAK={
     ["🎉","<b>Good job</b>, everyone!","Mọi người giỏi lắm!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["Jump to the <b>left</b> → Hop to the left","<b>Turn around</b> → Touch your nose"],
-   ask:["Can you turn around?","Where is your left hand?","Where is your right hand?"]}]},
+   ask:["Can you turn around?","Where is your left hand?","Where is your right hand?"]},
+  {"type":"show","title":"The Tiny Ant","ic":"🐜","tip":"Bé dùng ngón tay làm kiến bò: dưới bàn, lên trên, rồi lên mặt bàn.","lines":[["🐜","Today, I'm going to tell you about a tiny <b>ant</b>.","Hôm nay tớ sẽ kể về một chú kiến tí hon."],["🐜","The <b>ant</b> is very <b>small</b>.","Chú kiến rất nhỏ."],["📦","<b>Where</b> is it? Is it <b>in</b> the <b>box</b>?","Nó đâu rồi? Nó ở trong hộp à?"],["🐜","No, it isn't. It's <b>under</b> the <b>table</b>!","Không phải. Nó ở dưới gầm bàn!"],["⬆️","It goes <b>up</b>, <b>up</b>, <b>up</b>!","Nó bò lên, lên, lên!"],["🍰","Now it's <b>on</b> the table. Cake!","Giờ nó ở trên bàn. Có bánh!"]]},
+  {"type":"show","title":"Penguin Walk","ic":"🐧","tip":"Bé đi lạch bạch như chim cánh cụt, rẽ trái, rẽ phải, dừng lại và quay người theo lời nói.","lines":[["🐧","Today, I'm going to tell you about a <b>penguin</b>.","Hôm nay tớ sẽ kể về một chú chim cánh cụt."],["🐧","The <b>penguin</b> is <b>short</b>.","Chim cánh cụt thấp bé."],["⬅️","It walks <b>left</b>. Then <b>right</b>.","Nó đi sang trái. Rồi sang phải."],["🐦","Can it fly? No, it can't.","Nó biết bay không? Không biết."],["🛑","<b>Stop</b>, penguin! <b>Turn around</b>!","Dừng lại, cánh cụt! Quay lại nào!"],["🐟","Look! A fish is over <b>there</b>! Yum!","Nhìn kìa! Có con cá ở đằng kia! Măm!"]]},
+  {"type":"show","title":"The Tall Giraffe","ic":"🦒","tip":"Bé vươn cổ cao như hươu cao cổ. Câu hỏi Can you help me? bé nói với giọng nhờ vả.","lines":[["🦒","Today, I'm going to tell you about a <b>tall</b> <b>giraffe</b>.","Hôm nay tớ sẽ kể về một chú hươu cao cổ."],["🎈","My balloon goes <b>up</b>! Oh no!","Bóng bay của tớ bay lên! Ôi không!"],["🌳","It's <b>in</b> the tree. I can't get it.","Nó mắc trên cây. Tớ không lấy được."],["🦒","The <b>giraffe</b> is very <b>tall</b>.","Hươu cao cổ cao lắm."],["🙋","Giraffe, can you help me?","Hươu ơi, bạn giúp tớ được không?"],["🎈","Yes! <b>Here</b> you are. Thank you!","Được! Của bạn đây. Cảm ơn bạn!"]]},
+  {"type":"show","title":"Big Dinosaur, Little Mouse","ic":"🦖","tip":"Bé gầm như khủng long, rồi nói giọng chuột nhỏ. Câu cuối hai tay ôm nhau thành bạn.","lines":[["🦖","Today, I'm going to tell you about a <b>dinosaur</b>.","Hôm nay tớ sẽ kể về một chú khủng long."],["🦖","The <b>dinosaur</b> is <b>big</b>. Roar!","Khủng long to lắm. Gừm!"],["🐭","A little <b>mouse</b> is <b>behind</b> the tree.","Một chú chuột nhỏ ở sau cái cây."],["😨","Is the mouse scared? No, it isn't!","Chuột có sợ không? Không!"],["🐭","It sits <b>next to</b> the dinosaur.","Nó ngồi cạnh khủng long."],["😊","Big and small, they're friends!","To hay nhỏ, chúng là bạn!"]]}
+]},
 
  /* ===================== ÔN 10: GĐ3 Unit 1–6 (Dài ngắn · Đẹp xấu · Ngon dở) ===================== */
- {id:'r10',n:'Review 10',ic:'🐍',title:'Long, Pretty and Yummy',span:'Stage 1–3 · Stage 3 Units 1–6',when:'Học sau Giai đoạn 3, Unit 6 (đã học xong 22 Unit)',
+ {id:'r10',auto:0,n:'Review 10',ic:'🐍',title:'Long, Pretty and Yummy',span:'Stage 1–3 · Stage 3 Units 1–6',when:'Học sau Giai đoạn 3, Unit 6 (đã học xong 22 Unit)',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7','b8','c1','c2','c3','c4','c5','c6'],fresh:['c4','c5','c6'],
   tasks:[
   {type:'talk',title:'Dinner Time',ic:'🍽️',
@@ -971,10 +1016,15 @@ window.SPEAK={
     ["🎉","Now you know long and short!","Giờ mọi người biết dài và ngắn rồi nhé!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["My <b>scarf</b> is long → My hair is long / short","<b>snake</b> → train"],
-   ask:["Is a snake long or short?","Is your hair long or short?","What is long in our classroom?"]}]},
+   ask:["Is a snake long or short?","Is your hair long or short?","What is long in our classroom?"]},
+  {"type":"show","title":"My Dirty Puppy","ic":"🐶","tip":"Bé làm cún vẫy đuôi, rồi lắc người khi tắm. Câu hỏi cả lớp lắc đầu No!","lines":[["🐶","Today, I'm going to tell you about my puppy.","Hôm nay tớ sẽ kể về chú cún của tớ."],["🐕","He has soft <b>fur</b> and a long <b>tail</b>.","Cún có bộ lông mềm và cái đuôi dài."],["🐾","Oh no! His <b>paws</b> are <b>dirty</b>!","Ôi không! Chân cún bẩn rồi!"],["🛁","Does he like baths? No, he doesn't!","Cún có thích tắm không? Không thích!"],["🧼","Now he's <b>clean</b> and <b>pretty</b>.","Giờ cún sạch sẽ và xinh xắn."],["❤️","Good boy! I love you!","Cún ngoan! Tớ yêu cún!"]]},
+  {"type":"show","title":"Pizza Night","ic":"🍕","tip":"Bé làm mặt ngon khi ăn pizza, nhăn mặt khi thấy bông cải xanh. Hỏi cả lớp: Do you like broccoli?","lines":[["🍕","Today, I'm going to tell you about pizza night.","Hôm nay tớ sẽ kể về buổi tối ăn pizza."],["🍕","We have a big <b>hot</b> <b>pizza</b>.","Nhà tớ có một chiếc pizza to, nóng hổi."],["😋","Mmm! It's <b>delicious</b>!","Mmm! Ngon tuyệt!"],["🥦","Do you like <b>broccoli</b>? <b>I don't like it</b>!","Bạn thích bông cải xanh không? Tớ không thích!"],["🍜","I like <b>noodles</b>. <b>Yummy</b>!","Tớ thích mì. Ngon quá!"],["😊","What a yummy night!","Một buổi tối thật ngon miệng!"]]},
+  {"type":"show","title":"My Pretty Parrot","ic":"🦜","tip":"Bé dang tay làm cánh vẹt và nhại giọng vẹt: Hello! Hello!","lines":[["🦜","Today, I'm going to tell you about my parrot.","Hôm nay tớ sẽ kể về chú vẹt của tớ."],["🦜","It has <b>beautiful</b> <b>wings</b>.","Nó có đôi cánh thật đẹp."],["🐦","Its <b>beak</b> is <b>short</b>. It isn't <b>long</b>.","Mỏ nó ngắn. Không dài."],["🍌","Does it like bananas? Yes! <b>Yummy</b>!","Nó có thích chuối không? Có! Ngon lắm!"],["🗣️","It says: Hello! Hello!","Nó nói: Xin chào! Xin chào!"],["❤️","I love my <b>pretty</b> parrot!","Tớ yêu chú vẹt xinh của tớ!"]]},
+  {"type":"show","title":"My Old Scarf","ic":"🧣","tip":"Bé quàng khăn thật, kéo khăn dài ra. Đến câu hỏi khăn mới, bé lắc đầu thật mạnh.","lines":[["🧣","Today, I'm going to tell you about my <b>scarf</b>.","Hôm nay tớ sẽ kể về chiếc khăn của tớ."],["🧣","My <b>scarf</b> is <b>long</b> and red.","Khăn của tớ dài và màu đỏ."],["👵","It's <b>old</b>. Grandma made it.","Nó cũ rồi. Bà đan cho tớ."],["🎁","Do I want a <b>new</b> scarf? No!","Tớ có muốn khăn mới không? Không!"],["💖","My old scarf is <b>beautiful</b>.","Chiếc khăn cũ của tớ đẹp lắm."],["😊","<b>I like it</b> very much!","Tớ thích nó lắm!"]]}
+]},
 
  /* ===================== ÔN 11: GĐ3 Unit 1–8 (Các vị · Nóng lạnh và thời tiết) ===================== */
- {id:'r11',n:'Review 11',ic:'🌶️',title:'Tastes and Weather',span:'Stage 1–3 · Stage 3 Units 1–8',when:'Học sau Giai đoạn 3, Unit 8 (đã học xong 24 Unit)',
+ {id:'r11',auto:0,n:'Review 11',ic:'🌶️',title:'Tastes and Weather',span:'Stage 1–3 · Stage 3 Units 1–8',when:'Học sau Giai đoạn 3, Unit 8 (đã học xong 24 Unit)',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7','b8','c1','c2','c3','c4','c5','c6','c7','c8'],fresh:['c7','c8'],
   tasks:[
   {type:'talk',title:"What's the Weather Like?",ic:'🌦️',
@@ -1057,10 +1107,15 @@ window.SPEAK={
     ["🍬","I like <b>sweet</b> food. I don't like <b>bitter</b> food!","Tớ thích đồ ngọt. Tớ không thích đồ đắng!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["I like <b>sweet</b> food → I like salty food","<b>honey</b> → candy / cake"],
-   ask:["Is honey sweet or sour?","Do you like spicy food?","What is bitter?"]}]},
+   ask:["Is honey sweet or sour?","Do you like spicy food?","What is bitter?"]},
+  {"type":"show","title":"Lemonade Day","ic":"🍋","tip":"Bé làm mặt chua khi nếm chanh, mặt ngọt khi thêm mật ong, lè lưỡi khi nói muối.","lines":[["🍋","Today, I'm going to tell you about lemonade.","Hôm nay tớ sẽ kể về nước chanh."],["☀️","It's <b>sunny</b> and <b>hot</b>.","Trời nắng và nóng."],["🍋","I have a <b>lemon</b>. It's <b>sour</b>!","Tớ có một quả chanh. Chua quá!"],["🍯","Add <b>honey</b>. Now it's <b>sweet</b>.","Thêm mật ong. Giờ nó ngọt rồi."],["🧂","Do we add <b>salt</b>? No way!","Mình có thêm muối không? Không đời nào!"],["🥤","Mmm! <b>Cold</b> lemonade. Yummy!","Mmm! Nước chanh mát lạnh. Ngon quá!"]]},
+  {"type":"show","title":"Dad and the Chili","ic":"🌶️","tip":"Bé đóng vai bố ăn ớt: quạt tay, thè lưỡi, xin nước. Cả lớp cười.","lines":[["🌶️","Today, I'm going to tell you about my dad.","Hôm nay tớ sẽ kể về bố tớ."],["☁️","It's <b>cloudy</b> and <b>cool</b>. We eat outside.","Trời nhiều mây và mát. Nhà tớ ăn ngoài trời."],["🌶️","Dad eats a <b>chili</b>. It's <b>spicy</b>!","Bố ăn một quả ớt. Cay quá!"],["🥵","Is Dad okay? No! Water, please!","Bố có sao không? Có! Cho bố nước với!"],["🌧️","Oh no! Now it's <b>rainy</b>!","Ôi không! Giờ trời mưa rồi!"],["🏠","We don't stay. Let's go home!","Không ở lại nữa. Về nhà thôi!"]]},
+  {"type":"show","title":"My Sick Day","ic":"🤒","tip":"Bé giả vờ ốm, nhăn mặt khi uống thuốc đắng. Câu cuối bé giang tay vui vẻ.","lines":[["🤒","Today, I'm going to tell you about my sick day.","Hôm nay tớ sẽ kể về ngày tớ bị ốm."],["⛈️","I'm sick. It's <b>stormy</b> outside.","Tớ bị ốm. Ngoài trời có bão."],["💊","Mom gives me <b>medicine</b>.","Mẹ cho tớ uống thuốc."],["😖","It's <b>bitter</b>! I don't like it!","Đắng quá! Tớ không thích!"],["🍯","Can I have some <b>honey</b>? Yes!","Con xin ít mật ong được không? Được!"],["🌈","Now it's <b>sunny</b>. I feel better!","Giờ trời nắng rồi. Tớ khỏe hơn rồi!"]]},
+  {"type":"show","title":"A Snowy Day","ic":"⛄","tip":"Bé run run vì lạnh, xoa tay, rồi mời cả lớp uống sô-cô-la nóng.","lines":[["⛄","Today, I'm going to tell you about a snowy day.","Hôm nay tớ sẽ kể về một ngày có tuyết."],["❄️","It's <b>snowy</b> and very <b>cold</b>. Brrr!","Trời có tuyết và rất lạnh. Brừ!"],["⛄","I make a snowman with Dad.","Tớ làm người tuyết với bố."],["🍲","Is the soup <b>salty</b>? No, it's yummy.","Súp có mặn không? Không, ngon lắm."],["🏠","Inside, it's <b>warm</b>. I love it!","Trong nhà ấm áp. Tớ thích lắm!"],["☕","Hot chocolate is <b>sweet</b>! Do you want some?","Sô-cô-la nóng ngọt lắm! Bạn uống không?"]]}
+]},
 
  /* ===================== ÔN 12: cả 26 Unit — Big Show 2 (Bốn mùa · Tìm kho báu) ===================== */
- {id:'r12',n:'Big Show 2',ic:'🗺️',title:'Treasure Hunt!',span:'All 26 units',when:'Học xong Giai đoạn 3 (cả 26 Unit): bài ôn cuối',
+ {id:'r12',auto:0,n:'Big Show 2',ic:'🗺️',title:'Treasure Hunt!',span:'All 26 units',when:'Học xong Giai đoạn 3 (cả 26 Unit): bài ôn cuối',
   units:['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7','b8','c1','c2','c3','c4','c5','c6','c7','c8','c9','c10'],fresh:['c9','c10'],
   tasks:[
   {type:'talk',title:'Find the Treasure',ic:'💰',
@@ -1142,7 +1197,12 @@ window.SPEAK={
     ["💰","You'll <b>find</b> the <b>treasure</b>! <b>Hooray</b>!","Các bạn sẽ tìm thấy kho báu! Hoan hô!"],
     ["🙇","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]],
    swap:["<b>turn left</b> → turn right","big <b>rock</b> → big tree","<b>behind</b> the rock → under the bridge"],
-   ask:["Where is your treasure?","How do we get to the treasure?","What is in your treasure box?"]}]}
+   ask:["Where is your treasure?","How do we get to the treasure?","What is in your treasure box?"]},
+  {"type":"show","title":"Spring Treasure Hunt","ic":"🌸","tip":"Cô vẽ bản đồ đơn giản. Bé cầm bản đồ, đi thật theo lời: đi thẳng, rẽ trái.","lines":[["🌸","Today, I'm going to tell you about a treasure hunt.","Hôm nay tớ sẽ kể về một cuộc truy tìm kho báu."],["🌸","It's <b>spring</b>. I see pretty <b>flowers</b>.","Đang là mùa xuân. Tớ thấy những bông hoa đẹp."],["🗺️","I have a <b>map</b>. <b>Go straight</b>!","Tớ có một tấm bản đồ. Đi thẳng!"],["🌳","Is the <b>treasure</b> under the <b>tree</b>? No!","Kho báu ở dưới gốc cây à? Không!"],["🌉","<b>Turn left</b>. It's under the <b>bridge</b>!","Rẽ trái. Nó ở dưới cây cầu!"],["🎉","I <b>find</b> it! <b>Hooray</b>!","Tớ tìm thấy rồi! Hoan hô!"]]},
+  {"type":"show","title":"Autumn Leaves","ic":"🍂","tip":"Rải lá khô (hoặc giấy vụn) lên một món đồ. Bé bới lá và tìm thấy chú sóc đồ chơi.","lines":[["🍂","Today, I'm going to tell you about <b>autumn</b>.","Hôm nay tớ sẽ kể về mùa thu."],["🍂","In <b>autumn</b>, the <b>leaves</b> fall down.","Mùa thu, lá rơi xuống."],["🌳","The <b>tree</b> doesn't have many leaves now.","Giờ cái cây không còn nhiều lá."],["🔍","What's under the leaves? Let's <b>find</b> out!","Dưới đống lá có gì? Cùng tìm nào!"],["🐿️","A squirrel! It has a nut.","Một chú sóc! Nó có một hạt dẻ."],["😊","I like autumn. Do you?","Tớ thích mùa thu. Còn bạn?"]]},
+  {"type":"show","title":"Winter and Summer","ic":"🧥","tip":"Bé mặc áo khoác, quàng khăn khi nói mùa đông; cởi ra và làm động tác bơi khi nói mùa hè.","lines":[["🧥","Today, I'm going to tell you about <b>winter</b>.","Hôm nay tớ sẽ kể về mùa đông."],["❄️","It's <b>winter</b>. It's cold!","Đang là mùa đông. Trời lạnh!"],["🧣","I wear my <b>coat</b> and <b>scarf</b>.","Tớ mặc áo khoác và quàng khăn."],["🏊","Can I <b>swim</b> now? No, not in winter!","Giờ tớ đi bơi được không? Không, mùa đông thì không!"],["🙋","Which <b>season</b> do you like? I like <b>summer</b>!","Bạn thích mùa nào? Tớ thích mùa hè!"],["☀️","In <b>summer</b>, I <b>swim</b> every day!","Mùa hè, ngày nào tớ cũng đi bơi!"]]},
+  {"type":"show","title":"Behind the Big Rock","ic":"💰","tip":"Giấu một hộp kho báu sau một vật to trong lớp. Bé đọc chỉ dẫn, cả lớp đi theo.","lines":[["💰","Today, I'm going to tell you about my <b>treasure</b>.","Hôm nay tớ sẽ kể về kho báu của tớ."],["🗺️","Look at my <b>map</b>. <b>Turn right</b>!","Nhìn bản đồ của tớ này. Rẽ phải!"],["⛰️","I see a big <b>rock</b>.","Tớ thấy một tảng đá to."],["🤔","Is the <b>treasure</b> on the rock? No!","Kho báu ở trên tảng đá à? Không!"],["💰","It's behind the rock! I <b>find</b> it!","Nó ở sau tảng đá! Tớ tìm thấy rồi!"],["🎉","Gold coins! <b>Hooray</b>!","Tiền vàng! Hoan hô!"]]}
+]}
  ]};
 </script>
 <script src="../assets/pin.js?v=20261127g"></script>
