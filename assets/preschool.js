@@ -591,7 +591,43 @@
      Bài thêm có thể tự viết câu chào hello:[en có {name}, vi, gợi ý EN, gợi ý VI] và câu kết bye:[en, vi, gợi ý EN, gợi ý VI];
      mỗi dòng lines có thể thêm gợi ý biểu cảm: [hình, câu, nghĩa, "😄 Big smile!", "Cười thật tươi"].
      Gợi ý EN hiện trên thẻ, gợi ý VI chỉ ở cẩm nang. */
-  function spList(u) { return (u.speech ? [u.speech] : []).concat(u.speeches || []); }
+  /* Bài nói thêm tự dựng từ mẫu câu Picture talk (cô dặn 2026-12-05: mỗi Unit ít nhất 7 bài nói để bé lặp lại từ mới):
+     mỗi mẫu câu chia 4–5 hình một bài; mỗi từ có trong từ 2 mẫu câu trở lên thì thêm một bài "nói về một từ". */
+  function ptKey(u) {
+    if (!window.PICTALK) return null;
+    var ws = {}; u.words.forEach(function (w) { ws[w[1]] = 1; });
+    return Object.keys(window.PICTALK).filter(function (k) { var P = window.PICTALK[k]; return P.length && P.every(function (p) { return p.fills.every(function (f) { return ws[f.w]; }); }); })[0] || null;
+  }
+  function ptSpeeches(u) {
+    if (u._pts) return u._pts;
+    var key = ptKey(u), out = u._pts = []; if (!key) return out;
+    var P = window.PICTALK[key], ic = {}; u.words.forEach(function (w) { if (!ic[w[1]]) ic[w[1]] = w[0]; });
+    var line = function (p, f) { return [ic[f.w] || u.ic, p.en.replace("{x}", "<b>" + f.en + "</b>"), p.vi.replace("{x}", f.vi)]; };
+    var end = ["That's all. Thank you!", "Hết rồi. Cảm ơn mọi người!"];
+    P.forEach(function (p) {
+      var n = p.fills.length, parts = Math.max(1, Math.round(n / 5)), size = Math.ceil(n / parts);
+      for (var i = 0; i < n; i += size) {
+        var fs = p.fills.slice(i, i + size); if (fs.length < 2 && out.length) { out[out.length - 1].lines.push(line(p, fs[0])); continue; }
+        out.push({ t: p.en.replace("{x}", "___") + (parts > 1 ? " " + (i / size + 1) : ""), auto: 1,
+          intro: ["Look at my pictures!", "Nhìn tranh của tớ nhé!"], lines: fs.map(function (f) { return line(p, f); }), end: end });
+      }
+    });
+    var by = {}; P.forEach(function (p) { p.fills.forEach(function (f) { (by[f.w] = by[f.w] || []).push(line(p, f)); }); });
+    Object.keys(by).forEach(function (w) {
+      if (by[w].length > 1) out.push({ t: (ic[w] || "") + " " + w, auto: 1, intro: ["Let me tell you about this picture!", "Tớ kể về bức tranh này nhé!"], lines: by[w], end: end });
+    });
+    /* còn ít bài thì thêm bài ôn trộn: lấy cách quãng mọi câu để bé gặp lại từ theo thứ tự khác */
+    var all = []; P.forEach(function (p) { p.fills.forEach(function (f) { all.push(line(p, f)); }); });
+    for (var r = 1; out.length < 6 && all.length > 2 && r <= 6; r++) {
+      var rot = all.slice(r * 2 % all.length).concat(all.slice(0, r * 2 % all.length)), mix = (r % 2 ? rot.reverse() : rot).slice(0, 5);
+      out.push({ t: "Picture mix " + r, auto: 1, intro: ["Look at my pictures!", "Nhìn tranh của tớ nhé!"], lines: mix, end: end });
+    }
+    return out;
+  }
+  function spList(u) {
+    var L = (u.speech ? [u.speech] : []).concat(u.speeches || []);
+    return L.length ? L.concat(ptSpeeches(u).slice(0, Math.max(6, 12 - L.length))) : L;
+  }
   function spCur(u) { var L = spList(u); return L[Math.min(SP.k || 0, L.length - 1)]; }
   function segs(u) {
     var s = spCur(u), nm = kidName(), nmHtml = '<b class="sp-nm">' + (nm ? esc(nm) : "_____") + "</b>";
