@@ -170,9 +170,17 @@
   /* tạo cách đổi từ bài gốc (texts: các câu tiếng Anh) và hình bé vừa bấm (d: detail của sự kiện pictalk) */
   function makeSub(texts, d, viw) {
     var set = d.set.map(function (x) { return String(x).toLowerCase(); }), phr = d.phr || set.map(function (w) { return [w, ""]; });
-    var P = (d.pats && d.pats[d.pi]) || { en: d.pat || "{x}", vi: "{x}", fills: set.map(function (w, i) { return { w: w, en: phr[i][0], vi: phr[i][1] }; }) };
+    var P = (d.pats && d.pats[d.pi]) || null;
+    /* bé bấm hình ở mẫu câu thêm (x:1): bài Say đổi theo mẫu câu gốc có cùng từ; không có thì giữ nguyên bài */
+    if (P && P.x) {
+      var wd = d.set[d.k], Q = d.pats.filter(function (q) { return !q.x && q.fills.some(function (f) { return f.w === wd; }); })[0];
+      if (!Q) return null;
+      return makeSub(texts, { word: wd, set: Q.fills.map(function (f) { return f.w; }), phr: Q.fills.map(function (f) { return [f.en, f.vi]; }), k: Q.fills.map(function (f) { return f.w; }).indexOf(wd), viw: d.viw, pats: d.pats, pi: d.pats.indexOf(Q) }, viw);
+    }
+    P = P || { en: d.pat || "{x}", vi: "{x}", fills: set.map(function (w, i) { return { w: w, en: phr[i][0], vi: phr[i][1] }; }) };
     var to = set[d.k], plain = texts.map(function (t) { return String(t).replace(/<[^>]+>/g, ""); }), all = plain.join("\n"), from = null, best = 1e9;
-    var base = { to: to, set: set, phr: phr, k: d.k, viw: viw || d.viw, pats: d.pats || [P], P: P };
+    /* mẫu câu thêm (x:1, câu phủ định / câu hỏi) chỉ để bé nói, không dùng để dò câu trong bài Say */
+    var base = { to: to, set: set, phr: phr, k: d.k, viw: viw || d.viw, pats: (d.pats || [P]).filter(function (q) { return !q.x || q === P; }), P: P };
     var mk = function (mode, fixed) { var o = {}; for (var k in base) o[k] = base[k]; o.mode = mode; o.from = from; o.fixed = fixed || []; return o; };
     /* 1. câu mẫu đầy đủ có trong bài thì từ của nó là từ chính */
     P.fills.forEach(function (fl) { var m = frameRe(P, fl, 0).exec(all); if (m && m.index < best) { best = m.index; from = String(fl.w).toLowerCase(); } });
