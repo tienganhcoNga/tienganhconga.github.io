@@ -132,7 +132,7 @@
       if (t.type === "story") out.push({ who: "N", ic: "📕", html: "The end!", vi: "Hết truyện!", extra: true });
       else if (!t.own) out.push({ who: "N", ic: "🙇", html: "Thank you for listening!", vi: "Cảm ơn mọi người đã lắng nghe!", extra: true });
     }
-    if (t.sub) out.forEach(function (g) { g.html = subWord(g.html, t.sub); });
+    if (t.sub) out.forEach(function (g) { g.html = subWord(g.html, t.sub); g.vi = subVi(g.vi, t.sub); });
     out.forEach(function (g, k) { g.k = k; g.html = fill(g.html); g.say = plain(g.html); g.vi = ageVi(String(g.vi || "").replace(/\{name\}/g, nameOf()), g.say); });
     return out;
   }
@@ -699,6 +699,17 @@
     cat: ["🐱", "meow"], horse: ["🐴", "neigh"], frog: ["🐸", "ribbit"], lion: ["🦁", "roar"], bird: ["🐦", "tweet"], owl: ["🦉", "hoot"],
     bee: ["🐝", "buzz"], snake: ["🐍", "hiss"], mouse: ["🐭", "squeak"], goat: ["🐐", "maa"], tiger: ["🐯", "grr"], monkey: ["🐵", "ooh ooh"],
     fish: ["🐟"], crab: ["🦀"], whale: ["🐳"], shark: ["🦈"], turtle: ["🐢"], octopus: ["🐙"], starfish: ["⭐"], rabbit: ["🐰"], elephant: ["🐘"] };
+  /* nghĩa tiếng Việt: [từ, các cách viết tiếng kêu] để dòng Song ngữ đổi theo */
+  var VI = { cow: ["bò", ["ụm bò", "ò ò"]], pig: ["lợn", ["ụt ịt"]], duck: ["vịt", ["cạp cạp"]], chicken: ["gà", ["cục tác"]], sheep: ["cừu", ["be be"]],
+    dog: ["chó", ["gâu gâu"]], cat: ["mèo", ["meo meo", "meo"]], horse: ["ngựa", ["hí hí"]], frog: ["ếch", ["ộp ộp"]], bird: ["chim", ["chíp chíp"]],
+    fish: ["cá"], crab: ["cua"], whale: ["cá voi"], shark: ["cá mập"], turtle: ["rùa"], octopus: ["bạch tuộc"], starfish: ["sao biển"],
+    happy: ["vui"], sad: ["buồn"], hungry: ["đói"], sleepy: ["buồn ngủ"], good: ["khỏe"] };
+  function viRe(w) { return new RegExp("(^|[^\\p{L}])(" + w + ")(?![\\p{L}]| (ngủ|voi|mập|biển|bò))", "giu"); }
+  function subVi(h, sub) {
+    var a = VI[sub.from], b = VI[sub.to]; if (!a || !b || !h) return h;
+    if (a[1]) a[1].forEach(function (s) { h = h.replace(new RegExp(s + "[ ,!]*", "giu"), function (m) { return b[1] ? keepCase(m, b[1][0]) + m.slice(s.length) : ""; }); });
+    return h.replace(viRe(a[0]), function (m, p, w) { return p + keepCase(w, b[0]); });
+  }
   function keepCase(m, w) { return m[0] === m[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w; }
   function subWord(h, sub) {
     var a = ANI[sub.from], b = ANI[sub.to];
