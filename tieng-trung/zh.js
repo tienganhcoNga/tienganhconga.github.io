@@ -590,7 +590,7 @@
     var who = t.type === "talk" ? [t.roles.A, t.roles.B] : t.type === "compare" ? [t.left, t.right] : null;
     var acts = '<div class="z-acts"><button type="button" class="btn primary" data-tk="all">▶ Nghe cả bài</button><button type="button" class="btn" data-tk="rep">🔁 Nói theo từng câu</button>' +
       (two ? who.map(function (w, i) { return '<button type="button" class="btn" data-tk="' + i + '">🎭 Bạn là ' + icon(w[0]) + " " + esc(w[3]) + "</button>"; }).reverse().join("") : "") +
-      '<button type="button" class="btn" data-act="tkhide" aria-pressed="false">🙈 Ẩn chữ</button><button type="button" class="btn" data-tk="stop">⏹ Dừng</button></div>';
+      '<button type="button" class="btn" data-act="tkhide" aria-pressed="false">🙈 Ẩn chữ</button><button type="button" class="btn z-stbtn" data-act="stage">🌟 Lên sân khấu</button><button type="button" class="btn" data-tk="stop">⏹ Dừng</button></div>';
     var head = '<h3 class="z-sptitle"><span class="z-badge">' + esc(t.speech ? "Speech" : TASKT[t.type] || "") + "</span>" + line3(esc(t.zh), esc(t.py), t.vi) + "</h3>" +
       (t.tip ? '<p class="z-tktip">💡 ' + esc(t.tip) + "</p>" : "") +
       (two ? '<div class="z-tkwho">' + who.map(function (w) { return '<span><span class="z-tkav">' + icon(w[0]) + "</span>" + line3(esc(w[1]), esc(w[2]), w[3]) + "</span>"; }).join("<b>↔</b>") + "</div>" : "");
@@ -620,11 +620,12 @@
       b.onclick = function () {
         stopAll(); var i = +b.getAttribute("data-tki");
         $$("[data-tki]", box).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        host.innerHTML = taskBody(u.tasks[i]); wire();
+        host._t = u.tasks[i]; host.innerHTML = taskBody(u.tasks[i]); wire();
       };
     });
     function wire() {
       var sp = $(".z-tk", host);
+      $("[data-act=stage]", host).onclick = function () { stageOpen(host._t); };
       $("[data-act=tkhide]", host).onclick = function () { var on = !sp.classList.contains("hide"); sp.classList.toggle("hide", on); this.setAttribute("aria-pressed", String(on)); };
       $$("[data-tk]", host).forEach(function (b) {
         b.onclick = async function () {
@@ -643,8 +644,160 @@
         };
       });
     }
-    wire();
+    host._t = u.tasks[0]; wire();
   }
+
+  /* ---------- 🌟 Lên sân khấu (giống On stage bên web tiếng Anh): mỗi câu một thẻ to có tranh, ẩn chữ được, ghi âm rồi nghe lại ---------- */
+  var ST = null, REC = { rec: null, chunks: [], url: null, stream: null, audio: null, err: "" }, SACTX = null;
+  var canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  function applause(len) {
+    try {
+      SACTX = SACTX || new (window.AudioContext || window.webkitAudioContext)(); if (SACTX.state === "suspended" && SACTX.resume) SACTX.resume();
+      len = len || 2.6; var sr = SACTX.sampleRate, buf = SACTX.createBuffer(1, Math.floor(sr * len), sr), d = buf.getChannelData(0);
+      for (var c = 0; c < Math.round(54 * len); c++) {
+        var t0 = Math.floor(Math.pow(Math.random(), 1.6) * (len - 0.1) * sr), amp = 0.25 + Math.random() * 0.4;
+        for (var j = 0; j < sr * 0.03 && t0 + j < d.length; j++) d[t0 + j] += (Math.random() * 2 - 1) * amp * Math.exp(-j / (sr * 0.005));
+      }
+      var s = SACTX.createBufferSource(), g = SACTX.createGain(); g.gain.value = 0.5; s.buffer = buf; s.connect(g); g.connect(SACTX.destination); s.start();
+    } catch (e) {}
+  }
+  function confetti(n) {
+    var em = ["⭐", "🌟", "✨", "🎉", "👏", "💖"], box = document.createElement("div"); box.className = "sk-confetti";
+    for (var k = 0; k < (n || 70); k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
+    document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4600);
+  }
+  /* ghi âm: chọn định dạng máy này phát lại được (iPhone/iPad: mp4), xong trả tiếng về loa ngoài, phát lỗi thì giải mã bằng Web Audio */
+  function recType() {
+    var T = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"], a = document.createElement("audio");
+    for (var i = 0; i < T.length; i++) { try { if (MediaRecorder.isTypeSupported(T[i]) && a.canPlayType(T[i].split(";")[0])) return T[i]; } catch (e) {} }
+    return "";
+  }
+  function audioSession(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} }
+  function recStart(cb) {
+    REC.err = "";
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      REC.stream = stream; REC.chunks = [];
+      var ty = recType(), r;
+      try { r = ty ? new MediaRecorder(stream, { mimeType: ty }) : new MediaRecorder(stream); } catch (e) { r = new MediaRecorder(stream); }
+      REC.rec = r;
+      r.ondataavailable = function (e) { if (e.data && e.data.size) REC.chunks.push(e.data); };
+      r.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); }); if (REC.stream === stream) REC.stream = null;
+        audioSession("playback");
+        if (REC.url) URL.revokeObjectURL(REC.url);
+        REC.url = REC.chunks.length ? URL.createObjectURL(new Blob(REC.chunks, { type: REC.chunks[0].type || r.mimeType || ty || "audio/webm" })) : null;
+        var b = $("#skPlay"); if (b) { b.hidden = false; if (!REC.url) { b.disabled = true; b.textContent = "🎙️ Chưa thu được tiếng, bấm ↺ Nói lại"; } }
+      };
+      r.start(); cb(true);
+    }).catch(function (e) { REC.err = "micro: " + ((e && (e.name || e.message)) || "?"); cb(false); });
+  }
+  function recStop() { if (REC.rec && REC.rec.state !== "inactive") REC.rec.stop(); REC.rec = null; }
+  function playStop() {
+    if (REC.audio) { REC.audio.onended = null; REC.audio.pause(); REC.audio = null; }
+    var b = $("#skPlay"); if (b && !b.disabled) b.textContent = "▶ Nghe lại giọng mình";
+  }
+  function playBuf(b) {
+    var me = { pause: function () { me.dead = true; try { if (me.src) me.src.stop(); } catch (e) {} } };
+    REC.audio = me; b.textContent = "⏹ Dừng";
+    try {
+      SACTX = SACTX || new (window.AudioContext || window.webkitAudioContext)(); if (SACTX.resume) SACTX.resume();
+      fetch(REC.url).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+        return new Promise(function (ok, no) { var pr = SACTX.decodeAudioData(ab, ok, no); if (pr && pr.then) pr.then(ok, no); });
+      }).then(function (buf) {
+        if (me.dead || REC.audio !== me) return;
+        var s = me.src = SACTX.createBufferSource(); s.buffer = buf; s.connect(SACTX.destination);
+        s.onended = function () { if (REC.audio === me) playStop(); }; s.start(0);
+      }).catch(function (e) { if (REC.audio === me) playStop(); b.disabled = true; b.textContent = "😕 Máy này chưa phát lại được (" + ((e && (e.name || e.message)) || "?") + ")"; });
+    } catch (e) { playStop(); }
+  }
+  function playRec(b) {
+    if (REC.audio) { playStop(); return; }
+    if (hasSpeech) speechSynthesis.cancel();
+    audioSession("playback");
+    var au = REC.audio = new Audio(); au.setAttribute("playsinline", ""); au.preload = "auto"; au.src = REC.url;
+    au.onended = playStop; b.textContent = "⏹ Dừng";
+    var fail = function () { if (REC.audio !== au) return; au.onerror = null; REC.audio = null; playBuf(b); };
+    au.onerror = fail;
+    try { var p = au.play(); if (p && p.catch) p.catch(fail); } catch (err) { fail(); }
+  }
+  /* các câu của bài nói, dạng chung {who, ic, zh, py, vi} */
+  function stLines(t) {
+    return t.lines.map(function (l) {
+      if (t.type === "talk") return { who: l[0], ic: l[4] || t.roles[l[0]][0], zh: l[1], py: l[2], vi: l[3] };
+      if (t.type === "compare") return { who: l[0], ic: l[1], zh: l[2], py: l[3], vi: l[4] };
+      return { who: "", ic: l[0], zh: l[1], py: l[2], vi: l[3] };
+    });
+  }
+  function stWho(g) {
+    var t = ST.t;
+    if (t.type === "talk") { var R = t.roles[g.who]; return '<span class="sk-swho side-' + g.who + '">' + icon(R[0]) + " " + esc(R[1]) + " · " + esc(R[3]) + "</span>"; }
+    if (t.type === "compare") return '<span class="sk-swho side-' + g.who + '">' + (g.who === "B" ? "👫 Cùng nói!" : icon((g.who === "L" ? t.left : t.right)[0]) + " " + esc((g.who === "L" ? t.left : t.right)[1])) + "</span>";
+    return "";
+  }
+  var sentBr = function (h) { return String(h).replace(/([。！？])(?=[^<]|<b>)/g, "$1<br>"); };
+  function stageOpen(t) {
+    stopAll(); closeStage();
+    ST = { t: t, L: stLines(t), i: -1, text: true, rec: false };
+    var o = document.createElement("div"); o.className = "sk-stage z-stage"; o.id = "skStage";
+    o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Lên sân khấu");
+    o.innerHTML = '<div class="sk-curtain l" aria-hidden="true"></div><div class="sk-curtain r" aria-hidden="true"></div>' +
+      '<div class="sk-top"><button class="sk-sbtn sm" type="button" data-st="close">✕ Thoát</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● Đang ghi</span></div>' +
+      '<div class="sk-scard" id="skCard"></div><div class="sk-ctl" id="skCtl"></div>';
+    document.body.appendChild(o); document.documentElement.classList.add("sk-lock");
+    var c = $("#skCard"); c.className = "sk-scard c1 enter";
+    c.innerHTML = '<span class="sk-big" aria-hidden="true">' + icon(t.ic) + '</span><p class="sk-sline">' + line3(esc(t.zh), esc(t.py), t.vi) + "</p>" +
+      (t.type === "talk" ? '<p class="sk-ssub">🎭 ' + esc(t.roles.A[3]) + " & " + esc(t.roles.B[3]) + "</p>" : t.type === "compare" ? '<p class="sk-ssub">👫 Hai bạn, mỗi bạn một bên</p>' : "") +
+      '<p class="sk-ssub">Đứng thẳng, nhìn mọi người, nói thật to!</p>' +
+      (canRec ? '<label class="sk-check"><input type="checkbox" id="skRecBox"> 🎙️ Ghi âm giọng mình</label>' : "");
+    $("#skCtl").innerHTML = '<button class="sk-sbtn go" type="button" data-st="start">Bắt đầu ▶</button>';
+    speak("准备好了吗？开始！");
+  }
+  function stageShow() {
+    var g = ST.L[ST.i], c = $("#skCard");
+    if (hasSpeech) speechSynthesis.cancel();
+    c.className = "sk-scard c" + (ST.i % 6 + 1); void c.offsetWidth; c.classList.add("enter");
+    c.innerHTML = stWho(g) + '<span class="sk-big" aria-hidden="true">' + icon(g.ic) + '</span><p class="sk-sline' + (ST.text ? "" : " hid") + '">' + line3(sentBr(g.zh), g.py, g.vi) + "</p>";
+    $("#skDots").innerHTML = ST.L.map(function (_, k) { return '<i class="' + (k < ST.i ? "ok" : k === ST.i ? "now" : "") + '"></i>'; }).join("");
+    $("#skCtl").innerHTML = '<button class="sk-sbtn" type="button" data-st="prev"' + (ST.i ? "" : " disabled") + ' aria-label="Câu trước">◀</button>' +
+      '<button class="sk-sbtn" type="button" data-st="hint">🔊 Nhắc</button>' +
+      '<button class="sk-sbtn" type="button" data-st="text">' + (ST.text ? "🙈 Ẩn chữ" : "👀 Hiện chữ") + "</button>" +
+      '<button class="sk-sbtn go" type="button" data-st="next">' + (ST.i === ST.L.length - 1 ? "Xong! 🎉" : "Tiếp ▶") + "</button>";
+    chime(true);
+  }
+  function stageEnd() {
+    recStop(); $("#skRecOn").hidden = true;
+    $("#skDots").innerHTML = ST.L.map(function () { return '<i class="ok"></i>'; }).join("");
+    var c = $("#skCard"); c.className = "sk-scard c3 enter";
+    c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">' + line3("太棒了！", "Tài bàng le!", "Giỏi quá!") + '</p><p class="sk-ssub">Mọi người vỗ tay nào! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
+    $("#skCtl").innerHTML = (ST.rec ? '<button class="sk-sbtn go" type="button" data-st="play" id="skPlay" hidden>▶ Nghe lại giọng mình</button>' :
+      ST.recFail ? '<button class="sk-sbtn" type="button" disabled>🎙️ Chưa ghi âm được<small style="display:block;font-size:.7rem;font-weight:500">' + esc(REC.err || "?") + "</small></button>" : "") +
+      '<button class="sk-sbtn" type="button" data-st="again">↺ Nói lại</button><button class="sk-sbtn" type="button" data-st="close">✕ Đóng</button>';
+    applause(3.5); confetti(110); if (window.KID) KID.mark("tasks");
+    setTimeout(function () { if (ST && !REC.audio) speak("太棒了！"); }, 900);
+  }
+  function closeStage() {
+    playStop(); recStop(); if (REC.stream) { REC.stream.getTracks().forEach(function (t) { t.stop(); }); REC.stream = null; }
+    var o = $("#skStage"); if (o) o.remove(); document.documentElement.classList.remove("sk-lock");
+    if (ST) { ST = null; if (hasSpeech) speechSynthesis.cancel(); }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-st]"); if (!b || !ST) return;
+    var a = b.getAttribute("data-st");
+    if (a === "close") closeStage();
+    else if (a === "start") { var go = function () { ST.i = 0; stageShow(); }, box = $("#skRecBox"); if (box && box.checked) recStart(function (ok) { ST.rec = ok; ST.recFail = !ok; $("#skRecOn").hidden = !ok; go(); }); else go(); }
+    else if (a === "again") stageOpen(ST.t);
+    else if (a === "hint") speak(strip(ST.L[ST.i].zh), { role: ST.L[ST.i].who === "B" && ST.t.type === "talk" || ST.L[ST.i].who === "R" ? 1 : 0 });
+    else if (a === "next") { if (ST.i >= ST.L.length - 1) stageEnd(); else { applause(1); confetti(24); ST.i++; stageShow(); } }
+    else if (a === "prev" && ST.i > 0) { ST.i--; stageShow(); }
+    else if (a === "text") { ST.text = !ST.text; stageShow(); }
+    else if (a === "play") playRec(b);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!ST) return;
+    if (e.key === "Escape") closeStage();
+    else if (ST.i >= 0 && (e.key === "ArrowRight" || e.key === " ") && e.target.tagName !== "BUTTON") { e.preventDefault(); if (ST.i >= ST.L.length - 1) stageEnd(); else { ST.i++; stageShow(); } }
+    else if (ST.i > 0 && e.key === "ArrowLeft") { ST.i--; stageShow(); }
+  });
 
   function stepTips(u) {
     return '<div class="z-tipb"><h3 class="z-h3">🗣️ Phát âm</h3><ul class="z-list">' + (u.tips || []).map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>" +
@@ -869,7 +1022,7 @@
 
   /* ---------- định tuyến ---------- */
   function route() {
-    stopAll(); closeAll();
+    stopAll(); closeAll(); if (typeof closeStage === "function") closeStage();
     var id = (location.hash || "#lo-trinh").slice(1), u = unitById(id);
     if (!u) { id = "lo-trinh"; curUnit = null; onShowFn = null; }
     syncBar(u);
