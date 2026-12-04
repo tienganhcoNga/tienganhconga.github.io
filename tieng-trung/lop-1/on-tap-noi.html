@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap">
 <link rel="stylesheet" href="../../assets/course.css?v=20261202cta">
 <script src="../../assets/cta.js?v=20261202cta" defer></script>
-<link rel="stylesheet" href="../zh.css?v=20261205g12">
+<link rel="stylesheet" href="../zh.css?v=20261205cd">
 <style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}</style>
 </head>
 <body>
@@ -31,15 +31,16 @@
 <script src="../../assets/pos-art.js?v=20261127b"></script>
 <!-- Bài học Lớp 1: lấy từ của các Unit mới cho bước 👂 Nghe và 🎮 Chơi -->
 <script src="tu-vung.js?v=20261204doll"></script>
+<script src="chu-de.js?v=20261205cd"></script>
 <!-- Nội dung bài ôn: SỬA Ở on-tap-noi.js -->
-<script src="on-tap-noi.js?v=20261205g12"></script>
+<script src="on-tap-noi.js?v=20261205cd"></script>
 <script>
 (function () {
   var V = window.ZHV || {}, R = window.ZHSPEAK || [];
   var units = R.map(function (r) {
     var seen = {}, words = [];
     (r.fresh || r.units).forEach(function (k) { ((V[k] || {}).w || []).forEach(function (a) { if (!seen[a[1]]) { seen[a[1]] = 1; words.push(a); } }); });
-    return Object.assign({}, r, { words: words, review: (function () { var nb = function (k) { return +k.slice(1); }, f = (r.fresh || []).map(nb); return "Ôn từ của Unit 1–" + nb(r.units[r.units.length - 1]) + (f.length && f.length < r.units.length ? " · từ mới: Unit " + f[0] + (f.length > 1 ? "–" + f[f.length - 1] : "") : ""); })() });
+    return Object.assign({}, r, { words: words, review: (function () { var nb = function (k) { return +k.slice(1); }, f = (r.fresh || []).map(nb); if (/^sp-/.test(r.id)) return "Ôn từ: " + (r.fresh || []).map(function (k) { var t = (window.ZHV[k] || {}); return t.n || k; }).join(", "); return "Ôn từ của Unit 1–" + nb(r.units[r.units.length - 1]) + (f.length && f.length < r.units.length ? " · từ mới: Unit " + f[0] + (f.length > 1 ? "–" + f[f.length - 1] : "") : ""); })() });
   });
   window.ZH = {
     key: "lop-1/on-tap-noi",
@@ -55,6 +56,6 @@
 })();
 </script>
 <script src="../../assets/steps.js?v=20261202cheer"></script>
-<script src="../zh.js?v=20261205g12"></script>
+<script src="../zh.js?v=20261205cd"></script>
 </body>
 </html>

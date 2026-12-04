@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Trung Lớp 1: Văn hóa Việt Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/course.css?v=20261202cta">
+<script src="../../assets/cta.js?v=20261202cta" defer></script>
+<link rel="stylesheet" href="../zh.css?v=20261205cd">
+<style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Tiếng Trung · Lớp 1 · Văn hóa Việt Nam</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+    <div class="stats" id="pStats"></div>
+  </header>
+</div>
+<nav class="nav" aria-label="Các phần"><div class="wrap" id="units"></div></nav>
+<div class="wrap" style="margin-top:12px"><div class="z-warn" id="zWarn" hidden></div></div>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer>🐼 Học cùng bạn Gấu Trúc · <a href="#lo-trinh">🗺️ Lộ trình</a> · <a href="../index.html" target="_top">Trang chủ tiếng Trung</a></footer></div><!-- Câu đố Văn hóa Việt Nam (dịch từ lop-1/van-hoa-viet-nam.html bên tiếng Anh): SỬA Ở van-hoa.js -->
+<script src="van-hoa.js?v=20261205cd"></script>
+<script>
+(function () {
+  var P = window.ZHQUIZ || [];
+  var units = P.map(function (p, i) { return Object.assign({}, p, { n: "Phần " + (i + 1), words: p.w || [] }); });
+  var all = []; P.forEach(function (p) { (p.games || []).forEach(function (g) { all = all.concat(g.items || []); }); });
+  for (var k = all.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), t = all[k]; all[k] = all[r]; all[r] = t; }
+  units.push({ id: "big", n: "Big quiz", ic: "⭐", zh: "大挑战", py: "Dà tiǎozhàn", vi: "Đố vui: 10 câu ngẫu nhiên", words: [], games: [{ type: "phrase", name: "⭐ 10 câu ngẫu nhiên", items: all.slice(0, 10) }] });
+  var nQ = all.length;
+  window.ZH = {
+    key: "lop-1/van-hoa",
+    title: 'Văn hóa <span>Việt Nam</span>',
+    lead: 'Câu đố về đất nước, thiên nhiên, địa danh, văn hóa và lễ hội Việt Nam bằng tiếng Trung. Mỗi phần có từ khóa để nghe trước, rồi chơi đố vui có hình.',
+    phase: "Lớp 1 · Văn hóa Việt Nam", span: P.length + " phần · " + nQ + " câu đố · Big quiz 10 câu ngẫu nhiên",
+    stats: [[P.length, "phần"], [nQ, "câu đố"]],
+    goals: ['Nói được tên đất nước, thủ đô, danh lam, món ăn và lễ hội Việt Nam bằng tiếng Trung.', 'Giới thiệu Việt Nam với bạn người Trung: <span class="hz">我是越南人。越南的首都是河内。</span>'],
+    knowNote: 'Mỗi phần: 👂 nghe từ khóa, rồi 🎮 chơi đố vui. Chọn đúng thì máy đọc câu giải thích. Cuối cùng làm ⭐ Big quiz.',
+    units: units
+  };
+})();
+</script>
+>
+<script src="../../assets/steps.js?v=20261202cheer"></script>
+<script src="../zh.js?v=20261205cd"></script>
+</body>
+</html>

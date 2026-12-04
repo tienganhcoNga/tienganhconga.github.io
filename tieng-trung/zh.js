@@ -133,11 +133,40 @@
 
   /* ---------- hiển thị ---------- */
   var IMG = Z.img || "../../assets/img/";
+  /* hình khối "s:cube:#1E88E5", hình toán "m:🍎*3 + 🍎/2", chữ to "t:S", cờ "f:vn", hoa sen "lotus" (chép từ speaking.js và van-hoa-viet-nam.html) */
+  var SH = { circle: '<circle cx="50" cy="50" r="40"/>', square: '<rect x="13" y="13" width="74" height="74" rx="4"/>', triangle: '<polygon points="50,9 93,88 7,88"/>',
+    rectangle: '<rect x="5" y="25" width="90" height="50" rx="4"/>', star: '<polygon points="50,5 61,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 39,38"/>',
+    heart: '<path d="M50 88C12 61 5 33 24 21c14-8 26 3 26 9 0-6 12-17 26-9 19 12 12 40-26 67z"/>',
+    cube: '<rect x="14" y="34" width="52" height="52"/><polygon points="14,34 34,14 86,14 66,34"/><polygon points="66,34 86,14 86,66 66,86"/><polygon points="14,34 34,14 86,14 66,34" fill="#fff" fill-opacity=".4"/><polygon points="66,34 86,14 86,66 66,86" fill="#000" fill-opacity=".2"/>',
+    cuboid: '<rect x="6" y="40" width="66" height="40"/><polygon points="6,40 28,18 94,18 72,40"/><polygon points="72,40 94,18 94,58 72,80"/><polygon points="6,40 28,18 94,18 72,40" fill="#fff" fill-opacity=".4"/><polygon points="72,40 94,18 94,58 72,80" fill="#000" fill-opacity=".2"/>',
+    sphere: '<circle cx="50" cy="50" r="40"/><ellipse cx="36" cy="34" rx="12" ry="8" fill="#fff" fill-opacity=".45" stroke="none"/>',
+    cylinder: '<path d="M22 20v60a28 9 0 0 0 56 0V20"/><ellipse cx="50" cy="20" rx="28" ry="9"/><ellipse cx="50" cy="20" rx="28" ry="9" fill="#fff" fill-opacity=".4"/>',
+    cone: '<path d="M50 8L80 78a30 10 0 0 1-60 0z"/><ellipse cx="50" cy="78" rx="30" ry="10" fill="#000" fill-opacity=".15"/>' };
+  function star5(cx, cy, r, fill) { var p = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.4 : r; p.push((cx + rr * Math.cos(a)).toFixed(1) + "," + (cy + rr * Math.sin(a)).toFixed(1)); } return '<polygon points="' + p.join(" ") + '" fill="' + fill + '"/>'; }
+  function flagSvg(bg, inner) { return '<svg class="ic-flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" rx="3" fill="' + bg + '" stroke="rgba(0,0,0,.15)"/>' + inner + "</svg>"; }
+  var FLAGS = { vn: function () { return flagSvg("#DA251D", star5(30, 20, 11, "#FFDD00")); }, blue: function () { return flagSvg("#2F6FC0", star5(30, 20, 11, "#FFFFFF")); }, yellow: function () { return flagSvg("#F3C623", '<circle cx="30" cy="20" r="10" fill="#D7261E"/>'); } };
+  var LOTUS = '<svg class="ic-flag" viewBox="0 0 60 50" aria-hidden="true"><path d="M30 44C18 44 8 38 4 30c8 0 16 3 26 14z" fill="#3E9A6A"/><path d="M30 44c12 0 22-6 26-14-8 0-16 3-26 14z" fill="#3E9A6A"/>' +
+    '<path d="M30 42C20 36 14 26 16 14c8 6 13 16 14 28z" fill="#E98AA8"/><path d="M30 42c10-6 16-16 14-28-8 6-13 16-14 28z" fill="#E98AA8"/>' +
+    '<path d="M30 42c-6-8-7-22 0-36 7 14 6 28 0 36z" fill="#F4B6C8" stroke="#D9668A" stroke-width="1"/></svg>';
+  function mathPic(s) {
+    return '<span class="z-m">' + s.split(" ").map(function (t) {
+      var m = t.match(/^(.+?)([*\/])(\d+)$/);
+      if (!m) return t.indexOf(":") > 0 ? icon(t) : '<b class="z-m-op">' + esc(t) + "</b>";
+      var one = icon(m[1]), out = "";
+      for (var i = 0; i < +m[3]; i++) out += m[2] === "/" ? '<span class="z-m-x">' + one + "</span>" : "<span>" + one + "</span>";
+      return '<span class="z-m-g" style="grid-template-columns:repeat(' + Math.min(+m[3], 5) + ',auto)">' + out + "</span>";
+    }).join("") + "</span>";
+  }
   function icon(ic) {
     ic = String(ic || "");
     if (!ic) return "";
     if (/^n:/.test(ic)) return '<span class="ic-n">' + esc(ic.slice(2)) + "</span>";
     if (/^c:/.test(ic)) return '<span class="ic-c" style="background:' + esc(ic.slice(2)) + '"></span>';
+    if (/^s:/.test(ic)) { var sp = ic.slice(2).split(":"); return '<span class="ic-e"><svg class="ic-shp" viewBox="0 0 100 100" aria-hidden="true"><g fill="' + esc(sp[1] || "#1E88E5") + '" stroke="rgba(0,0,0,.25)" stroke-width="3">' + (SH[sp[0]] || "") + "</g></svg></span>"; }
+    if (/^m:/.test(ic)) return mathPic(ic.slice(2));
+    if (/^t:/.test(ic)) return '<span class="ic-n">' + esc(ic.slice(2)) + "</span>";
+    if (/^f:/.test(ic) && FLAGS[ic.slice(2)]) return '<span class="ic-e">' + FLAGS[ic.slice(2)]() + "</span>";
+    if (ic === "lotus") return '<span class="ic-e">' + LOTUS + "</span>";
     if (/^i:/.test(ic)) return '<img class="ic-i" src="' + esc(IMG + ic.slice(2)) + '" alt="">';
     if (/^dz:/.test(ic)) ic = (window.SPEECH_ART || {})[ic.slice(3)] || "🖼️"; /* tranh vẽ tay của bài Speech (assets/speech-art.js) */
     else if (/^pos:/.test(ic)) ic = window.POS ? window.POS(ic.slice(4)) : "📦"; /* hình vị trí (assets/pos-art.js) */
@@ -886,7 +915,7 @@
     curUnit = u;
     var idx = units.indexOf(u), nu = units[idx + 1], pu = units[idx - 1];
     var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length) || patsOf(u); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); })
-      .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; })
+      .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return (s.k !== "listen" && s.k !== "play") || (u.words && u.words.length >= 3) || (s.k === "play" && u.games); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; })
       .filter(function (s) { return s.k !== "write" || writeWords(u).length; });
     var want = (function () { try { return sessionStorage.getItem("zh.step." + KEY + "/" + u.id); } catch (e) { return null; } })();
     KID.use(steps, want, nu ? { href: "#" + nu.id, ic: nu.ic, label: "Sang " + nu.n } : { href: "#lo-trinh", ic: "🗺️", label: "Về Lộ trình" });
@@ -963,7 +992,7 @@
         if (i >= items.length) { finish(el, ok, items.length, reset); done(); return; }
         var it = items[i], q = it.q; tried = false; lock = false;
         var opts = shuffle(it.o.map(function (o, k) { return { o: o, right: k === (it.a || 0) }; }));
-        el.innerHTML = '<div class="z-prog">' + (i + 1) + " / " + items.length + '</div><div class="z-q"><div class="z-pic">' + esc(it.pic) + "</div>" +
+        el.innerHTML = '<div class="z-prog">' + (i + 1) + " / " + items.length + '</div><div class="z-q"><div class="z-pic">' + icon(it.pic) + "</div>" +
           (it.ctx ? '<p class="z-ctx">' + esc(it.ctx) + "</p>" : "") +
           (q ? '<button type="button" class="z-qline" data-again>🔊 ' + line3(esc(q[0]), esc(q[1]), q[2]) + "</button>" : "") +
           '</div><div class="z-opts txt">' + opts.map(function (x, k) { return '<button type="button" class="z-opt" data-k="' + k + '"><span class="z-oic">' + icon(x.o[0]) + "</span><span>" + line3(esc(x.o[1]), esc(x.o[2]), x.o[3]) + "</span></button>"; }).join("") + '</div><div class="z-fb" aria-live="polite"></div>';
@@ -975,7 +1004,8 @@
             if (lock) return; var x = opts[+b.getAttribute("data-k")];
             if (!x.right) { tried = true; b.classList.add("wrong"); oops(b); return; }
             lock = true; b.classList.add("right"); if (!tried) ok++; chime(true);
-            say(x.o[1]).then(function () { return wait(600); }).then(function () { i++; round(); });
+            if (it.f) $(".z-fb", el).innerHTML = line3(esc(it.f[0]), esc(it.f[1]), it.f[2]);
+            say(x.o[1]).then(function () { return it.f ? say(it.f[0]).then(function () { return wait(900); }) : wait(600); }).then(function () { i++; round(); });
           };
         });
       }

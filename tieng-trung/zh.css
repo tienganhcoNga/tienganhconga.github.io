@@ -370,3 +370,11 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .z-wmsg{text-align:center;min-height:1.4em}
 .z-wsay{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;font:inherit;color:inherit;padding:0}.z-wsay .hz{font-size:1.6rem}
 .z-tktabs .ic-i{width:1.3em;height:1.3em;vertical-align:-.25em}.z-tbl .ic-i{width:1.2em;height:1.2em;vertical-align:-.2em}
+/* hình khối, hình toán, cờ (dùng chung) */
+.ic-shp,.ic-flag{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
+.ic-flag{width:1.3em}
+.z-m{display:inline-flex;align-items:center;gap:.15em;flex-wrap:wrap;justify-content:center;font-size:.55em}
+.z-m-g{display:inline-grid;gap:.05em}
+.z-m-x{position:relative;opacity:.45}
+.z-m-x::after{content:"";position:absolute;left:-5%;right:-5%;top:48%;border-top:3px solid #d81b60;transform:rotate(-30deg)}
+.z-m-op{font-size:1.4em;margin:0 .1em}
