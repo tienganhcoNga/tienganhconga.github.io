@@ -603,6 +603,9 @@
     var fr = r.fresh || [], one = fr.length === 1;
     fr.forEach(function (id) {
       var U = D.units[id]; if (!U) return;
+      /* Lớp 4: 7 bài nói viết tay mỗi Unit (assets/lop4-talks.js, window.L4_TALK) thay cho bài máy dựng */
+      var HT = (window.L4_TALK || {})[id];
+      if (HT && HT.length) { HT.forEach(function (s) { r.tasks.push({ type: "show", ic: s.ic || U.ic, title: s.t, tip: s.tip, lines: s.lines }); }); return; }
       autoSpeeches(id, one ? 7 : 0).slice(0, one ? 7 : 3).forEach(function (s) {
         r.tasks.push({ type: "show", auto: 1, ic: U.ic, title: s.t, lines: s.lines });
       });
