@@ -299,11 +299,12 @@
     var P = patsOf(u); if (!P) return "";
     if (!P[PT.p]) PT.p = 0; var p = P[PT.p]; if (!p.fills[PT.k]) PT.k = 0; var f = p.fills[PT.k], l = patLine(p, f, f.py);
     var chip = function (q) { var x = q.fills[0]; return /^\{x\}[。！？!?.]?$/.test(q.zh) ? x.zh : q.zh.replace("{x}", "＿"); };
-    return '<div class="z-pt"><div class="z-pth">🎨 <b>Nói theo tranh</b> <span class="muted">Bấm một hình để thay từ vào câu.</span></div>' +
+    var shut = store.get("ptshut", "1") !== "0";
+    return '<div class="z-pt' + (shut ? " shut" : "") + '"><button type="button" class="z-pth" data-ptfold aria-expanded="' + !shut + '">🎨 <b>Nói theo tranh</b> <span class="muted">Bấm một hình để thay từ vào câu.</span><span class="z-ptcar" aria-hidden="true">▾</span></button><div class="z-ptin">' +
       (P.length > 1 ? '<div class="z-ptpats">' + P.map(function (q, i) { return '<button type="button" class="z-ptc" data-ptp="' + i + '" aria-pressed="' + (i === PT.p) + '"><span class="hz" lang="zh-CN">' + esc(chip(q)) + "</span></button>"; }).join("") + "</div>" : "") +
       '<button type="button" class="z-ptsay" data-zh="' + esc(strip(l[0])) + '"><span class="z-ptbig">' + icon(f.ic) + '</span><span class="z-ptl">' + line3(l[0], l[1], l[2]) + '</span><span aria-hidden="true">🔊</span></button>' +
       '<div class="z-ptgrid">' + p.fills.map(function (x, k) { return '<button type="button" class="z-ptpic" data-ptk="' + k + '" aria-pressed="' + (k === PT.k) + '" aria-label="' + esc(x.vi) + '">' + icon(x.ic) + "</button>"; }).join("") +
-      '<button type="button" class="z-ptpic" data-ptk="dice" aria-label="Chọn ngẫu nhiên">🎲</button></div></div>';
+      '<button type="button" class="z-ptpic" data-ptk="dice" aria-label="Chọn ngẫu nhiên">🎲</button></div></div></div>';
   }
   /* bé chọn từ mới: các câu trong bài Nói theo có từ cùng nhóm thì đổi theo (chữ Hán, pinyin, nghĩa) */
   /* tiếng kêu tiếng Việt, để câu nghĩa đổi theo khi đổi con vật */
@@ -332,6 +333,8 @@
   function bindPT(box, u) {
     var host = $(".z-pthost", box); if (!host) return;
     host.onclick = function (e) {
+      var fb = e.target.closest("[data-ptfold]");
+      if (fb) { var sh = fb.parentNode.classList.toggle("shut"); fb.setAttribute("aria-expanded", String(!sh)); store.set("ptshut", sh ? "1" : "0"); return; }
       var b = e.target.closest("[data-ptp],[data-ptk]"); if (!b) return;
       var P = patsOf(u);
       if (b.hasAttribute("data-ptp")) { PT.p = +b.getAttribute("data-ptp"); PT.k = 0; }

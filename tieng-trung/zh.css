@@ -264,7 +264,9 @@ body.zn-ready .nav{margin-top:12px}
 
 /* 🎨 Nói theo tranh (Picture talk) */
 .z-pt{margin:0 0 16px;padding:12px;border-radius:16px;background:rgba(30,136,229,.07)}
-.z-pth{margin-bottom:8px}
+.z-pth{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.z-ptcar{margin-left:auto;font-size:1.9em;padding:0 6px;line-height:1;transition:transform .2s}
+.z-pt.shut .z-ptcar{transform:rotate(-90deg)}.z-pt.shut .z-ptin{display:none}.z-ptin{margin-top:8px}
 .z-ptpats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .z-ptc{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
 .z-ptc .hz{font-size:1.05rem}
