@@ -575,6 +575,12 @@
     mathGen(t); showTask(cur.ti);
   });
 
+  /* 🎨 Picture talk (assets/pictalk.js, chỉ Mầm non): một mẫu câu, bé bấm hình của Unit để thay từ */
+  function picTalk(r) {
+    if (!window.PicTalk || !PicTalk.has(r.units)) return "";
+    var ws = {}; r.units.forEach(function (id) { if (D.units[id]) ws[id] = D.units[id].w; });
+    return PicTalk.html({ units: r.units, start: r.fresh && r.fresh[r.fresh.length - 1], words: ws, meta: D.units, icon: icon });
+  }
   function taskView(r, ti) {
     var t = r.tasks[ti], T = TYPES[t.type], L = lines(t), pi = prevTi(r, ti), ni = nextTi(r, ti);
     /* tên bài nói đã ghi trên nút chọn bài (.sk-tab) nên không lặp lại tiêu đề ở đây */
@@ -622,7 +628,7 @@
       KID.bar() +
       KID.panel("words", parts.words) + KID.panel("games", parts.games) +
       /* mục chỉ có từ và trò chơi (tasks rỗng) thì không có phần bài nói */
-      KID.panel("talk", r.tasks.length ? { cls: "sk-talk", body: '<div class="sk-tabs" role="tablist">' + r.tasks.map(function (t, k) {
+      KID.panel("talk", r.tasks.length ? { cls: "sk-talk", body: picTalk(r) + '<div class="sk-tabs" role="tablist">' + r.tasks.map(function (t, k) {
         var T = TYPES[t.type];
         if (k > 0 && sameGroup(r, k - 1, k)) return ""; /* nhóm Level: chỉ một tab */
         /* thẻ chọn bài nói: loại bài (Talk together…) và ngay dưới là tên bài (tóm tắt đề bài) */

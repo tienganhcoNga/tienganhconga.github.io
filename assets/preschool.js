@@ -258,7 +258,7 @@
       u.talk.map(function (t, k) {
         var who = P.chars[t[2] || 0];
         return '<div class="bub ' + ((t[2] || 0) === 2 ? "r" : "") + '" data-t="' + k + '"><span class="who" aria-hidden="true">' + who + '</span><button class="bb" type="button" data-t="' + k + '"><span class="en">' + esc(t[0]) + "</span>" + vi(t[1]) + "</button></div>";
-      }).join("") + "</div>" });
+      }).join("") + "</div>" + picTalk(u) });
     h += songBlock(u);
     var gs = gamesOf(u);
     h += KID.panel("games", { body: '<div class="gtabs">' + gs.map(function (g, k) { var m = /^(\S+)\s+(.*)$/.exec(g.name) || [0, "🎮", g.name]; return '<button class="chip gt" type="button" data-g="' + k + '" aria-pressed="' + (k === 0) + '"><span class="e" aria-hidden="true">' + m[1] + "</span><small>" + esc(m[2]) + "</small></button>"; }).join("") + "</div>" +
@@ -267,6 +267,15 @@
     h += '<div class="u-nav">' + (prev ? '<a class="btn" href="#' + prev.id + '">← ' + esc(prev.n) + "</a>" : '<a class="btn" href="#lo-trinh">← Start</a>') +
       (next ? '<a class="btn primary" href="#' + next.id + '">' + esc(next.n) + ": " + esc(next.en) + " →</a>" : (P.next ? '<a class="btn primary" target="_top" href="' + P.next.href + '">' + esc(P.next.label) + " →</a>" : "")) + "</div>";
     return h;
+  }
+  /* 🎨 Picture talk (assets/pictalk.js): một mẫu câu, bé bấm hình của Unit để thay từ. Unit nào có mẫu câu trong mau-giao-pat.js thì hiện. */
+  function picTalk(u) {
+    if (!window.PicTalk || !window.PICTALK) return "";
+    var ws = {}; u.words.forEach(function (w) { ws[w[1]] = 1; });
+    var key = Object.keys(window.PICTALK).filter(function (k) { var P = window.PICTALK[k]; return P.length && P.every(function (p) { return p.fills.every(function (f) { return ws[f.w]; }); }); })[0];
+    if (!key) return "";
+    var o = {}; o[key] = u.words;
+    return PicTalk.html({ units: [key], words: o, icon: function (ic) { return ic; } });
   }
   /* ---------- bài hát ----------
      Unit khai báo song:{t, verses:[{ic, cue:[gợi ý EN, gợi ý VI], lines:[câu (có <b>)], vi:"nghĩa"}]}.
