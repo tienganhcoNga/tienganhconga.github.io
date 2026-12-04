@@ -616,7 +616,9 @@
     if (RV && RV.length) pick = RV.map(function (s) { return { type: "show", ic: s.ic || r.ic, title: s.t, tip: s.tip, lines: s.lines }; });
     else if (!per.length) return;
     else while (pick.length < 7 && per.some(function (a) { return a.length; })) { var a = per[k++ % per.length]; if (a.length) pick.push(a.shift()); }
-    var keep = r.tasks.filter(function (t) { return !t.gen && !hasNeg(t); }).sort(function (a, b) { return hard(a) - hard(b); }).slice(0, 3);
+    /* bài toàn khẳng định: không phủ định; ưu tiên bài không có câu hỏi */
+    var nq = function (t) { return (t.lines || []).filter(function (l) { return enOf(l).indexOf("?") >= 0; }).length; };
+    var keep = r.tasks.filter(function (t) { return !t.gen && !hasNeg(t); }).sort(function (a, b) { return (nq(a) > 0) - (nq(b) > 0) || hard(a) - hard(b); }).slice(0, 3);
     var other = r.tasks.filter(function (t) { return t.gen; });
     r.tasks = keep.concat(pick.sort(function (a, b) { return hard(a) - hard(b); }), other);
     r.auto = 0;
