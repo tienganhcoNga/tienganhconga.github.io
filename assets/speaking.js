@@ -610,9 +610,12 @@
       var U = D.units[id] || {};
       return (window.L4_TALK[id] || []).map(function (s) { return { type: "show", ic: s.ic || U.ic, title: s.t, tip: s.tip, lines: s.lines }; }).sort(function (a, b) { return hard(a) - hard(b); });
     }).filter(function (a) { return a.length; });
-    if (!per.length) return;
+    /* bài ôn tổng hợp cả nhóm Unit (window.L4_REVIEW_TALK, đã xếp dễ → khó) được ưu tiên; không có thì nhặt bài của từng Unit */
+    var RV = (window.L4_REVIEW_TALK || {})[r.id];
     var pick = [], k = 0;
-    while (pick.length < 7 && per.some(function (a) { return a.length; })) { var a = per[k++ % per.length]; if (a.length) pick.push(a.shift()); }
+    if (RV && RV.length) pick = RV.map(function (s) { return { type: "show", ic: s.ic || r.ic, title: s.t, tip: s.tip, lines: s.lines }; });
+    else if (!per.length) return;
+    else while (pick.length < 7 && per.some(function (a) { return a.length; })) { var a = per[k++ % per.length]; if (a.length) pick.push(a.shift()); }
     var keep = r.tasks.filter(function (t) { return !t.gen && !hasNeg(t); }).sort(function (a, b) { return hard(a) - hard(b); }).slice(0, 3);
     var other = r.tasks.filter(function (t) { return t.gen; });
     r.tasks = keep.concat(pick.sort(function (a, b) { return hard(a) - hard(b); }), other);
