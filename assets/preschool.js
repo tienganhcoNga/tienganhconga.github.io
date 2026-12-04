@@ -318,7 +318,7 @@
       if (!from) return;
       s = u.sub = { from: from, set: set };
     }
-    s.to = to;
+    s.to = to; s.phr = e.detail.phr; s.k = e.detail.k;
     u.talk = u.talk0.map(function (x) { var y = x.slice(); if (s.to !== s.from) { y[0] = PicTalk.subWord(x[0], s); y[1] = PicTalk.subVi(x[1], s); } return y; });
     u.talk.forEach(function (x, k) {
       var b = document.querySelector('.bb[data-t="' + k + '"]'); if (!b) return;

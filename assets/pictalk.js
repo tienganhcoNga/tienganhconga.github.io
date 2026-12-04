@@ -68,15 +68,24 @@
   var VI = { cow: ["bò", ["ụm bò", "ủm bò", "ò ò"]], pig: ["lợn", ["ụt ịt"]], duck: ["vịt", ["cạp cạp", "quạc quạc"]], chicken: ["gà", ["cục tác"]], sheep: ["cừu", ["be be"]],
     dog: ["chó", ["gâu gâu"]], cat: ["mèo", ["meo meo", "meo"]], horse: ["ngựa", ["hí hí"]], frog: ["ếch", ["ộp ộp"]], bird: ["chim", ["chíp chíp"]],
     fish: ["cá"], crab: ["cua"], whale: ["cá voi"], shark: ["cá mập"], turtle: ["rùa"], octopus: ["bạch tuộc"], starfish: ["sao biển"],
-    happy: ["vui"], sad: ["buồn"], hungry: ["đói"], sleepy: ["buồn ngủ"], good: ["khỏe"] };
+    happy: ["vui"], sad: ["buồn"], hungry: ["đói"], sleepy: ["buồn ngủ"], good: ["khỏe"], angry: ["tức"], scared: ["sợ"], surprised: ["ngạc nhiên"], shy: ["ngại"] };
   function viRe(w) { return new RegExp("(^|[^\\p{L}])(" + w + ")(?![\\p{L}]| (ngủ|voi|mập|biển|bò))", "giu"); }
   function subVi(h, sub) {
+    h = subPhr(h, sub, 1);
     var a = VI[sub.from], b = VI[sub.to]; if (!a || !b || !h) return h;
     if (a[1]) a[1].forEach(function (s) { h = h.replace(new RegExp(s + "[ ,!]*", "giu"), function (m) { return b[1] ? keepCase(m, b[1][0]) + m.slice(s.length) : ""; }); });
     return h.replace(viRe(a[0]), function (m, p, w) { return p + keepCase(w, b[0]); });
   }
   function keepCase(m, w) { return m[0] === m[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w; }
+  /* mẫu câu có cả cụm ("happy, clap your hands"): câu nào có cụm cũ thì thay cả cụm bằng cụm bé chọn */
+  function subPhr(h, sub, i) {
+    if (!sub.phr || !h) return h;
+    var to = sub.phr[sub.k][i];
+    sub.phr.forEach(function (f, j) { if (j !== sub.k && /[ ,]/.test(f[i])) h = h.replace(new RegExp(f[i].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), function (m) { return keepCase(m, to); }); });
+    return h.replace(/([!?])(["”])( nào)?[!.]/g, "$1$2"); /* bỏ dấu chấm than thừa: say "Oh no!"! */
+  }
   function subWord(h, sub) {
+    h = subPhr(h, sub, 0);
     var a = ANI[sub.from], b = ANI[sub.to];
     if (a && a[1] && b && b[1]) h = h.replace(wre(a[1]), function (m) { return keepCase(m, b[1]); });
     else if (a && a[1] && b) h = h.replace(new RegExp("(" + a[1] + "[ ,!]*)+", "gi"), ""); /* con mới không có tiếng kêu: bỏ tiếng kêu cũ */
@@ -104,6 +113,6 @@
     box.querySelector(".pt-in").innerHTML = body(b);
     if (speakNow) say(plain(sentence(b)));
     /* báo cho trang: bé vừa chọn từ nào trong nhóm từ nào, để bài nói bên dưới đổi theo */
-    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }) } })); }
+    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }), phr: pt.fills.map(function (x) { return [x.en, x.vi]; }), k: b.k } })); }
   });
 })();

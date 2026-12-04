@@ -703,7 +703,7 @@
       if (!from) return;
       t.sub = { from: from, to: to, set: set };
     } else if (t.sub.set.join() !== set.join()) return;
-    t.sub.to = to;
+    t.sub.to = to; t.sub.phr = e.detail.phr; t.sub.k = e.detail.k;
     if (t.sub.to === t.sub.from) delete t.sub;
     if (t.roles) { /* tên vai và hình vai đổi theo */
       if (!t.roles0) t.roles0 = JSON.parse(JSON.stringify(t.roles));
