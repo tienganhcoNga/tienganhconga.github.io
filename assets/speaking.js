@@ -696,16 +696,11 @@
   var subWord = function (h, x) { return window.PicTalk ? PicTalk.subWord(h, x) : h; }, subVi = function (h, x) { return window.PicTalk ? PicTalk.subVi(h, x) : h; }, ANI = (window.PicTalk && PicTalk.ANI) || {};
   document.addEventListener("pictalk", function (e) {
     var t = curTask(); if (!t || !t.lines || !e.detail) return;
-    var set = e.detail.set.map(function (x) { return x.toLowerCase(); }), to = e.detail.word.toLowerCase();
-    if (!t.sub) { /* từ đầu tiên in đậm trong bài thuộc nhóm từ này */
-      var L = lines(t), from = null;
-      L.some(function (g) { var m, re = /<b>([^<]+)<\/b>/g; while ((m = re.exec(g.html))) if (set.indexOf(m[1].toLowerCase()) >= 0) { from = m[1].toLowerCase(); return true; } });
-      if (!from) return;
-      t.sub = { from: from, to: to, set: set, fixed: PicTalk.fixedOf(L.map(function (g) { return g.html; }), set, from) };
-    } else if (t.sub.set.join() !== set.join()) return;
-    if (t.sub.fixed.indexOf(to) >= 0) to = t.sub.from; /* chọn trúng từ đã có câu riêng: giữ nguyên bài */
-    t.sub.to = to; t.sub.phr = e.detail.phr; t.sub.k = e.detail.k; t.sub.viw = e.detail.viw;
-    var keep = t.sub.to === t.sub.from;
+    /* luôn tính lại từ bài gốc (bỏ cách đổi cũ) — quy luật ở assets/pictalk.js */
+    delete t.sub; var L = lines(t), s = PicTalk.makeSub(L.map(function (g) { return g.html; }), e.detail);
+    if (!s) return;
+    t.sub = s;
+    var keep = s.to === s.from || s.mode !== "word";
     if (t.roles) { /* tên vai và hình vai đổi theo */
       if (!t.roles0) t.roles0 = JSON.parse(JSON.stringify(t.roles));
       t.roles = JSON.parse(JSON.stringify(t.roles0));

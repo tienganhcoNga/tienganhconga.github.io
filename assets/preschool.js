@@ -311,15 +311,9 @@
   document.addEventListener("pictalk", function (e) {
     var u = cur; if (!u || !u.talk || !e.detail || !window.PicTalk) return;
     if (!u.talk0) u.talk0 = u.talk.map(function (x) { return x.slice(); });
-    var set = e.detail.set.map(function (x) { return x.toLowerCase(); }), to = e.detail.word.toLowerCase(), s = u.sub;
-    if (!s || s.set.join() !== set.join()) {
-      var from = null;
-      u.talk0.some(function (x) { var m = x[0].toLowerCase().match(/[a-z]+/g) || []; for (var i = 0; i < m.length; i++) if (set.indexOf(m[i]) >= 0) { from = m[i]; return true; } });
-      if (!from) return;
-      s = u.sub = { from: from, set: set, fixed: PicTalk.fixedOf(u.talk0.map(function (x) { return x[0]; }), set, from) };
-    }
-    if (s.fixed.indexOf(to) >= 0) to = s.from; /* chọn trúng từ đã có câu riêng: giữ nguyên bài */
-    s.to = to; s.phr = e.detail.phr; s.k = e.detail.k; s.viw = e.detail.viw;
+    /* luôn tính lại từ bài gốc — quy luật ở assets/pictalk.js */
+    var s = u.sub = PicTalk.makeSub(u.talk0.map(function (x) { return x[0]; }), e.detail);
+    if (!s) return;
     u.talk = u.talk0.map(function (x) { var y = x.slice(), r = PicTalk.subLine(x[0], x[1], s); y[0] = r[0]; y[1] = r[1]; return y; });
     u.talk.forEach(function (x, k) {
       var b = document.querySelector('.bb[data-t="' + k + '"]'); if (!b) return;

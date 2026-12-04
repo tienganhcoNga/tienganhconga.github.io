@@ -88,8 +88,8 @@
      4. Chỉ đổi nguyên từ, đổi một lần từ bài gốc (không đổi chồng: không ra "chickenen").
      5. Bé chọn trúng từ đã có câu riêng trong bài (sub.fixed) thì bài giữ nguyên.
      6. Tiếng Việt theo đúng các quy luật trên. */
-  var PL = { sheep: "sheep", fish: "fish", mouse: "mice", goose: "geese", octopus: "octopuses", starfish: "starfish", fox: "foxes", bus: "buses" };
-  function plural(w) { return PL[w] || w + "s"; }
+  var PL = { butterfly: "butterflies", puppy: "puppies", teeth: "teeth", feet: "feet", hair: "hair", sheep: "sheep", fish: "fish", mouse: "mice", goose: "geese", octopus: "octopuses", starfish: "starfish", fox: "foxes", bus: "buses" };
+  function plural(w) { return PL[w] || (/s$/.test(w) ? w : w + "s"); }
   function esc2(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function keepCase(m, w) { return m[0] === m[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w; }
   /* từ (cả số nhiều) đứng riêng, không nằm trong từ khác */
@@ -97,11 +97,12 @@
   function hasWord(h, w) { return wordRe(w).test(String(h).replace(/<[^>]+>/g, "")); }
   /* các từ cùng nhóm đã có câu riêng trong bài: những câu đó giữ nguyên */
   function fixedOf(texts, set, from) { return set.filter(function (w) { return w !== from && texts.some(function (t) { return hasWord(t, w); }); }); }
-  function subPhr(h, sub, i) {
+  function subPhr(h, sub, i, any) {
     var fk = sub.set ? sub.set.indexOf(sub.from) : -1;
     if (!sub.phr || fk < 0 || !h) return h;
     var a = sub.phr[fk][i], b = sub.phr[sub.k][i];
-    if (!/[ ,]/.test(a)) return h; /* chỉ là một từ: để phần đổi từ lo */
+    if (!any && !/[ ,]/.test(a)) return h; /* chỉ là một từ: để phần đổi từ lo */
+    if (!a || !b) return h;
     return h.replace(new RegExp("(^|[^\\p{L}])" + esc2(a) + "(?![\\p{L}])", "giu"), function (m, p) { var o = m.slice(p.length); return p + (o[0] === o[0].toUpperCase() ? b[0].toUpperCase() : b[0].toLowerCase()) + b.slice(1); })
       .replace(/([!?])(["”])( nào)?[!.]/g, "$1$2"); /* bỏ dấu chấm than thừa: say "Oh no!"! */
   }
@@ -125,17 +126,98 @@
     return h.replace(viRe(a[0], longer), function (m, p, w) { return p + keepCase(w, b[0]); });
   }
   /* đổi một câu (tiếng Anh + tiếng Việt); câu có từ cố định thì giữ nguyên */
+  /* Mẫu câu "cùng khung": mọi ô điền là [a/an] + từ + phần giống nhau (A cow / A pig) → đổi từng từ.
+     Khác khung (under the bed / on the chair, happy, clap your hands) → chỉ thay nguyên cụm có trong bài. */
+  function sameFrame(set, phr) {
+    var fr = null;
+    return set.every(function (w, i) {
+      var en = String(phr[i][0]).toLowerCase(), m = en.match(new RegExp("(^|[^a-z])" + esc2(w) + "(?![a-z])"));
+      if (!m) return false;
+      var f = (en.slice(0, m.index + m[1].length) + "#" + en.slice(m.index + m[0].length)).replace(/^an? /, "a ");
+      if (fr === null) fr = f; return f === fr;
+    });
+  }
+  /* tạo cách đổi từ bài gốc (texts: các câu tiếng Anh) và hình bé vừa bấm (d: detail của sự kiện pictalk) */
+  /* câu mẫu đầy đủ: mẫu câu + ô điền ("Lemons are sour"), bỏ dấu câu cuối */
+  function frameOf(P, fl, i) { return String(i ? P.vi : P.en).replace("{x}", i ? fl.vi : fl.en).replace(/[.!?]+$/, ""); }
+  function frameRe(P, fl, i) {
+    var s = frameOf(P, fl, i), head = /^\{x\}/.test(i ? P.vi : P.en) ? "(^|[.!?…]\\s+)" : "(^|[^\\p{L}])";
+    return new RegExp(head + "(" + esc2(s) + ")(?![\\p{L}])([.!?]*)", "iu");
+  }
+  /* dấu câu cuối của câu mẫu đầy đủ, nếu ô điền tự có dấu ("Can I play?") */
+  function endOf(P, fl, i) { var full = String(i ? P.vi : P.en).replace("{x}", i ? fl.vi : fl.en), m = full.match(/[.!?]+$/), tail = String(i ? P.vi : P.en).match(/[.!?]+$/); return m && !tail ? m[0] : ""; }
+  function fillOf(P, w) { for (var i = 0; i < P.fills.length; i++) if (String(P.fills[i].w).toLowerCase() === w) return P.fills[i]; return null; }
+  /* thay câu mẫu của từ cũ bằng câu mẫu của từ mới (mọi mẫu câu có cả hai từ) */
+  function subFrames(en, vi, sub, pats) {
+    var done = false;
+    pats.forEach(function (P) {
+      if (!P) return; var fa = fillOf(P, sub.from), fb = fillOf(P, sub.to); if (!fa || !fb || done) return;
+      var re = frameRe(P, fa, 0); if (!re.test(en)) return;
+      en = en.replace(re, function (m, h, s, e) { return h + keepCase(s, frameOf(P, fb, 0)) + (endOf(P, fb, 0) || e); });
+      var rv = frameRe(P, fa, 1);
+      if (vi && fa.vi && fb.vi) {
+        /* 1. tiếng Việt: câu mẫu, không thì cụm của ô điền ("vui thì vỗ tay" → "tức giận thì dậm chân"), không thì đổi từ */
+        var ia = vi.toLowerCase().indexOf(String(fa.vi).toLowerCase());
+        if (rv.test(vi)) vi = vi.replace(rv, function (m, h, s, e) { return h + keepCase(s, frameOf(P, fb, 1)) + (endOf(P, fb, 1) || e); });
+        else if (/ /.test(fa.vi) && ia >= 0) vi = vi.slice(0, ia) + keepCase(vi.slice(ia), String(fb.vi)) + vi.slice(ia + String(fa.vi).length);
+        else vi = subVi(vi, sub);
+      }
+      done = true;
+    });
+    return done ? [en, vi] : null;
+  }
+  function wc(s) { return String(s).trim().split(/\s+/).length; }
+  /* tạo cách đổi từ bài gốc (texts: các câu tiếng Anh) và hình bé vừa bấm (d: detail của sự kiện pictalk) */
+  function makeSub(texts, d, viw) {
+    var set = d.set.map(function (x) { return String(x).toLowerCase(); }), phr = d.phr || set.map(function (w) { return [w, ""]; });
+    var P = (d.pats && d.pats[d.pi]) || { en: d.pat || "{x}", vi: "{x}", fills: set.map(function (w, i) { return { w: w, en: phr[i][0], vi: phr[i][1] }; }) };
+    var to = set[d.k], plain = texts.map(function (t) { return String(t).replace(/<[^>]+>/g, ""); }), all = plain.join("\n"), from = null, best = 1e9;
+    var base = { to: to, set: set, phr: phr, k: d.k, viw: viw || d.viw, pats: d.pats || [P], P: P };
+    var mk = function (mode, fixed) { var o = {}; for (var k in base) o[k] = base[k]; o.mode = mode; o.from = from; o.fixed = fixed || []; return o; };
+    /* 1. câu mẫu đầy đủ có trong bài thì từ của nó là từ chính */
+    P.fills.forEach(function (fl) { var m = frameRe(P, fl, 0).exec(all); if (m && m.index < best) { best = m.index; from = String(fl.w).toLowerCase(); } });
+    /* cụm chỉ chứa đúng từ của nó (The cow says moo): thay cụm rồi đổi luôn từ đó ở câu khác */
+    var same = sameFrame(set, phr), own = set.every(function (w, i) { return set.every(function (x, j) { return hasWord(phr[i][0], x) === (i === j); }); });
+    if (same || own) {
+      if (!from) set.forEach(function (w, i) { var j = / /.test(phr[i][0]) ? all.toLowerCase().indexOf(String(phr[i][0]).toLowerCase()) : -1; if (j >= 0 && j < best) { best = j; from = w; } });
+      if (!from) set.forEach(function (w) { var m = wordRe(w).exec(all); if (m && m.index < best) { best = m.index; from = w; } });
+      if (!from) return null;
+      var fixed = fixedOf(plain, set, from), fi = set.indexOf(from);
+      /* chọn trúng từ đã có câu riêng, hoặc hai cụm dài ngắn khác nhau: chỉ thay câu mẫu, không đổi từ lẻ */
+      var np = function (i) { return new RegExp("^(a|an|the|some)\\s+([a-z]+\\s+)?" + esc2(set[i]) + "$", "i").test(String(phr[i][0]).trim()); };
+      if (fixed.indexOf(to) >= 0 || (!same && wc(phr[fi][0]) !== wc(phr[d.k][0]) && !(np(fi) && np(d.k)))) return mk("fixed", fixed);
+      return mk("word", fixed);
+    }
+    /* 2. khác khung: cụm của ô điền nào có trong bài thì đó là cụm chính */
+    if (!from) set.forEach(function (w, i) { var j = all.toLowerCase().indexOf(String(phr[i][0]).toLowerCase()); if (j >= 0 && j < best) { best = j; from = w; } });
+    if (!from) return null;
+    return mk("phrase");
+  }
   function subLine(en, vi, sub) {
-    if (!sub || sub.to === sub.from || (sub.fixed || []).some(function (w) { return hasWord(en, w); })) return [en, vi];
+    if (!sub || sub.to === sub.from) return [en, vi];
+    /* câu trùng câu mẫu: thay nguyên câu mẫu (mọi mẫu câu của Unit khi đổi từ, chỉ mẫu đang bấm khi không) */
+    var fr = subFrames(en, vi, sub, (sub.mode === "word" ? sub.pats : [sub.P]) || []);
+    var tidy = function (s) { return String(s).replace(/!{2,}/g, "!").replace(/([!?])(["”])( nào)?[!.]/g, "$1$2"); };
+    if (fr) return [tidy(fr[0]), tidy(fr[1])];
+    if (sub.mode === "fixed") return [en, vi]; /* chỉ thay câu mẫu (ở trên), không đổi gì thêm */
+    if (sub.mode !== "word") {
+      var e2 = subPhr(en, sub, 0, sub.mode === "phrase");
+      return e2 === en ? [en, vi] : [e2, subPhr(vi, sub, 1, sub.mode === "phrase")];
+    }
+    if ((sub.fixed || []).some(function (w) { return hasWord(en, w); })) return [en, vi];
+    /* câu trùng câu mẫu của một mẫu câu không có cả từ cũ lẫn từ mới ("The seed is growing" mà bé chọn sun,
+       "Lemons are sour" mà bé chọn sweet): giữ nguyên */
+    if ((sub.pats || []).some(function (P) { return P && !(fillOf(P, sub.from) && fillOf(P, sub.to)) && P.fills.some(function (fl) { return /\{x\}./.test(P.en) || / /.test(fl.en) ? frameRe(P, fl, 0).test(en) : false; }); })) return [en, vi];
     /* câu có tiếng kêu mà con mới không kêu (thỏ, cá…): giữ nguyên câu cho khỏi cụt */
     var a = ANI[sub.from], b = ANI[sub.to];
     if (a && a[1] && !(b && b[1]) && new RegExp("(^|[^A-Za-z])" + esc2(a[1]) + "(?![A-Za-z])", "i").test(en)) return [en, vi];
     /* một bên là từ đơn, một bên là cả cụm (see ↔ brush my teeth): đổi sẽ ra câu vô nghĩa nên giữ nguyên */
     if (/ /.test(sub.from) !== / /.test(sub.to)) return [en, vi];
-    return [subWord(en, sub).replace(/!{2,}/g, "!"), subVi(vi, sub)];
+    var e3 = subWord(en, sub).replace(/!{2,}/g, "!");
+    return e3 === en ? [en, vi] : [e3, subVi(vi, sub)];
   }
   window.PicTalk = {
-    has: has, subWord: subWord, subVi: subVi, subLine: subLine, fixedOf: fixedOf, ANI: ANI,
+    has: has, subWord: subWord, subVi: subVi, subLine: subLine, fixedOf: fixedOf, makeSub: makeSub, ANI: ANI,
     html: function (opt) {
       if (!has(opt.units)) return "";
       var id = "pt" + (++ST.box), us = opt.units.filter(function (u) { return D[u] && D[u].length; });
@@ -158,6 +240,6 @@
     box.querySelector(".pt-in").innerHTML = body(b);
     if (speakNow) say(plain(sentence(b)));
     /* báo cho trang: bé vừa chọn từ nào trong nhóm từ nào, để bài nói bên dưới đổi theo */
-    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }), viw: viOf(b), phr: pt.fills.map(function (x) { return [x.en, x.vi]; }), k: b.k } })); }
+    if (a === "k" || a === "dice") { var pt = D[b.u][b.p]; document.dispatchEvent(new CustomEvent("pictalk", { detail: { word: pt.fills[b.k].w, set: pt.fills.map(function (x) { return x.w; }), viw: viOf(b), pats: D[b.u], pi: b.p, phr: pt.fills.map(function (x) { return [x.en, x.vi]; }), k: b.k } })); }
   });
 })();
