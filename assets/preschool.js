@@ -605,7 +605,7 @@
   }
   function spList(u) {
     var L = (u.speech ? [u.speech] : []).concat(u.speeches || []);
-    return L.length ? L.concat(ptSpeeches(u).slice(0, Math.max(6, 12 - L.length))) : L;
+    return L.length && u.auto !== 0 && L.length < 7 ? L.concat(ptSpeeches(u).slice(0, Math.max(6, 12 - L.length))) : L;
   }
   function spCur(u) { var L = spList(u); return L[Math.min(SP.k || 0, L.length - 1)]; }
   function segs(u) {
