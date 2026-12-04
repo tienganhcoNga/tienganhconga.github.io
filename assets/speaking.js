@@ -694,8 +694,17 @@
   function curTask() { return cur.r && cur.r.tasks[cur.ti]; }
   /* 🎨 Picture talk → bài nói: từ bé chọn thay cho từ cùng nhóm (cảm xúc, con vật…) trong bài nói đang mở */
   function wre(w) { return new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi"); }
+  /* con vật: hình và tiếng kêu (mỗi tiếng một âm, "Quack quack" đổi từng âm) để đổi luôn tiếng kêu và tên vai */
+  var ANI = { cow: ["🐄", "moo"], pig: ["🐖", "oink"], duck: ["🦆", "quack"], chicken: ["🐔", "cluck"], sheep: ["🐑", "baa"], dog: ["🐶", "woof"],
+    cat: ["🐱", "meow"], horse: ["🐴", "neigh"], frog: ["🐸", "ribbit"], lion: ["🦁", "roar"], bird: ["🐦", "tweet"], owl: ["🦉", "hoot"],
+    bee: ["🐝", "buzz"], snake: ["🐍", "hiss"], mouse: ["🐭", "squeak"], goat: ["🐐", "maa"], tiger: ["🐯", "grr"], monkey: ["🐵", "ooh ooh"],
+    fish: ["🐟"], crab: ["🦀"], whale: ["🐳"], shark: ["🦈"], turtle: ["🐢"], octopus: ["🐙"], starfish: ["⭐"], rabbit: ["🐰"], elephant: ["🐘"] };
+  function keepCase(m, w) { return m[0] === m[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w; }
   function subWord(h, sub) {
-    return h.replace(wre(sub.from), function (m) { return m[0] === m[0].toUpperCase() ? sub.to[0].toUpperCase() + sub.to.slice(1) : sub.to; })
+    var a = ANI[sub.from], b = ANI[sub.to];
+    if (a && a[1] && b && b[1]) h = h.replace(wre(a[1]), function (m) { return keepCase(m, b[1]); });
+    else if (a && a[1] && b) h = h.replace(new RegExp("(" + a[1] + "[ ,!]*)+", "gi"), ""); /* con mới không có tiếng kêu: bỏ tiếng kêu cũ */
+    return h.replace(wre(sub.from), function (m) { return keepCase(m, sub.to); })
       .replace(/\b([Aa])n? (<b>)?([a-z])/g, function (m, a, b, c) { return (/[aeiou]/.test(c) ? a + "n " : a + " ") + (b || "") + c; });
   }
   document.addEventListener("pictalk", function (e) {
@@ -709,6 +718,15 @@
     } else if (t.sub.set.join() !== set.join()) return;
     t.sub.to = to;
     if (t.sub.to === t.sub.from) delete t.sub;
+    if (t.roles) { /* tên vai và hình vai đổi theo */
+      if (!t.roles0) t.roles0 = JSON.parse(JSON.stringify(t.roles));
+      t.roles = JSON.parse(JSON.stringify(t.roles0));
+      if (t.sub) Object.keys(t.roles).forEach(function (k) {
+        var R = t.roles[k], n = subWord(R[1], t.sub);
+        if (n !== R[1] && ANI[t.sub.from] && ANI[t.sub.to] && R[0] === ANI[t.sub.from][0]) R[0] = ANI[t.sub.to][0];
+        R[1] = n;
+      });
+    }
     showTask(cur.ti);
   });
 
