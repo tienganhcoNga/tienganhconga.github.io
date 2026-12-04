@@ -1019,6 +1019,8 @@
 
   function unitView(u) {
     curUnit = u;
+    /* bài cũ của Unit chỉ giữ phần toàn câu khẳng định: Unit đã có hội thoại mới trong 🎤 Luyện nói thì ẩn hội thoại cũ (trùng nội dung) */
+    if (!u.units && u.talk && (u.tasks || []).some(function (t) { return t.type === "talk"; })) u.talk = null;
     var idx = units.indexOf(u), nu = units[idx + 1], pu = units[idx - 1];
     var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length) || patsOf(u); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); })
       .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return (s.k !== "listen" && s.k !== "play") || (u.words && u.words.length >= 3) || (s.k === "play" && u.games); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; })

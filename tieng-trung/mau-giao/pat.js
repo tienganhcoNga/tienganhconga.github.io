@@ -7,7 +7,7 @@
 window.ZHPAT = {
   a1: [
     { zh:"我{x}！", py:"Wǒ {x}!", vi:"Tớ {x}!", f:[["高兴","很高兴","hěn gāoxìng","vui lắm"],["很好","很好","hěn hǎo","khỏe"],["困","困了","kùn le","buồn ngủ rồi"],["饿","饿了","è le","đói rồi"],["难过","很难过","hěn nánguò","buồn lắm"],["生气","很生气","hěn shēngqì","giận lắm"],["惊讶","很惊讶","hěn jīngyà","ngạc nhiên quá"],["害怕","很害怕","hěn hàipà","sợ lắm"],["害羞","很害羞","hěn hàixiū","ngại lắm"]] },
-    { zh:"你{x}吗？", py:"Nǐ {x} ma?", vi:"Bạn có {x} không?", f:"高兴 困 饿 难过 生气 害怕 害羞" },
+    { zh:"我很{x}！", py:"Wǒ hěn {x}!", vi:"Tớ {x} lắm!", f:"高兴 困 饿 难过 生气 害怕 害羞" },
     { zh:"{x}！", py:"{x}!", vi:"{x}!", f:[["高兴","高兴就拍拍手","gāoxìng jiù pāi pāi shǒu","vui thì vỗ tay"],["生气","生气就跺跺脚","shēngqì jiù duò duò jiǎo","giận thì dậm chân"],["害怕","害怕就说“哎呀”","hàipà jiù shuō “āiyā”","sợ thì nói “Ôi”"],["困","困了就睡一觉","kùn le jiù shuì yí jiào","buồn ngủ thì đi ngủ một giấc"]] }
   ],
   a2: [
@@ -26,7 +26,7 @@ window.ZHPAT = {
     { zh:"我们一起{x}！", py:"Wǒmen yìqǐ {x}!", vi:"Cùng {x} nào!", f:"拍拍手 跺跺脚 摸摸鼻子 挥挥手 张开嘴巴" },
     { zh:"这是我的{x}。", py:"Zhè shì wǒ de {x}.", vi:"Đây là {x} của tớ.", f:"头 鼻子 嘴巴 头发 舌头 脖子 下巴 肚子 后背 眼睛 耳朵 胳膊 腿 手指 牙齿 肩膀 膝盖 脚趾 脸蛋" },
     { zh:"我有两只{x}。", py:"Wǒ yǒu liǎng zhī {x}.", vi:"Tớ có hai {x}.", f:[["眼睛","眼睛","yǎnjing","mắt"],["耳朵","耳朵","ěrduo","tai"],["手","手","shǒu","bàn tay"],["脚","脚","jiǎo","bàn chân"]] },
-    { zh:"你的{x}在哪儿？", py:"Nǐ de {x} zài nǎr?", vi:"{x} của bạn đâu?", f:"头发 舌头 脖子 下巴 肚子 后背 鼻子 胳膊 腿 手指 牙齿 肩膀 膝盖 脚趾 脸蛋 眼睛" },
+    { zh:"这是我的{x}。", py:"Zhè shì wǒ de {x}.", vi:"Đây là {x} của tớ.", f:"头发 舌头 脖子 下巴 肚子 后背 鼻子 胳膊 腿 手指 牙齿 肩膀 膝盖 脚趾 脸蛋 眼睛" },
     { zh:"动动你的{x}！", py:"Dòngdong nǐ de {x}!", vi:"Nhúc nhích {x} nào!", f:"胳膊 腿 手指 脚趾 肩膀 膝盖 胳膊肘" }
   ],
   a5: [
@@ -41,11 +41,11 @@ window.ZHPAT = {
     { zh:"我会{x}！", py:"Wǒ huì {x}!", vi:"Tớ biết {x}!", f:"跳 跑 游泳 爬 跳舞 走 单脚跳 在地上爬 说话 唱歌 拍手 跺脚" },
     { zh:"我们一起{x}吧！", py:"Wǒmen yìqǐ {x} ba!", vi:"Cùng {x} nào!", f:"跳 跑 游泳 爬 吃 跳舞 走 单脚跳 睡觉" },
     { zh:"{x}！", py:"{x}!", vi:"{x}!", f:[["飞","小鸟会飞","xiǎoniǎo huì fēi","chim biết bay"],["游泳","鱼会游泳","yú huì yóuyǒng","cá biết bơi"],["单脚跳","青蛙会跳","qīngwā huì tiào","ếch biết nhảy"],["爬","猴子会爬树","hóuzi huì pá shù","khỉ biết leo cây"],["跑","马跑得很快","mǎ pǎo de hěn kuài","ngựa chạy rất nhanh"],["说话","鹦鹉会说话","yīngwǔ huì shuōhuà","vẹt biết nói"],["在地上爬","宝宝会在地上爬","bǎobao huì zài dì shang pá","em bé biết bò"]] },
-    { zh:"你会{x}吗？会！", py:"Nǐ huì {x} ma? Huì!", vi:"Bạn có biết {x} không? Có!", f:"跳 跑 跳舞 唱歌 拍手 跺脚 走 单脚跳" }
+    { zh:"我会{x}！", py:"Wǒ huì {x}!", vi:"Tớ biết {x}!", f:"跳 跑 跳舞 唱歌 拍手 跺脚 走 单脚跳" }
   ],
   a8: [
     { zh:"看我的{x}！", py:"Kàn wǒ de {x}!", vi:"Nhìn {x} của tớ này!", f:"球 汽车 娃娃 玩具熊 书 超人" },
-    { zh:"我的{x}在哪儿？", py:"Wǒ de {x} zài nǎr?", vi:"{x} của tớ đâu rồi?", f:"球 汽车 娃娃 玩具熊 书 超人" },
+    { zh:"这是我的{x}。", py:"Zhè shì wǒ de {x}.", vi:"Đây là {x} của tớ.", f:"球 汽车 娃娃 玩具熊 书 超人" },
     { zh:"玩具熊在{x}。", py:"Wánjùxióng zài {x}.", vi:"Gấu bông ở {x}.", f:[["里面","箱子里面","xiāngzi lǐmian","trong hộp"],["上面","椅子上面","yǐzi shàngmian","trên ghế"],["下面","床下面","chuáng xiàmian","dưới gầm giường"],["床","床上","chuáng shang","trên giường"],["椅子","椅子下面","yǐzi xiàmian","dưới ghế"]] }
   ],
   b1: [
@@ -55,7 +55,7 @@ window.ZHPAT = {
   ],
   b2: [
     { zh:"我喜欢{x}！", py:"Wǒ xǐhuan {x}!", vi:"Tớ thích {x}!", f:"糖 棒棒糖 巧克力 蛋糕 冰淇淋 苹果 香蕉 米饭 面包 牛奶 果汁 西瓜 面条 鸡蛋" },
-    { zh:"请给我一点{x}，好吗？", py:"Qǐng gěi wǒ yìdiǎn {x}, hǎo ma?", vi:"Cho tớ một chút {x} được không ạ?", f:"糖 巧克力 蛋糕 冰淇淋 米饭 面包 牛奶 水 果汁" },
+    { zh:"请给我一点{x}。", py:"Qǐng gěi wǒ yìdiǎn {x}.", vi:"Cho tớ một chút {x} nhé.", f:"糖 巧克力 蛋糕 冰淇淋 米饭 面包 牛奶 水 果汁" },
     { zh:"{x}！", py:"{x}!", vi:"{x}!", f:[["喝","喝牛奶吧","hē niúnǎi ba","uống sữa đi"],["咬","咬一大口","yǎo yí dà kǒu","cắn một miếng thật to"],["嚼","嚼一嚼，嚼一嚼","jiáo yi jiáo, jiáo yi jiáo","nhai, nhai, nhai nào"],["吹","吹一吹，很烫","chuī yi chuī, hěn tàng","thổi đi, nóng lắm"],["舔","舔一舔棒棒糖","tiǎn yi tiǎn bàngbàngtáng","liếm kẹo mút nào"],["啃","小兔子在啃胡萝卜","xiǎo tùzi zài kěn húluóbo","thỏ con đang gặm cà rốt"],["啄","小鸡在啄米","xiǎojī zài zhuó mǐ","gà con đang mổ thóc"],["啃骨头","小狗在啃骨头","xiǎogǒu zài kěn gǔtou","cún con đang gặm xương"]] }
   ],
   b3: [
@@ -66,7 +66,7 @@ window.ZHPAT = {
   b4: [
     { zh:"这是我的{x}。", py:"Zhè shì wǒ de {x}.", vi:"Đây là {x} của tớ.", f:"朋友 老师 学校 书 蜡笔 书包 椅子" },
     { zh:"我们一起{x}吧！", py:"Wǒmen yìqǐ {x} ba!", vi:"Cùng {x} nào!", f:"玩 分享 唱歌 画画" },
-    { zh:"我的{x}在哪儿？", py:"Wǒ de {x} zài nǎr?", vi:"{x} của tớ đâu rồi?", f:"朋友 老师 书 蜡笔 书包 椅子" }
+    { zh:"这是我的{x}。", py:"Zhè shì wǒ de {x}.", vi:"Đây là {x} của tớ.", f:"朋友 老师 书 蜡笔 书包 椅子" }
   ],
   b5: [
     { zh:"看！是{x}！", py:"Kàn! Shì {x}!", vi:"Nhìn kìa! {x}!", f:"圆形 正方形 三角形 星星 爱心 菱形" },
@@ -119,7 +119,7 @@ window.ZHPAT = {
   ],
   c8: [
     { zh:"今天{x}！", py:"Jīntiān {x}!", vi:"Hôm nay {x}!", f:[["热","很热","hěn rè","trời nóng"],["冷","很冷","hěn lěng","trời lạnh"],["暖和","很暖和","hěn nuǎnhuo","trời ấm"],["凉快","很凉快","hěn liángkuai","trời mát"],["晴天","是晴天","shì qíngtiān","trời nắng"],["多云","多云","duōyún","trời nhiều mây"],["下雨","下雨了","xià yǔ le","trời mưa"],["刮风","刮风了","guā fēng le","trời có gió"],["下雪","下雪了","xià xuě le","trời có tuyết"],["暴风雨","有暴风雨","yǒu bàofēngyǔ","có bão"]] },
-    { zh:"天气怎么样？{x}。", py:"Tiānqì zěnmeyàng? {x}.", vi:"Thời tiết thế nào? {x}.", f:"晴天 多云 下雨 刮风 下雪" },
+    { zh:"今天{x}。", py:"Jīntiān {x}.", vi:"Hôm nay {x}.", f:"晴天 多云 下雨 刮风 下雪" },
     { zh:"我好{x}。", py:"Wǒ hǎo {x}.", vi:"Tớ {x} quá.", f:[["热","热","rè","nóng"],["冷","冷","lěng","lạnh"],["暖和","暖和","nuǎnhuo","ấm"]] }
   ],
   c9: [
@@ -153,7 +153,7 @@ window.ZHPAT = {
   d5: [
     { zh:"我会数到{x}！", py:"Wǒ huì shǔ dào {x}!", vi:"Tớ đếm được đến {x}!", f:"*" },
     { zh:"我们来数{x}颗星星！", py:"Wǒmen lái shǔ {x} kē xīngxing!", vi:"Cùng đếm {x} ngôi sao nào!", f:"*" },
-    { zh:"你能找到数字{x}吗？", py:"Nǐ néng zhǎodào shùzì {x} ma?", vi:"Bạn tìm được số {x} không?", f:"*" }
+    { zh:"我找到数字{x}了！", py:"Wǒ zhǎodào shùzì {x} le!", vi:"Tớ tìm thấy số {x} rồi!", f:"*" }
   ],
   d6: [
     { zh:"{x}", py:"{x}", vi:"{x}", f:[["加","二加一等于三。","èr jiā yī děngyú sān.","hai cộng một bằng ba."],["再加一个","四个，再加一个，是五个！","sì ge, zài jiā yí ge, shì wǔ ge!","bốn, thêm một là năm!"],["一共","一共有几个苹果？","yígòng yǒu jǐ ge píngguǒ?","tất cả có mấy quả táo?"],["减","五减二等于三。","wǔ jiǎn èr děngyú sān.","năm trừ hai bằng ba."],["少一个","三个，少一个，是两个。","sān ge, shǎo yí ge, shì liǎng ge.","ba, bớt một là hai."],["零","二减二等于零。","èr jiǎn èr děngyú líng.","hai trừ hai bằng không."],["等于","一加一等于二。","yī jiā yī děngyú èr.","một cộng một bằng hai."],["多少","你看到多少只猫？","nǐ kàndào duōshao zhī māo?","bạn thấy bao nhiêu con mèo?"]] }

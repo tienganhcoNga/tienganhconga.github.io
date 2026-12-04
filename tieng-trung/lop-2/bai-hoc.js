@@ -174,9 +174,7 @@ window.ZHV.l3 = { n:"Bài 3", zh:"你忙吗", py:"Nǐ máng ma", vi:"Công việ
     intro:["我是秋芽，我是越南人。","Wǒ shì Qiūyá, wǒ shì Yuènán rén.","Mình là Thu Ngà, mình là người Việt Nam."],
     lines:[
       ["💻","我是软件测试员，<b>在</b>家<b>工作</b>。","Wǒ shì ruǎnjiàn cèshìyuán, <b>zài</b> jiā <b>gōngzuò</b>.","Mình là nhân viên kiểm thử phần mềm, làm việc ở nhà."],
-      ["🏢","我不在<b>公司</b>工作，我做自由职业。","Wǒ bú zài <b>gōngsī</b> gōngzuò, wǒ zuò zìyóu zhíyè.","Mình không làm ở công ty, mình làm việc tự do."],
       ["🏃","我的工作很<b>忙</b>。","Wǒ de gōngzuò hěn <b>máng</b>.","Công việc của mình rất bận."],
-      ["😌","可是我<b>不太</b>累。","Kěshì wǒ <b>bú tài</b> lèi.","Nhưng mình không mệt lắm."],
       ["🀄","上午我<b>学习</b>汉语。","Shàngwǔ wǒ <b>xuéxí</b> Hànyǔ.","Buổi sáng mình học tiếng Trung."]
     ],
     end:["我很喜欢我的工作！","Wǒ hěn xǐhuan wǒ de gōngzuò!","Mình rất thích công việc của mình!"]
@@ -240,7 +238,6 @@ window.ZHV.l4 = { n:"Bài 4", zh:"你叫什么名字", py:"Nǐ jiào shénme mí
       ["🏷️","越南有很多人<b>姓</b>阮。","Yuènán yǒu hěn duō rén <b>xìng</b> Ruǎn.","Ở Việt Nam rất nhiều người họ Nguyễn."],
       ["📛","我的中文<b>名字</b><b>叫</b>秋芽。","Wǒ de Zhōngwén <b>míngzi</b> <b>jiào</b> Qiūyá.","Tên tiếng Trung của mình là Qiūyá."],
       ["🌾","我是<b>越南</b>人。","Wǒ shì <b>Yuènán</b> rén.","Mình là người Việt Nam."],
-      ["🙅","我<b>不是</b>中国人，可是我有很多<b>中国</b>朋友。","Wǒ <b>bú shì</b> Zhōngguó rén, kěshì wǒ yǒu hěn duō <b>Zhōngguó</b> péngyou.","Mình không phải người Trung Quốc, nhưng mình có nhiều bạn Trung Quốc."],
       ["🤝","<b>认识</b>你们，我很<b>高兴</b>！","<b>Rènshi</b> nǐmen, wǒ hěn <b>gāoxìng</b>!","Được làm quen với các bạn, mình rất vui!"]
     ],
     end:["请多关照！","Qǐng duō guānzhào!","Mong mọi người giúp đỡ!"]
@@ -436,8 +433,6 @@ window.ZHV.l7 = { n:"Bài 7", zh:"我的家人", py:"Wǒ de jiārén", vi:"Gia �
       ["🏠","我<b>家</b>在胡志明市。","Wǒ <b>jiā</b> zài Húzhìmíng Shì.","Nhà mình ở Thành phố Hồ Chí Minh."],
       ["👧","我<b>有</b>好几个<b>姐姐</b>。","Wǒ <b>yǒu</b> hǎo jǐ ge <b>jiějie</b>.","Mình có mấy người chị gái."],
       ["🗺️","她们在河内、岘港<b>和</b>芹苴工作。","Tāmen zài Hénèi, Xiàngǎng <b>hé</b> Qínjū gōngzuò.","Các chị ấy làm việc ở Hà Nội, Đà Nẵng và Cần Thơ."],
-      ["💍","我今年二十七岁，还没<b>结婚</b>。","Wǒ jīnnián èrshíqī suì, hái méi <b>jiéhūn</b>.","Năm nay mình 27 tuổi, chưa lập gia đình."],
-      ["👶","我也<b>没有</b>孩子。","Wǒ yě <b>méiyǒu</b> háizi.","Mình cũng chưa có con."]
     ],
     end:["我很爱我的家！","Wǒ hěn ài wǒ de jiā!","Mình rất yêu gia đình mình!"]
   },
@@ -568,7 +563,6 @@ window.ZHV.l9 = { n:"Bài 9", zh:"你住在哪儿", py:"Nǐ zhù zài nǎr", vi:
     lines:[
       ["📍","我<b>住</b>在学校<b>附近</b>。","Wǒ <b>zhù</b> zài xuéxiào <b>fùjìn</b>.","Mình sống gần trường."],
       ["🏢","我住八号<b>楼</b>，三零二号。","Wǒ zhù bā hào <b>lóu</b>, sān líng èr hào.","Mình ở tòa số 8, phòng 302."],
-      ["🚪","我的<b>房间</b>不大，可是很干净。","Wǒ de <b>fángjiān</b> bú dà, kěshì hěn gānjìng.","Phòng của mình không to nhưng rất sạch sẽ."],
       ["🤏","这儿<b>离</b>超市很<b>近</b>。","Zhèr <b>lí</b> chāoshì hěn <b>jìn</b>.","Chỗ này cách siêu thị rất gần."],
       ["🎈","欢迎你们来我家<b>玩儿</b>！","Huānyíng nǐmen lái wǒ jiā <b>wánr</b>!","Mời các bạn đến nhà mình chơi!"]
     ],
@@ -635,7 +629,6 @@ window.ZHV.l10 = { n:"Bài 10", zh:"邮局在哪儿", py:"Yóujú zài nǎr", vi
       ["🚦","到<b>红绿灯</b>往<b>左</b>拐，就是银行。","Dào <b>hónglǜdēng</b> wǎng <b>zuǒ</b> guǎi, jiù shì yínháng.","Đến đèn giao thông rẽ trái là tới ngân hàng."],
       ["🛒","<b>超市</b>在银行<b>旁边</b>。","<b>Chāoshì</b> zài yínháng <b>pángbiān</b>.","Siêu thị ở cạnh ngân hàng."],
       ["📮","<b>邮局</b>在超市<b>右</b>边。","<b>Yóujú</b> zài chāoshì <b>yòu</b>bian.","Bưu điện ở bên phải siêu thị."],
-      ["🙋‍♀️","不知道路的时候，我就说“<b>请问</b>”。","Bù zhīdào lù de shíhou, wǒ jiù shuō “<b>qǐngwèn</b>”.","Khi không biết đường, mình nói “xin hỏi”."]
     ],
     end:["问路一点儿也不难！","Wèn lù yìdiǎnr yě bù nán!","Hỏi đường chẳng khó chút nào!"]
   },
@@ -836,7 +829,6 @@ window.ZHV.l13 = {
     lines:[
       ["🚏","我在<b>车站</b>等十五路车。","Wǒ zài <b>chēzhàn</b> děng shíwǔ lù chē.","Tôi đợi xe tuyến 15 ở bến xe."],
       ["💳","我<b>上车</b>，<b>刷卡</b>。","Wǒ <b>shàng chē</b>, <b>shuā kǎ</b>.","Tôi lên xe, quẹt thẻ."],
-      ["🔄","这路车不去天安门，我要<b>换车</b>。","Zhè lù chē bú qù Tiān'ānmén, wǒ yào <b>huàn chē</b>.","Xe tuyến này không đi Thiên An Môn, tôi phải đổi xe."],
       ["🗣️","师傅<b>告诉</b>我在西单<b>下车</b>。","Shīfu <b>gàosu</b> wǒ zài Xīdān <b>xià chē</b>.","Bác tài bảo tôi xuống xe ở Tây Đơn."],
       ["🚌","我在西单换十<b>路</b>车，很快就到了。","Wǒ zài Xīdān huàn shí <b>lù</b> chē, hěn kuài jiù dào le.","Tôi đổi sang xe tuyến 10 ở Tây Đơn, rất nhanh là tới."]
     ],
@@ -1040,7 +1032,6 @@ window.ZHV.l16 = {
       ["🎫","李明<b>已经</b>买好了两张票。","Lǐ Míng <b>yǐjīng</b> mǎi hǎo le liǎng zhāng piào.","Lý Minh đã mua sẵn hai vé."],
       ["🏛️","星期六晚上，我们去<b>剧场</b>看京剧。","Xīngqīliù wǎnshang, wǒmen qù <b>jùchǎng</b> kàn jīngjù.","Tối thứ bảy, chúng tôi đến nhà hát xem Kinh kịch."],
       ["💃","<b>演员</b>的衣服真漂亮！","<b>Yǎnyuán</b> de yīfu zhēn piàoliang!","Trang phục của diễn viên đẹp thật!"],
-      ["💡","我不太<b>懂</b>，可是很喜欢。","Wǒ bú tài <b>dǒng</b>, kěshì hěn xǐhuan.","Tôi không hiểu lắm, nhưng rất thích."]
     ],
     end:["现在我看过京剧了！","Xiànzài wǒ kànguo jīngjù le!","Bây giờ tôi đã từng xem Kinh kịch rồi!"]
   },
@@ -1175,7 +1166,6 @@ window.ZHV.l18 = {
       ["🛫","我去<b>机场</b>接她。","Wǒ qù <b>jīchǎng</b> jiē tā.","Tôi ra sân bay đón cô ấy."],
       ["⏱️","<b>飞机</b>晚点了半个<b>小时</b>。","<b>Fēijī</b> wǎndiǎnle bàn ge <b>xiǎoshí</b>.","Máy bay trễ nửa tiếng."],
       ["😓","我对她说：“路上<b>辛苦</b>了！”","Wǒ duì tā shuō: “Lùshang <b>xīnkǔ</b> le!”","Tôi nói với cô ấy: “Đi đường vất vả rồi!”"],
-      ["🧳","她的<b>行李</b>不多，我帮她<b>拿</b>。","Tā de <b>xíngli</b> bù duō, wǒ bāng tā <b>ná</b>.","Hành lý của cô ấy không nhiều, tôi xách giúp."],
       ["🚕","我们坐<b>出租车</b>回家。","Wǒmen zuò <b>chūzūchē</b> huí jiā.","Chúng tôi đi tắc-xi về nhà."]
     ],
     end:["见到好朋友，我真高兴！","Jiàndào hǎo péngyou, wǒ zhēn gāoxìng!","Gặp được bạn thân, tôi vui thật!"]
@@ -1310,7 +1300,6 @@ window.ZHV.l20 = {
     lines:[
       ["🍲","<b>菜</b>很多，都很好吃。","<b>Cài</b> hěn duō, dōu hěn hǎochī.","Có rất nhiều món, món nào cũng ngon."],
       ["🥢","在越南我们也用<b>筷子</b>。","Zài Yuènán wǒmen yě yòng <b>kuàizi</b>.","Ở Việt Nam chúng tôi cũng dùng đũa."],
-      ["🧃","我不会喝<b>酒</b>，我喝<b>果汁</b>。","Wǒ bú huì hē <b>jiǔ</b>, wǒ hē <b>guǒzhī</b>.","Tôi không biết uống rượu, tôi uống nước hoa quả."],
       ["🥂","我们一起说：“为<b>友谊</b>干杯！”","Wǒmen yìqǐ shuō: “Wèi <b>yǒuyì</b> gānbēi!”","Chúng tôi cùng nói: “Vì tình bạn, cạn ly!”"],
       ["😋","我吃了很多，吃<b>饱</b>了。","Wǒ chīle hěn duō, chī<b>bǎo</b> le.","Tôi ăn rất nhiều, no rồi."]
     ],
@@ -1438,10 +1427,8 @@ window.ZHV.l22 = {
     t:["这个周末我很忙","Zhège zhōumò wǒ hěn máng","Cuối tuần này tôi rất bận"],
     intro:["朋友们请我去爬山。","Péngyoumen qǐng wǒ qù pá shān.","Các bạn mời tôi đi leo núi."],
     lines:[
-      ["😳","可是我<b>不能</b>去，真<b>不好意思</b>。","Kěshì wǒ <b>bù néng</b> qù, zhēn <b>bù hǎoyìsi</b>.","Nhưng tôi không đi được, thật ngại quá."],
       ["📝","星期一我有<b>考试</b>。","Xīngqīyī wǒ yǒu <b>kǎoshì</b>.","Thứ Hai tôi có bài thi."],
       ["🤝","星期天下午我还要<b>陪</b>朋友买东西。","Xīngqītiān xiàwǔ wǒ hái yào <b>péi</b> péngyou mǎi dōngxi.","Chiều Chủ nhật tôi còn phải đi mua đồ cùng bạn."],
-      ["😞","不能去爬山，太<b>可惜</b>了！","Bù néng qù pá shān, tài <b>kěxī</b> le!","Không đi leo núi được, tiếc quá!"],
       ["🔜","<b>下次</b>我一定去。","<b>Xià cì</b> wǒ yídìng qù.","Lần sau tôi nhất định sẽ đi."]
     ],
     end:["谢谢朋友们的邀请！","Xièxie péngyoumen de yāoqǐng!","Cảm ơn lời mời của các bạn!"]
@@ -1508,7 +1495,6 @@ window.ZHV.l23 = {
       ["🚗","路上<b>堵车</b>，我来<b>晚</b>了。","Lùshang <b>dǔ chē</b>, wǒ lái <b>wǎn</b> le.","Đường tắc, tôi đến muộn."],
       ["⌛","我对李明说：“让你<b>久</b>等了！”","Wǒ duì Lǐ Míng shuō: “Ràng nǐ <b>jiǔ</b> děng le!”","Tôi nói với Lý Minh: “Để bạn đợi lâu rồi!”"],
       ["☂️","我还<b>弄坏</b>了他的<b>伞</b>。","Wǒ hái <b>nònghuài</b> le tā de <b>sǎn</b>.","Tôi còn làm hỏng ô của anh ấy."],
-      ["🙇","我说：“真<b>抱歉</b>，我不是<b>故意</b>的。”","Wǒ shuō: “Zhēn <b>bàoqiàn</b>, wǒ bú shì <b>gùyì</b> de.”","Tôi nói: “Thật xin lỗi, tôi không cố ý.”"],
       ["😊","李明说：“<b>没关系</b>，别着急。”","Lǐ Míng shuō: “<b>Méi guānxi</b>, bié zháojí.”","Lý Minh nói: “Không sao, đừng lo.”"]
     ],
     end:["有这样的好朋友，我很高兴。","Yǒu zhèyàng de hǎo péngyou, wǒ hěn gāoxìng.","Có người bạn tốt như vậy, tôi rất vui."]
@@ -1572,7 +1558,6 @@ window.ZHV.l24 = {
     t:["没见到张丽","Méi jiàndào Zhāng Lì","Không gặp được Trương Lệ"],
     intro:["今天下午我去张丽家找她。","Jīntiān xiàwǔ wǒ qù Zhāng Lì jiā zhǎo tā.","Chiều nay tôi đến nhà Trương Lệ tìm cô ấy."],
     lines:[
-      ["🚪","可是她不在，<b>出去</b>了。","Kěshì tā bú zài, <b>chūqu</b> le.","Nhưng cô ấy không có nhà, ra ngoài rồi."],
       ["💭","我<b>本来</b>想请她看电影。","Wǒ <b>běnlái</b> xiǎng qǐng tā kàn diànyǐng.","Tôi vốn định mời cô ấy xem phim."],
       ["📄","我给她<b>留</b>了一个<b>条儿</b>。","Wǒ gěi tā <b>liú</b> le yí ge <b>tiáor</b>.","Tôi để lại cho cô ấy một mảnh giấy nhắn."],
       ["📞","晚上她给我<b>打电话</b>了。","Wǎnshang tā gěi wǒ <b>dǎ diànhuà</b> le.","Buổi tối cô ấy đã gọi điện cho tôi."],
@@ -1972,9 +1957,7 @@ window.ZHV.l30 = {
     intro:["我学汉语学了一年了。","Wǒ xué Hànyǔ xué le yì nián le.","Tôi học tiếng Trung được một năm rồi."],
     lines:[
       ["🧩","汉字很<b>难</b>，可是很有意思。","Hànzì hěn <b>nán</b>, kěshì hěn yǒu yìsi.","Chữ Hán rất khó, nhưng rất thú vị."],
-      ["⚡","中国人说得很<b>快</b>，我常常听不懂。","Zhōngguórén shuō de hěn <b>kuài</b>, wǒ chángcháng tīng bu dǒng.","Người Trung Quốc nói rất nhanh, tôi thường nghe không hiểu."],
       ["🐌","我就说：“请您说<b>慢</b>一点儿，再说一<b>遍</b>。”","Wǒ jiù shuō: “Qǐng nín shuō <b>màn</b> yìdiǎnr, zài shuō yí <b>biàn</b>.”","Thế là tôi nói: “Xin bác nói chậm một chút, nói lại một lần nữa.”"],
-      ["📖","不认识的字，我就问：“这个字怎么<b>读</b>？”","Bú rènshi de zì, wǒ jiù wèn: “Zhège zì zěnme <b>dú</b>?”","Chữ nào không biết, tôi hỏi: “Chữ này đọc thế nào?”"],
       ["✏️","我每天<b>练习</b>半个小时<b>发音</b>。","Wǒ měi tiān <b>liànxí</b> bàn ge xiǎoshí <b>fāyīn</b>.","Mỗi ngày tôi luyện phát âm nửa tiếng."]
     ],
     end:["我相信，我的汉语会越来越好！","Wǒ xiāngxìn, wǒ de Hànyǔ huì yuè lái yuè hǎo!","Tôi tin tiếng Trung của tôi sẽ ngày càng giỏi!"]
@@ -2171,7 +2154,6 @@ window.ZHV.l33 = {
     lines:[
       ["📝","我们在网上<b>预订</b>了一个<b>双人间</b>。","Wǒmen zài wǎng shang <b>yùdìng</b>le yí ge <b>shuāngrénjiān</b>.","Chúng tôi đặt trước một phòng đôi trên mạng."],
       ["🛂","到了<b>前台</b>，我给服务员看了<b>护照</b>。","Dàole <b>qiántái</b>, wǒ gěi fúwùyuán kànle <b>hùzhào</b>.","Đến quầy lễ tân, tôi đưa nhân viên xem hộ chiếu."],
-      ["🚪","<b>房间</b>不大，可是很干净。","<b>Fángjiān</b> bú dà, kěshì hěn gānjìng.","Phòng không rộng, nhưng rất sạch."],
       ["📶","房间里能<b>上网</b>，<b>早饭</b>也很好吃。","Fángjiān li néng <b>shàngwǎng</b>, <b>zǎofàn</b> yě hěn hǎochī.","Trong phòng lên mạng được, bữa sáng cũng rất ngon."]
     ],
     end:["住在这儿很方便！","Zhù zài zhèr hěn fāngbiàn!","Ở đây rất tiện!"]
@@ -2301,7 +2283,6 @@ window.ZHV.l35 = {
     intro:["我的朋友张丽病了，住院了。","Wǒ de péngyou Zhāng Lì bìng le, zhùyuàn le.","Bạn tôi là Trương Lệ bị ốm, phải nằm viện."],
     lines:[
       ["💐","今天下午我买了一些<b>花儿</b>，去医院看她。","Jīntiān xiàwǔ wǒ mǎile yìxiē <b>huār</b>, qù yīyuàn kàn tā.","Chiều nay tôi mua ít hoa, vào viện thăm bạn ấy."],
-      ["👍","她说她已经<b>好多了</b>，不发烧了。","Tā shuō tā yǐjīng <b>hǎo duō le</b>, bù fāshāo le.","Bạn ấy nói đã đỡ nhiều rồi, hết sốt rồi."],
       ["👩‍⚕️","医院的<b>护士</b>和医生都对她很好。","Yīyuàn de <b>hùshi</b> hé yīshēng dōu duì tā hěn hǎo.","Y tá và bác sĩ ở bệnh viện đều đối xử với bạn ấy rất tốt."],
       ["🚶","医生说她下个星期能<b>出院</b>。","Yīshēng shuō tā xià ge xīngqī néng <b>chūyuàn</b>.","Bác sĩ nói tuần sau bạn ấy được ra viện."]
     ],
@@ -2431,7 +2412,6 @@ window.ZHV.l37 = {
     t:["和朋友告别","Hé péngyou gàobié","Chia tay bạn bè"],
     intro:["明天我就要离开中国了。","Míngtiān wǒ jiù yào líkāi Zhōngguó le.","Ngày mai tôi sẽ rời Trung Quốc."],
     lines:[
-      ["🥺","我真<b>舍不得</b>我的中国朋友。","Wǒ zhēn <b>shěbude</b> wǒ de Zhōngguó péngyou.","Tôi thật không nỡ xa những người bạn Trung Quốc."],
       ["🤝","这几个月，李明和张丽<b>帮</b>了我很多<b>忙</b>。","Zhè jǐ ge yuè, Lǐ Míng hé Zhāng Lì <b>bāng</b>le wǒ hěn duō <b>máng</b>.","Mấy tháng qua, Lý Minh và Trương Lệ đã giúp tôi rất nhiều."],
       ["📷","今天我们一起吃饭，还<b>拍照</b>了。","Jīntiān wǒmen yìqǐ chīfàn, hái <b>pāizhào</b> le.","Hôm nay chúng tôi cùng ăn cơm, còn chụp ảnh nữa."],
       ["📱","我们说好了，以后要常<b>联系</b>。","Wǒmen shuōhǎo le, yǐhòu yào cháng <b>liánxì</b>.","Chúng tôi đã hẹn nhau, sau này phải thường xuyên liên lạc."]
