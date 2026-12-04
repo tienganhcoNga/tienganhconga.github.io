@@ -7,9 +7,12 @@
 #bd-btn{position:fixed;left:14px;bottom:14px;z-index:9998;width:54px;height:54px;border-radius:50%;border:0;
   background:#ffcf33;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:26px;cursor:pointer}
 #bd-btn:hover{transform:scale(1.08)}
-#bd{position:fixed;right:16px;bottom:16px;width:min(640px,90vw);height:min(460px,75vh);min-width:300px;min-height:220px;z-index:9999;display:none;flex-direction:column;background:#fff;border:3px solid #6c4bd8;border-radius:14px;overflow:hidden;resize:both;box-shadow:0 8px 28px rgba(0,0,0,.3)}
-#bd.full{inset:0;width:auto!important;height:auto!important;left:0!important;top:0!important;border-radius:0;resize:none}
-#bd .bar{cursor:move}
+#bd{position:fixed;right:16px;bottom:16px;width:min(640px,90vw);height:min(460px,75vh);min-width:300px;min-height:220px;z-index:9999;display:none;flex-direction:column;background:#fff;border:3px solid #6c4bd8;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#bd.full{inset:0;width:auto!important;height:auto!important;left:0!important;top:0!important;border-radius:0}
+#bd.full .grip,#bd.full .mv{display:none}
+#bd .mv{cursor:move;font-size:22px;padding:0 6px;user-select:none;touch-action:none;color:#6c4bd8}
+#bd .grip{position:absolute;right:0;bottom:0;width:30px;height:30px;cursor:nwse-resize;touch-action:none;
+  background:linear-gradient(135deg,transparent 50%,#6c4bd8 50%,#6c4bd8 60%,transparent 60%,transparent 70%,#6c4bd8 70%,#6c4bd8 80%,transparent 80%)}
 #bd.on{display:flex}#bd.glass{background:transparent}
 #bd .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#f3f0ff;
   box-shadow:0 2px 6px rgba(0,0,0,.15);font:600 15px 'Baloo 2',sans-serif}
@@ -27,13 +30,13 @@
 
   var btn = document.createElement('button'); btn.id = 'bd-btn'; btn.title = 'Bảng vẽ'; btn.textContent = '✏️';
   var box = document.createElement('div'); box.id = 'bd';
-  var h = '<div class="bar">';
+  var h = '<div class="bar"><span class="mv" title="Giữ để kéo bảng đi chỗ khác">✥</span>';
   COLORS.forEach(function (c, i) { h += '<button class="c' + (i ? '' : ' sel') + '" data-c="' + c + '" style="background:' + c + '"></button>'; });
   h += '<span style="width:8px"></span>';
   SIZES.forEach(function (s, i) { h += '<button data-s="' + s[0] + '"' + (i == 1 ? ' class="sel"' : '') + ' title="Cỡ nét">' + s[1] + '</button>'; });
   h += '<span style="width:8px"></span><button data-t="pen" class="sel" title="Bút">✏️</button><button data-t="erase" title="Tẩy">🧽</button><button data-t="text" title="Gõ chữ: bấm vào chỗ muốn viết">🔤</button>';
   h += '<select id="bd-st" title="Dán hình" style="height:40px;font-size:20px;border-radius:10px"><option value="">🖼️</option>' + STAMPS.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select>';
-  h += '<span class="sp"></span><button data-a="full" title="Phóng to / thu nhỏ">⛶</button><button data-a="glass" title="Vẽ đè lên bài / bảng trắng">📄</button><button data-a="undo" title="Hoàn tác">↩️</button><button data-a="clear" title="Xoá hết">🗑️</button><button data-a="close" title="Đóng">✖️</button></div><canvas></canvas>';
+  h += '<span class="sp"></span><button data-a="full" title="Phóng to / thu nhỏ">⛶</button><button data-a="glass" title="Vẽ đè lên bài / bảng trắng">📄</button><button data-a="undo" title="Hoàn tác">↩️</button><button data-a="clear" title="Xoá hết">🗑️</button><button data-a="close" title="Đóng">✖️</button></div><canvas></canvas><div class="grip" title="Kéo để đổi cỡ bảng"></div>';
   box.innerHTML = h;
   document.body.appendChild(btn); document.body.appendChild(box);
 
@@ -52,12 +55,24 @@
   function sel(attr, el) { box.querySelectorAll('[' + attr + ']').forEach(function (b) { b.classList.toggle('sel', b === el); }); }
 
   if (window.ResizeObserver) new ResizeObserver(function () { if (box.classList.contains('on')) fit(); }).observe(cv);
-  box.querySelector('.bar').addEventListener('pointerdown', function (e) {
-    if (e.target !== e.currentTarget && !e.target.classList.contains('sp') || box.classList.contains('full')) return;
-    var r = box.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-    function mv(m) { box.style.left = Math.max(0, m.clientX - dx) + 'px'; box.style.top = Math.max(0, m.clientY - dy) + 'px'; box.style.right = box.style.bottom = 'auto'; }
-    function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }
-    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  /* Kéo bảng (✥) và đổi cỡ (góc ◢): giữ chuột (capture) nên thả ra ở đâu cũng dừng, không dính theo chuột. */
+  function grab(el, onMove) {
+    el.addEventListener('pointerdown', function (e) {
+      if (box.classList.contains('full')) return;
+      e.preventDefault(); var r = box.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+      box.style.left = r.left + 'px'; box.style.top = r.top + 'px'; box.style.right = box.style.bottom = 'auto';
+      el.setPointerCapture(e.pointerId);
+      function mv(m) { if (!m.buttons) return up(); onMove(r, m.clientX - sx, m.clientY - sy); }
+      function up() { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.removeEventListener('lostpointercapture', up); fit(); }
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+    });
+  }
+  grab(box.querySelector('.mv'), function (r, dx, dy) {
+    box.style.left = Math.min(innerWidth - 80, Math.max(0, r.left + dx)) + 'px';
+    box.style.top = Math.min(innerHeight - 60, Math.max(0, r.top + dy)) + 'px';
+  });
+  grab(box.querySelector('.grip'), function (r, dx, dy) {
+    box.style.width = Math.max(300, r.width + dx) + 'px'; box.style.height = Math.max(220, r.height + dy) + 'px';
   });
   function open() { box.classList.add('on'); fit(); }
   btn.onclick = open;
