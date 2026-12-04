@@ -555,10 +555,11 @@
   var AGE_VI = ["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai"];
   function kidAge() { try { return +(localStorage.getItem("lophoc-kid-age") || 0); } catch (e) { return 0; } }
   function setKidAge(v) { try { localStorage.setItem("lophoc-kid-age", v || ""); } catch (e) {} }
-  var AGE_RE = new RegExp("(I'm |I am )(<b>)?(" + AGE_EN.slice(1).join("|") + ")(</b>)?( years? old)", "g");
+  var AGE_RE = new RegExp("(I'm |I am )(<b>)?(" + AGE_EN.slice(1).join("|") + ")(</b>)?( years? old|(?=[.!,]))", "g");
   var AGE_VRE = new RegExp("(" + AGE_VI.slice(1).reverse().join("|") + ") tuổi", "g");
-  function ageFill(h) { var a = kidAge(); return a ? String(h).replace(AGE_RE, function (m, p, b1, w, b2, y) { return p + (b1 || "") + AGE_EN[a] + (b2 || "") + y; }) : h; }
+  function ageFill(h) { var a = kidAge(); return a ? String(h).replace(AGE_RE, function (m, p, b1, w, b2, y) { return p + (b1 || "") + AGE_EN[a] + (b2 || "") + (y || ""); }) : h; }
   function ageVi(h, en) { var a = kidAge(); return a && AGE_RE.test(en) ? (AGE_RE.lastIndex = 0, String(h).replace(AGE_VRE, AGE_VI[a] + " tuổi")) : (AGE_RE.lastIndex = 0, h); }
+  function ageHit(h) { AGE_RE.lastIndex = 0; var r = AGE_RE.test(String(h || "")); AGE_RE.lastIndex = 0; return r; }
   function ageSel(id) { var a = kidAge(), o = '<option value="">?</option>'; for (var i = 3; i <= 12; i++) o += "<option" + (i === a ? " selected" : "") + ">" + i + "</option>"; return '<label>🎂 Age: <select id="' + id + '">' + o + "</select></label>"; }
   function kidName() { try { return (localStorage.getItem("lophoc-kid-name") || "").trim(); } catch (e) { return ""; } }
   function setKidName(v) { try { localStorage.setItem("lophoc-kid-name", v); } catch (e) {} }
@@ -571,14 +572,16 @@
   function spCur(u) { var L = spList(u); return L[Math.min(SP.k || 0, L.length - 1)]; }
   function segs(u) {
     var s = spCur(u), nm = kidName(), nmHtml = '<b class="sp-nm">' + (nm ? esc(nm) : "_____") + "</b>";
+    /* bài đã có câu tuổi (I'm five.) thì lời chào không nói tuổi nữa; câu đó đổi theo tuổi bé, hình đổi thành 🎂 */
+    var hasAge = s.lines.some(function (l) { return ageHit(l[1]); });
     var out = [s.hello ? { ic: "👋", html: s.hello[0].replace("{name}", nmHtml), vi: s.hello[1], cue: s.hello[2], wide: true }
-      : { ic: "👋", html: "Hi teacher and everyone!<br>My name is " + nmHtml + "." + (kidAge() ? " I'm " + AGE_EN[kidAge()] + " years old." : ""), vi: "Chào cô và các bạn! Tớ tên là …" + (kidAge() ? " Tớ " + AGE_VI[kidAge()] + " tuổi." : ""), wide: true }];
+      : { ic: "👋", html: "Hi teacher and everyone!<br>My name is " + nmHtml + "." + (kidAge() && !hasAge ? " I'm " + AGE_EN[kidAge()] + " years old." : ""), vi: "Chào cô và các bạn! Tớ tên là …" + (kidAge() && !hasAge ? " Tớ " + AGE_VI[kidAge()] + " tuổi." : ""), wide: true }];
     if (s.intro) out.push({ ic: u.ic, html: s.intro[0], vi: s.intro[1], wide: true });
     s.lines.forEach(function (l) { out.push({ ic: l[0], html: l[1], vi: l[2], cue: l[3] }); });
     out.push(s.bye ? { ic: "🙇", html: s.bye[0], vi: s.bye[1], cue: s.bye[2], wide: true }
       : { ic: "🙇", html: s.end[0] + "<br><span class=\"sp-ty\">Thank you for listening!</span>", vi: s.end[1] + " Cảm ơn mọi người đã lắng nghe!", wide: true });
     /* chưa nhập tên thì bỏ câu có chỗ trống khi đọc mẫu */
-    out.forEach(function (g) { g.html = ageFill(g.html); g.vi = ageVi(g.vi || "", g.html); g.say = plain(g.html).replace(/[^.!?]*_____[^.!?]*[.!?]\s*/g, "").trim(); });
+    out.forEach(function (g) { if (kidAge() && !g.wide && ageHit(g.html)) g.ic = "🎂"; g.html = ageFill(g.html); g.vi = ageVi(g.vi || "", g.html); g.say = plain(g.html).replace(/[^.!?]*_____[^.!?]*[.!?]\s*/g, "").trim(); });
     return out;
   }
   /* trình chiếu cho bé 4–8 tuổi: mỗi câu một dòng; nhiều hình thì thu nhỏ để mắt bé vẫn nhìn vào chữ */

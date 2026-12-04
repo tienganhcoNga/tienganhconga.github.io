@@ -103,10 +103,11 @@
   var AGE_VI = ["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai"];
   function kidAge() { try { return +(localStorage.getItem("lophoc-kid-age") || 0); } catch (e) { return 0; } }
   function setKidAge(v) { try { localStorage.setItem("lophoc-kid-age", v || ""); } catch (e) {} }
-  var AGE_RE = new RegExp("(I'm |I am )(<b>)?(" + AGE_EN.slice(1).join("|") + ")(</b>)?( years? old)", "g");
+  var AGE_RE = new RegExp("(I'm |I am )(<b>)?(" + AGE_EN.slice(1).join("|") + ")(</b>)?( years? old|(?=[.!,]))", "g");
   var AGE_VRE = new RegExp("(" + AGE_VI.slice(1).reverse().join("|") + ") tuổi", "g");
-  function ageFill(h) { var a = kidAge(); return a ? String(h).replace(AGE_RE, function (m, p, b1, w, b2, y) { return p + (b1 || "") + AGE_EN[a] + (b2 || "") + y; }) : h; }
+  function ageFill(h) { var a = kidAge(); return a ? String(h).replace(AGE_RE, function (m, p, b1, w, b2, y) { return p + (b1 || "") + AGE_EN[a] + (b2 || "") + (y || ""); }) : h; }
   function ageVi(h, en) { var a = kidAge(); return a && AGE_RE.test(en) ? (AGE_RE.lastIndex = 0, String(h).replace(AGE_VRE, AGE_VI[a] + " tuổi")) : (AGE_RE.lastIndex = 0, h); }
+  function ageHit(h) { AGE_RE.lastIndex = 0; var r = AGE_RE.test(String(h || "")); AGE_RE.lastIndex = 0; return r; }
   function ageSel(id) { var a = kidAge(), o = '<option value="">?</option>'; for (var i = 3; i <= 12; i++) o += "<option" + (i === a ? " selected" : "") + ">" + i + "</option>"; return '<label>🎂 Age: <select id="' + id + '">' + o + "</select></label>"; }
   function fill(h) { return String(ageFill(h)).replace(/\{name\}/g, '<span class="sk-nm">' + esc(nameOf()) + "</span>"); }
 
