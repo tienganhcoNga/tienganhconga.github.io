@@ -629,6 +629,22 @@
       });
     });
   });
+  /* Độ khó một bài nói (cô dặn 2026-12-05: xếp bài theo độ khó tăng dần, trái sang phải, trên xuống dưới):
+     số chữ trung bình mỗi câu + số câu/3 + câu phủ định/câu hỏi cộng thêm 0,5 mỗi câu */
+  function diffOf(texts) {
+    var ws = 0, extra = 0;
+    texts.forEach(function (h) { var t = String(h || "").replace(/<[^>]+>/g, " "); ws += (t.match(/[A-Za-z']+/g) || []).length; if (/n't\b|\bnot\b|\?/i.test(t)) extra += 0.5; });
+    return texts.length ? ws / texts.length + texts.length / 3 + extra : 0;
+  }
+  /* xếp bài trong mỗi bài ôn theo độ khó tăng dần; các bài cùng group (Level) đi liền nhau theo bài đầu nhóm */
+  (D.reviews || []).forEach(function (r) {
+    if (!r.tasks || r.tasks.length < 2 || r.keepOrder) return;
+    var txt = function (t) { return (t.lines || []).map(function (l) { return t.type === "compare" ? l[2] : t.type === "talk" ? l[1] : l[1]; }); };
+    var gs = [], seen = {};
+    r.tasks.forEach(function (t, k) { var g = t.group; if (g && seen[g]) { seen[g].items.push(t); return; } var o = { items: [t], k: k, d: diffOf(txt(t)) }; gs.push(o); if (g) seen[g] = o; });
+    gs.sort(function (x, y) { return x.d - y.d || x.k - y.k; });
+    r.tasks = [].concat.apply([], gs.map(function (o) { return o.items; }));
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-mg]"), t = curTask(); if (!b || !t || !t.opt) return;
     var k = b.getAttribute("data-mg"), v = b.getAttribute("data-v");

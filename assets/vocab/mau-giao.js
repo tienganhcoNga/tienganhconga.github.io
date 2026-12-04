@@ -108,7 +108,7 @@ LopHocVocab.add("mau-giao", {
     ["🤸","jump","nhảy"],
     ["🏃","run","chạy"],
     ["🏊","swim","bơi"],
-    ["🦸","fly","bay"],
+    ["i:fly.svg","fly","bay"],
     ["🧗","climb","leo trèo"],
     ["😴","sleep","ngủ"],
     ["😋","eat","ăn"],
@@ -215,7 +215,7 @@ LopHocVocab.add("mau-giao", {
     ["💪","strong","khỏe","","Siêu anh hùng thế nào?"],
     ["⚡","fast","nhanh","","Siêu anh hùng thế nào?"],
     ["🦁","brave","dũng cảm","","Siêu anh hùng thế nào?"],
-    ["✈️","fly","bay","","Siêu anh hùng làm gì?"],
+    ["i:fly.svg","fly","bay","","Siêu anh hùng làm gì?"],
     ["🧗","climb","leo","","Siêu anh hùng làm gì?"],
     ["🤸","jump","nhảy","","Siêu anh hùng làm gì?"],
     ["🤝","help","giúp đỡ","","Siêu anh hùng làm gì?"]
@@ -332,7 +332,7 @@ LopHocVocab.add("mau-giao", {
     ["🍋","lemon","quả chanh","","Food"],
     ["🌶️","chili","quả ớt","","Food"],
     ["🍯","honey","mật ong","","Food"],
-    ["🥨","salt","muối","","Food"],
+    ["i:salt.svg","salt","muối","","Food"],
     ["💊","medicine","thuốc","","Food"]
   ]},
   c8: { n:"Stage 3 · Unit 8", en:"Weather: Is It Hot or Cold?", vi:"Nóng, lạnh, ấm, mát và thời tiết", ic:"🌡️", w:[

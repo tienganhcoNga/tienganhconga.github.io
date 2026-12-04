@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="fly">
+<!-- Bé dang hai tay như cánh, bay ngang giữa mây, có vệt gió phía sau (động từ "bay", khác 🦸 siêu anh hùng). Dùng: i:fly.svg -->
+<g stroke="#1D2A44" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M10 100 C10 92 18 88 24 92 C26 84 38 84 40 92 C46 90 50 96 46 100 Z" fill="#FFFFFF"/>
+<path d="M84 30 C84 24 90 20 96 24 C98 18 108 18 110 24 C116 24 118 30 114 32 L86 32 Z" fill="#FFFFFF"/>
+<path d="M76 58 L66 28 M76 70 L66 100" stroke="#F6C89F" stroke-width="16"/><path d="M76 58 L66 28 M76 70 L66 100" stroke="#1D2A44" stroke-width="5" fill="none" opacity="0"/>
+<path d="M44 66 C44 58 50 54 60 54 L74 54 C82 54 86 58 86 64 C86 70 82 74 74 74 L58 74 C50 74 44 72 44 66 Z" fill="#E8443A"/>
+<path d="M44 70 L18 80 M44 64 L16 70" stroke="#1D2A44" stroke-width="6"/>
+<circle cx="98" cy="62" r="13" fill="#F6C89F"/><circle cx="66" cy="26" r="7" fill="#F6C89F"/><circle cx="66" cy="102" r="7" fill="#F6C89F"/>
+<path d="M88 54 C92 46 104 46 108 54" fill="none" stroke="#5B3A1E" stroke-width="6"/>
+</g>
+<g fill="#1D2A44"><circle cx="102" cy="60" r="2.5"/></g>
+<path d="M100 67 C102 69 105 69 107 66" fill="none" stroke="#1D2A44" stroke-width="2.5" stroke-linecap="round"/>
+<g stroke="#9EC9F0" stroke-width="4" stroke-linecap="round"><path d="M8 50 L26 50"/><path d="M4 60 L22 60"/><path d="M10 42 L22 42"/></g>
+</svg>

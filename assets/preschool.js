@@ -605,9 +605,20 @@
     var key = ptKey(u), ic = {}; u.words.forEach(function (w) { if (!ic[w[1]]) ic[w[1]] = w[0]; });
     return (u._pts = key && window.PicTalk && PicTalk.speeches ? PicTalk.speeches(key, function (w) { return ic[w] || u.ic; }) : []);
   }
+  /* Độ khó một bài nói (cô dặn 2026-12-05: xếp bài theo độ khó tăng dần, trái sang phải, trên xuống dưới):
+     số chữ trung bình mỗi câu + số câu/3 + câu phủ định/câu hỏi cộng thêm 0,5 mỗi câu */
+  function diffOf(texts) {
+    var ws = 0, extra = 0;
+    texts.forEach(function (h) { var t = String(h || "").replace(/<[^>]+>/g, " "); ws += (t.match(/[A-Za-z']+/g) || []).length; if (/n't\b|\bnot\b|\?/i.test(t)) extra += 0.5; });
+    return texts.length ? ws / texts.length + texts.length / 3 + extra : 0;
+  }
   function spList(u) {
+    if (u._spl) return u._spl;
     var L = (u.speech ? [u.speech] : []).concat(u.speeches || []);
-    return L.length && u.auto !== 0 && L.length < 7 ? L.concat(ptSpeeches(u).slice(0, Math.max(6, 12 - L.length))) : L;
+    L = L.length && u.auto !== 0 && L.length < 7 ? L.concat(ptSpeeches(u).slice(0, Math.max(6, 12 - L.length))) : L;
+    var sc = L.map(function (s, k) { return [diffOf(s.lines.map(function (l) { return l[1]; })), k]; });
+    sc.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
+    return (u._spl = sc.map(function (x) { return L[x[1]]; }));
   }
   function spCur(u) { var L = spList(u); return L[Math.min(SP.k || 0, L.length - 1)]; }
   function segs(u) {
