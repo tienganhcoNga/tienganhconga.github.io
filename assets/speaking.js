@@ -98,7 +98,17 @@
   function kidName() { try { return (localStorage.getItem("lophoc-kid-name") || "").trim(); } catch (e) { return ""; } }
   function setKidName(v) { try { localStorage.setItem("lophoc-kid-name", v); } catch (e) {} }
   var nameOf = function () { return kidName() || D.kid || "Bin"; };
-  function fill(h) { return String(h).replace(/\{name\}/g, '<span class="sk-nm">' + esc(nameOf()) + "</span>"); }
+  /* tuổi bé: ô 🎂 cạnh ô tên; câu "I'm six years old" trong bài nói tự đổi theo tuổi đã chọn */
+  var AGE_EN = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  var AGE_VI = ["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai"];
+  function kidAge() { try { return +(localStorage.getItem("lophoc-kid-age") || 0); } catch (e) { return 0; } }
+  function setKidAge(v) { try { localStorage.setItem("lophoc-kid-age", v || ""); } catch (e) {} }
+  var AGE_RE = new RegExp("(I'm |I am )(<b>)?(" + AGE_EN.slice(1).join("|") + ")(</b>)?( years? old)", "g");
+  var AGE_VRE = new RegExp("(" + AGE_VI.slice(1).reverse().join("|") + ") tuổi", "g");
+  function ageFill(h) { var a = kidAge(); return a ? String(h).replace(AGE_RE, function (m, p, b1, w, b2, y) { return p + (b1 || "") + AGE_EN[a] + (b2 || "") + y; }) : h; }
+  function ageVi(h, en) { var a = kidAge(); return a && AGE_RE.test(en) ? (AGE_RE.lastIndex = 0, String(h).replace(AGE_VRE, AGE_VI[a] + " tuổi")) : (AGE_RE.lastIndex = 0, h); }
+  function ageSel(id) { var a = kidAge(), o = '<option value="">?</option>'; for (var i = 3; i <= 12; i++) o += "<option" + (i === a ? " selected" : "") + ">" + i + "</option>"; return '<label>🎂 Age: <select id="' + id + '">' + o + "</select></label>"; }
+  function fill(h) { return String(ageFill(h)).replace(/\{name\}/g, '<span class="sk-nm">' + esc(nameOf()) + "</span>"); }
 
   var TYPES = {
     talk: { ic: "💬", en: "Talk together", vi: "Hội thoại" },
@@ -116,12 +126,12 @@
     else if (t.type === "compare") t.lines.forEach(function (l) { out.push({ who: l[0], ic: l[1], html: l[2], vi: l[3] }); });
     else {
       /* own: bài tự có câu chào và câu kết, không thêm tự động */
-      if (t.type === "show" && !t.own) out.push({ who: "N", ic: "👋", html: (D.hello || "Hello, everyone! My name is {name}."), vi: "Chào cả lớp! Tớ tên là …", extra: true });
+      if (t.type === "show" && !t.own) out.push({ who: "N", ic: "👋", html: (D.hello || "Hello, everyone! My name is {name}." + (kidAge() ? " I'm " + AGE_EN[kidAge()] + " years old." : "")), vi: D.hello ? "Chào cả lớp! Tớ tên là …" : "Chào cả lớp! Tớ tên là …" + (kidAge() ? " Tớ " + AGE_VI[kidAge()] + " tuổi." : ""), extra: true });
       t.lines.forEach(function (l) { out.push({ who: "N", ic: l[0], html: l[1], vi: l[2] }); });
       if (t.type === "story") out.push({ who: "N", ic: "📕", html: "The end!", vi: "Hết truyện!", extra: true });
       else if (!t.own) out.push({ who: "N", ic: "🙇", html: "Thank you for listening!", vi: "Cảm ơn mọi người đã lắng nghe!", extra: true });
     }
-    out.forEach(function (g, k) { g.k = k; g.html = fill(g.html); g.say = plain(g.html); g.vi = String(g.vi || "").replace(/\{name\}/g, nameOf()); });
+    out.forEach(function (g, k) { g.k = k; g.html = fill(g.html); g.say = plain(g.html); g.vi = ageVi(String(g.vi || "").replace(/\{name\}/g, nameOf()), g.say); });
     return out;
   }
   /* Bài nói dùng từ của Unit nào: tự dò từ trong kho từ (bỏ qua vài từ quá ngắn hay gặp như in, on, OK) */
@@ -538,7 +548,7 @@
     /* tên bài nói đã ghi trên nút chọn bài (.sk-tab) nên không lặp lại tiêu đề ở đây */
     return '<div class="sk-task type-' + t.type + '" id="task">' +
       levelBar(r, ti) + (t.gen === "math" ? mgBar(t) : "") + modeBtns(t) +
-      '<div class="sk-bar"><label>✏️ My name: <input id="skName" type="text" maxlength="24" placeholder="' + esc(D.kid || "Bin") + '" autocomplete="off" value="' + esc(kidName()) + '"></label>' + speedBar() +
+      '<div class="sk-bar"><label>✏️ My name: <input id="skName" type="text" maxlength="24" placeholder="' + esc(D.kid || "Bin") + '" autocomplete="off" value="' + esc(kidName()) + '"></label>' + ageSel("skAge") + speedBar() +
       '<button class="btn" type="button" data-sk="stop" id="skStop" hidden>⏹ Stop</button><span class="sk-status" id="skStatus" aria-live="polite"></span></div>' +
       '<div class="sk-area" id="skArea">' + content(t, L) + "</div>" + extras(t) +
       '<div class="u-nav">' + (pi >= 0 ? '<button class="btn" type="button" data-sk="prevtask">← ' + esc(r.tasks[pi].title.replace(/\{name\}/g, nameOf())) + "</button>" : "<span></span>") +
@@ -1072,7 +1082,7 @@
     /* cập nhật tên trong bài mà không vẽ lại ô nhập */
     var n = nameOf(); $$(".sk-nm").forEach(function (s) { s.textContent = n; });
   });
-  document.addEventListener("change", function (e) { if (e.target.id === "skName" && cur.r) showTask(cur.ti); });
+  document.addEventListener("change", function (e) { if (e.target.id === "skAge") setKidAge(e.target.value); if ((e.target.id === "skName" || e.target.id === "skAge") && cur.r) showTask(cur.ti); });
 
   /* Bài tập về nhà theo Unit (assets/homework.js, nạp trước file này; chỉ bật khi trang có SPEAK.homework) */
   var HW = D.homework && window.SpeakHomework ? window.SpeakHomework({ D: D, speak: speak, chime: chime, icon: icon, esc: esc, plain: plain, fill: fill, vi: vi, shuffle: shuffle, confetti: confetti, applause: applause, stop: stop }) : null;
