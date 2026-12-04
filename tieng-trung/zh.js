@@ -618,7 +618,105 @@
     var kw = (zh.match(/<b>(.*?)<\/b>/g) || []).map(strip).join(" … ");
     return '<span class="z-full">' + line3(zh, py, vi) + '</span><span class="z-kw"><span class="hz" lang="zh-CN">' + esc(kw || "…") + "</span></span>";
   }
+  /* ---------- 🎲 Toán tự ra đề (giống Math Maker bên web tiếng Anh): task {type:"talk", gen:"math", ops:[count,cmp,order,add,sub,mul,div,tens]} ---------- */
+  var MG = {
+    ops: [["count", "🔢", "Đếm"], ["cmp", "⚖️", "So sánh"], ["order", "↔️", "Trước / sau"], ["add", "➕", "Cộng"], ["sub", "➖", "Trừ"], ["mul", "✖️", "Nhân"], ["div", "➗", "Chia"], ["tens", "🔟", "Chục, đơn vị"]],
+    /* [hình, chữ Hán, pinyin, lượng từ, pinyin lượng từ, lượng từ Việt, tên Việt, cách đi mất] */
+    things: [["🍎", "苹果", "píngguǒ", "个", "ge", "quả", "táo", "eat"], ["🍌", "香蕉", "xiāngjiāo", "根", "gēn", "quả", "chuối", "eat"], ["🍊", "橙子", "chéngzi", "个", "ge", "quả", "cam", "eat"],
+      ["🍪", "饼干", "bǐnggān", "块", "kuài", "cái", "bánh quy", "eat"], ["🐱", "小猫", "xiǎo māo", "只", "zhī", "con", "mèo", "run"], ["🐶", "小狗", "xiǎo gǒu", "只", "zhī", "con", "chó", "run"],
+      ["🦆", "鸭子", "yāzi", "只", "zhī", "con", "vịt", "swim"], ["🐦", "小鸟", "xiǎo niǎo", "只", "zhī", "con", "chim", "fly"], ["🐸", "青蛙", "qīngwā", "只", "zhī", "con", "ếch", "hop"],
+      ["🎈", "气球", "qìqiú", "个", "ge", "quả", "bóng bay", "fly"], ["🚗", "汽车", "qìchē", "辆", "liàng", "chiếc", "ô tô", "drive"], ["✏️", "铅笔", "qiānbǐ", "支", "zhī", "cái", "bút chì", "give"]],
+    go: { eat: ["我们吃了", "wǒmen chī le ", "Mình ăn mất "], give: ["我们送走了", "wǒmen sòngzǒu le ", "Mình cho đi "], run: ["跑走了", "pǎozǒu le", "chạy mất"], swim: ["游走了", "yóuzǒu le", "bơi đi mất"],
+      fly: ["飞走了", "fēizǒu le", "bay mất"], hop: ["跳走了", "tiàozǒu le", "nhảy đi mất"], drive: ["开走了", "kāizǒu le", "chạy đi mất"] }
+  };
+  var ZD = "零一二三四五六七八九十".split(""), ZP = ["líng", "yī", "èr", "sān", "sì", "wǔ", "liù", "qī", "bā", "jiǔ", "shí"];
+  function zN(n) { if (n <= 10) return ZD[n]; if (n === 100) return "一百"; var t = Math.floor(n / 10), u = n % 10; return (t > 1 ? ZD[t] : "") + "十" + (u ? ZD[u] : ""); }
+  function zP(n) { if (n <= 10) return ZP[n]; if (n === 100) return "yìbǎi"; var t = Math.floor(n / 10), u = n % 10; return (t > 1 ? ZP[t] : "") + "shí" + (u ? ZP[u] : ""); }
+  var VN = (function () { var o = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"]; for (var n = 11; n < 100; n++) { var t = Math.floor(n / 10), u = n % 10; o.push((t === 1 ? "mười" : o[t] + " mươi") + (u === 0 ? "" : u === 5 ? " lăm" : u === 1 && t > 1 ? " mốt" : " " + o[u])); } o.push("một trăm"); return o; })();
+  var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  /* số + lượng từ: 2 đọc 两; 1 biến điệu yí / yì */
+  function cz(n, x) { return (n === 2 ? "两" : zN(n)) + x[3]; }
+  function cp(n, x) { return (n === 2 ? "liǎng" : n === 1 ? (/ge|kuài|liàng/.test(x[4]) ? "yí" : "yì") : zP(n)) + " " + x[4]; }
+  function cv(n, x) { return VN[n] + " " + x[5] + " " + x[6]; }
+  function mathGen(t) {
+    var o = t.opt || (t.opt = { ops: (t.ops || ["count", "cmp", "add", "sub"]).slice(), th: "mix" });
+    var ops = o.ops.length ? o.ops : ["count"], L = [], used = {};
+    var pick = function () {
+      if (o.th !== "mix") return MG.things.filter(function (x) { return x[0] === o.th; })[0];
+      var free = MG.things.filter(function (x) { return !used[x[0]]; }); var x = free[rnd(0, free.length - 1)]; used[x[0]] = 1; return x;
+    };
+    var A = function (z, p, v, ic) { L.push(["A", z, p, v, ic]); }, B = function (z, p, v, ic) { L.push(["B", z, p, v, ic]); };
+    var order = ops.slice().sort(function () { return Math.random() - 0.5; });
+    for (var q = 0; q < Math.min(6, Math.max(4, ops.length)); q++) {
+      var op = order[q % order.length], x = pick(), e = x[0], a, b, c;
+      if (op === "count") {
+        a = rnd(2, 10);
+        A("<b>有几</b>" + x[3] + x[1] + "？", "<b>Yǒu jǐ</b> " + x[4] + " " + x[2] + "?", "Có bao nhiêu " + x[5] + " " + x[6] + "?", "m:" + e + "*" + a);
+        B("我<b>数一数</b>……有" + cz(a, x) + x[1] + "！", "Wǒ <b>shǔ yi shǔ</b>… Yǒu " + cp(a, x) + " " + x[2] + "!", "Để con đếm… Có " + cv(a, x) + " ạ!", "m:" + e + "*" + a + " = n:" + a);
+      } else if (op === "cmp") {
+        a = rnd(1, 10); b = Math.random() < 0.2 ? a : rnd(1, 10);
+        var s = a > b ? ">" : a < b ? "<" : "=";
+        A(zN(a) + "和" + zN(b) + "，" + zN(a) + "<b>大于</b>、<b>小于</b>还是<b>等于</b>" + zN(b) + "？", cap1(zP(a)) + " hé " + zP(b) + ", " + zP(a) + " <b>dàyú</b>, <b>xiǎoyú</b> háishi <b>děngyú</b> " + zP(b) + "?",
+          cap1(VN[a]) + " và " + VN[b] + ": " + VN[a] + " lớn hơn, bé hơn hay bằng " + VN[b] + "?", "m:" + e + "*" + a + " ❓ " + e + "*" + b);
+        var w = s === ">" ? ["大于", "dàyú", "lớn hơn"] : s === "<" ? ["小于", "xiǎoyú", "bé hơn"] : ["等于", "děngyú", "bằng"];
+        B(zN(a) + "<b>" + w[0] + "</b>" + zN(b) + "！" + (s === "=" ? "一样多！" : ""), cap1(zP(a)) + " <b>" + w[1] + "</b> " + zP(b) + "!" + (s === "=" ? " Yíyàng duō!" : ""),
+          cap1(VN[a]) + " " + w[2] + " " + VN[b] + " ạ!" + (s === "=" ? " Bằng nhau!" : ""), "m:" + e + "*" + a + " " + s + " " + e + "*" + b);
+      } else if (op === "order") {
+        if (Math.random() < 0.5) {
+          a = rnd(0, 9);
+          A(zN(a) + "<b>后面</b>是几？", cap1(zP(a)) + " <b>hòumiàn</b> shì jǐ?", "Số nào đứng liền sau số " + VN[a] + "?", "m:n:" + a + " ➡️ ❓");
+          B(zN(a) + "后面是" + zN(a + 1) + "。", cap1(zP(a)) + " hòumiàn shì " + zP(a + 1) + ".", "Số " + VN[a + 1] + " đứng liền sau số " + VN[a] + " ạ.", "m:n:" + a + " ➡️ n:" + (a + 1));
+        } else {
+          a = rnd(1, 10);
+          A(zN(a) + "<b>前面</b>是几？", cap1(zP(a)) + " <b>qiánmiàn</b> shì jǐ?", "Số nào đứng liền trước số " + VN[a] + "?", "m:❓ ⬅️ n:" + a);
+          B(zN(a) + "前面是" + zN(a - 1) + "。", cap1(zP(a)) + " qiánmiàn shì " + zP(a - 1) + ".", "Số " + VN[a - 1] + " đứng liền trước số " + VN[a] + " ạ.", "m:n:" + (a - 1) + " ⬅️ n:" + a);
+        }
+      } else if (op === "add") {
+        a = rnd(1, 6); b = rnd(1, 10 - a); c = a + b;
+        A("有" + cz(a, x) + x[1] + "，又来了" + cz(b, x) + "。<b>一共</b>有几" + x[3] + "？", "Yǒu " + cp(a, x) + " " + x[2] + ", yòu lái le " + cp(b, x) + ". <b>Yígòng</b> yǒu jǐ " + x[4] + "?",
+          "Có " + cv(a, x) + ". Thêm " + VN[b] + " " + x[5] + " nữa. Tất cả có bao nhiêu " + x[5] + "?", "m:" + e + "*" + a + " + " + e + "*" + b + " = ❓");
+        B(zN(a) + "<b>加</b>" + zN(b) + "<b>等于</b>" + zN(c) + "。一共有" + cz(c, x) + x[1] + "！", cap1(zP(a)) + " <b>jiā</b> " + zP(b) + " <b>děngyú</b> " + zP(c) + ". Yígòng yǒu " + cp(c, x) + " " + x[2] + "!",
+          cap1(VN[a]) + " cộng " + VN[b] + " bằng " + VN[c] + ". Tất cả có " + cv(c, x) + " ạ!", "m:" + e + "*" + a + " + " + e + "*" + b + " = n:" + c);
+      } else if (op === "mul") {
+        a = rnd(2, 5); b = rnd(2, 5); c = a * b; var grp = [];
+        for (var i = 0; i < a; i++) grp.push(e + "*" + b);
+        A("有" + (a === 2 ? "两" : zN(a)) + "组，每组" + cz(b, x) + x[1] + "。<b>一共</b>有几" + x[3] + "？", "Yǒu " + (a === 2 ? "liǎng" : zP(a)) + " zǔ, měi zǔ " + cp(b, x) + " " + x[2] + ". <b>Yígòng</b> yǒu jǐ " + x[4] + "?",
+          "Có " + VN[a] + " nhóm, mỗi nhóm có " + cv(b, x) + ". Tất cả có bao nhiêu " + x[5] + "?", "m:" + grp.join(" ") + " = ❓");
+        B(zN(a) + "<b>乘</b>" + zN(b) + "等于" + zN(c) + "。一共有" + cz(c, x) + x[1] + "！", cap1(zP(a)) + " <b>chéng</b> " + zP(b) + " děngyú " + zP(c) + ". Yígòng yǒu " + cp(c, x) + " " + x[2] + "!",
+          cap1(VN[a]) + " nhân " + VN[b] + " bằng " + VN[c] + ". Tất cả có " + cv(c, x) + " ạ!", "m:" + grp.join(" ") + " = n:" + c);
+      } else if (op === "div") {
+        b = rnd(2, 4); var each = rnd(2, 5), tot = b * each, gq = [];
+        for (var j = 0; j < b; j++) gq.push(e + "*" + each);
+        A("把" + cz(tot, x) + x[1] + "<b>平均分</b>成" + (b === 2 ? "两" : zN(b)) + "组，<b>每组</b>有几" + x[3] + "？", "Bǎ " + cp(tot, x) + " " + x[2] + " <b>píngjūn fēn</b> chéng " + (b === 2 ? "liǎng" : zP(b)) + " zǔ, <b>měi zǔ</b> yǒu jǐ " + x[4] + "?",
+          "Chia " + cv(tot, x) + " thành " + VN[b] + " nhóm bằng nhau. Mỗi nhóm có mấy " + x[5] + "?", "m:" + e + "*" + tot + " ➗ n:" + b + " = ❓");
+        B(zN(tot) + "<b>除以</b>" + zN(b) + "等于" + zN(each) + "。每组有" + cz(each, x) + x[1] + "！", cap1(zP(tot)) + " <b>chúyǐ</b> " + zP(b) + " děngyú " + zP(each) + ". Měi zǔ yǒu " + cp(each, x) + " " + x[2] + "!",
+          cap1(VN[tot]) + " chia " + VN[b] + " bằng " + VN[each] + ". Mỗi nhóm có " + cv(each, x) + " ạ!", "m:" + gq.join(" ") + " = n:" + each);
+      } else if (op === "tens") {
+        a = rnd(1, 9); b = rnd(1, 9); c = a * 10 + b;
+        A("看小棒。有几个<b>十</b>和几个<b>一</b>？", "Kàn xiǎobàng. Yǒu jǐ ge <b>shí</b> hé jǐ ge <b>yī</b>?", "Nhìn que tính nhé. Có mấy chục và mấy đơn vị?", "m:🔟*" + a + " 🟡*" + b);
+        B((a === 2 ? "两" : zN(a)) + "个十和" + (b === 2 ? "两" : zN(b)) + "个一是" + zN(c) + "！", cap1(a === 2 ? "liǎng" : a === 1 ? "yí" : zP(a)) + " ge shí hé " + (b === 2 ? "liǎng" : b === 1 ? "yí" : zP(b)) + " ge yī shì " + zP(c) + "!",
+          cap1(VN[a]) + " chục và " + VN[b] + " đơn vị là " + VN[c] + " ạ!", "m:🔟*" + a + " + 🟡*" + b + " = n:" + c);
+      } else {
+        a = rnd(3, 10); b = rnd(1, a - 1); c = a - b;
+        var g = MG.go[x[7]], pre = x[7] === "eat" || x[7] === "give";
+        var gz = pre ? g[0] + cz(b, x) + "。" : cz(b, x) + g[0] + "。", gp = pre ? cap1(g[1]) + cp(b, x) + "." : cap1(cp(b, x)) + " " + g[1] + ".", gv = pre ? g[2] + VN[b] + " " + x[5] + "." : cap1(VN[b]) + " " + x[5] + " " + g[2] + ".";
+        A("有" + cz(a, x) + x[1] + "。" + gz + "<b>还剩</b>几" + x[3] + "？", "Yǒu " + cp(a, x) + " " + x[2] + ". " + gp + " <b>Hái shèng</b> jǐ " + x[4] + "?",
+          "Có " + cv(a, x) + ". " + gv + " Còn lại mấy " + x[5] + "?", "m:" + e + "*" + c + " " + e + "/" + b + " = ❓");
+        B(zN(a) + "<b>减</b>" + zN(b) + "等于" + zN(c) + "。还剩" + cz(c, x) + x[1] + "！", cap1(zP(a)) + " <b>jiǎn</b> " + zP(b) + " děngyú " + zP(c) + ". Hái shèng " + cp(c, x) + " " + x[2] + "!",
+          cap1(VN[a]) + " trừ " + VN[b] + " bằng " + VN[c] + ". Còn lại " + cv(c, x) + " ạ!", "m:" + e + "*" + c + " " + e + "/" + b + " = n:" + c);
+      }
+    }
+    A("真棒，秋芽！你是数学小明星！", "Zhēn bàng, Qiūyá! Nǐ shì shùxué xiǎo míngxīng!", "Giỏi lắm, Thu Ngà! Con là ngôi sao toán học!", "⭐");
+    t.lines = L;
+  }
+  function mgBar(t) {
+    var o = t.opt, chip = function (k, v, on, ic, lb) { return '<button class="z-tg" type="button" data-mg="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + on + '">' + ic + (lb ? " " + esc(lb) : "") + "</button>"; };
+    return '<div class="z-mg"><div class="z-gtabs">' + MG.ops.map(function (x) { return chip("op", x[0], o.ops.indexOf(x[0]) >= 0, x[1], x[2]); }).join("") + "</div>" +
+      '<div class="z-gtabs">' + chip("th", "mix", o.th === "mix", "🎲", "Trộn") + MG.things.map(function (x) { return chip("th", x[0], o.th === x[0], x[0], ""); }).join("") + "</div>" +
+      '<button class="btn primary" type="button" data-mg="new">🎲 Đổi đề mới</button></div>';
+  }
   function taskBody(t) {
+    if (t.gen === "math" && !t.lines) mathGen(t);
     var two = t.type === "talk" || t.type === "compare";
     var who = t.type === "talk" ? [t.roles.A, t.roles.B] : t.type === "compare" ? [t.left, t.right] : null;
     var acts = '<div class="z-acts"><button type="button" class="btn primary" data-tk="all">▶ Nghe cả bài</button><button type="button" class="btn" data-tk="rep">🔁 Nói theo từng câu</button>' +
@@ -640,7 +738,7 @@
     }).join("");
     var swap = (t.swap || []).length ? '<div class="z-tipb"><h3 class="z-h3">🔄 Đổi từ, nói thành bài của mình</h3><ul class="z-list">' + t.swap.map(function (x) { return '<li class="z-swap">' + line3(x[0], x[1], "") + "</li>"; }).join("") + "</ul></div>" : "";
     var ask = (t.ask || []).length ? '<div class="z-tipb"><h3 class="z-h3">❓ Cô hỏi, bé trả lời</h3><div class="z-tkask">' + t.ask.map(function (x) { return '<button type="button" class="z-qline" data-zh="' + esc(strip(x[0])) + '">🔊 ' + line3(esc(x[0]), esc(x[1]), x[2]) + "</button>"; }).join("") + "</div></div>" : "";
-    return head + acts + '<div class="z-sp z-tk' + (two ? " two" : "") + '">' + body + "</div>" + swap + ask;
+    return head + (t.gen === "math" ? mgBar(t) : "") + acts + '<div class="z-sp z-tk' + (two ? " two" : "") + '">' + body + "</div>" + swap + ask;
   }
   function stepTasks(u) {
     if (!u.tasks || !u.tasks.length) return "";
@@ -658,6 +756,14 @@
     });
     function wire() {
       var sp = $(".z-tk", host);
+      $$("[data-mg]", host).forEach(function (b) {
+        b.onclick = function () {
+          var t = host._t, k = b.getAttribute("data-mg"), v = b.getAttribute("data-v");
+          if (k === "op") { var i = t.opt.ops.indexOf(v); if (i >= 0) { if (t.opt.ops.length > 1) t.opt.ops.splice(i, 1); } else t.opt.ops.push(v); }
+          if (k === "th") t.opt.th = v;
+          stopAll(); mathGen(t); host.innerHTML = taskBody(t); wire();
+        };
+      });
       $("[data-act=stage]", host).onclick = function () { stageOpen(host._t); };
       $("[data-act=tkhide]", host).onclick = function () { var on = !sp.classList.contains("hide"); sp.classList.toggle("hide", on); this.setAttribute("aria-pressed", String(on)); };
       $$("[data-tk]", host).forEach(function (b) {
