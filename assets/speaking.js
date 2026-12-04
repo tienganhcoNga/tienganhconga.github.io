@@ -72,12 +72,24 @@
     sphere: '<circle cx="50" cy="50" r="40"/><ellipse cx="36" cy="34" rx="12" ry="8" fill="#fff" fill-opacity=".45" stroke="none"/>',
     cylinder: '<path d="M22 20v60a28 9 0 0 0 56 0V20"/><ellipse cx="50" cy="20" rx="28" ry="9"/><ellipse cx="50" cy="20" rx="28" ry="9" fill="#fff" fill-opacity=".4"/>',
     cone: '<path d="M50 8L80 78a30 10 0 0 1-60 0z"/><ellipse cx="50" cy="78" rx="30" ry="10" fill="#000" fill-opacity=".15"/>' };
+  /* Hình toán: "m:🍎*3 + 🍎*2" — X*N = N cái X; X/N = N cái X bị gạch (lấy đi); chữ khác = dấu/số */
+  function mathPic(s) {
+    return '<span class="sk-m">' + s.split(" ").map(function (t) {
+      var m = t.match(/^(.+?)([*\/])(\d+)$/);
+      if (!m) return t.indexOf(":") > 0 ? icon(t) : '<b class="sk-m-op">' + esc(t) + "</b>";
+      var one = icon(m[1]), out = "";
+      for (var i = 0; i < +m[3]; i++) out += m[2] === "/" ? '<span class="sk-m-x">' + one + "</span>" : "<span>" + one + "</span>";
+      return '<span class="sk-m-g" style="grid-template-columns:repeat(' + Math.min(+m[3], 5) + ',auto)">' + out + "</span>";
+    }).join("") + "</span>";
+  }
+
   function icon(s) {
     s = String(s || "");
     if (s.indexOf("c:") === 0) return '<span class="sk-sw" style="background:' + esc(s.slice(2)) + '"></span>';
     if (s.indexOf("n:") === 0) return '<span class="sk-nb">' + esc(s.slice(2)) + "</span>";
     if (s.indexOf("s:") === 0) { var p = s.slice(2).split(":"); return '<svg class="sk-shp" viewBox="0 0 100 100" aria-hidden="true"><g fill="' + esc(p[1] || "#1E88E5") + '" stroke="rgba(0,0,0,.25)" stroke-width="3">' + (SH[p[0]] || "") + "</g></svg>"; }
     if (s.indexOf("i:") === 0) return '<img class="sk-img" src="' + esc(IMG + s.slice(2)) + '" alt="" draggable="false">';
+    if (s.indexOf("m:") === 0) return mathPic(s.slice(2));
     if (s.indexOf("z:") === 0) { var q = s.slice(2).split(":"); return '<span class="sk-z-' + esc(q[0]) + '">' + q.slice(1).join(":") + "</span>"; }
     return s;
   }

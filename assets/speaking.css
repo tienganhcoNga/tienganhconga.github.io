@@ -19,6 +19,12 @@
 img.sk-img{display:inline-block;width:1.2em;height:1.2em;object-fit:contain;vertical-align:-.2em}
 .sk-nb{display:inline-grid;place-items:center;min-width:1.25em;height:1.25em;padding:0 .12em;border-radius:.3em;background:var(--gold);color:#fff;font-family:var(--f-display);font-weight:800;font-size:.8em;line-height:1}
 .sk-shp{width:1em;height:1em;display:inline-block;vertical-align:middle}
+.sk-m{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15em .3em;max-width:100%;line-height:1}
+.sk-m-g{display:inline-grid;justify-content:center;gap:.05em;padding:.08em .15em;border-radius:.3em;background:rgba(0,0,0,.05)}
+.sk-m-g>span{font-size:.62em}
+.sk-m-x{position:relative;opacity:.45}
+.sk-m-x::after{content:"";position:absolute;left:-5%;right:-5%;top:48%;border-top:.14em solid #E53935;transform:rotate(-35deg)}
+.sk-m-op{display:inline-grid;place-items:center;min-width:1.15em;height:1.15em;border-radius:50%;background:#E53935;color:#fff;font-family:var(--f-display);font-weight:900;font-size:.75em;line-height:1}
 .sk-z-big{font-size:1.25em;line-height:1}
 .sk-z-small{font-size:.55em}
 .sk-nm{border-bottom:3px dotted var(--pink);color:var(--pink);font-weight:800}
