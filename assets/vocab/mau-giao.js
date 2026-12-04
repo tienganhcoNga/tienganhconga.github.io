@@ -23,7 +23,13 @@ LopHocVocab.add("mau-giao", {
     ["🐔","chicken","con gà",{"sound":"Cluck cluck"}],
     ["🐶","dog","con chó",{"sound":"Woof woof"}],
     ["🐱","cat","con mèo",{"sound":"Meow"}],
-    ["🐑","sheep","con cừu",{"sound":"Baa baa"}]
+    ["🐑","sheep","con cừu",{"sound":"Baa baa"}],
+    ["🐴","horse","con ngựa",{"sound":"Neigh"}],
+    ["🐐","goat","con dê",{"sound":"Maa maa"}],
+    ["🐓","rooster","con gà trống",{"sound":"Cock-a-doodle-doo"}],
+    ["🐤","chick","gà con",{"sound":"Cheep cheep"}],
+    ["🦃","turkey","gà tây",{"sound":"Gobble gobble"}],
+    ["🐇","rabbit","con thỏ",""]
   ]},
   a3: { n:"Stage 1 · Unit 3", en:"Under the Sea: Look! A Big Whale!", vi:"Con vật dưới biển", ic:"🐳", w:[
     ["🐟","fish","con cá"],
