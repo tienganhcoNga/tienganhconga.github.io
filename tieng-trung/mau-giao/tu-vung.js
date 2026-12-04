@@ -358,7 +358,7 @@ window.ZHV.a8 = { n:"Unit 8", zh:"我的玩具", py:"Wǒ de wánjù", vi:"Đồ 
   w:[
     ["⚽","球","qiú","quả bóng","","这是我的<b>球</b>。","Zhè shì wǒ de <b>qiú</b>.","Đây là quả bóng của tớ."],
     ["🚗","汽车","qìchē","ô tô","","一辆红色的<b>汽车</b>。","Yí liàng hóngsè de <b>qìchē</b>.","Một chiếc ô tô màu đỏ."],
-    ["🎎","娃娃","wáwa","búp bê","","小美有一个<b>娃娃</b>。","Xiǎo Měi yǒu yí ge <b>wáwa</b>.","Tiểu Mỹ có một con búp bê."],
+    ["i:doll.svg","娃娃","wáwa","búp bê","","小美有一个<b>娃娃</b>。","Xiǎo Měi yǒu yí ge <b>wáwa</b>.","Tiểu Mỹ có một con búp bê."],
     ["🧸","玩具熊","wánjùxióng","gấu bông","","<b>玩具熊</b>在床上。","<b>Wánjùxióng</b> zài chuáng shang.","Gấu bông ở trên giường."],
     ["🦸","超人","chāorén","siêu anh hùng (đồ chơi)","","我的<b>超人</b>力气很大！","Wǒ de <b>chāorén</b> lìqi hěn dà!","Siêu anh hùng của tớ khỏe lắm!"],
     ["📖","书","shū","quyển sách","","<b>书</b>在桌子上。","<b>Shū</b> zài zhuōzi shang.","Quyển sách ở trên bàn."],
@@ -382,7 +382,7 @@ window.ZHV.a8 = { n:"Unit 8", zh:"我的玩具", py:"Wǒ de wánjù", vi:"Đồ 
     lines:[
       ["⚽","这是我的<b>球</b>。","Zhè shì wǒ de <b>qiú</b>.","Đây là quả bóng của tớ."],
       ["🚗","这是我的<b>汽车</b>。它是红色的。","Zhè shì wǒ de <b>qìchē</b>. Tā shì hóngsè de.","Đây là ô tô của tớ. Nó màu đỏ."],
-      ["🎎","这是我的<b>娃娃</b>。","Zhè shì wǒ de <b>wáwa</b>.","Đây là búp bê của tớ."],
+      ["i:doll.svg","这是我的<b>娃娃</b>。","Zhè shì wǒ de <b>wáwa</b>.","Đây là búp bê của tớ."],
       ["🦸","这是我的<b>超人</b>。他力气很大！","Zhè shì wǒ de <b>chāorén</b>. Tā lìqi hěn dà!","Đây là siêu anh hùng của tớ. Chú ấy khỏe lắm!"],
       ["🧸","这是我的<b>玩具熊</b>。它在<b>床</b>上面。","Zhè shì wǒ de <b>wánjùxióng</b>. Tā zài <b>chuáng</b> shàngmian.","Đây là gấu bông của tớ. Nó ở trên giường."]
     ],
@@ -852,7 +852,7 @@ window.ZHV.c1 = { n:"Unit 17", zh:"球在哪儿？", py:"Qiú zài nǎr?", vi:"�
       ["⚽","我的球在盒子<b>里面</b>。","Wǒ de qiú zài hézi <b>lǐmian</b>.","Quả bóng của tớ ở trong hộp."],
       ["🚗","我的小汽车在盒子<b>上面</b>。","Wǒ de xiǎo qìchē zài hézi <b>shàngmian</b>.","Ô tô của tớ ở trên hộp."],
       ["🧸","我的小熊在桌子<b>下面</b>。","Wǒ de xiǎoxióng zài zhuōzi <b>xiàmian</b>.","Gấu bông của tớ ở dưới gầm bàn."],
-      ["🎎","我的娃娃在盒子<b>旁边</b>。","Wǒ de wáwa zài hézi <b>pángbiān</b>.","Búp bê của tớ ở bên cạnh cái hộp."],
+      ["i:doll.svg","我的娃娃在盒子<b>旁边</b>。","Wǒ de wáwa zài hézi <b>pángbiān</b>.","Búp bê của tớ ở bên cạnh cái hộp."],
       ["🐱","我的小猫呢？它在盒子<b>后面</b>！","Wǒ de xiǎomāo ne? Tā zài hézi <b>hòumian</b>!","Con mèo của tớ đâu? Nó ở sau cái hộp!"],
       ["🙋","我就在你们<b>前面</b>！","Wǒ jiù zài nǐmen <b>qiánmian</b>!","Còn tớ thì ở ngay trước mặt mọi người!"]
     ],

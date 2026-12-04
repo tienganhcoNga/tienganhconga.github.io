@@ -204,7 +204,7 @@ window.ZHV.g4 = { n:"Unit 4", zh:"在卧室", py:"Zài wòshì", vi:"Ở phòng 
     ["💡","灯","dēng","cái đèn","太黑了，开<b>灯</b>吧。","Tài hēi le, kāi <b>dēng</b> ba.","Tối quá. Bật đèn lên nào."],
     ["🐶","狗","gǒu","con chó","汪汪！这是我的<b>狗</b>。","Wāng wāng! Zhè shì wǒ de <b>gǒu</b>.","Gâu gâu! Đây là con chó của tớ."],
     ["🦆","鸭子","yāzi","con vịt","嘎嘎！这是一只<b>鸭子</b>。","Gā gā! Zhè shì yì zhī <b>yāzi</b>.","Cạp cạp! Đó là một con vịt."],
-    ["🎎","娃娃","wáwa","búp bê","我的<b>娃娃</b>在床上。","Wǒ de <b>wáwa</b> zài chuáng shang.","Búp bê của tớ ở trên giường."],
+    ["i:doll.svg","娃娃","wáwa","búp bê","我的<b>娃娃</b>在床上。","Wǒ de <b>wáwa</b> zài chuáng shang.","Búp bê của tớ ở trên giường."],
     ["📍","旁边","pángbiān","ở bên cạnh, ở gần","我的书桌在门<b>旁边</b>。","Wǒ de shūzhuō zài mén <b>pángbiān</b>.","Bàn học của tớ ở cạnh cửa ra vào."],
     ["📦","里","lǐ","ở trong","猫在包<b>里</b>。","Māo zài bāo <b>li</b>.","Con mèo ở trong túi."],
     ["⬆️","上","shàng","ở trên","书在书桌<b>上</b>。","Shū zài shūzhuō <b>shang</b>.","Quyển sách ở trên bàn học."],
@@ -242,7 +242,7 @@ window.ZHV.g4 = { n:"Unit 4", zh:"在卧室", py:"Zài wòshì", vi:"Ở phòng 
       ["🛏️","我的<b>床</b>很大，<b>枕头</b>很软。","Wǒ de <b>chuáng</b> hěn dà, <b>zhěntou</b> hěn ruǎn.","Giường của tớ rất to, gối rất mềm."],
       ["🚪","<b>书桌</b>在门<b>旁边</b>。","<b>Shūzhuō</b> zài mén <b>pángbiān</b>.","Bàn học ở cạnh cửa ra vào."],
       ["📕","书在书桌<b>上</b>，鞋子在床<b>下</b>。","Shū zài shūzhuō <b>shang</b>, xiézi zài chuáng <b>xià</b>.","Sách ở trên bàn học, giày ở dưới gầm giường."],
-      ["🎎","我的<b>娃娃</b>很<b>旧</b>，可是我很喜欢。","Wǒ de <b>wáwa</b> hěn <b>jiù</b>, kěshì wǒ hěn xǐhuan.","Búp bê của tớ cũ rồi, nhưng tớ rất thích."],
+      ["i:doll.svg","我的<b>娃娃</b>很<b>旧</b>，可是我很喜欢。","Wǒ de <b>wáwa</b> hěn <b>jiù</b>, kěshì wǒ hěn xǐhuan.","Búp bê của tớ cũ rồi, nhưng tớ rất thích."],
       ["🐶","我的<b>宠物</b>是一只小<b>狗</b>。","Wǒ de <b>chǒngwù</b> shì yì zhī xiǎo <b>gǒu</b>.","Thú cưng của tớ là một chú chó nhỏ."]
     ],
     end:["我爱我的<b>卧室</b>！<b>晚安</b>！","Wǒ ài wǒ de <b>wòshì</b>! <b>Wǎn'ān</b>!","Tớ yêu phòng ngủ của tớ! Chúc ngủ ngon!"] },

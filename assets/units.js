@@ -7,6 +7,21 @@
 (function () {
   "use strict";
   var D = window.UNITS; if (!D) return;
+  /* hình tự vẽ: chuỗi nào có i:<file>.svg (đứng riêng hoặc chen giữa emoji) thì đổi thành <img> từ assets/img/ */
+  (function () {
+    var IMG = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") + "img/", seen = [];
+    var rx = /(^|[^A-Za-z0-9_])i:([a-z0-9-]+\.svg)/g;
+    function fix(o) {
+      if (!o || typeof o !== "object" || seen.indexOf(o) >= 0) return; seen.push(o);
+      Object.keys(o).forEach(function (k) {
+        var v = o[k];
+        if (typeof v === "string") { if (v.indexOf("i:") >= 0) o[k] = v.replace(rx, function (m, a, f) { return a + '<img class="u-img" src="' + IMG + f + '" alt="" draggable="false">'; }); }
+        else fix(v);
+      });
+    }
+    fix(D);
+    var st = document.createElement("style"); st.textContent = ".u-img{height:1.1em;width:auto;vertical-align:-.15em}"; document.head.appendChild(st);
+  })();
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
