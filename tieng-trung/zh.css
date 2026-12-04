@@ -279,3 +279,25 @@ body.zn-ready .nav{margin-top:12px}
 .z-ptpic{font-size:2rem;line-height:1;width:1.9em;height:1.9em;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface);border-radius:14px;cursor:pointer;padding:0}
 .z-ptpic img{height:1.2em;width:auto}
 .z-ptpic[aria-pressed=true]{border-color:#E53935;box-shadow:0 0 0 3px rgba(229,57,53,.25);transform:scale(1.08)}
+
+/* 🎤 Luyện nói (trang Ôn tập nói): tranh to cho từng câu */
+.z-tktabs .z-tg{display:inline-flex;align-items:center;gap:4px}
+.z-badge{display:inline-block;font:700 .75rem/1 "Be Vietnam Pro",sans-serif;background:var(--accent-soft);border-radius:99px;padding:5px 9px;align-self:center}
+.z-tktip{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.z-tkwho{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.z-tkwho>span{display:inline-flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 10px}
+.z-tkwho .hz{font-size:1.1rem}
+.z-tkav{font-size:1.8rem;line-height:1}
+.z-tpic{flex:none;display:flex;align-items:center;justify-content:center;min-width:100px;min-height:84px;font-size:3.4rem;line-height:1;background:var(--bg);border-radius:14px;padding:4px}
+.z-tpic .ic-i{width:72px;height:72px}
+.z-tpic svg{width:112px;height:96px;display:block}
+.z-bub.z-tline{flex-direction:row;align-items:center;gap:10px}
+.z-line.r1 .z-bub.z-tline{flex-direction:row-reverse}
+.z-bub .z-tpic{min-width:64px;min-height:56px;font-size:2.4rem}
+.z-bub .z-tpic svg{width:80px;height:68px}
+.z-line.both{justify-content:center}
+.z-line.both .z-av{display:flex}
+.z-tk.two{display:flex;flex-direction:column;gap:10px}
+.z-tkask{display:flex;flex-direction:column;gap:8px}
+@media (max-width:600px){.z-tpic{min-width:76px;min-height:66px;font-size:2.6rem}.z-tpic svg{width:84px;height:72px}}
+.z-swap .hz{margin-right:10px}

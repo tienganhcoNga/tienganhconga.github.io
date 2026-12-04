@@ -139,6 +139,8 @@
     if (/^n:/.test(ic)) return '<span class="ic-n">' + esc(ic.slice(2)) + "</span>";
     if (/^c:/.test(ic)) return '<span class="ic-c" style="background:' + esc(ic.slice(2)) + '"></span>';
     if (/^i:/.test(ic)) return '<img class="ic-i" src="' + esc(IMG + ic.slice(2)) + '" alt="">';
+    if (/^dz:/.test(ic)) ic = (window.SPEECH_ART || {})[ic.slice(3)] || "🖼️"; /* tranh vẽ tay của bài Speech (assets/speech-art.js) */
+    else if (/^pos:/.test(ic)) ic = window.POS ? window.POS(ic.slice(4)) : "📦"; /* hình vị trí (assets/pos-art.js) */
     if (/^<svg[\s>]/.test(ic)) return '<span class="ic-e">' + ic.replace(/<script[\s\S]*?<\/script>|\son\w+=/gi, "") + "</span>"; /* hình vẽ sẵn trong kho từ tiếng Anh */
     return '<span class="ic-e">' + esc(ic) + "</span>";
   }
@@ -426,6 +428,7 @@
     { k: "talk", ic: "🗣️", t: "Nói theo", say: "Nghe cả đoạn 2 lần, rồi đóng vai: đến lượt bạn thì nói, máy đọc lại để bạn so." },
     { k: "play", ic: "🎮", t: "Chơi", say: "Chọn một trò. Sai thì thử lại, không bị trừ điểm." },
     { k: "speak", ic: "🎤", t: "Tự nói", say: "Nghe cả bài, nói theo từng câu, rồi bấm 🙈 Ẩn chữ và tự nói cả bài." },
+    { k: "tasks", ic: "🎤", t: "Luyện nói", say: "Chọn một bài nói. Nghe cả bài, nói theo từng câu, đóng vai, rồi bấm 🙈 Ẩn chữ để tự nói nhìn tranh." },
     { k: "tips", ic: "💡", t: "Mẹo", say: "Mẹo phát âm và cách luyện thêm trong ngày." }];
   var curUnit = null;
   if (window.KID) KID.setup({ store: "zh.steps", id: function () { return curUnit ? KEY + "/" + curUnit.id : null; }, stop: stopAll, say: function () {} });
@@ -435,6 +438,12 @@
 
   /* ---------- lộ trình ---------- */
   function roadmap() {
+    if (Z.guide) return '<div class="u-head"><span class="u-ic" aria-hidden="true">🗺️</span><div><span class="u-n">' + esc(Z.phase) + '</span><h2>Cách ôn và lịch ôn</h2><span class="u-vi">' + esc(Z.span) + "</span></div></div>" +
+      '<div class="block zp-card"><span class="zp-ic" aria-hidden="true">👤</span><div><b>Bài nói đang dùng thông tin của:</b><br>' + profileLine() + '</div><button type="button" class="btn" data-profile>✏️ Sửa</button></div>' +
+      '<div class="block">' + Z.guide + "</div>" +
+      '<div class="block"><h3 class="z-h3">Các bài ôn</h3><div class="z-tblw"><table class="z-tbl"><thead><tr><th>Bài</th><th>Khi nào</th><th>Bài nói</th></tr></thead><tbody>' +
+      units.map(function (u) { return '<tr><td><a href="#' + u.id + '">' + u.ic + " " + esc(u.n) + '</a><span class="hz" lang="zh-CN">' + esc(u.zh) + '</span><span class="vi-plain">' + esc(u.vi) + "</span></td><td>" + esc(u.when || "") + "</td><td>" + (u.tasks || []).map(function (t) { return esc(t.ic) + " " + esc(t.vi); }).join("<br>") + "</td></tr>"; }).join("") +
+      "</tbody></table></div></div>";
     var h = '<div class="u-head"><span class="u-ic" aria-hidden="true">🗺️</span><div><span class="u-n">' + esc(Z.phase) + '</span><h2>Lộ trình</h2><span class="u-vi">' + esc(Z.span) + "</span></div></div>";
     h += '<div class="block zp-card"><span class="zp-ic" aria-hidden="true">👤</span><div><b>Bài học đang dùng thông tin của:</b><br>' + profileLine() + '</div><button type="button" class="btn" data-profile>✏️ Sửa</button></div>';
     h += '<div class="block"><h3 class="z-h3">Mục tiêu</h3><ul class="z-list">' + (Z.goals || []).map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul>" +
@@ -570,6 +579,73 @@
     });
   }
 
+  /* ---------- 🎤 Luyện nói (trang Ôn tập nói): u.tasks = các bài nói của một bài ôn, giống Speaking bên web tiếng Anh ---------- */
+  var TASKT = { talk: "Hội thoại", story: "Kể chuyện", show: "Thuyết trình", compare: "So sánh", me: "Kể về mình" };
+  function tkText(zh, py, vi) {
+    var kw = (zh.match(/<b>(.*?)<\/b>/g) || []).map(strip).join(" … ");
+    return '<span class="z-full">' + line3(zh, py, vi) + '</span><span class="z-kw"><span class="hz" lang="zh-CN">' + esc(kw || "…") + "</span></span>";
+  }
+  function taskBody(t) {
+    var two = t.type === "talk" || t.type === "compare";
+    var who = t.type === "talk" ? [t.roles.A, t.roles.B] : t.type === "compare" ? [t.left, t.right] : null;
+    var acts = '<div class="z-acts"><button type="button" class="btn primary" data-tk="all">▶ Nghe cả bài</button><button type="button" class="btn" data-tk="rep">🔁 Nói theo từng câu</button>' +
+      (two ? who.map(function (w, i) { return '<button type="button" class="btn" data-tk="' + i + '">🎭 Bạn là ' + icon(w[0]) + " " + esc(w[3]) + "</button>"; }).reverse().join("") : "") +
+      '<button type="button" class="btn" data-act="tkhide" aria-pressed="false">🙈 Ẩn chữ</button><button type="button" class="btn" data-tk="stop">⏹ Dừng</button></div>';
+    var head = '<h3 class="z-sptitle"><span class="z-badge">' + esc(t.speech ? "Speech" : TASKT[t.type] || "") + "</span>" + line3(esc(t.zh), esc(t.py), t.vi) + "</h3>" +
+      (t.tip ? '<p class="z-tktip">💡 ' + esc(t.tip) + "</p>" : "") +
+      (two ? '<div class="z-tkwho">' + who.map(function (w) { return '<span><span class="z-tkav">' + icon(w[0]) + "</span>" + line3(esc(w[1]), esc(w[2]), w[3]) + "</span>"; }).join("<b>↔</b>") + "</div>" : "");
+    var body = t.lines.map(function (l) {
+      if (two) {
+        var tk = t.type === "talk", side = l[0];
+        var r = side === "A" || side === "L" ? 0 : side === "B" && !tk ? 2 : 1;
+        var zh = tk ? l[1] : l[2], py = tk ? l[2] : l[3], vi = tk ? l[3] : l[4], pic = tk ? l[4] : l[1];
+        var av = r === 2 ? icon(who[0][0]) + icon(who[1][0]) : icon(who[r][0]);
+        return '<div class="z-line z-tl r' + (r === 1 ? 1 : 0) + (r === 2 ? " both" : "") + '"><span class="z-av" aria-hidden="true">' + av + '</span><button type="button" class="z-bub z-tline" data-role="' + r + '" data-zh="' + esc(strip(zh)) + '">' +
+          (pic ? '<span class="z-tpic">' + icon(pic) + "</span>" : "") + tkText(zh, py, vi) + "</button></div>";
+      }
+      return '<button type="button" class="z-spl z-tline z-tbig" data-role="0" data-zh="' + esc(strip(l[1])) + '"><span class="z-tpic">' + icon(l[0]) + "</span>" + tkText(l[1], l[2], l[3]) + "</button>";
+    }).join("");
+    var swap = (t.swap || []).length ? '<div class="z-tipb"><h3 class="z-h3">🔄 Đổi từ, nói thành bài của mình</h3><ul class="z-list">' + t.swap.map(function (x) { return '<li class="z-swap">' + line3(x[0], x[1], "") + "</li>"; }).join("") + "</ul></div>" : "";
+    var ask = (t.ask || []).length ? '<div class="z-tipb"><h3 class="z-h3">❓ Cô hỏi, bé trả lời</h3><div class="z-tkask">' + t.ask.map(function (x) { return '<button type="button" class="z-qline" data-zh="' + esc(strip(x[0])) + '">🔊 ' + line3(esc(x[0]), esc(x[1]), x[2]) + "</button>"; }).join("") + "</div></div>" : "";
+    return head + acts + '<div class="z-sp z-tk' + (two ? " two" : "") + '">' + body + "</div>" + swap + ask;
+  }
+  function stepTasks(u) {
+    if (!u.tasks || !u.tasks.length) return "";
+    return '<div class="z-gtabs z-tktabs" role="tablist">' + u.tasks.map(function (t, i) { return '<button type="button" class="z-tg" data-tki="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(t.ic) + ' <span class="hz" lang="zh-CN">' + esc(t.zh) + "</span>" + (t.speech ? " 🎤" : "") + "</button>"; }).join("") +
+      "</div><div data-tkbox>" + taskBody(u.tasks[0]) + "</div>";
+  }
+  function bindTasks(box, u) {
+    var host = $("[data-tkbox]", box); if (!host) return;
+    $$("[data-tki]", box).forEach(function (b) {
+      b.onclick = function () {
+        stopAll(); var i = +b.getAttribute("data-tki");
+        $$("[data-tki]", box).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        host.innerHTML = taskBody(u.tasks[i]); wire();
+      };
+    });
+    function wire() {
+      var sp = $(".z-tk", host);
+      $("[data-act=tkhide]", host).onclick = function () { var on = !sp.classList.contains("hide"); sp.classList.toggle("hide", on); this.setAttribute("aria-pressed", String(on)); };
+      $$("[data-tk]", host).forEach(function (b) {
+        b.onclick = async function () {
+          var mode = b.getAttribute("data-tk"); stopAll(); if (mode === "stop") return;
+          var my = RUN, me = /^\d$/.test(mode) ? +mode : -1;
+          for (var el of $$(".z-tline", host)) {
+            if (my !== RUN) return;
+            var r = +el.getAttribute("data-role"), t = el.getAttribute("data-zh");
+            el.classList.add("on-say"); el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            if (me >= 0 && (r === me || r === 2)) { var bd = turnBadge(el); await wait(Math.max(2600, t.length * 520 / SPEED)); if (my !== RUN) return; bd.remove(); }
+            await say(t, r === 1 ? 1 : 0); if (my !== RUN) return;
+            if (mode === "rep") { var bd2 = turnBadge(el, "🎤 Nói lại nào!"); await wait(Math.max(2600, t.length * 560 / SPEED)); if (my !== RUN) return; bd2.remove(); }
+            await wait(450); el.classList.remove("on-say");
+          }
+          chime(true); if (window.KID) KID.mark("tasks");
+        };
+      });
+    }
+    wire();
+  }
+
   function stepTips(u) {
     return '<div class="z-tipb"><h3 class="z-h3">🗣️ Phát âm</h3><ul class="z-list">' + (u.tips || []).map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>" +
       '<div class="z-tipb"><h3 class="z-h3">🏠 Luyện thêm trong ngày</h3><ul class="z-list">' + (u.home || []).map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>";
@@ -578,7 +654,8 @@
   function unitView(u) {
     curUnit = u;
     var idx = units.indexOf(u), nu = units[idx + 1], pu = units[idx - 1];
-    var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length) || patsOf(u); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); });
+    var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length) || patsOf(u); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); })
+      .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; });
     var want = (function () { try { return sessionStorage.getItem("zh.step." + KEY + "/" + u.id); } catch (e) { return null; } })();
     KID.use(steps, want, nu ? { href: "#" + nu.id, ic: nu.ic, label: "Sang " + nu.n } : { href: "#lo-trinh", ic: "🗺️", label: "Về Lộ trình" });
     var h = '<div class="u-head"><span class="u-ic" aria-hidden="true">' + u.ic + '</span><div><span class="u-n">' + esc(u.n) + '</span><h2 class="hz" lang="zh-CN">' + esc(u.zh) + '</h2><span class="py z-hpy">' + esc(u.py) + '</span> <span class="u-vi">' + esc(u.vi) + "</span></div></div>";
@@ -589,11 +666,12 @@
     h += KID.panel("talk", { body: stepTalk(u) });
     h += KID.panel("play", { body: stepPlay(u) });
     h += KID.panel("speak", { body: stepSpeak(u) });
+    h += KID.panel("tasks", { body: stepTasks(u) });
     h += KID.panel("tips", { body: stepTips(u) });
     h += '<div class="u-nav">' + (pu ? '<a class="btn" href="#' + pu.id + '">← ' + esc(pu.n) + "</a>" : '<a class="btn" href="#lo-trinh">← Lộ trình</a>') +
       (nu ? '<a class="btn primary" href="#' + nu.id + '">' + esc(nu.n) + ": " + esc(nu.vi) + " →</a>" : "") + "</div>";
     $("#view").innerHTML = h;
-    var bind = { listen: bindListen, keys: bindSpeak, talk: bindTalk, play: bindPlay, speak: bindSpeak };
+    var bind = { listen: bindListen, keys: bindSpeak, talk: bindTalk, play: bindPlay, speak: bindSpeak, tasks: bindTasks };
     $$(".kstep[data-step]").forEach(function (box) { var f = bind[box.getAttribute("data-step")]; if (f) f(box, u); });
     function onShow() {
       var k = KID.cur();
