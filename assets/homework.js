@@ -5,7 +5,7 @@
 
    Các dạng bài TỰ SINH từ kho từ của Unit (units.gN.w = [hình, từ, nghĩa, câu ví dụ có <b>từ</b>, nghĩa câu]):
      👂 Listen and choose · 👀 Look and choose · ✅ Yes or no · 🔗 Match · 🔤 Missing letter · 🔀 Spell it
-     ⌨️ Write the word · ✏️ Fill the gap · 🧩 Make a sentence · 🎴 Memory · 🎤 Say it · 🖨️ Worksheet (phiếu in)
+     ✍️ Trace and write · ⌨️ Write the word · 📝 Write the sentence · ✏️ Fill the gap · 🧩 Make a sentence · 🎴 Memory · 🎤 Say it · 🖨️ Worksheet (phiếu in)
    Thêm từ vào kho từ của Unit là bài tập tự có thêm câu, không cần sửa ở đây.
 
    Dữ liệu ghi tay (SPEAK.homework):
@@ -83,6 +83,9 @@
       ".hw-wr{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}" +
       ".hw-wr input{font:inherit;font-family:var(--f-display);font-weight:800;font-size:1.8rem;text-align:center;width:min(280px,80vw);border:none;border-bottom:3px dashed var(--accent);background:transparent;color:var(--ink);padding:4px}" +
       ".hw-wr input:focus{outline:none;border-bottom-style:solid}.hw-wr.ok input{color:var(--ok);border-color:var(--ok)}.hw-wr.bad input{border-color:var(--bad);animation:skShake .3s}" +
+      ".hw-wr.wide input{width:min(680px,92vw);font-size:1.35rem;text-align:left}" +
+      ".hw-pad{position:relative;margin:10px auto 0;max-width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden}" +
+      ".hw-pad canvas{position:absolute;left:0;top:0}.hw-pad .ink{touch-action:none;cursor:crosshair}.hw-pad.bad{animation:skShake .3s;border-color:var(--bad)}" +
       ".hw-seq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-family:var(--f-display);font-size:2rem;font-weight:800}" +
       ".hw-seq span{min-width:52px;text-align:center;border-radius:12px;background:var(--surface);padding:0 8px}.hw-seq span.gp{background:var(--gold-soft,#faefd3);color:var(--gold,#b98110)}" +
       ".hw-pic{font-size:2.6rem;line-height:1.25;text-align:center;letter-spacing:2px;max-width:420px}" +
@@ -174,9 +177,11 @@
       ["match", "🔗", "Match", "Nối hình với chữ", "Tap a picture, then tap its word.", "Bấm một hình rồi bấm chữ đi cùng hình đó."],
       ["letter", "🔤", "Missing letter", "Điền chữ cái còn thiếu", "Which letter is missing?", "Chữ cái nào còn thiếu?"],
       ["spell", "🔀", "Spell it", "Xếp chữ cái thành từ", "Listen. Tap the letters in order.", "Nghe từ, bấm các chữ cái theo đúng thứ tự."],
+      ["trace", "✍️", "Trace and write", "Tô chữ rồi tự viết", "Trace the word with your finger. Then write it on the line below.", "Dùng ngón tay (hoặc bút) tô theo chữ mờ, rồi tự viết lại ở dòng dưới."],
       ["write", "⌨️", "Write the word", "Nhìn hình, gõ từ", "Look, listen and write the word.", "Nhìn hình, nghe rồi gõ từ. Bấm 💡 nếu cần gợi ý."],
       ["gap", "✏️", "Fill the gap", "Chọn từ điền vào câu", "Read. Choose the missing word.", "Đọc câu, chọn từ còn thiếu."],
       ["order", "🧩", "Make a sentence", "Xếp từ thành câu", "Tap the words in order to make a sentence.", "Bấm các từ theo đúng thứ tự để thành câu."],
+      ["wsent", "📝", "Write the sentence", "Nghe rồi viết lại câu", "Listen and write the sentence.", "Nghe câu rồi gõ lại cả câu. Bấm 💡 để hiện từng từ."],
       ["memory", "🎴", "Memory", "Lật thẻ tìm cặp hình – chữ", "Find the pairs: a picture and its word.", "Lật thẻ, tìm cặp hình và chữ giống nhau."],
       ["say", "🎤", "Say it!", "Nhìn hình, nói từ", "Look at the picture and say the word.", "Nhìn hình rồi nói to từ tiếng Anh."],
       ["talk", "💬", "Talk at home", "Nói cùng ba mẹ", "Talk with Mom or Dad. Say your part!", "Ba mẹ đọc câu của ba mẹ, con nói câu của con. Câu của con được che, bấm 👀 để xem."],
@@ -185,7 +190,7 @@
     function typesFor(g) {
       var P = words(g), S = P.filter(isSpell), out = [];
       var ok = { listen: uniqPics(P).length >= 4, look: P.length >= 4, yesno: P.length >= 3, match: uniqPics(P).length >= 4, letter: S.length >= 3, spell: S.length >= 3,
-        write: S.length >= 3, gap: gapPool(g).length >= 3, order: orderPool(g).length >= 3, memory: uniqPics(P).length >= 4, say: P.length >= 3, talk: !!TALK[g], qa: qaPool(g).length >= 2 };
+        trace: P.length >= 3, write: S.length >= 3, wsent: orderPool(g).length >= 2, gap: gapPool(g).length >= 3, order: orderPool(g).length >= 3, memory: uniqPics(P).length >= 4, say: P.length >= 3, talk: !!TALK[g], qa: qaPool(g).length >= 2 };
       BASE.forEach(function (b) { if (ok[b[0]] && (!ONLY || ONLY.indexOf(b[0]) >= 0)) out.push({ id: b[0], ic: b[1], t: b[2], vi: b[3], how: b[4], howVi: b[5] }); });
       ((HD.extra || {})[g] || []).forEach(function (x, k) { out.push({ id: "x" + k, ic: x.ic || "⭐", t: x.t, vi: x.vi || "", how: x.how || "", howVi: x.howVi || "", x: x, extra: true }); });
       return out;
@@ -287,6 +292,8 @@
       else if (t.id === "letter" || t.id === "spell" || t.id === "write") G.list = pickN(S, 6);
       else if (t.id === "gap") G.list = pickN(gapPool(g), N);
       else if (t.id === "order") G.list = pickN(orderPool(g), 6);
+      else if (t.id === "trace") G.list = pickN(uniqPics(P).filter(function (x) { return x.w.length <= 16; }), 6);
+      else if (t.id === "wsent") G.list = pickN(orderPool(g), 5).map(function (x) { var s = tokens(x).join(" "); return { ic: x.ic, w: s, a: s, vi: x.exVi || "" }; });
       else if (t.id === "qa") G.list = [1];
       else if (t.id === "memory") G.list = pickN(uniqPics(P), 6);
       else if (t.id === "talk") G.list = [1];
@@ -338,6 +345,17 @@
         h = '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + "</span>" + spk(it.w) + "</div>" +
           '<div class="hw-wr"><input id="hwIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Write the word" placeholder="' + new Array(it.w.length + 1).join("_ ").trim() + '">' +
           '</div><div class="sk-ctl"><button class="sk-sbtn go" type="button" data-hw="check">✔ Check</button><button class="sk-sbtn" type="button" data-hw="whint">💡 Help</button></div>';
+      } else if (t.id === "trace") {
+        h = '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + "</span>" + spk(it.w) + "</div>" +
+          '<div class="hw-pad"><canvas class="g" aria-hidden="true"></canvas><canvas class="ink" aria-label="Write here"></canvas></div>' +
+          '<div class="sk-ctl"><button class="sk-sbtn" type="button" data-hw="pclr">🧽 Clear</button><button class="sk-sbtn go" type="button" data-hw="pok">✔ Done</button></div>';
+        setTimeout(function () { speak(it.w); }, 300);
+      } else if (t.id === "wsent") {
+        G.hint = 0;
+        h = '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + "</span>" + spk(it.w) + (it.vi ? (HD.showVi ? '<p class="hw-hint">' + esc(it.vi) + "</p>" : vi(it.vi)) : "") + "</div>" +
+          '<div class="hw-wr wide"><input id="hwIn" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Write the sentence"></div>' +
+          '<div class="sk-ctl"><button class="sk-sbtn go" type="button" data-hw="check">✔ Check</button><button class="sk-sbtn" type="button" data-hw="whint">💡 Help</button></div>';
+        setTimeout(function () { speak(it.w, { rate: 0.75 }); }, 300);
       } else if (t.id === "gap") {
         var gap = fill(it.ex).replace(/<b>[\s\S]*?<\/b>/, '<span class="sk-gap">____</span>');
         h = '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gsent" id="hwSent">' + gap + "</p>" + (it.sent ? (HD.showVi ? '<p class="hw-hint">' + esc(it.exVi) + "</p>" : vi(it.exVi)) : "") + "</div>" +
@@ -354,6 +372,7 @@
       } else if (t.id === "talk") return showTalk(box);
       else if (t.id === "qa") return showQA(box);
       box.innerHTML = gh() + h;
+      if (t.id === "trace") padInit(it.w);
       var inp = $("#hwIn"); if (inp) inp.focus();
     }
     function right(btn, say, wait) {
@@ -395,7 +414,7 @@
       btn.disabled = true; var s = $("#hwSent"); s.insertAdjacentHTML("beforeend", "<span>" + esc(v) + "</span>"); G.pos++;
       if (G.pos >= G.tok.length) { s.classList.add("ok"); right(null, G.tok.join(" ")); }
     }
-    function norm(s) { return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim(); }
+    function norm(s) { return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:"]/g, " ").replace(/\s+/g, " ").trim(); }
     function writeCheck() {
       var it = G.list[G.i], inp = $("#hwIn"), wr = $("#hwBox .hw-wr"); if (!inp || inp.readOnly) return;
       var v = norm(inp.value); if (!v) { inp.focus(); return; }
@@ -404,7 +423,43 @@
     }
     function writeHint() {
       var it = G.list[G.i], inp = $("#hwIn"), w = String(it.a || it.w); if (!inp) return;
-      G.miss = true; G.hint = Math.min(w.length, (G.hint || 0) + 1); inp.value = w.slice(0, G.hint); inp.focus(); speak(w);
+      G.miss = true;
+      if (/\s/.test(w)) { var ws = w.split(" "); G.hint = Math.min(ws.length, (G.hint || 0) + 1); inp.value = ws.slice(0, G.hint).join(" ") + (G.hint < ws.length ? " " : ""); inp.focus(); speak(w, { rate: 0.75 }); return; }
+      G.hint = Math.min(w.length, (G.hint || 0) + 1); inp.value = w.slice(0, G.hint); inp.focus(); speak(w);
+    }
+    /* ✍️ bảng tô chữ: dòng trên chữ mờ để tô, dòng dưới để tự viết (ngón tay hoặc chuột) */
+    function padInit(word) {
+      var wrap = $("#hwBox .hw-pad"); if (!wrap) return;
+      var g = wrap.querySelector(".g"), ink = wrap.querySelector(".ink"), dpr = window.devicePixelRatio || 1;
+      var W = Math.min(wrap.parentNode.clientWidth || 600, 760), RH = 120, H = RH * 2;
+      [g, ink].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; c.getContext("2d").scale(dpr, dpr); });
+      wrap.style.height = H + "px"; wrap.style.width = W + "px";
+      var x = g.getContext("2d"), fam = getComputedStyle(document.body).getPropertyValue("--f-display") || "sans-serif";
+      for (var r = 0; r < 2; r++) {
+        var top = r * RH + 18, base = top + 78;
+        x.strokeStyle = "#9bb7d4"; x.lineWidth = 1.5; x.setLineDash([]);
+        x.beginPath(); x.moveTo(8, top); x.lineTo(W - 8, top); x.moveTo(8, base); x.lineTo(W - 8, base); x.stroke();
+        x.setLineDash([6, 6]); x.beginPath(); x.moveTo(8, top + 39); x.lineTo(W - 8, top + 39); x.stroke();
+        x.setLineDash([2, 6]); x.beginPath(); x.moveTo(8, base + 20); x.lineTo(W - 8, base + 20); x.stroke();
+      }
+      x.setLineDash([]);
+      var fs = 80; x.font = "700 " + fs + "px " + fam;
+      while (fs > 30 && x.measureText(word).width > W - 40) { fs -= 4; x.font = "700 " + fs + "px " + fam; }
+      x.textBaseline = "alphabetic"; x.fillStyle = "rgba(120,140,170,.28)"; x.strokeStyle = "rgba(90,110,150,.55)"; x.lineWidth = 1.5;
+      x.setLineDash([4, 4]); x.fillText(word, 20, 96); x.strokeText(word, 20, 96); x.setLineDash([]);
+      var c = ink.getContext("2d"), down = false, lx = 0, ly = 0;
+      c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 7; c.strokeStyle = "#1e66d0"; c.fillStyle = "#1e66d0";
+      G.inked = 0;
+      var pt = function (e) { var b = ink.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+      ink.addEventListener("pointerdown", function (e) { down = true; var p = pt(e); lx = p[0]; ly = p[1]; try { ink.setPointerCapture(e.pointerId); } catch (z) {} c.beginPath(); c.arc(lx, ly, 3.5, 0, 7); c.fill(); e.preventDefault(); });
+      ink.addEventListener("pointermove", function (e) { if (!down) return; var p = pt(e); c.beginPath(); c.moveTo(lx, ly); c.lineTo(p[0], p[1]); c.stroke(); G.inked += Math.abs(p[0] - lx) + Math.abs(p[1] - ly); lx = p[0]; ly = p[1]; e.preventDefault(); });
+      var up = function () { down = false; };
+      ink.addEventListener("pointerup", up); ink.addEventListener("pointercancel", up);
+      G.padClear = function () { c.clearRect(0, 0, W, H); G.inked = 0; };
+    }
+    function padDone(btn) {
+      if ((G.inked || 0) < 60) { shake($("#hwBox .hw-pad")); speak("Trace the word!"); return; }
+      right(btn, G.list[G.i].w);
     }
     function matchTap(btn, side) {
       if (btn.classList.contains("ok")) return;
@@ -581,6 +636,16 @@
         h += "<h2>6. Put the words in order.</h2><ol>" + po.map(function (x) { return "<li>" + shuffle(tokens(x)).map(esc).join(" &nbsp;/&nbsp; ") + '<span class="ln"></span></li>'; }).join("") + "</ol>";
         A.push(["6. Put the words in order", po.map(function (x) { return tokens(x).join(" "); })]);
       }
+      /* 7. Trace and write */
+      var tw = pickN(pics.filter(function (x) { return x.w.length <= 12; }), 4);
+      if (tw.length) {
+        h += "<h2>7. Trace and write.</h2><div class=\"g2\">" + tw.map(function (x) { return '<div class="c"><div class="p">' + pic(x) + '</div><div class="tw">' + esc(x.w) + '</div><span class="ln"></span><span class="ln"></span></div>'; }).join("") + "</div>";
+      }
+      /* 8. Copy the sentences */
+      var cs = pickN(orderPool(g), 3);
+      if (cs.length) {
+        h += "<h2>8. Read and copy the sentence.</h2><ol>" + cs.map(function (x) { return "<li>" + esc(tokens(x).join(" ")) + '<span class="ln"></span><span class="ln"></span></li>'; }).join("") + "</ol>";
+      }
       finishPrint(h, A);
     }
     /* Phiếu cho bé Mầm non (chưa biết viết): tô chữ, nghe rồi khoanh hình, khoanh chữ, nối, vẽ và nói */
@@ -635,6 +700,8 @@
       if (a === "ohint") { G.miss = true; speak(G.tok.join(" ")); }
       if (a === "mp" || a === "mw") matchTap(b, a);
       if (a === "check") writeCheck();
+      if (a === "pclr" && G.padClear) G.padClear();
+      if (a === "pok") padDone(b);
       if (a === "whint") writeHint();
       if (a === "flip") memFlip(b);
       if (a === "mic") micListen();
