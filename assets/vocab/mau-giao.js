@@ -44,7 +44,11 @@ LopHocVocab.add("mau-giao", {
     ["🐙","octopus","bạch tuộc"],
     ["🦀","crab","con cua"],
     ["🐢","turtle","con rùa"],
-    ["⭐","starfish","sao biển"]
+    ["⭐","starfish","sao biển"],
+    ["🐬","dolphin","cá heo"],
+    ["🐠","clownfish","cá hề"],
+    ["i:seahorse.svg","seahorse","cá ngựa"],
+    ["🐡","pufferfish","cá nóc"]
   ]},
   a4: { n:"Stage 1 · Unit 4", en:"My Body: Clap Your Hands!", vi:"Bộ phận cơ thể và hành động", ic:"🦸", w:[
     ["🧑","head","cái đầu","","Cơ thể"],
@@ -112,7 +116,10 @@ LopHocVocab.add("mau-giao", {
     ["🚶","walk","đi bộ"],
     ["🐰","hop","nhảy lò cò"],
     ["👶","crawl","bò"],
-    ["🗣️","talk","nói chuyện"]
+    ["🗣️","talk","nói chuyện"],
+    ["👏","clap","vỗ tay"],
+    ["🥾","stomp","dậm chân"],
+    ["🎤","sing","hát"]
   ]},
   a8: { n:"Stage 1 · Unit 8", en:"My Toys: In, On, Under", vi:"Đồ chơi và đồ vật quanh nhà", ic:"🧸", w:[
     ["⚽","ball","quả bóng","","Đồ chơi"],
@@ -383,7 +390,8 @@ LopHocVocab.add("mau-giao", {
     ["✋","touch","sờ, chạm","","My five senses"],
     ["🧼","wash my hands","rửa tay","","Keep clean"],
     ["🦷","brush my teeth","đánh răng","","Keep clean"],
-    ["🛁","take a bath","tắm","","Keep clean"]
+    ["🛁","take a bath","tắm","","Keep clean"],
+    ["🤚","feel","cảm thấy (bằng da)","","My five senses"]
   ]},
   d3: { n:"Stage 4 · Unit 3", en:"The Secret Garden: Seeds Grow!", vi:"Khu vườn bí mật: hạt nảy mầm", ic:"🌱", w:[
     ["🌰","seed","hạt giống","","What a seed needs"],
