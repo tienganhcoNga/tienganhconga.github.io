@@ -29,7 +29,7 @@
   var SPEED = (function () { try { var v = parseFloat(localStorage.getItem("lophoc.speed")); if (v > 0) return v; } catch (e) {} return 1; })();
   function speedBar() {
     return '<span class="speed" role="group" aria-label="Speaking speed">' + SPEEDS.map(function (s) {
-      return '<button type="button" data-speed="' + s[0] + '" aria-pressed="' + (s[0] === SPEED) + '"><span aria-hidden="true">' + s[1] + "</span> " + s[2] + "</button>"; }).join("") + "</span>";
+      return '<button type="button" data-speed="' + s[0] + '" aria-pressed="' + (s[0] === SPEED) + '" title="' + s[2] + '" aria-label="' + s[2] + '"><span aria-hidden="true">' + s[1] + "</span></button>"; }).join("") + "</span>";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-speed]"); if (!b) return;
