@@ -7,7 +7,9 @@
 #bd-btn{position:fixed;left:14px;bottom:14px;z-index:9998;width:54px;height:54px;border-radius:50%;border:0;
   background:#ffcf33;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:26px;cursor:pointer}
 #bd-btn:hover{transform:scale(1.08)}
-#bd{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;background:#fff}
+#bd{position:fixed;right:16px;bottom:16px;width:min(640px,90vw);height:min(460px,75vh);min-width:300px;min-height:220px;z-index:9999;display:none;flex-direction:column;background:#fff;border:3px solid #6c4bd8;border-radius:14px;overflow:hidden;resize:both;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#bd.full{inset:0;width:auto!important;height:auto!important;left:0!important;top:0!important;border-radius:0;resize:none}
+#bd .bar{cursor:move}
 #bd.on{display:flex}#bd.glass{background:transparent}
 #bd .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#f3f0ff;
   box-shadow:0 2px 6px rgba(0,0,0,.15);font:600 15px 'Baloo 2',sans-serif}
@@ -16,7 +18,7 @@
 #bd .bar .c{width:34px;min-width:34px;height:34px;border-radius:50%}
 #bd .bar .sp{flex:1}
 #bd canvas{flex:1;touch-action:none;cursor:crosshair;display:block;width:100%;min-height:0}
-#bd .tx{position:absolute;border:2px dashed #6c4bd8;outline:0;background:rgba(255,255,255,.85);font:700 32px 'Baloo 2',sans-serif;min-width:120px;padding:2px 6px}`;
+#bd .tx{position:fixed;border:2px dashed #6c4bd8;outline:0;background:rgba(255,255,255,.85);font:700 32px 'Baloo 2',sans-serif;min-width:120px;padding:2px 6px}`;
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var COLORS = ['#222', '#e53935', '#1e88e5', '#43a047', '#fb8c00', '#8e24aa'];
@@ -31,7 +33,7 @@
   SIZES.forEach(function (s, i) { h += '<button data-s="' + s[0] + '"' + (i == 1 ? ' class="sel"' : '') + ' title="Cỡ nét">' + s[1] + '</button>'; });
   h += '<span style="width:8px"></span><button data-t="pen" class="sel" title="Bút">✏️</button><button data-t="erase" title="Tẩy">🧽</button><button data-t="text" title="Gõ chữ: bấm vào chỗ muốn viết">🔤</button>';
   h += '<select id="bd-st" title="Dán hình" style="height:40px;font-size:20px;border-radius:10px"><option value="">🖼️</option>' + STAMPS.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select>';
-  h += '<span class="sp"></span><button data-a="glass" title="Vẽ đè lên bài / bảng trắng">📄</button><button data-a="undo" title="Hoàn tác">↩️</button><button data-a="clear" title="Xoá hết">🗑️</button><button data-a="close" title="Đóng">✖️</button></div><canvas></canvas>';
+  h += '<span class="sp"></span><button data-a="full" title="Phóng to / thu nhỏ">⛶</button><button data-a="glass" title="Vẽ đè lên bài / bảng trắng">📄</button><button data-a="undo" title="Hoàn tác">↩️</button><button data-a="clear" title="Xoá hết">🗑️</button><button data-a="close" title="Đóng">✖️</button></div><canvas></canvas>';
   box.innerHTML = h;
   document.body.appendChild(btn); document.body.appendChild(box);
 
@@ -49,6 +51,14 @@
   function pt(e) { var r = cv.getBoundingClientRect(), d = cv.width / r.width; return { x: (e.clientX - r.left) * d, y: (e.clientY - r.top) * d, d: d }; }
   function sel(attr, el) { box.querySelectorAll('[' + attr + ']').forEach(function (b) { b.classList.toggle('sel', b === el); }); }
 
+  if (window.ResizeObserver) new ResizeObserver(function () { if (box.classList.contains('on')) fit(); }).observe(cv);
+  box.querySelector('.bar').addEventListener('pointerdown', function (e) {
+    if (e.target !== e.currentTarget && !e.target.classList.contains('sp') || box.classList.contains('full')) return;
+    var r = box.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    function mv(m) { box.style.left = Math.max(0, m.clientX - dx) + 'px'; box.style.top = Math.max(0, m.clientY - dy) + 'px'; box.style.right = box.style.bottom = 'auto'; }
+    function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  });
   function open() { box.classList.add('on'); fit(); }
   btn.onclick = open;
   window.addEventListener('resize', function () { if (box.classList.contains('on')) fit(); });
@@ -67,6 +77,7 @@
     else if (b.dataset.a === 'undo') undo();
     else if (b.dataset.a === 'clear') { snap(); ctx.clearRect(0, 0, cv.width, cv.height); }
     else if (b.dataset.a === 'glass') { box.classList.toggle('glass'); b.classList.toggle('sel'); }
+    else if (b.dataset.a === 'full') { box.classList.toggle('full'); b.classList.toggle('sel'); fit(); }
     else if (b.dataset.a === 'close') box.classList.remove('on');
   });
   box.querySelector('#bd-st').onchange = function () { stamp = this.value; if (stamp) { tool = 'stamp'; sel('data-t', null); } };
