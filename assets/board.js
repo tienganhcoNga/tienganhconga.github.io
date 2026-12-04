@@ -1,0 +1,113 @@
+/* Bảng vẽ ✏️ cho cô: nút nổi góc dưới trái trang chủ, mở bảng trắng (hoặc vẽ đè lên bài).
+   Bút nhiều màu, cỡ nét, tẩy, gõ chữ (bấm chỗ nào gõ chỗ đó), dán emoji, hoàn tác, xoá hết.
+   Chạy bằng chuột, ngón tay và bút iPad. Hình được giữ lại khi đóng/mở bảng. */
+(function () {
+  if (window.__board) return; window.__board = 1;
+  var css = `
+#bd-btn{position:fixed;left:14px;bottom:14px;z-index:9998;width:54px;height:54px;border-radius:50%;border:0;
+  background:#ffcf33;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:26px;cursor:pointer}
+#bd-btn:hover{transform:scale(1.08)}
+#bd{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;background:#fff}
+#bd.on{display:flex}#bd.glass{background:transparent}
+#bd .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#f3f0ff;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);font:600 15px 'Baloo 2',sans-serif}
+#bd .bar button{min-width:40px;height:40px;border-radius:10px;border:2px solid #ddd;background:#fff;font-size:20px;cursor:pointer;padding:0 6px}
+#bd .bar button.sel{border-color:#6c4bd8;box-shadow:0 0 0 2px #6c4bd8}
+#bd .bar .c{width:34px;min-width:34px;height:34px;border-radius:50%}
+#bd .bar .sp{flex:1}
+#bd canvas{flex:1;touch-action:none;cursor:crosshair;display:block;width:100%;min-height:0}
+#bd .tx{position:absolute;border:2px dashed #6c4bd8;outline:0;background:rgba(255,255,255,.85);font:700 32px 'Baloo 2',sans-serif;min-width:120px;padding:2px 6px}`;
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var COLORS = ['#222', '#e53935', '#1e88e5', '#43a047', '#fb8c00', '#8e24aa'];
+  var SIZES = [[4, '•'], [9, '●'], [18, '⬤']];
+  var STAMPS = ['⭐', '❤️', '🍎', '🐱', '🐶', '🌞', '🚗', '⚽', '➡️', '✅'];
+
+  var btn = document.createElement('button'); btn.id = 'bd-btn'; btn.title = 'Bảng vẽ'; btn.textContent = '✏️';
+  var box = document.createElement('div'); box.id = 'bd';
+  var h = '<div class="bar">';
+  COLORS.forEach(function (c, i) { h += '<button class="c' + (i ? '' : ' sel') + '" data-c="' + c + '" style="background:' + c + '"></button>'; });
+  h += '<span style="width:8px"></span>';
+  SIZES.forEach(function (s, i) { h += '<button data-s="' + s[0] + '"' + (i == 1 ? ' class="sel"' : '') + ' title="Cỡ nét">' + s[1] + '</button>'; });
+  h += '<span style="width:8px"></span><button data-t="pen" class="sel" title="Bút">✏️</button><button data-t="erase" title="Tẩy">🧽</button><button data-t="text" title="Gõ chữ: bấm vào chỗ muốn viết">🔤</button>';
+  h += '<select id="bd-st" title="Dán hình" style="height:40px;font-size:20px;border-radius:10px"><option value="">🖼️</option>' + STAMPS.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select>';
+  h += '<span class="sp"></span><button data-a="glass" title="Vẽ đè lên bài / bảng trắng">📄</button><button data-a="undo" title="Hoàn tác">↩️</button><button data-a="clear" title="Xoá hết">🗑️</button><button data-a="close" title="Đóng">✖️</button></div><canvas></canvas>';
+  box.innerHTML = h;
+  document.body.appendChild(btn); document.body.appendChild(box);
+
+  var cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+  var color = COLORS[0], size = 9, tool = 'pen', stamp = '', hist = [], drawing = false, last = null;
+
+  function snap() { hist.push(ctx.getImageData(0, 0, cv.width, cv.height)); if (hist.length > 40) hist.shift(); }
+  function fit() {
+    var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    var w = Math.round(r.width * d), hh = Math.round(r.height * d);
+    if (w === cv.width && hh === cv.height) return;
+    var old = cv.width ? ctx.getImageData(0, 0, cv.width, cv.height) : null;
+    cv.width = w; cv.height = hh; if (old) ctx.putImageData(old, 0, 0);
+  }
+  function pt(e) { var r = cv.getBoundingClientRect(), d = cv.width / r.width; return { x: (e.clientX - r.left) * d, y: (e.clientY - r.top) * d, d: d }; }
+  function sel(attr, el) { box.querySelectorAll('[' + attr + ']').forEach(function (b) { b.classList.toggle('sel', b === el); }); }
+
+  function open() { box.classList.add('on'); fit(); }
+  btn.onclick = open;
+  window.addEventListener('resize', function () { if (box.classList.contains('on')) fit(); });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('on')) return;
+    if (e.key === 'Escape' && !box.querySelector('.tx')) box.classList.remove('on');
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); }
+  });
+  function undo() { var s = hist.pop(); if (s) ctx.putImageData(s, 0, 0); }
+
+  box.querySelector('.bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.c) { color = b.dataset.c; sel('data-c', b); if (tool === 'erase') { tool = 'pen'; sel('data-t', box.querySelector('[data-t=pen]')); } }
+    else if (b.dataset.s) { size = +b.dataset.s; sel('data-s', b); }
+    else if (b.dataset.t) { tool = b.dataset.t; stamp = ''; box.querySelector('#bd-st').value = ''; sel('data-t', b); }
+    else if (b.dataset.a === 'undo') undo();
+    else if (b.dataset.a === 'clear') { snap(); ctx.clearRect(0, 0, cv.width, cv.height); }
+    else if (b.dataset.a === 'glass') { box.classList.toggle('glass'); b.classList.toggle('sel'); }
+    else if (b.dataset.a === 'close') box.classList.remove('on');
+  });
+  box.querySelector('#bd-st').onchange = function () { stamp = this.value; if (stamp) { tool = 'stamp'; sel('data-t', null); } };
+
+  cv.addEventListener('pointerdown', function (e) {
+    var p = pt(e);
+    if (tool === 'text') { e.preventDefault(); return addText(e, p); }
+    snap();
+    if (tool === 'stamp') {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.font = (size * 7 * p.d) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(stamp, p.x, p.y); return;
+    }
+    drawing = true; last = p; cv.setPointerCapture(e.pointerId); line(p, p);
+  });
+  cv.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pt(e); line(last, p); last = p; });
+  ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { drawing = false; }); });
+  function line(a, b) {
+    ctx.globalCompositeOperation = tool === 'erase' ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = color; ctx.lineWidth = (tool === 'erase' ? size * 4 : size) * a.d;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x + 0.01, b.y); ctx.stroke();
+  }
+  function addText(e, p) {
+    var old = box.querySelector('.tx'); if (old) { old.blur(); return; }
+    var fs = Math.max(24, size * 3.5);
+    var t = document.createElement('div'); t.className = 'tx'; t.contentEditable = 'true';
+    t.style.left = e.clientX + 'px'; t.style.top = (e.clientY - fs * 0.7) + 'px'; t.style.color = color; t.style.fontSize = fs + 'px';
+    box.appendChild(t); setTimeout(function () { t.focus(); }, 0);
+    var done = false;
+    function commit() {
+      if (done) return; done = true;
+      var s = t.innerText.trim(), lines = s ? s.split('\n') : [];
+      if (lines.length) {
+        snap(); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = color;
+        ctx.font = '700 ' + (fs * p.d) + "px 'Baloo 2',sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        lines.forEach(function (l, i) { ctx.fillText(l, p.x, p.y + i * fs * 1.2 * p.d); });
+      }
+      t.remove();
+    }
+    t.addEventListener('blur', commit);
+    t.addEventListener('keydown', function (k) { if (k.key === 'Escape' || (k.key === 'Enter' && !k.shiftKey)) { k.preventDefault(); t.blur(); } });
+  }
+})();
