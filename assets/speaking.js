@@ -598,7 +598,8 @@
     return out.map(function (o) { return { t: name + (o.mix ? " Mix " + (++m) : " " + (++n)), lines: [[U.ic, tp[0], tp[1]]].concat(o.ls) }; });
   }
   (D.reviews || []).forEach(function (r) {
-    if (r.teach || !(r.tasks || []).length) return;
+    /* auto:0 = bài nói của Unit này đã viết tay đủ, không dựng thêm */
+    if (r.teach || r.auto === 0 || !(r.tasks || []).length) return;
     var fr = r.fresh || [], one = fr.length === 1;
     fr.forEach(function (id) {
       var U = D.units[id]; if (!U) return;
