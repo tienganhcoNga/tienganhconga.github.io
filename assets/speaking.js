@@ -597,15 +597,33 @@
     var n = 0, m = 0;
     return out.map(function (o) { return { t: name + (o.mix ? " Mix " + (++m) : " " + (++n)), lines: [[U.ic, tp[0], tp[1]]].concat(o.ls) }; });
   }
+  /* Lớp 4 (cô dặn 2026-12-05): mỗi Speaking giữ 3 bài cũ toàn câu khẳng định (dễ nhất) + 7 bài viết tay có cả khẳng định,
+     phủ định (window.L4_TALK, chia đều các Unit mới); 10 bài xếp theo độ khó tăng dần (độ dài bài). */
+  var NEG = /n't\b|\bnot\b|\bnever\b|\bno\b/i;
+  function plain(s) { return String(s || "").replace(/<[^>]+>/g, ""); }
+  function enOf(l) { return plain(/^[LR]$/.test(l[0]) ? l[2] : l[1]); }
+  function hard(t) { return (t.lines || []).reduce(function (n, l) { return n + enOf(l).split(/\s+/).length; }, 0); }
+  function hasNeg(t) { return (t.lines || []).some(function (l) { return NEG.test(enOf(l)); }); }
+  if (window.L4_TALK) (D.reviews || []).forEach(function (r) {
+    if (r.teach || !(r.tasks || []).length) return;
+    var per = (r.fresh || []).map(function (id) {
+      var U = D.units[id] || {};
+      return (window.L4_TALK[id] || []).map(function (s) { return { type: "show", ic: s.ic || U.ic, title: s.t, tip: s.tip, lines: s.lines }; }).sort(function (a, b) { return hard(a) - hard(b); });
+    }).filter(function (a) { return a.length; });
+    if (!per.length) return;
+    var pick = [], k = 0;
+    while (pick.length < 7 && per.some(function (a) { return a.length; })) { var a = per[k++ % per.length]; if (a.length) pick.push(a.shift()); }
+    var keep = r.tasks.filter(function (t) { return !t.gen && !hasNeg(t); }).sort(function (a, b) { return hard(a) - hard(b); }).slice(0, 3);
+    var other = r.tasks.filter(function (t) { return t.gen; });
+    r.tasks = keep.concat(pick.sort(function (a, b) { return hard(a) - hard(b); }), other);
+    r.auto = 0;
+  });
   (D.reviews || []).forEach(function (r) {
     /* auto:0 = bài nói của Unit này đã viết tay đủ, không dựng thêm */
     if (r.teach || r.auto === 0 || !(r.tasks || []).length) return;
     var fr = r.fresh || [], one = fr.length === 1;
     fr.forEach(function (id) {
       var U = D.units[id]; if (!U) return;
-      /* Lớp 4: 7 bài nói viết tay mỗi Unit (assets/lop4-talks.js, window.L4_TALK) thay cho bài máy dựng */
-      var HT = (window.L4_TALK || {})[id];
-      if (HT && HT.length) { HT.forEach(function (s) { r.tasks.push({ type: "show", ic: s.ic || U.ic, title: s.t, tip: s.tip, lines: s.lines }); }); return; }
       autoSpeeches(id, one ? 7 : 0).slice(0, one ? 7 : 3).forEach(function (s) {
         r.tasks.push({ type: "show", auto: 1, ic: U.ic, title: s.t, lines: s.lines });
       });
