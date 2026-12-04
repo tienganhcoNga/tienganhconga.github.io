@@ -254,11 +254,11 @@
       if (g !== lastG) { head = (lastG !== null ? "</div>" : "") + (lastG !== null ? '<div class="grp-gap"></div>' : "") + '<div class="cards">'; lastG = g; }
       return head + '<button class="card" type="button" data-w="' + k + '">' + vis(o, true) + '<span class="en">' + esc(o.en) + "</span>" + vi(o.vi) + '<i class="heard" aria-hidden="true">⭐</i></button>';
     }).join("") + "</div>" });
-    h += KID.panel("talk", { extra: '<button class="btn all" type="button" data-act="all-talk" aria-label="Listen to all">🔊 All</button>' + speedBar(), body: '<div class="talk">' +
+    h += KID.panel("talk", { extra: '<button class="btn all" type="button" data-act="all-talk" aria-label="Listen to all">🔊 All</button>' + speedBar(), body: picTalk(u) + '<div class="talk">' +
       u.talk.map(function (t, k) {
         var who = P.chars[t[2] || 0];
         return '<div class="bub ' + ((t[2] || 0) === 2 ? "r" : "") + '" data-t="' + k + '"><span class="who" aria-hidden="true">' + who + '</span><button class="bb" type="button" data-t="' + k + '"><span class="en">' + esc(t[0]) + "</span>" + vi(t[1]) + "</button></div>";
-      }).join("") + "</div>" + picTalk(u) });
+      }).join("") + "</div>" });
     h += songBlock(u);
     var gs = gamesOf(u);
     h += KID.panel("games", { body: '<div class="gtabs">' + gs.map(function (g, k) { var m = /^(\S+)\s+(.*)$/.exec(g.name) || [0, "🎮", g.name]; return '<button class="chip gt" type="button" data-g="' + k + '" aria-pressed="' + (k === 0) + '"><span class="e" aria-hidden="true">' + m[1] + "</span><small>" + esc(m[2]) + "</small></button>"; }).join("") + "</div>" +
