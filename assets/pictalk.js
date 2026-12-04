@@ -216,7 +216,37 @@
     var e3 = subWord(en, sub).replace(/!{2,}/g, "!");
     return e3 === en ? [en, vi] : [e3, subVi(vi, sub)];
   }
+  /* Bài nói tự dựng từ mẫu câu của một Unit (cô dặn 2026-12-05): mỗi mẫu câu 4–5 hình một bài; từ có trong từ 2 mẫu câu thì thêm bài nói về từ đó;
+     còn ít bài thì thêm bài ôn trộn. Mở đầu "Today, I'm going to tell you about <chủ đề>." (window.PICTALK_TOPIC). icOf(w) = hình của từ. */
+  function speeches(key, icOf, min) {
+    var P = D[key], out = []; if (!P || !P.length) return out;
+    var tp = (window.PICTALK_TOPIC || {})[key] || ["my pictures", "tranh của tớ"];
+    var cap = function (s) { return s.replace(/(^|\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/ (And|Of|The|On|To) /g, function (m, w) { return " " + w.toLowerCase() + " "; }); };
+    var intro = ["Today, I'm going to tell you about " + tp[0] + ".", "Hôm nay tớ sẽ kể cho mọi người nghe về " + tp[1] + "."];
+    var end = ["That's all. Thank you!", "Hết rồi. Cảm ơn mọi người!"];
+    var line = function (p, f) { return [icOf(f.w) || "", p.en.replace("{x}", "<b>" + f.en + "</b>"), p.vi.replace("{x}", f.vi)]; };
+    var mk = function (t, ls, it) { return { t: t, auto: 1, intro: it || intro, lines: ls, end: end }; };
+    var n0 = 0;
+    P.forEach(function (p) {
+      var n = p.fills.length, parts = Math.max(1, Math.round(n / 5)), size = Math.ceil(n / parts);
+      for (var i = 0; i < n; i += size) {
+        var fs = p.fills.slice(i, i + size); if (fs.length < 2 && out.length) { out[out.length - 1].lines.push(line(p, fs[0])); continue; }
+        out.push(mk(cap(tp[0]) + " " + (++n0), fs.map(function (f) { return line(p, f); })));
+      }
+    });
+    var by = {}; P.forEach(function (p) { p.fills.forEach(function (f) { (by[f.w] = by[f.w] || []).push(line(p, f)); }); });
+    Object.keys(by).forEach(function (w) {
+      if (by[w].length > 1) out.push(mk((icOf(w) || "") + " " + cap(w), by[w]));
+    });
+    var all = []; P.forEach(function (p) { p.fills.forEach(function (f) { all.push(line(p, f)); }); });
+    for (var r = 1; out.length < (min || 6) && all.length > 2 && r <= 6; r++) {
+      var rot = all.slice(r * 2 % all.length).concat(all.slice(0, r * 2 % all.length)), mix = (r % 2 ? rot.reverse() : rot).slice(0, 5);
+      out.push(mk(cap(tp[0]) + " Mix " + r, mix));
+    }
+    return out;
+  }
   window.PicTalk = {
+    speeches: speeches,
     has: has, subWord: subWord, subVi: subVi, subLine: subLine, fixedOf: fixedOf, makeSub: makeSub, ANI: ANI,
     html: function (opt) {
       if (!has(opt.units)) return "";

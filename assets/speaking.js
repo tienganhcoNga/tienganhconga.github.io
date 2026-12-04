@@ -568,6 +568,18 @@
       '<button class="btn primary sk-mg-new" type="button" data-mg="new">🎲 New questions' + vi("Đổi đề mới", true) + "</button></div>";
   }
   (D.reviews || []).forEach(function (r) { (r.tasks || []).forEach(function (t) { if (t.gen === "math") mathGen(t); }); });
+  /* Mầm non: thêm bài thuyết trình tự dựng từ mẫu câu Picture talk của các Unit mới (PicTalk.speeches), để bé bấm hình là bài đổi theo */
+  if (window.PicTalk && PicTalk.speeches) (D.reviews || []).forEach(function (r) {
+    if (r.teach || !(r.tasks || []).length) return;
+    (r.fresh || []).forEach(function (id) {
+      var U = D.units[id]; if (!U) return;
+      var ic = {}; (U.w || []).forEach(function (w) { if (!ic[w[1]]) ic[w[1]] = w[0]; });
+      var n = ((window.PICTALK || {})[id] || []).length;
+      PicTalk.speeches(id, function (w) { return ic[w] || U.ic; }, 0).slice(0, Math.max(2, Math.min(3, n))).forEach(function (s) {
+        r.tasks.push({ type: "show", auto: 1, ic: U.ic, title: s.t, lines: [[U.ic, s.intro[0], s.intro[1]]].concat(s.lines) });
+      });
+    });
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-mg]"), t = curTask(); if (!b || !t || !t.opt) return;
     var k = b.getAttribute("data-mg"), v = b.getAttribute("data-v");
@@ -629,7 +641,7 @@
       KID.bar() +
       KID.panel("words", parts.words) + KID.panel("games", parts.games) +
       /* mục chỉ có từ và trò chơi (tasks rỗng) thì không có phần bài nói */
-      KID.panel("talk", r.tasks.length ? { cls: "sk-talk", body: picTalk(r) + '<div class="sk-tabs" role="tablist">' + r.tasks.map(function (t, k) {
+      KID.panel("talk", r.tasks.length ? { cls: "sk-talk", body: '<div class="sk-tabs" role="tablist">' + r.tasks.map(function (t, k) {
         var T = TYPES[t.type];
         if (k > 0 && sameGroup(r, k - 1, k)) return ""; /* nhóm Level: chỉ một tab */
         /* thẻ chọn bài nói: loại bài (Talk together…) và ngay dưới là tên bài (tóm tắt đề bài) */
