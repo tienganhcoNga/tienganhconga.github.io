@@ -9,7 +9,9 @@
   var ST = { box: 0, opt: null, u: null, p: 0, k: 0 };
   var css = document.createElement("style");
   css.textContent = ".pt{margin:14px 0;padding:12px;border-radius:16px;background:rgba(30,136,229,.07)}" +
-    ".pt-head{font-size:1.05em;margin-bottom:8px}.pt-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}" +
+    ".pt-head{display:flex;align-items:center;gap:6px;width:100%;font:inherit;font-size:1.05em;margin:0;padding:2px 0;border:0;background:none;text-align:left;cursor:pointer;color:inherit}" +
+    ".pt-car{margin-left:auto;font-size:1.4em;padding:0 6px;line-height:1;transition:transform .2s}.pt.shut .pt-car{transform:rotate(-90deg)}.pt.shut .pt-in{display:none}.pt-in{margin-top:8px}" +
+    ".pt-more{border-style:dashed;padding:5px 10px}.pt-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}" +
     ".pt-chip{border:2px solid #d5dde5;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}" +
     ".pt-chip[aria-pressed=true]{border-color:#1E88E5;background:#E3F2FD}" +
     ".pt-say{display:flex;align-items:center;gap:14px;width:100%;border:3px solid #1E88E5;background:#fff;border-radius:16px;padding:10px 14px;font:inherit;text-align:left;cursor:pointer;margin-bottom:10px}" +
@@ -49,8 +51,9 @@
       return '<button class="pt-chip" type="button" data-pt="u" data-v="' + id + '" aria-pressed="' + (id === b.u) + '">' + (u.ic || "") + " " + esc(u.en || id) + "</button>";
     }).join("") + "</div>";
     h += '<div class="pt-row pt-pats">' + P.map(function (p, k) {
+      if (!b.more && P.length > 3 && k !== b.p) return "";
       return '<button class="pt-chip pt-pat" type="button" data-pt="p" data-v="' + k + '" aria-pressed="' + (k === b.p) + '">' + esc(p.en.replace(/^\{x\}/, "").replace(/\{x\}/, "___").length > 3 ? put(p.en, "___") : put(p.en, p.fills[0].en)) + "</button>";
-    }).join("") + "</div>";
+    }).join("") + (P.length > 3 ? '<button class="pt-chip pt-more" type="button" data-pt="more" aria-expanded="' + !!b.more + '" aria-label="' + (b.more ? "Fewer sentences" : "More sentences") + '">' + (b.more ? "▴" : "▾ More") + "</button>" : "") + "</div>";
     h += '<button class="pt-say" type="button" data-pt="say"><span class="pt-big" aria-hidden="true">' + picOf(b, f.w) + '</span><span class="pt-s"><span class="pt-en">' +
       put(esc(pat.en), "<b>" + esc(f.en) + "</b>") + '</span><span class="vi-t" lang="vi">' + esc(put(pat.vi, f.vi)) + "</span></span><span class=\"pt-ear\" aria-hidden=\"true\">🔊</span></button>";
     h += '<div class="pt-grid">' + pat.fills.map(function (x, k) {
@@ -137,7 +140,8 @@
       if (!has(opt.units)) return "";
       var id = "pt" + (++ST.box), us = opt.units.filter(function (u) { return D[u] && D[u].length; });
       var b = BOXES[id] = { opt: opt, u: opt.start && D[opt.start] ? opt.start : us[us.length - 1], p: 0, k: 0 };
-      return '<div class="pt" id="' + id + '"><div class="pt-head">🎨 <b>Picture talk</b><span class="vi-t in" lang="vi"> Bấm hình để đổi từ trong câu</span></div><div class="pt-in">' + body(b) + "</div></div>";
+      var shut = false; try { shut = localStorage.getItem("pt-shut") === "1"; } catch (e) {}
+      return '<div class="pt' + (shut ? " shut" : "") + '" id="' + id + '"><button class="pt-head" type="button" data-pt="fold" aria-expanded="' + !shut + '">🎨 <b>Picture talk</b><span class="vi-t in" lang="vi"> Bấm hình để đổi từ trong câu</span><span class="pt-car" aria-hidden="true">▾</span></button><div class="pt-in">' + body(b) + "</div></div>";
     }
   };
 
@@ -145,8 +149,10 @@
     var t = e.target.closest("[data-pt]"); if (!t) return;
     var box = t.closest(".pt"), b = box && BOXES[box.id]; if (!b) return;
     var a = t.getAttribute("data-pt"), v = t.getAttribute("data-v"), speakNow = true;
+    if (a === "fold") { var sh = box.classList.toggle("shut"); t.setAttribute("aria-expanded", !sh); try { localStorage.setItem("pt-shut", sh ? "1" : "0"); } catch (e) {} return; }
+    if (a === "more") { b.more = !b.more; box.querySelector(".pt-in").innerHTML = body(b); return; }
     if (a === "u") { b.u = v; b.p = 0; b.k = 0; speakNow = false; }
-    if (a === "p") { b.p = +v; b.k = 0; }
+    if (a === "p") { b.p = +v; b.k = 0; b.more = false; }
     if (a === "k") b.k = +v;
     if (a === "dice") { var n = D[b.u][b.p].fills.length, k = b.k; if (n > 1) while (k === b.k) k = Math.floor(Math.random() * n); b.k = k; }
     box.querySelector(".pt-in").innerHTML = body(b);
