@@ -122,3 +122,36 @@
     t.addEventListener('keydown', function (k) { if (k.key === 'Escape' || (k.key === 'Enter' && !k.shiftKey)) { k.preventDefault(); t.blur(); } });
   }
 })();
+
+/* Chuột sáng 🔦: vòng vàng phát sáng đi theo chuột, bấm thì loé vòng đỏ — để bé học online nhìn theo.
+   Nút tròn ngay trên nút ✏️; nhớ bật/tắt. Theo được chuột cả trong khung bài (iframe cùng trang). */
+(function () {
+  if (window.__glow) return; window.__glow = 1;
+  var st = document.createElement('style');
+  st.textContent = '#gl-btn{position:fixed;left:14px;bottom:76px;z-index:9998;width:54px;height:54px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:26px;cursor:pointer}' +
+    '#gl-btn.on{background:#ffcf33}' +
+    '#gl-dot{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;z-index:10000;display:none;' +
+    'background:rgba(255,220,0,.35);border:3px solid rgba(255,190,0,.9);box-shadow:0 0 18px 6px rgba(255,210,0,.55)}' +
+    '.gl-ring{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:4px solid #e53935;pointer-events:none;z-index:10000;animation:glr .5s ease-out forwards}' +
+    '@keyframes glr{to{transform:scale(3.5);opacity:0}}';
+  document.head.appendChild(st);
+  var b = document.createElement('button'); b.id = 'gl-btn'; b.title = 'Chuột sáng (dạy online)'; b.textContent = '🔦';
+  var dot = document.createElement('div'); dot.id = 'gl-dot';
+  document.body.appendChild(b); document.body.appendChild(dot);
+  var on = localStorage.getItem('glow') === '1';
+  function set(v) { on = v; b.classList.toggle('on', on); dot.style.display = on ? 'block' : 'none'; localStorage.setItem('glow', on ? '1' : '0'); }
+  set(on); b.onclick = function () { set(!on); };
+  function move(x, y) { dot.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+  function ring(x, y) { if (!on) return; var r = document.createElement('div'); r.className = 'gl-ring'; r.style.left = x + 'px'; r.style.top = y + 'px'; document.body.appendChild(r); setTimeout(function () { r.remove(); }, 550); }
+  function hook(win, fr) {
+    try {
+      var d = win.document; if (d.__gl) return; d.__gl = 1;
+      function off() { if (!fr) return [0, 0]; var r = fr.getBoundingClientRect(); return [r.left + fr.clientLeft, r.top + fr.clientTop]; }
+      d.addEventListener('pointermove', function (e) { var o = off(); move(e.clientX + o[0], e.clientY + o[1]); }, true);
+      d.addEventListener('pointerdown', function (e) { var o = off(); ring(e.clientX + o[0], e.clientY + o[1]); }, true);
+    } catch (e) {}
+  }
+  hook(window, null);
+  function scan() { document.querySelectorAll('iframe').forEach(function (f) { if (!f.__gl) { f.__gl = 1; f.addEventListener('load', function () { f.contentWindow.document.__gl = 0; hook(f.contentWindow, f); }); } hook(f.contentWindow, f); }); }
+  scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+})();
