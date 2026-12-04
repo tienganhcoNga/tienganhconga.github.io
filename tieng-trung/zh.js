@@ -257,6 +257,88 @@
 
   /* thanh trên của bài (giống thanh ‹ Unit › … ☰ của web tiếng Anh) */
   var units = Z.units, unitById = function (id) { return units.filter(function (u) { return u.id === id; })[0]; };
+
+  /* ---------- 🎨 Picture talk: mẫu câu của Unit (window.ZHPAT, vd mau-giao/pat.js), bấm hình để thay từ ----------
+     Câu ví dụ của mỗi thẻ từ cũng lấy từ đây (mẫu đầu tiên có từ đó), để mọi Unit cùng một cách ví dụ. */
+  var ZPAT = window.ZHPAT || {};
+  var cap1 = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  function putX(frame, val, caps) { var i = frame.indexOf("{x}"); if (i < 0) return frame; var before = frame.slice(0, i); if (caps && /(^|[.!?]\s*)$/.test(before) && !/^</.test(val)) val = cap1(val); return before + val + frame.slice(i + 3); }
+  function boldIn(s, w) { var i = String(s).toLowerCase().indexOf(String(w).toLowerCase()); return i < 0 ? "<b>" + s + "</b>" : s.slice(0, i) + "<b>" + s.slice(i, i + w.length) + "</b>" + s.slice(i + w.length); }
+  function patsOf(u) {
+    if (u._pats !== undefined) return u._pats;
+    var P = ZPAT[u.src]; if (!P) return (u._pats = null);
+    var by = {}; u.words.forEach(function (a) { by[a[1]] = a; });
+    u._pats = P.map(function (p) {
+      var f = p.f === "*" ? u.words.map(function (a) { return [a[1], a[1], a[2], a[3]]; })
+        : typeof p.f === "string" ? p.f.split(" ").filter(function (z) { return by[z]; }).map(function (z) { var a = by[z]; return [z, z, a[2], a[3]]; })
+        : p.f.filter(function (x) { return by[x[0]]; });
+      return { zh: p.zh, py: p.py, vi: p.vi, fills: f.map(function (x) { return { w: x[0], ic: by[x[0]][0], zh: x[1], py: x[2], vi: x[3] }; }) };
+    }).filter(function (p) { return p.fills.length; });
+    return u._pats;
+  }
+  function patLine(p, f, bold) {
+    return [putX(p.zh, bold ? boldIn(f.zh, f.w) : f.zh, false), putX(p.py, bold ? boldIn(f.py, bold) : f.py, true), putX(p.vi, f.vi, true)];
+  }
+  /* câu ví dụ của thẻ từ = mẫu câu đầu tiên có chứa đúng chữ của từ */
+  units.forEach(function (u) {
+    var P = patsOf(u); if (!P) return;
+    u.words = u.words.map(function (a) {
+      for (var i = 0; i < P.length; i++) for (var j = 0; j < P[i].fills.length; j++) {
+        var f = P[i].fills[j]; if (f.w !== a[1] || f.zh.indexOf(a[1]) < 0) continue;
+        var pyw = f.py.toLowerCase().indexOf(String(a[2]).toLowerCase()) >= 0 ? a[2] : f.py;
+        var l = patLine(P[i], f, pyw);
+        return [a[0], a[1], a[2], a[3], (a[4] && typeof a[4] === "object") ? a[4] : "", l[0], l[1], l[2]];
+      }
+      return a;
+    });
+  });
+  var PT = { p: 0, k: 0 };
+  function ptBody(u) {
+    var P = patsOf(u); if (!P) return "";
+    if (!P[PT.p]) PT.p = 0; var p = P[PT.p]; if (!p.fills[PT.k]) PT.k = 0; var f = p.fills[PT.k], l = patLine(p, f, f.py);
+    var chip = function (q) { var x = q.fills[0]; return /^\{x\}[。！？!?.]?$/.test(q.zh) ? x.zh : q.zh.replace("{x}", "＿"); };
+    return '<div class="z-pt"><div class="z-pth">🎨 <b>Nói theo tranh</b> <span class="muted">Bấm một hình để thay từ vào câu.</span></div>' +
+      (P.length > 1 ? '<div class="z-ptpats">' + P.map(function (q, i) { return '<button type="button" class="z-ptc" data-ptp="' + i + '" aria-pressed="' + (i === PT.p) + '"><span class="hz" lang="zh-CN">' + esc(chip(q)) + "</span></button>"; }).join("") + "</div>" : "") +
+      '<button type="button" class="z-ptsay" data-zh="' + esc(strip(l[0])) + '"><span class="z-ptbig">' + icon(f.ic) + '</span><span class="z-ptl">' + line3(l[0], l[1], l[2]) + '</span><span aria-hidden="true">🔊</span></button>' +
+      '<div class="z-ptgrid">' + p.fills.map(function (x, k) { return '<button type="button" class="z-ptpic" data-ptk="' + k + '" aria-pressed="' + (k === PT.k) + '" aria-label="' + esc(x.vi) + '">' + icon(x.ic) + "</button>"; }).join("") +
+      '<button type="button" class="z-ptpic" data-ptk="dice" aria-label="Chọn ngẫu nhiên">🎲</button></div></div>';
+  }
+  /* bé chọn từ mới: các câu trong bài Nói theo có từ cùng nhóm thì đổi theo (chữ Hán, pinyin, nghĩa) */
+  /* tiếng kêu tiếng Việt, để câu nghĩa đổi theo khi đổi con vật */
+  var VISND = { "哞哞": "ủm bò", "哼哼": "ụt ịt", "嘎嘎": "quạc quạc", "咯咯": "cục tác", "汪汪": "gâu gâu", "喵喵": "meo meo", "咩咩": "be be", "咴咴": "hí hí", "喔喔": "ò ó o", "叽叽": "chíp chíp", "咕噜咕噜": "gù gù", "吱吱": "chít chít", "呃啊": "be-he" };
+  function ptSubTalk(box, u) {
+    var P = patsOf(u), p = P[PT.p], to = p.fills[PT.k]; if (!u.talk) return;
+    if (!u.talk0) u.talk0 = u.talk.map(function (l) { return l.slice(); });
+    var by = {}; u.words.forEach(function (a) { by[a[1]] = a; });
+    var all = u.talk0.map(function (l) { return l[0]; }).join("|");
+    var from = p.fills.map(function (x) { return by[x.w]; }).filter(function (a) { return a && all.indexOf(a[1]) >= 0; }).sort(function (a, b) { return all.indexOf(a[1]) - all.indexOf(b[1]) || b[1].length - a[1].length; })[0];
+    var toA = by[to.w];
+    var rep = function (s, a, b) { return a && b && a !== b ? String(s).split(a).join(b) : s; };
+    var repCI = function (s, a, b) { if (!a || !b || a === b) return s; return String(s).replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), function (m) { return m.charAt(0) === m.charAt(0).toUpperCase() ? cap1(b) : b; }); };
+    $$(".z-bub", box).forEach(function (el) {
+      var i = +el.getAttribute("data-i"), l = u.talk0[i].slice(), hide = false;
+      if (from && toA && from !== toA) {
+        var fs = from[4] && from[4].s, ts = toA[4] && toA[4].s;
+        l[0] = rep(l[0], from[1], toA[1]); l[1] = repCI(l[1], from[2], toA[2]); l[2] = repCI(l[2], from[3], toA[3]);
+        if (fs && ts) { l[0] = rep(l[0], fs, ts); l[1] = repCI(l[1], from[4].sp, toA[4].sp); l[2] = repCI(l[2], VISND[fs], VISND[ts]); }
+        hide = !!(fs && !ts && u.talk0[i][0].indexOf(fs) >= 0);
+      }
+      el.closest(".z-line").style.display = hide ? "none" : "";
+      el.setAttribute("data-zh", strip(l[0])); el.innerHTML = line3(l[0], l[1], l[2]);
+    });
+  }
+  function bindPT(box, u) {
+    var host = $(".z-pthost", box); if (!host) return;
+    host.onclick = function (e) {
+      var b = e.target.closest("[data-ptp],[data-ptk]"); if (!b) return;
+      var P = patsOf(u);
+      if (b.hasAttribute("data-ptp")) { PT.p = +b.getAttribute("data-ptp"); PT.k = 0; }
+      else { var v = b.getAttribute("data-ptk"), n = P[PT.p].fills.length; PT.k = v === "dice" ? (n > 1 ? (PT.k + 1 + Math.floor(Math.random() * (n - 1))) % n : 0) : +v; }
+      host.innerHTML = ptBody(u);
+      stopAll(); speak($(".z-ptsay", host).getAttribute("data-zh"));
+      if (b.hasAttribute("data-ptk")) ptSubTalk(box, u);
+    };
+  }
   document.body.classList.add("zn-ready");
   $("#units").innerHTML = '<div class="zn">' +
     '<a class="zn-arw" id="znPrev" href="#" aria-label="Bài trước">‹</a>' +
@@ -400,21 +482,24 @@
 
   var ROLES = Z.roles || ["🐼", "🙂"];
   function stepTalk(u) {
-    var R = u.roles || ROLES;
-    return '<div class="z-acts"><button type="button" class="btn primary" data-run="all">▶ Nghe cả đoạn</button><button type="button" class="btn" data-run="1">🎭 Bạn là ' + R[1] + '</button><button type="button" class="btn" data-run="0">🎭 Bạn là ' + R[0] + '</button><button type="button" class="btn" data-run="stop">⏹ Dừng</button></div>' +
+    PT = { p: 0, k: 0 };
+    var R = u.roles || ROLES, pt = patsOf(u) ? '<div class="z-pthost">' + ptBody(u) + "</div>" : "";
+    if (!u.talk || !u.talk.length) return pt;
+    return pt + '<div class="z-acts"><button type="button" class="btn primary" data-run="all">▶ Nghe cả đoạn</button><button type="button" class="btn" data-run="1">🎭 Bạn là ' + R[1] + '</button><button type="button" class="btn" data-run="0">🎭 Bạn là ' + R[0] + '</button><button type="button" class="btn" data-run="stop">⏹ Dừng</button></div>' +
       '<div class="z-talk">' + (u.talk || []).map(function (l, i) {
         var r = l[3] || 0;
         return '<div class="z-line r' + r + '"><span class="z-av" aria-hidden="true">' + (r ? R[1] : R[0]) + '</span><button type="button" class="z-bub" data-i="' + i + '" data-role="' + r + '" data-zh="' + esc(strip(l[0])) + '">' + line3(l[0], l[1], l[2]) + "</button></div>";
       }).join("") + "</div>";
   }
   function turnBadge(el, txt) { var s = document.createElement("span"); s.className = "z-yt"; s.textContent = txt || "🎤 Đến lượt bạn!"; el.appendChild(s); return s; }
-  function bindTalk(box) {
+  function bindTalk(box, u) {
+    if (u) bindPT(box, u);
     $$("[data-run]", box).forEach(function (b) {
       b.onclick = async function () {
         var mode = b.getAttribute("data-run"); stopAll(); if (mode === "stop") return;
         var my = RUN, me = mode === "all" ? -1 : +mode;
         for (var el of $$(".z-bub", box)) {
-          if (my !== RUN) return;
+          if (my !== RUN) return; if (el.closest(".z-line").style.display === "none") continue;
           var r = +el.getAttribute("data-role"), t = el.getAttribute("data-zh");
           el.classList.add("on-say"); el.scrollIntoView({ block: "nearest", behavior: "smooth" });
           if (r === me) { var bd = turnBadge(el); await wait(Math.max(2600, t.length * 520 / SPEED)); if (my !== RUN) return; bd.remove(); }
@@ -493,7 +578,7 @@
   function unitView(u) {
     curUnit = u;
     var idx = units.indexOf(u), nu = units[idx + 1], pu = units[idx - 1];
-    var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); });
+    var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length) || patsOf(u); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); });
     var want = (function () { try { return sessionStorage.getItem("zh.step." + KEY + "/" + u.id); } catch (e) { return null; } })();
     KID.use(steps, want, nu ? { href: "#" + nu.id, ic: nu.ic, label: "Sang " + nu.n } : { href: "#lo-trinh", ic: "🗺️", label: "Về Lộ trình" });
     var h = '<div class="u-head"><span class="u-ic" aria-hidden="true">' + u.ic + '</span><div><span class="u-n">' + esc(u.n) + '</span><h2 class="hz" lang="zh-CN">' + esc(u.zh) + '</h2><span class="py z-hpy">' + esc(u.py) + '</span> <span class="u-vi">' + esc(u.vi) + "</span></div></div>";

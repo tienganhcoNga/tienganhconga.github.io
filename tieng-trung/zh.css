@@ -261,3 +261,21 @@ body.zn-ready .nav{margin-top:12px}
 .zp-box .zp-body{overflow-x:hidden}
 /* pinyin luôn dùng phông chữ thường: phông tiêu đề (Baloo 2) thiếu ā ē ī ō ū, hiện thành "aˉ" */
 .py{font-family:var(--f-body)}
+
+/* 🎨 Nói theo tranh (Picture talk) */
+.z-pt{margin:0 0 16px;padding:12px;border-radius:16px;background:rgba(30,136,229,.07)}
+.z-pth{margin-bottom:8px}
+.z-ptpats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.z-ptc{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+.z-ptc .hz{font-size:1.05rem}
+.z-ptc[aria-pressed=true]{border-color:#1E88E5;background:#E3F2FD}
+.z-ptsay{display:flex;align-items:center;gap:14px;width:100%;border:3px solid #1E88E5;background:var(--surface);border-radius:16px;padding:10px 14px;font:inherit;text-align:left;cursor:pointer;margin-bottom:10px;color:inherit}
+.z-ptbig{font-size:3rem;line-height:1;min-width:1.2em;text-align:center}
+.z-ptbig img{height:1.2em;width:auto}
+.z-ptl{flex:1;display:flex;flex-direction:column}
+.z-ptl .hz{font-size:1.6rem}
+.z-ptl b{color:#E53935}
+.z-ptgrid{display:flex;flex-wrap:wrap;gap:8px}
+.z-ptpic{font-size:2rem;line-height:1;width:1.9em;height:1.9em;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface);border-radius:14px;cursor:pointer;padding:0}
+.z-ptpic img{height:1.2em;width:auto}
+.z-ptpic[aria-pressed=true]{border-color:#E53935;box-shadow:0 0 0 3px rgba(229,57,53,.25);transform:scale(1.08)}

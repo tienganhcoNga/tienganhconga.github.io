@@ -18,7 +18,11 @@
     ["👌","没关系","méi guānxi","không sao","","对不起！<b>没关系</b>！","Duìbuqǐ! <b>Méi guānxi</b>!","Xin lỗi! Không sao!"],
     ["🙋","我","wǒ","tôi, tớ","","<b>我</b>是秋芽。","<b>Wǒ</b> shì Qiūyá.","Tớ là Thu Ngà."],
     ["👉","你","nǐ","bạn","","<b>你</b>好吗？","<b>Nǐ</b> hǎo ma?","Bạn có khỏe không?"],
-    ["🏷️","名字","míngzi","tên","","你叫什么<b>名字</b>？","Nǐ jiào shénme <b>míngzi</b>?","Bạn tên là gì?"]
+    ["🏷️","名字","míngzi","tên","","你叫什么<b>名字</b>？","Nǐ jiào shénme <b>míngzi</b>?","Bạn tên là gì?"],
+    ["😠","生气","shēngqì","giận",""],
+    ["😲","惊讶","jīngyà","ngạc nhiên",""],
+    ["😨","害怕","hàipà","sợ",""],
+    ["😳","害羞","hàixiū","ngại, xấu hổ",""]
   ],
   talk:[
     ["你好！我是熊猫。","Nǐ hǎo! Wǒ shì xióngmāo.","Xin chào! Tớ là gấu trúc.",0],
@@ -65,7 +69,14 @@ window.ZHV.a2 = { n:"Unit 2", zh:"鸭子在哪儿？", py:"Yāzi zài nǎr?", vi
     ["🐶","狗","gǒu","con chó",{s:"汪汪",sp:"wāng wāng"},"我爱我的<b>狗</b>。","Wǒ ài wǒ de <b>gǒu</b>.","Tớ yêu chú chó của tớ."],
     ["🐱","猫","māo","con mèo",{s:"喵喵",sp:"miāo miāo"},"<b>猫</b>在箱子上。","<b>Māo</b> zài xiāngzi shang.","Con mèo ở trên cái hộp."],
     ["🐑","羊","yáng","con cừu",{s:"咩咩",sp:"miē miē"},"<b>羊</b>咩咩叫。","<b>Yáng</b> miē miē jiào.","Con cừu kêu be be."],
-    ["🐴","马","mǎ","con ngựa","","<b>马</b>跑得很快。","<b>Mǎ</b> pǎo de hěn kuài.","Con ngựa chạy rất nhanh."]
+    ["🐴","马","mǎ","con ngựa",{s:"咴咴",sp:"huī huī"},"<b>马</b>跑得很快。","<b>Mǎ</b> pǎo de hěn kuài.","Con ngựa chạy rất nhanh."],
+    ["🐐","山羊","shānyáng","con dê",""],
+    ["🐓","公鸡","gōngjī","gà trống",{s:"喔喔",sp:"wō wō"}],
+    ["🐤","小鸡","xiǎojī","gà con",{s:"叽叽",sp:"jī jī"}],
+    ["🦃","火鸡","huǒjī","gà tây",{s:"咕噜咕噜",sp:"gūlū gūlū"}],
+    ["🐇","兔子","tùzi","con thỏ",""],
+    ["🐭","老鼠","lǎoshǔ","con chuột",{s:"吱吱",sp:"zhī zhī"}],
+    ["i:donkey.svg","驴","lǘ","con lừa",{s:"呃啊",sp:"è'ā"}]
   ],
   talk:[
     ["这是什么动物？","Zhè shì shénme dòngwù?","Đây là con gì?",0],
@@ -111,7 +122,11 @@ window.ZHV.a3 = { n:"Unit 3", zh:"看！大鲸鱼！", py:"Kàn! Dà jīngyú!",
     ["🐙","章鱼","zhāngyú","bạch tuộc","","<b>章鱼</b>有八条腿。","<b>Zhāngyú</b> yǒu bā tiáo tuǐ.","Bạch tuộc có tám cái chân."],
     ["🦀","螃蟹","pángxiè","con cua","","<b>螃蟹</b>是红色的。","<b>Pángxiè</b> shì hóngsè de.","Con cua màu đỏ."],
     ["🐢","海龟","hǎiguī","con rùa (rùa biển)","","<b>海龟</b>游得很慢。","<b>Hǎiguī</b> yóu de hěn màn.","Rùa biển bơi rất chậm."],
-    ["⭐","海星","hǎixīng","sao biển","","<b>海星</b>是黄色的。","<b>Hǎixīng</b> shì huángsè de.","Sao biển màu vàng."]
+    ["⭐","海星","hǎixīng","sao biển","","<b>海星</b>是黄色的。","<b>Hǎixīng</b> shì huángsè de.","Sao biển màu vàng."],
+    ["🐬","海豚","hǎitún","cá heo",""],
+    ["🐠","小丑鱼","xiǎochǒuyú","cá hề",""],
+    ["i:seahorse.svg","海马","hǎimǎ","cá ngựa",""],
+    ["🐡","河豚","hétún","cá nóc",""]
   ],
   talk:[
     ["看！一条大鲸鱼！","Kàn! Yì tiáo dà jīngyú!","Nhìn kìa! Một con cá voi to!",0],
@@ -163,7 +178,22 @@ window.ZHV.a4 = { n:"Unit 4", zh:"拍拍手！", py:"Pāi pāi shǒu!", vi:"Bộ
     ["🥾","跺跺脚","duò duò jiǎo","dậm chân","","熊猫说：<b>跺跺脚</b>！","Xióngmāo shuō: <b>duò duò jiǎo</b>!","Gấu trúc nói: dậm chân!"],
     ["☝️","摸摸鼻子","mō mō bízi","chạm mũi","","<b>摸摸鼻子</b>，一二三！","<b>Mō mō bízi</b>, yī èr sān!","Chạm mũi nào, một hai ba!"],
     ["👋","挥挥手","huī huī shǒu","vẫy tay","","<b>挥挥手</b>，说再见！","<b>Huī huī shǒu</b>, shuō zàijiàn!","Vẫy tay, nói tạm biệt!"],
-    ["😮","张开嘴巴","zhāngkāi zuǐba","há miệng","","请<b>张开嘴巴</b>，啊！","Qǐng <b>zhāngkāi zuǐba</b>, ā!","Há miệng ra nào, a!"]
+    ["😮","张开嘴巴","zhāngkāi zuǐba","há miệng","","请<b>张开嘴巴</b>，啊！","Qǐng <b>zhāngkāi zuǐba</b>, ā!","Há miệng ra nào, a!"],
+    ["💇","头发","tóufa","tóc",""],
+    ["💪","胳膊","gēbo","cánh tay",""],
+    ["🦵","腿","tuǐ","cái chân",""],
+    ["🖐️","手指","shǒuzhǐ","ngón tay",""],
+    ["🦷","牙齿","yáchǐ","răng",""],
+    ["👅","舌头","shétou","cái lưỡi",""],
+    ["i:body-shoulders.svg","肩膀","jiānbǎng","vai",""],
+    ["i:body-knees.svg","膝盖","xīgài","đầu gối",""],
+    ["i:body-toes.svg","脚趾","jiǎozhǐ","ngón chân",""],
+    ["i:body-neck.svg","脖子","bózi","cái cổ",""],
+    ["i:body-chin.svg","下巴","xiàba","cái cằm",""],
+    ["i:body-cheeks.svg","脸蛋","liǎndàn","má",""],
+    ["i:body-tummy.svg","肚子","dùzi","cái bụng",""],
+    ["i:body-back.svg","后背","hòubèi","cái lưng",""],
+    ["i:body-elbows.svg","胳膊肘","gēbozhǒu","khuỷu tay",""]
   ],
   talk:[
     ["这是我的鼻子。","Zhè shì wǒ de bízi.","Đây là cái mũi của tớ.",1],
@@ -314,7 +344,9 @@ window.ZHV.a7 = { n:"Unit 7", zh:"我会跳！", py:"Wǒ huì tiào!", vi:"Hành
     ["🐰","单脚跳","dānjiǎo tiào","nhảy lò cò","","我会<b>单脚跳</b>！","Wǒ huì <b>dānjiǎo tiào</b>!","Tớ biết nhảy lò cò!"],
     ["👶","在地上爬","zài dì shang pá","bò (dưới đất)","","宝宝<b>在地上爬</b>。","Bǎobao <b>zài dì shang pá</b>.","Em bé bò dưới đất."],
     ["🗣️","说话","shuōhuà","nói chuyện","","小狗会叫，我会<b>说话</b>！","Xiǎogǒu huì jiào, wǒ huì <b>shuōhuà</b>!","Chó biết sủa, tớ biết nói!"],
-    ["🎤","唱歌","chànggē","hát","","你会<b>唱歌</b>吗？","Nǐ huì <b>chànggē</b> ma?","Bạn có biết hát không?"]
+    ["🎤","唱歌","chànggē","hát","","你会<b>唱歌</b>吗？","Nǐ huì <b>chànggē</b> ma?","Bạn có biết hát không?"],
+    ["👏","拍手","pāishǒu","vỗ tay",""],
+    ["🥾","跺脚","duòjiǎo","dậm chân",""]
   ],
   talk:[
     ["我会跳！","Wǒ huì tiào!","Tớ nhảy được!",1],
@@ -1371,7 +1403,8 @@ window.ZHV.d1 = { n:"Unit 27", zh:"我叫秋芽", py:"Wǒ jiào Qiūyá", vi:"B�
     ["✋","摸","mō","sờ, chạm","","我<b>摸</b>摸小猫。","Wǒ <b>mō</b> mo xiǎomāo.","Tớ vuốt ve mèo con."],
     ["🧼","洗手","xǐshǒu","rửa tay","","吃饭前要<b>洗手</b>。","Chīfàn qián yào <b>xǐshǒu</b>.","Trước khi ăn phải rửa tay."],
     ["🦷","刷牙","shuāyá","đánh răng","","我早上<b>刷牙</b>。","Wǒ zǎoshang <b>shuāyá</b>.","Buổi sáng tớ đánh răng."],
-    ["🛁","洗澡","xǐzǎo","tắm","","晚上我<b>洗澡</b>。","Wǎnshang wǒ <b>xǐzǎo</b>.","Buổi tối tớ tắm."]
+    ["🛁","洗澡","xǐzǎo","tắm","","晚上我<b>洗澡</b>。","Wǎnshang wǒ <b>xǐzǎo</b>.","Buổi tối tớ tắm."],
+    ["🤚","感觉","gǎnjué","cảm thấy (bằng da)",""]
   ],
   talk:[
     ["你看见了什么？","Nǐ kànjiàn le shénme?","Bạn nhìn thấy gì?",0],
@@ -1466,7 +1499,20 @@ window.ZHV.d4 = { n:"Unit 30", zh:"小狗是宠物", py:"Xiǎogǒu shì chǒngw�
     ["🐝","蜜蜂","mìfēng","con ong","","<b>蜜蜂</b>嗡嗡叫。","<b>Mìfēng</b> wēngwēng jiào.","Ong kêu vo ve."],
     ["🦋","蝴蝶","húdié","con bướm","","<b>蝴蝶</b>在花上飞。","<b>Húdié</b> zài huā shang fēi.","Bướm bay trên hoa."],
     ["🐜","蚂蚁","mǎyǐ","con kiến","","<b>蚂蚁</b>很小。","<b>Mǎyǐ</b> hěn xiǎo.","Con kiến rất nhỏ."],
-    ["🐞","瓢虫","piáochóng","bọ rùa","","<b>瓢虫</b>是红色的。","<b>Piáochóng</b> shì hóngsè de.","Bọ rùa màu đỏ."]
+    ["🐞","瓢虫","piáochóng","bọ rùa","","<b>瓢虫</b>是红色的。","<b>Piáochóng</b> shì hóngsè de.","Bọ rùa màu đỏ."],
+    ["🦁","狮子","shīzi","sư tử",""],
+    ["🐘","大象","dàxiàng","con voi",""],
+    ["🦒","长颈鹿","chángjǐnglù","hươu cao cổ",""],
+    ["🦓","斑马","bānmǎ","ngựa vằn",""],
+    ["🐍","蛇","shé","con rắn",""],
+    ["🐊","鳄鱼","èyú","cá sấu",""],
+    ["🦛","河马","hémǎ","hà mã",""],
+    ["🦘","袋鼠","dàishǔ","chuột túi",""],
+    ["🕷️","蜘蛛","zhīzhū","con nhện",""],
+    ["🐺","狼","láng","chó sói",""],
+    ["🦉","猫头鹰","māotóuyīng","con cú",""],
+    ["🐸","青蛙","qīngwā","con ếch",""],
+    ["🦝","浣熊","huànxióng","gấu mèo",""]
   ],
   talk:[
     ["狗是宠物吗？","Gǒu shì chǒngwù ma?","Chó có phải vật nuôi không?",0],
