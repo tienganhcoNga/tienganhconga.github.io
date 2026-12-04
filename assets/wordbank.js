@@ -157,7 +157,7 @@ window.WORDBANK = { sections: [
 
 { id: "play", ic: "🧸", en: "Toys and play", vi: "Đồ chơi và vui chơi", topics: [
   { ic: "🧸", en: "Toys", vi: "Đồ chơi", w:
-    "🧸 toy=đồ chơi; ⚽ ball=quả bóng; 🚗 car=ô tô; 🎎 doll=búp bê; 🧸 teddy bear=gấu bông; 🤖 robot=người máy; 🪁 kite=con diều; 🌀 top=con quay; 🪀 yo-yo=cái yo-yo; 🧩 puzzle=trò ghép hình; 🧱 blocks=bộ xếp hình; 🚂 train=tàu hỏa; ✈️ plane=máy bay; 🎈 balloon=bóng bay; 🦸 superhero=siêu anh hùng; 👾 monster=quái vật; 🎭 mask=mặt nạ; 🦖 dinosaur=khủng long; 🥁 drum=cái trống; 🎢 slide=cầu trượt^2; 🪀 swing=xích đu^2" },
+    "🧸 toy=đồ chơi; ⚽ ball=quả bóng; 🚗 car=ô tô; i:doll.svg doll=búp bê; 🧸 teddy bear=gấu bông; 🤖 robot=người máy; 🪁 kite=con diều; 🌀 top=con quay; 🪀 yo-yo=cái yo-yo; 🧩 puzzle=trò ghép hình; 🧱 blocks=bộ xếp hình; 🚂 train=tàu hỏa; ✈️ plane=máy bay; 🎈 balloon=bóng bay; 🦸 superhero=siêu anh hùng; 👾 monster=quái vật; 🎭 mask=mặt nạ; 🦖 dinosaur=khủng long; 🥁 drum=cái trống; 🎢 slide=cầu trượt^2; 🪀 swing=xích đu^2" },
   { ic: "⚽", en: "Sports", vi: "Thể thao", w:
     "⚽ football=bóng đá; ⚽ play football=đá bóng; 🏀 play basketball=chơi bóng rổ; 🏐 play volleyball=chơi bóng chuyền; 🏸 play badminton=chơi cầu lông; 🎾 play tennis=chơi quần vợt; 🏓 play table tennis=chơi bóng bàn; 🏊 swim=bơi; 🚲 ride a bike=đi xe đạp; 🐴 ride a horse=cưỡi ngựa; ⛸️ skate=trượt pa-tanh; ⛸️ roller skate=trượt pa-tanh; 🤸 skip=nhảy dây; 🧘 do yoga=tập yoga; 🏃 run a race=chạy đua; 🏆 win=thắng; 📣 cheer=cổ vũ; 🏟️ match=trận đấu; 🧑‍🤝‍🧑 team=đội; 🏅 sports day=ngày hội thể thao^2; 🏅 play sports=chơi thể thao" },
   { ic: "🎸", en: "Hobbies and fun", vi: "Sở thích", w:

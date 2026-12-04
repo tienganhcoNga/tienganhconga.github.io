@@ -96,7 +96,7 @@ LopHocVocab.add("lop-1", {
     ["💡","lamp","cái đèn","It's dark. Turn on the <b>lamp</b>.","Tối quá. Bật đèn lên nào."],
     ["🐶","dog","con chó","Woof, woof! This is my <b>dog</b>.","Gâu gâu! Đây là con chó của tớ."],
     ["🦆","duck","con vịt","Quack, quack! It's a <b>duck</b>.","Cạp cạp! Đó là một con vịt."],
-    ["🎎","doll","búp bê","My <b>doll</b> is on the bed.","Búp bê của tớ ở trên giường."],
+    ["i:doll.svg","doll","búp bê","My <b>doll</b> is on the bed.","Búp bê của tớ ở trên giường."],
     ["📍","near","ở gần","My desk is <b>near</b> the door.","Bàn học của tớ ở gần cửa ra vào."],
     ["📦","in","ở trong","The cat is <b>in</b> the bag.","Con mèo ở trong túi."],
     ["⬆️","on","ở trên","The book is <b>on</b> the desk.","Quyển sách ở trên bàn học."],

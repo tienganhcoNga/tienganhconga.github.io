@@ -96,7 +96,7 @@ LopHocVocab.add("mau-giao", {
   a8: { n:"Stage 1 · Unit 8", en:"My Toys: In, On, Under", vi:"Đồ chơi và đồ vật quanh nhà", ic:"🧸", w:[
     ["⚽","ball","quả bóng","","Đồ chơi"],
     ["🚗","car","ô tô","","Đồ chơi"],
-    ["🎎","doll","búp bê","","Đồ chơi"],
+    ["i:doll.svg","doll","búp bê","","Đồ chơi"],
     ["🧸","teddy bear","gấu bông","","Đồ chơi"],
     ["🦸","superhero","siêu anh hùng (đồ chơi)","","Đồ chơi"],
     ["📖","book","quyển sách","","Đồ vật"],
