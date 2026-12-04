@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Trung Lớp 1: Ôn tập nói</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/course.css?v=20261202cta">
+<script src="../../assets/cta.js?v=20261202cta" defer></script>
+<link rel="stylesheet" href="../zh.css?v=20261205g12">
+<style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Tiếng Trung · Lớp 1 · Ôn tập nói</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+    <div class="stats" id="pStats"></div>
+  </header>
+</div>
+<nav class="nav" aria-label="Các phần"><div class="wrap" id="units"></div></nav>
+<div class="wrap" style="margin-top:12px"><div class="z-warn" id="zWarn" hidden></div></div>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer>🐼 Học cùng bạn Gấu Trúc · <a href="#lo-trinh">🗺️ Cách ôn</a> · <a href="../index.html" target="_top">Trang chủ tiếng Trung</a></footer></div>
+
+<!-- Tranh vẽ tay (dz:tên) và hình vị trí (pos:in) dùng chung với web tiếng Anh -->
+<script src="../../assets/speech-art.js?v=20261127b"></script>
+<script src="../../assets/pos-art.js?v=20261127b"></script>
+<!-- Bài học Lớp 1: lấy từ của các Unit mới cho bước 👂 Nghe và 🎮 Chơi -->
+<script src="tu-vung.js?v=20261204doll"></script>
+<!-- Nội dung bài ôn: SỬA Ở on-tap-noi.js -->
+<script src="on-tap-noi.js?v=20261205g12"></script>
+<script>
+(function () {
+  var V = window.ZHV || {}, R = window.ZHSPEAK || [];
+  var units = R.map(function (r) {
+    var seen = {}, words = [];
+    (r.fresh || r.units).forEach(function (k) { ((V[k] || {}).w || []).forEach(function (a) { if (!seen[a[1]]) { seen[a[1]] = 1; words.push(a); } }); });
+    return Object.assign({}, r, { words: words, review: (function () { var nb = function (k) { return +k.slice(1); }, f = (r.fresh || []).map(nb); return "Ôn từ của Unit 1–" + nb(r.units[r.units.length - 1]) + (f.length && f.length < r.units.length ? " · từ mới: Unit " + f[0] + (f.length > 1 ? "–" + f[f.length - 1] : "") : ""); })() });
+  });
+  window.ZH = {
+    key: "lop-1/on-tap-noi",
+    title: 'Ôn tập nói <span>Lớp 1</span>',
+    lead: 'Học xong vài Unit thì ôn lại toàn bộ từ đã học bằng các bài nói có tranh: hội thoại, kể chuyện, thuyết trình, so sánh, kể về mình và bài Speech 3 mức. Dịch từ phần Speaking Lớp 1 của web tiếng Anh.',
+    phase: "Lớp 1 · Ôn tập nói", span: units.length + " bài ôn · mỗi bài 6 bài nói có tranh",
+    stats: [[units.length, "bài ôn"], [units.reduce(function (a, u) { return a + u.tasks.length; }, 0), "bài nói"]],
+    guide: '<h3 class="z-h3">Khi nào ôn?</h3><ul class="z-list"><li>Học xong <b>Unit 3</b>: ôn Unit 1–3.</li><li>Sau đó cứ <b>2 Unit</b> ôn một lần (5, 7, 9, 11, 13, 15).</li><li>Học xong cả 16 Unit: <b>Big Show</b>.</li><li>Bài <b>Speech</b> có 3 mức: 🌱 Mức 1 câu ngắn, 🌿 Mức 2, 🌳 Mức 3 dài hơn. Nói trôi mức này thì lên mức sau.</li></ul>' +
+      '<h3 class="z-h3">Một buổi ôn (khoảng 25 phút)</h3><ol class="z-list"><li><b>👂 Nghe (3 phút):</b> nghe nhanh từ mới, nói to theo.</li><li><b>🎮 Chơi (5 phút):</b> một trò để nhớ lại từ.</li>' +
+      '<li><b>🎤 Luyện nói (15 phút):</b> chọn 2 bài. Mỗi bài: ▶ nghe cả bài → 🔁 nói theo từng câu → 🎭 đóng vai → 🙈 ẩn chữ, nhìn tranh tự nói → 🌟 <b>Lên sân khấu</b>: mỗi câu một thẻ to có tranh, tích 🎙️ Ghi âm để nghe lại giọng mình.</li><li><b>Làm thành bài của mình:</b> ô 🔄 Đổi từ, thay từ in đậm bằng từ khác. Ô ❓ trả lời câu hỏi bằng câu của mình.</li></ol>',
+    units: units
+  };
+})();
+</script>
+<script src="../../assets/steps.js?v=20261202cheer"></script>
+<script src="../zh.js?v=20261205g12"></script>
+</body>
+</html>

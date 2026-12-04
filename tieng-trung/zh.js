@@ -429,6 +429,7 @@
     { k: "play", ic: "🎮", t: "Chơi", say: "Chọn một trò. Sai thì thử lại, không bị trừ điểm." },
     { k: "speak", ic: "🎤", t: "Tự nói", say: "Nghe cả bài, nói theo từng câu, rồi bấm 🙈 Ẩn chữ và tự nói cả bài." },
     { k: "tasks", ic: "🎤", t: "Luyện nói", say: "Chọn một bài nói. Nghe cả bài, nói theo từng câu, đóng vai, rồi bấm 🙈 Ẩn chữ để tự nói nhìn tranh." },
+    { k: "write", ic: "✍️", t: "Luyện viết", say: "Chọn một từ. Bấm ▶ Xem cách viết, rồi ✍️ Tự viết từng nét lên ô. Viết được rồi thì thử 🙈 Không nhìn mẫu." },
     { k: "tips", ic: "💡", t: "Mẹo", say: "Mẹo phát âm và cách luyện thêm trong ngày." }];
   var curUnit = null;
   if (window.KID) KID.setup({ store: "zh.steps", id: function () { return curUnit ? KEY + "/" + curUnit.id : null; }, stop: stopAll, say: function () {} });
@@ -442,7 +443,7 @@
       '<div class="block zp-card"><span class="zp-ic" aria-hidden="true">👤</span><div><b>Bài nói đang dùng thông tin của:</b><br>' + profileLine() + '</div><button type="button" class="btn" data-profile>✏️ Sửa</button></div>' +
       '<div class="block">' + Z.guide + "</div>" +
       '<div class="block"><h3 class="z-h3">Các bài ôn</h3><div class="z-tblw"><table class="z-tbl"><thead><tr><th>Bài</th><th>Khi nào</th><th>Bài nói</th></tr></thead><tbody>' +
-      units.map(function (u) { return '<tr><td><a href="#' + u.id + '">' + u.ic + " " + esc(u.n) + '</a><span class="hz" lang="zh-CN">' + esc(u.zh) + '</span><span class="vi-plain">' + esc(u.vi) + "</span></td><td>" + esc(u.when || "") + "</td><td>" + (u.tasks || []).map(function (t) { return esc(t.ic) + " " + esc(t.vi); }).join("<br>") + "</td></tr>"; }).join("") +
+      units.map(function (u) { return '<tr><td><a href="#' + u.id + '">' + u.ic + " " + esc(u.n) + '</a><span class="hz" lang="zh-CN">' + esc(u.zh) + '</span><span class="vi-plain">' + esc(u.vi) + "</span></td><td>" + esc(u.when || "") + "</td><td>" + (u.tasks || []).map(function (t) { return icon(t.ic) + " " + esc(t.vi); }).join("<br>") + "</td></tr>"; }).join("") +
       "</tbody></table></div></div>";
     var h = '<div class="u-head"><span class="u-ic" aria-hidden="true">🗺️</span><div><span class="u-n">' + esc(Z.phase) + '</span><h2>Lộ trình</h2><span class="u-vi">' + esc(Z.span) + "</span></div></div>";
     h += '<div class="block zp-card"><span class="zp-ic" aria-hidden="true">👤</span><div><b>Bài học đang dùng thông tin của:</b><br>' + profileLine() + '</div><button type="button" class="btn" data-profile>✏️ Sửa</button></div>';
@@ -591,7 +592,7 @@
     var acts = '<div class="z-acts"><button type="button" class="btn primary" data-tk="all">▶ Nghe cả bài</button><button type="button" class="btn" data-tk="rep">🔁 Nói theo từng câu</button>' +
       (two ? who.map(function (w, i) { return '<button type="button" class="btn" data-tk="' + i + '">🎭 Bạn là ' + icon(w[0]) + " " + esc(w[3]) + "</button>"; }).reverse().join("") : "") +
       '<button type="button" class="btn" data-act="tkhide" aria-pressed="false">🙈 Ẩn chữ</button><button type="button" class="btn z-stbtn" data-act="stage">🌟 Lên sân khấu</button><button type="button" class="btn" data-tk="stop">⏹ Dừng</button></div>';
-    var head = '<h3 class="z-sptitle"><span class="z-badge">' + esc(t.speech ? "Speech" : TASKT[t.type] || "") + "</span>" + line3(esc(t.zh), esc(t.py), t.vi) + "</h3>" +
+    var head = '<h3 class="z-sptitle"><span class="z-badge">' + esc(t.speech ? "Speech" + (t.level ? " · " + t.level : "") : TASKT[t.type] || "") + "</span>" + line3(esc(t.zh), esc(t.py), t.vi) + "</h3>" +
       (t.tip ? '<p class="z-tktip">💡 ' + esc(t.tip) + "</p>" : "") +
       (two ? '<div class="z-tkwho">' + who.map(function (w) { return '<span><span class="z-tkav">' + icon(w[0]) + "</span>" + line3(esc(w[1]), esc(w[2]), w[3]) + "</span>"; }).join("<b>↔</b>") + "</div>" : "");
     var body = t.lines.map(function (l) {
@@ -611,7 +612,7 @@
   }
   function stepTasks(u) {
     if (!u.tasks || !u.tasks.length) return "";
-    return '<div class="z-gtabs z-tktabs" role="tablist">' + u.tasks.map(function (t, i) { return '<button type="button" class="z-tg" data-tki="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(t.ic) + ' <span class="hz" lang="zh-CN">' + esc(t.zh) + "</span>" + (t.speech ? " 🎤" : "") + "</button>"; }).join("") +
+    return '<div class="z-gtabs z-tktabs" role="tablist">' + u.tasks.map(function (t, i) { return '<button type="button" class="z-tg" data-tki="' + i + '" aria-pressed="' + (i === 0) + '">' + icon(t.ic) + ' <span class="hz" lang="zh-CN">' + esc(t.zh) + "</span>" + (t.speech ? " 🎤" : "") + (t.level ? ' <small class="z-lv">' + esc(t.level) + "</small>" : "") + "</button>"; }).join("") +
       "</div><div data-tkbox>" + taskBody(u.tasks[0]) + "</div>";
   }
   function bindTasks(box, u) {
@@ -804,11 +805,86 @@
       '<div class="z-tipb"><h3 class="z-h3">🏠 Luyện thêm trong ngày</h3><ul class="z-list">' + (u.home || []).map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>";
   }
 
+  /* ---------- ✍️ Luyện viết: từng từ, từng chữ Hán, viết theo thứ tự nét (Hanzi Writer, nét chữ tải qua mạng) ---------- */
+  var HAN = /[㐀-鿿]/;
+  function writeWords(u) {
+    if (u.tasks && u.tasks.length) return [];
+    var seen = {};
+    return (u.words || []).map(W).filter(function (w) { var k = String(w.zh).replace(/[^㐀-鿿]/g, ""); if (!k || seen[k]) return false; seen[k] = 1; return true; });
+  }
+  var hwP = null;
+  function loadHW() {
+    if (window.HanziWriter) return Promise.resolve();
+    if (!hwP) hwP = new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"; sc.onload = ok; sc.onerror = function () { hwP = null; no(); }; document.head.appendChild(sc); });
+    return hwP;
+  }
+  var GRID = '<svg class="z-wgrid" viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="none" stroke="#e0a0a0" stroke-width="2"/><path d="M1 50H99M50 1V99M1 1L99 99M99 1L1 99" stroke="#ecc8c8" stroke-width="1" stroke-dasharray="4 4"/></svg>';
+  function stepWrite(u) {
+    var ws = writeWords(u); if (!ws.length) return "";
+    return '<div class="z-gtabs z-wtabs">' + ws.map(function (w, i) { return '<button type="button" class="z-tg" data-wi="' + i + '" aria-pressed="' + (i === 0) + '">' + icon(w.ic) + ' <span class="hz" lang="zh-CN">' + esc(w.zh) + "</span></button>"; }).join("") + "</div>" +
+      '<div class="z-wcard"></div>';
+  }
+  function bindWrite(box, u) {
+    var ws = writeWords(u), card = $(".z-wcard", box), cur = -1, writers = [];
+    if (!card) return;
+    function show(i) {
+      cur = i; writers = [];
+      $$("[data-wi]", box).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-wi") === i)); });
+      var w = ws[i], chars = String(w.zh).split("").filter(function (c) { return HAN.test(c); });
+      card.innerHTML = '<div class="z-whead"><span class="z-wic">' + icon(w.ic) + '</span><button type="button" class="z-wsay" data-zh="' + esc(w.zh) + '">' + line3(esc(w.zh), esc(w.py), w.vi) + " 🔊</button></div>" +
+        '<div class="z-acts"><button type="button" class="btn primary" data-w="anim">▶ Xem cách viết</button><button type="button" class="btn" data-w="quiz">✍️ Tự viết</button><button type="button" class="btn" data-w="blind">🙈 Không nhìn mẫu</button>' +
+        (i < ws.length - 1 ? '<button type="button" class="btn" data-w="next">Từ tiếp →</button>' : "") + "</div>" +
+        '<div class="z-wboxes">' + chars.map(function () { return '<div class="z-wbox">' + GRID + '<div class="z-whw"></div></div>'; }).join("") + "</div>" +
+        '<p class="z-wmsg muted"></p>';
+      var msg = $(".z-wmsg", card);
+      loadHW().then(function () {
+        if (cur !== i) return;
+        $$(".z-wbox", card).forEach(function (b, k) {
+          var sz = b.clientWidth || 180;
+          writers[k] = HanziWriter.create($(".z-whw", b), chars[k], { width: sz, height: sz, padding: 8, showOutline: true, showCharacter: false, strokeColor: "#333", outlineColor: "#ddd", highlightColor: "#ff4f86", drawingColor: "#1e66d0", drawingWidth: 6, strokeAnimationSpeed: 1, delayBetweenStrokes: 250,
+            onLoadCharDataError: function () { msg.textContent = "Chưa tải được nét mẫu của chữ " + chars[k] + ". Kiểm tra mạng rồi thử lại."; } });
+        });
+      }, function () { msg.textContent = "Cần mạng để tải nét chữ. Kiểm tra mạng rồi bấm lại từ này."; });
+      $$("[data-w]", card).forEach(function (b) {
+        b.onclick = async function () {
+          var m = b.getAttribute("data-w");
+          if (m === "next") { stopAll(); show(cur + 1); return; }
+          if (!writers.length) return;
+          stopAll(); var my = RUN;
+          writers.forEach(function (wr) { wr.cancelQuiz(); });
+          if (m === "anim") {
+            msg.textContent = "Nhìn kỹ thứ tự từng nét…"; speak(w.zh);
+            writers.forEach(function (wr) { wr.showOutline(); wr.hideCharacter(); });
+            for (var k = 0; k < writers.length; k++) { if (my !== RUN) return; await writers[k].animateCharacter(); await wait(300); }
+            if (my === RUN) msg.textContent = "Giờ bấm ✍️ Tự viết, viết từng nét lên ô.";
+            return;
+          }
+          var left = writers.length, miss = 0;
+          msg.textContent = m === "blind" ? "Tự viết, không có chữ mờ. Sai 3 lần thì máy chỉ nét." : "Viết từng nét theo thứ tự lên chữ mờ. Sai 2 lần thì máy chỉ nét.";
+          writers.forEach(function (wr) {
+            wr.hideCharacter(); if (m === "blind") wr.hideOutline(); else wr.showOutline();
+            wr.quiz({ showHintAfterMisses: m === "blind" ? 3 : 2, onMistake: function () { miss++; },
+              onComplete: function () {
+                if (my !== RUN || --left > 0) return;
+                chime(true); speak(w.zh);
+                msg.textContent = miss ? "Xong rồi! Sai " + miss + " nét, viết lại lần nữa cho nhớ nhé." : "Tuyệt vời! Đúng hết các nét 🎉";
+                if (window.KID) KID.mark("write");
+              } });
+          });
+        };
+      });
+    }
+    $$("[data-wi]", box).forEach(function (b) { b.onclick = function () { stopAll(); show(+b.getAttribute("data-wi")); }; });
+    show(0);
+  }
+
+
   function unitView(u) {
     curUnit = u;
     var idx = units.indexOf(u), nu = units[idx + 1], pu = units[idx - 1];
     var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length) || patsOf(u); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); })
-      .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; });
+      .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; })
+      .filter(function (s) { return s.k !== "write" || writeWords(u).length; });
     var want = (function () { try { return sessionStorage.getItem("zh.step." + KEY + "/" + u.id); } catch (e) { return null; } })();
     KID.use(steps, want, nu ? { href: "#" + nu.id, ic: nu.ic, label: "Sang " + nu.n } : { href: "#lo-trinh", ic: "🗺️", label: "Về Lộ trình" });
     var h = '<div class="u-head"><span class="u-ic" aria-hidden="true">' + u.ic + '</span><div><span class="u-n">' + esc(u.n) + '</span><h2 class="hz" lang="zh-CN">' + esc(u.zh) + '</h2><span class="py z-hpy">' + esc(u.py) + '</span> <span class="u-vi">' + esc(u.vi) + "</span></div></div>";
@@ -820,11 +896,12 @@
     h += KID.panel("play", { body: stepPlay(u) });
     h += KID.panel("speak", { body: stepSpeak(u) });
     h += KID.panel("tasks", { body: stepTasks(u) });
+    h += KID.panel("write", { body: stepWrite(u) });
     h += KID.panel("tips", { body: stepTips(u) });
     h += '<div class="u-nav">' + (pu ? '<a class="btn" href="#' + pu.id + '">← ' + esc(pu.n) + "</a>" : '<a class="btn" href="#lo-trinh">← Lộ trình</a>') +
       (nu ? '<a class="btn primary" href="#' + nu.id + '">' + esc(nu.n) + ": " + esc(nu.vi) + " →</a>" : "") + "</div>";
     $("#view").innerHTML = h;
-    var bind = { listen: bindListen, keys: bindSpeak, talk: bindTalk, play: bindPlay, speak: bindSpeak, tasks: bindTasks };
+    var bind = { listen: bindListen, keys: bindSpeak, talk: bindTalk, play: bindPlay, speak: bindSpeak, tasks: bindTasks, write: bindWrite };
     $$(".kstep[data-step]").forEach(function (box) { var f = bind[box.getAttribute("data-step")]; if (f) f(box, u); });
     function onShow() {
       var k = KID.cur();
