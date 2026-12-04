@@ -14,7 +14,11 @@ LopHocVocab.add("mau-giao", {
     ["👍","good","khỏe, tốt"],
     ["😴","sleepy","buồn ngủ"],
     ["😋","hungry","đói"],
-    ["😢","sad","buồn"]
+    ["😢","sad","buồn"],
+    ["😠","angry","tức giận"],
+    ["😲","surprised","ngạc nhiên"],
+    ["😨","scared","sợ hãi"],
+    ["😳","shy","xấu hổ, ngại"]
   ]},
   a2: { n:"Stage 1 · Unit 2", en:"On the Farm: Where Is the Duck?", vi:"Con vật ở nông trại", ic:"🐄", w:[
     ["🐄","cow","con bò",{"sound":"Moo moo"}],
@@ -68,7 +72,8 @@ LopHocVocab.add("mau-giao", {
     ["i:body-chin.svg","chin","cái cằm","","Cơ thể"],
     ["i:body-cheeks.svg","cheeks","đôi má","","Cơ thể"],
     ["i:body-tummy.svg","tummy","cái bụng","","Cơ thể"],
-    ["i:body-back.svg","back","cái lưng","","Cơ thể"]
+    ["i:body-back.svg","back","cái lưng","","Cơ thể"],
+    ["i:body-elbows.svg","elbows","khuỷu tay","","Cơ thể"]
   ]},
   a5: { n:"Stage 1 · Unit 5", en:"Colors: What Color Is It?", vi:"Màu sắc", ic:"🌈", w:[
     ["🔴","red","màu đỏ",{"color":"#E53935"},"Màu cầu vồng"],
