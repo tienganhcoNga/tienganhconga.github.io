@@ -946,7 +946,7 @@
   /* ---------- ✍️ Luyện viết: từng từ, từng chữ Hán, viết theo thứ tự nét (Hanzi Writer, nét chữ tải qua mạng) ---------- */
   var HAN = /[㐀-鿿]/;
   function writeWords(u) {
-    if (u.tasks && u.tasks.length) return [];
+    if (u.units) return []; /* trang Ôn tập nói: không có bước viết */
     var seen = {};
     return (u.words || []).map(W).filter(function (w) { var k = String(w.zh).replace(/[^㐀-鿿]/g, ""); if (!k || seen[k]) return false; seen[k] = 1; return true; });
   }
