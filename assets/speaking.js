@@ -132,7 +132,7 @@
       if (t.type === "story") out.push({ who: "N", ic: "📕", html: "The end!", vi: "Hết truyện!", extra: true });
       else if (!t.own) out.push({ who: "N", ic: "🙇", html: "Thank you for listening!", vi: "Cảm ơn mọi người đã lắng nghe!", extra: true });
     }
-    if (t.sub) out.forEach(function (g) { g.html = subWord(g.html, t.sub); g.vi = subVi(g.vi, t.sub); });
+    if (t.sub && window.PicTalk) out.forEach(function (g) { var r = PicTalk.subLine(g.html, g.vi, t.sub); g.html = r[0]; g.vi = r[1]; });
     out.forEach(function (g, k) { g.k = k; g.html = fill(g.html); g.say = plain(g.html); g.vi = ageVi(String(g.vi || "").replace(/\{name\}/g, nameOf()), g.say); });
     return out;
   }
@@ -701,14 +701,15 @@
       var L = lines(t), from = null;
       L.some(function (g) { var m, re = /<b>([^<]+)<\/b>/g; while ((m = re.exec(g.html))) if (set.indexOf(m[1].toLowerCase()) >= 0) { from = m[1].toLowerCase(); return true; } });
       if (!from) return;
-      t.sub = { from: from, to: to, set: set };
+      t.sub = { from: from, to: to, set: set, fixed: PicTalk.fixedOf(L.map(function (g) { return g.html; }), set, from) };
     } else if (t.sub.set.join() !== set.join()) return;
+    if (t.sub.fixed.indexOf(to) >= 0) to = t.sub.from; /* chọn trúng từ đã có câu riêng: giữ nguyên bài */
     t.sub.to = to; t.sub.phr = e.detail.phr; t.sub.k = e.detail.k;
-    if (t.sub.to === t.sub.from) delete t.sub;
+    var keep = t.sub.to === t.sub.from;
     if (t.roles) { /* tên vai và hình vai đổi theo */
       if (!t.roles0) t.roles0 = JSON.parse(JSON.stringify(t.roles));
       t.roles = JSON.parse(JSON.stringify(t.roles0));
-      if (t.sub) Object.keys(t.roles).forEach(function (k) {
+      if (!keep) Object.keys(t.roles).forEach(function (k) {
         var R = t.roles[k], n = subWord(R[1], t.sub);
         if (n !== R[1] && ANI[t.sub.from] && ANI[t.sub.to] && R[0] === ANI[t.sub.from][0]) R[0] = ANI[t.sub.to][0];
         R[1] = n;

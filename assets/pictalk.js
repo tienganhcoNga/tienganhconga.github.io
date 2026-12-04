@@ -62,38 +62,65 @@
   /* con vật: hình và tiếng kêu (mỗi tiếng một âm, "Quack quack" đổi từng âm) để đổi luôn tiếng kêu và tên vai */
   var ANI = { cow: ["🐄", "moo"], pig: ["🐖", "oink"], duck: ["🦆", "quack"], chicken: ["🐔", "cluck"], sheep: ["🐑", "baa"], dog: ["🐶", "woof"],
     cat: ["🐱", "meow"], horse: ["🐴", "neigh"], frog: ["🐸", "ribbit"], lion: ["🦁", "roar"], bird: ["🐦", "tweet"], owl: ["🦉", "hoot"],
-    bee: ["🐝", "buzz"], snake: ["🐍", "hiss"], mouse: ["🐭", "squeak"], goat: ["🐐", "maa"], tiger: ["🐯", "grr"], monkey: ["🐵", "ooh ooh"],
+    bee: ["🐝", "buzz"], snake: ["🐍", "hiss"], mouse: ["🐭", "squeak"], goat: ["🐐", "meh"], rooster: ["🐓", "cock-a-doodle-doo"], chick: ["🐤", "cheep"], turkey: ["🦃", "gobble"], donkey: ["🫏", "hee-haw"], tiger: ["🐯", "grr"], monkey: ["🐵", "ooh ooh"],
     fish: ["🐟"], crab: ["🦀"], whale: ["🐳"], shark: ["🦈"], turtle: ["🐢"], octopus: ["🐙"], starfish: ["⭐"], rabbit: ["🐰"], elephant: ["🐘"] };
   /* nghĩa tiếng Việt: [từ, các cách viết tiếng kêu] để dòng Song ngữ đổi theo */
-  var VI = { cow: ["bò", ["ụm bò", "ủm bò", "ò ò"]], pig: ["lợn", ["ụt ịt"]], duck: ["vịt", ["cạp cạp", "quạc quạc"]], chicken: ["gà", ["cục tác"]], sheep: ["cừu", ["be be"]],
-    dog: ["chó", ["gâu gâu"]], cat: ["mèo", ["meo meo", "meo"]], horse: ["ngựa", ["hí hí"]], frog: ["ếch", ["ộp ộp"]], bird: ["chim", ["chíp chíp"]],
+  var VI = { cow: ["bò", ["ụm bò", "ủm bò", "ò ò", "ò"]], pig: ["lợn", ["ụt ịt"]], duck: ["vịt", ["cạp cạp", "quạc quạc"]], chicken: ["gà", ["cục tác"]], sheep: ["cừu", ["be be"]],
+    dog: ["chó", ["gâu gâu"]], cat: ["mèo", ["meo meo", "meo"]], horse: ["ngựa", ["hí hí"]], goat: ["dê", ["be he"]], rooster: ["gà trống", ["ò ó o"]], chick: ["gà con", ["chiếp chiếp"]], turkey: ["gà tây", ["gộp gộp"]], donkey: ["lừa", ["hí ho"]], mouse: ["chuột", ["chít chít"]], rabbit: ["thỏ"], frog: ["ếch", ["ộp ộp"]], bird: ["chim", ["chíp chíp"]],
     fish: ["cá"], crab: ["cua"], whale: ["cá voi"], shark: ["cá mập"], turtle: ["rùa"], octopus: ["bạch tuộc"], starfish: ["sao biển"],
     happy: ["vui"], sad: ["buồn"], hungry: ["đói"], sleepy: ["buồn ngủ"], good: ["khỏe"], angry: ["tức"], scared: ["sợ"], surprised: ["ngạc nhiên"], shy: ["ngại"] };
-  function viRe(w) { return new RegExp("(^|[^\\p{L}])(" + w + ")(?![\\p{L}]| (ngủ|voi|mập|biển|bò))", "giu"); }
-  function subVi(h, sub) {
-    h = subPhr(h, sub, 1);
-    var a = VI[sub.from], b = VI[sub.to]; if (!a || !b || !h) return h;
-    if (a[1]) a[1].forEach(function (s) { h = h.replace(new RegExp(s + "[ ,!]*", "giu"), function (m) { return b[1] ? keepCase(m, b[1][0]) + m.slice(s.length) : ""; }); });
-    return h.replace(viRe(a[0]), function (m, p, w) { return p + keepCase(w, b[0]); });
-  }
+  function viRe(w) { return new RegExp("(^|[^\\p{L}])(" + w + ")(?![\\p{L}]| (ngủ|voi|mập|biển|bò|trống|con|tây))", "giu"); }
+  /* QUY LUẬT ĐỔI (cô Ngà duyệt 2026-12-04):
+     1. Chỉ đổi MỘT từ chính: từ đầu tiên trong bài thuộc nhóm hình bé bấm (sub.from).
+     2. Câu có từ khác cùng nhóm (vd "The duck says quack quack!") giữ nguyên cả câu (sub.fixed).
+     3. Đi cùng từ chính thì đổi theo: tiếng kêu, số nhiều (cows → dogs), a/an, cụm của chính từ đó trong mẫu câu.
+     4. Chỉ đổi nguyên từ, đổi một lần từ bài gốc (không đổi chồng: không ra "chickenen").
+     5. Bé chọn trúng từ đã có câu riêng trong bài (sub.fixed) thì bài giữ nguyên.
+     6. Tiếng Việt theo đúng các quy luật trên. */
+  var PL = { sheep: "sheep", fish: "fish", mouse: "mice", goose: "geese", octopus: "octopuses", starfish: "starfish", fox: "foxes", bus: "buses" };
+  function plural(w) { return PL[w] || w + "s"; }
+  function esc2(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function keepCase(m, w) { return m[0] === m[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w; }
-  /* mẫu câu có cả cụm ("happy, clap your hands"): câu nào có cụm cũ thì thay cả cụm bằng cụm bé chọn */
+  /* từ (cả số nhiều) đứng riêng, không nằm trong từ khác */
+  function wordRe(w) { return new RegExp("(^|[^A-Za-z])(" + esc2(w) + "|" + esc2(plural(w)) + ")(?![A-Za-z])", "gi"); }
+  function hasWord(h, w) { return wordRe(w).test(String(h).replace(/<[^>]+>/g, "")); }
+  /* các từ cùng nhóm đã có câu riêng trong bài: những câu đó giữ nguyên */
+  function fixedOf(texts, set, from) { return set.filter(function (w) { return w !== from && texts.some(function (t) { return hasWord(t, w); }); }); }
   function subPhr(h, sub, i) {
-    if (!sub.phr || !h) return h;
-    var to = sub.phr[sub.k][i];
-    sub.phr.forEach(function (f, j) { if (j !== sub.k && /[ ,]/.test(f[i])) h = h.replace(new RegExp(f[i].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), function (m) { return keepCase(m, to); }); });
-    return h.replace(/([!?])(["”])( nào)?[!.]/g, "$1$2"); /* bỏ dấu chấm than thừa: say "Oh no!"! */
+    var fk = sub.set ? sub.set.indexOf(sub.from) : -1;
+    if (!sub.phr || fk < 0 || !h) return h;
+    var a = sub.phr[fk][i], b = sub.phr[sub.k][i];
+    if (!/[ ,]/.test(a)) return h; /* chỉ là một từ: để phần đổi từ lo */
+    return h.replace(new RegExp("(^|[^\\p{L}])" + esc2(a) + "(?![\\p{L}])", "giu"), function (m, p) { var o = m.slice(p.length); return p + (o[0] === o[0].toUpperCase() ? b[0].toUpperCase() : b[0].toLowerCase()) + b.slice(1); })
+      .replace(/([!?])(["”])( nào)?[!.]/g, "$1$2"); /* bỏ dấu chấm than thừa: say "Oh no!"! */
   }
   function subWord(h, sub) {
+    if (sub.to === sub.from) return h;
     h = subPhr(h, sub, 0);
     var a = ANI[sub.from], b = ANI[sub.to];
-    if (a && a[1] && b && b[1]) h = h.replace(wre(a[1]), function (m) { return keepCase(m, b[1]); });
-    else if (a && a[1] && b) h = h.replace(new RegExp("(" + a[1] + "[ ,!]*)+", "gi"), ""); /* con mới không có tiếng kêu: bỏ tiếng kêu cũ */
-    return h.replace(wre(sub.from), function (m) { return keepCase(m, sub.to); })
+    if (a && a[1] && b && b[1]) h = h.replace(new RegExp("(^|[^A-Za-z])(" + esc2(a[1]) + ")(?![A-Za-z])", "gi"), function (m, p, s) { return p + keepCase(s, b[1]); });
+    return h.replace(wordRe(sub.from), function (m, p, w) { return p + keepCase(w, w.toLowerCase() === sub.from ? sub.to : plural(sub.to)); })
       .replace(/\b([Aa])n? (<b>)?([a-z])/g, function (m, a, b, c) { return (/[aeiou]/.test(c) ? a + "n " : a + " ") + (b || "") + c; });
   }
+  function subVi(h, sub) {
+    if (sub.to === sub.from || !h) return h;
+    h = subPhr(h, sub, 1);
+    var a = VI[sub.from], b = VI[sub.to]; if (!a || !b) return h;
+    /* tiếng kêu: chỉ khớp khi đứng riêng (không đụng chữ "bò"), cách viết dài thử trước; đổi một lượt cho cả câu */
+    if (a[1]) { var snd = a[1].slice().sort(function (x, y) { return y.length - x.length; }).join("|");
+      if (b[1]) h = h.replace(new RegExp("(^|[^\\p{L}])(" + snd + ")(?![\\p{L}])", "giu"), function (m, p, s) { return p + keepCase(s, b[1][0]); }); }
+    return h.replace(viRe(a[0]), function (m, p, w) { return p + keepCase(w, b[0]); });
+  }
+  /* đổi một câu (tiếng Anh + tiếng Việt); câu có từ cố định thì giữ nguyên */
+  function subLine(en, vi, sub) {
+    if (!sub || sub.to === sub.from || (sub.fixed || []).some(function (w) { return hasWord(en, w); })) return [en, vi];
+    /* câu có tiếng kêu mà con mới không kêu (thỏ, cá…): giữ nguyên câu cho khỏi cụt */
+    var a = ANI[sub.from], b = ANI[sub.to];
+    if (a && a[1] && !(b && b[1]) && new RegExp("(^|[^A-Za-z])" + esc2(a[1]) + "(?![A-Za-z])", "i").test(en)) return [en, vi];
+    return [subWord(en, sub), subVi(vi, sub)];
+  }
   window.PicTalk = {
-    has: has, subWord: subWord, subVi: subVi, ANI: ANI,
+    has: has, subWord: subWord, subVi: subVi, subLine: subLine, fixedOf: fixedOf, ANI: ANI,
     html: function (opt) {
       if (!has(opt.units)) return "";
       var id = "pt" + (++ST.box), us = opt.units.filter(function (u) { return D[u] && D[u].length; });
