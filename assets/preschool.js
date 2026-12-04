@@ -307,6 +307,25 @@
 
   /* ---------- games ---------- */
   var G = null, cur = null;
+  /* 🎨 Picture talk → phần Talk của Unit: bé chọn từ nào (cảm xúc, con vật…) thì câu nói đổi theo từ đó, cả dòng tiếng Việt */
+  document.addEventListener("pictalk", function (e) {
+    var u = cur; if (!u || !u.talk || !e.detail || !window.PicTalk) return;
+    if (!u.talk0) u.talk0 = u.talk.map(function (x) { return x.slice(); });
+    var set = e.detail.set.map(function (x) { return x.toLowerCase(); }), to = e.detail.word.toLowerCase(), s = u.sub;
+    if (!s || s.set.join() !== set.join()) {
+      var from = null;
+      u.talk0.some(function (x) { var m = x[0].toLowerCase().match(/[a-z]+/g) || []; for (var i = 0; i < m.length; i++) if (set.indexOf(m[i]) >= 0) { from = m[i]; return true; } });
+      if (!from) return;
+      s = u.sub = { from: from, set: set };
+    }
+    s.to = to;
+    u.talk = u.talk0.map(function (x) { var y = x.slice(); if (s.to !== s.from) { y[0] = PicTalk.subWord(x[0], s); y[1] = PicTalk.subVi(x[1], s); } return y; });
+    u.talk.forEach(function (x, k) {
+      var b = document.querySelector('.bb[data-t="' + k + '"]'); if (!b) return;
+      var en = b.querySelector(".en"), v = b.querySelector(".vi-t");
+      if (en) en.textContent = x[0]; if (v) v.textContent = x[1];
+    });
+  });
   /* Mỗi bài có thêm trò "🎁 Mystery box" (assets/mystery.js): hộp quà bí mật, bé nói to tên hình thì hộp mở. */
   function gamesOf(u) {
     if (!u._gs) {
