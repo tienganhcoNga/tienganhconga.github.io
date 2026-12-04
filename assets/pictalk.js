@@ -140,7 +140,7 @@
       if (!has(opt.units)) return "";
       var id = "pt" + (++ST.box), us = opt.units.filter(function (u) { return D[u] && D[u].length; });
       var b = BOXES[id] = { opt: opt, u: opt.start && D[opt.start] ? opt.start : us[us.length - 1], p: 0, k: 0 };
-      var shut = false; try { shut = localStorage.getItem("pt-shut") === "1"; } catch (e) {}
+      var shut = true; try { shut = localStorage.getItem("pt-shut") !== "0"; } catch (e) {}
       return '<div class="pt' + (shut ? " shut" : "") + '" id="' + id + '"><button class="pt-head" type="button" data-pt="fold" aria-expanded="' + !shut + '">🎨 <b>Picture talk</b><span class="vi-t in" lang="vi"> Bấm hình để đổi từ trong câu</span><span class="pt-car" aria-hidden="true">▾</span></button><div class="pt-in">' + body(b) + "</div></div>";
     }
   };
