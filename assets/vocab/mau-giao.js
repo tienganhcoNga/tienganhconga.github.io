@@ -54,7 +54,21 @@ LopHocVocab.add("mau-giao", {
     ["🥾","stomp your feet","dậm chân","","Hành động"],
     ["☝️","touch your nose","chạm mũi","","Hành động"],
     ["👋","wave your hands","vẫy tay","","Hành động"],
-    ["😮","open your mouth","há miệng","","Hành động"]
+    ["😮","open your mouth","há miệng","","Hành động"],
+    ["💇","hair","tóc","","Cơ thể"],
+    ["💪","arms","đôi cánh tay","","Cơ thể"],
+    ["🦵","legs","đôi chân","","Cơ thể"],
+    ["🖐️","fingers","các ngón tay","","Cơ thể"],
+    ["🦷","teeth","răng","","Cơ thể"],
+    ["👅","tongue","cái lưỡi","","Cơ thể"],
+    ["i:body-shoulders.svg","shoulders","đôi vai","","Cơ thể"],
+    ["i:body-knees.svg","knees","đầu gối","","Cơ thể"],
+    ["i:body-toes.svg","toes","ngón chân","","Cơ thể"],
+    ["i:body-neck.svg","neck","cái cổ","","Cơ thể"],
+    ["i:body-chin.svg","chin","cái cằm","","Cơ thể"],
+    ["i:body-cheeks.svg","cheeks","đôi má","","Cơ thể"],
+    ["i:body-tummy.svg","tummy","cái bụng","","Cơ thể"],
+    ["i:body-back.svg","back","cái lưng","","Cơ thể"]
   ]},
   a5: { n:"Stage 1 · Unit 5", en:"Colors: What Color Is It?", vi:"Màu sắc", ic:"🌈", w:[
     ["🔴","red","màu đỏ",{"color":"#E53935"},"Màu cầu vồng"],
