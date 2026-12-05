@@ -890,7 +890,7 @@
     }
     if ((a === "prevsp" || a === "nextsp") && cur) {
       spStop(); SP.k = (SP.k || 0) + (a === "nextsp" ? 1 : -1);
-      var old2 = $("#speech"); if (old2) { old2.outerHTML = speechBlock(cur); $("#speech").scrollIntoView({ block: "nearest" }); }
+      var old2 = $("#speech"); if (old2) { old2.outerHTML = speechBlock(cur); var sp = $("#speech"); if (sp) sp.scrollIntoView({ block: "start", behavior: "smooth" }); }
       return;
     }
     if (a === "listen") spRun(false);
