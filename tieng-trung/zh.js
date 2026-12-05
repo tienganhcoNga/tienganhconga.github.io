@@ -1026,7 +1026,8 @@
       .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return (s.k !== "listen" && s.k !== "play") || (u.words && u.words.length >= 3) || (s.k === "play" && u.games); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; })
       .filter(function (s) { return s.k !== "write" || writeWords(u).length; });
     var want = (function () { try { return sessionStorage.getItem("zh.step." + KEY + "/" + u.id); } catch (e) { return null; } })();
-    KID.use(steps, want, nu ? { href: "#" + nu.id, ic: nu.ic, label: "Sang " + nu.n } : { href: "#lo-trinh", ic: "🗺️", label: "Về Lộ trình" });
+    /* Không đưa nút cuối bước (K.next END): cuối trang đã có nút chuyển Unit ở .u-nav rồi, bỏ cho khỏi trùng */
+    KID.use(steps, want);
     var h = '<div class="u-head"><span class="u-ic" aria-hidden="true">' + u.ic + '</span><div><span class="u-n">' + esc(u.n) + '</span><h2 class="hz" lang="zh-CN">' + esc(u.zh) + '</h2><span class="py z-hpy">' + esc(u.py) + '</span> <span class="u-vi">' + esc(u.vi) + "</span></div></div>";
     if (u.review) h += '<p class="z-review">🔁 ' + u.review + "</p>";
     h += KID.bar();

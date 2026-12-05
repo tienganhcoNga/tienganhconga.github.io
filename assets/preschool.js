@@ -253,7 +253,9 @@
   function showStep(key, talk) { if (!cur) return; KID.show(key, talk); STEP = KID.cur(); }
   function unitView(u) {
     var i = P.units.indexOf(u), prev = P.units[i - 1], next = P.units[i + 1];
-    STEP = KID.use(stepsOf(u), STEP, next ? { href: "#" + next.id, ic: next.ic, label: "Next unit: " + next.en } : P.next ? { href: P.next.href, top: true, label: P.next.label } : null);
+    /* Không đưa nút 🏆 cuối bước (K.next END): cuối trang đã có nút "Unit sau →" ở .u-nav rồi,
+       hai nút giống hệt nhau đứng sát nhau dễ khiến bé bấm nhầm qua Unit khác (cô dặn 2026-12-05). */
+    STEP = KID.use(stepsOf(u), STEP);
     var h = '<div class="v-head"><span class="v-ic" aria-hidden="true">' + u.ic + '</span><div><span class="v-n">' + esc(u.n) + "</span><h2>" + esc(u.en) + "</h2>" + vi(u.vi) + '</div></div>';
     var rv = enOnly(u.review); if (rv) h += '<p class="review">🔁 Review: ' + esc(rv) + vi("Ôn lại: " + u.review) + "</p>";
     else if (u.review) h += '<p class="review vi-t" lang="vi">🔁 Ôn lại: ' + esc(u.review) + "</p>";
@@ -849,10 +851,14 @@
     $("#spDots").innerHTML = st.S.map(function () { return '<i class="ok"></i>'; }).join("");
     var c = $("#spCard"); c.className = "sp-card c-pink enter";
     c.innerHTML = '<span class="sp-big" aria-hidden="true">🏆</span><p class="sp-line">Wonderful speech!</p><p class="sp-sub">Everyone, clap your hands! 👏👏👏</p><div class="sp-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
+    /* Còn bài Speak khác trong Unit (spList) thì có nút ▶ Next để mở thẳng bài đó, bấm là vào sân khấu luôn,
+       không phải đóng ra rồi bấm lại chip chọn bài (cô dặn 2026-12-05). */
+    var L = spList(cur), nx = L[(SP.k || 0) + 1];
     /* nút nghe lại hiện ra khi bản thu đã lưu xong (recorder.onstop) */
     $("#spCtl").innerHTML = (st.rec ? '<button class="sp-btn go" type="button" data-sp="st-play" id="spPlay" hidden>▶ Hear my voice</button>' :
       /* đã tick ghi âm mà micro không mở được: báo rõ, kèm lý do */
       st.recFail ? '<button class="sp-btn" type="button" disabled>🎙️ No recording<span class="vi-t" lang="vi">Chưa ghi âm được</span><small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(SP.err || "?") + "</small></button>" : "") +
+      (nx ? '<button class="sp-btn go" type="button" data-sp="st-nextsp">▶ Next: ' + esc(nx.t) + "</button>" : "") +
       '<button class="sp-btn" type="button" data-sp="st-again">↺ Again</button><button class="sp-btn" type="button" data-sp="st-close">✕ Close</button>';
     applause(3.5); confetti(110); markStep("speech"); setTimeout(function () { if (SP.st && !SP.audio) speak("Wonderful! Great job!"); }, 900);
   }
@@ -885,6 +891,11 @@
     if (a === "st-close") closeStage();
     if (a === "st-start") stageStart();
     if (a === "st-again") { closeStage(); stageOpen(); }
+    if (a === "st-nextsp") {
+      SP.k = (SP.k || 0) + 1; closeStage();
+      var old = $("#speech"); if (old && cur) old.outerHTML = speechBlock(cur);
+      stageOpen();
+    }
     if (a === "st-play" && SP.url) playRec(b);
     if (!st || st.i < 0) return;
     if (a === "st-next") { if (st.i >= st.S.length - 1) stageEnd(); else { applause(1); confetti(24); st.i++; stageShow(); } }
