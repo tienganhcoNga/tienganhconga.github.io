@@ -357,10 +357,26 @@ function check(){
 function route(){
   dStop();
   var id=location.hash.slice(1), main=$("#unit");
+  function collapseGuide() {
+    var blocks = $$('#main .block');
+    blocks.forEach(function (blk, idx) {
+      var h3 = blk.querySelector('h3'); if (!h3) return;
+      var btn = document.createElement('button');
+      btn.className = 'blk-tog'; btn.type = 'button'; btn.setAttribute('aria-label', 'Thu gon/mo');
+      btn.textContent = idx < 1 ? '▾' : '▸';
+      h3.appendChild(btn);
+      if (idx >= 1) blk.classList.add('blk-collapsed');
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        var col = blk.classList.toggle('blk-collapsed');
+        btn.textContent = col ? '▸' : '▾';
+      };
+    });
+  }
   document.body.classList.toggle("in-unit",!!U[id]); /* đang học một Unit: ẩn phần giới thiệu, thu gọn đầu bài (course.css) */
   if(U[id]){if(G.id!==id)STEP=null;G.id=id;main.innerHTML=unitView(id);newGame();showStep(STEP,false);document.title=label(id)+" · Từ vựng lớp 4"}
   else if(id==="tu-dien"){main.innerHTML=dict();filterDict("");document.title="Tất cả từ vựng · Lớp 4"}
-  else {id="lo-trinh";main.innerHTML=guide();document.title="Lộ trình · Từ vựng lớp 4"}
+  else {id="lo-trinh";main.innerHTML=guide();collapseGuide();document.title="Lộ trình · Từ vựng lớp 4"}
   $$("#units a[data-id]").forEach(function(a){a.setAttribute("aria-current",a.getAttribute("data-id")===id?"page":"false")});
   var on=$('#units a[aria-current="page"]'); if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
 }
