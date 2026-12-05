@@ -131,7 +131,7 @@
     for (var m = 0; m < months; m++) {
       h += '<div class="block month"><h3>Tháng ' + (P.monthStart + m) + "</h3><div class='weeks'>";
       for (var wk = 0; wk < 4 && k < total; wk++) {
-        h += '<div class="week"><div class="wk">Tuần ' + (m * 4 + wk + 1) + "</div>";
+        h += '<div class="week"><div class="wk">Tuần ' + (m * 4 + wk + (P.weekStart || 1)) + "</div>";
         for (var s = 0; s < perWeek && k < total; s++, k++) {
           var u = P.units[Math.floor(k / S.length)], part = k % S.length;
           h += '<a class="sess" href="#' + u.id + '"><span class="sn">Buổi ' + (k + 1) + '</span><span class="su"><span aria-hidden="true">' + u.ic + "</span> " + esc(u.n) + ": " + esc(u.en) + '</span><span class="sp">' + "ABC"[part] + " · " + esc(S[part][0]) + "</span></a>";
