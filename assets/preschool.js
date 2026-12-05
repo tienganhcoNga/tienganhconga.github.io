@@ -594,7 +594,7 @@
      Mỗi Unit khai báo speech:{t, intro:[en,vi], lines:[[hình, câu (có <b>), nghĩa]], end:[en,vi]}.
      4 bước: Nghe mẫu → Nói theo (máy đọc, dừng chờ bé nói) → Tự nói (ẩn chữ, chỉ còn hình và từ khóa) → Lên sân khấu. */
   var NOTE_C = ["yellow", "blue", "pink", "green", "orange", "lilac"];
-  var SP = { run: null, timers: [], st: null, rec: null, chunks: [], url: null, stream: null };
+  var SP = { run: null, timers: [], st: null, rec: null, chunks: [], url: null, stream: null, lvl: 3 };
   var canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   /* tuổi bé: ô 🎂 cạnh ô tên; câu "I'm six years old" trong bài nói tự đổi theo tuổi đã chọn */
   var AGE_EN = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -642,6 +642,19 @@
     return (u._spl = sc.map(function (x) { return L[x[1]]; }));
   }
   function spCur(u) { var L = spList(u); return L[Math.min(SP.k || 0, L.length - 1)]; }
+  /* Level 1: từ khoá chính (in đậm) + âm thanh con vật; Level 2: 5 dòng đầu; Level 3: đầy đủ */
+  function spL1Lines(s) {
+    return s.lines.slice(0, 4).map(function (l) {
+      var bolds = []; l[1].replace(/<b>([^<]+)<\/b>/gi, function (_, w) { bolds.push(w); });
+      var snd = (l[1].replace(/<[^>]+>/g, '').match(/\b(?:Moo|Oink|Baa|Meow|Woof|Quack|Hee-haw|Squeak|Peep|Splash|Boom|Whoosh|Crunch|Cock-a-doodle-doo)!?/i) || [])[0] || '';
+      var key = bolds[0] || l[1].replace(/<[^>]+>/g, '').split(/[\s,.!?]+/).filter(Boolean)[0] || '';
+      key = key.charAt(0).toUpperCase() + key.slice(1);
+      var en = snd ? key + '! ' + snd.charAt(0).toUpperCase() + snd.slice(1).replace(/!?$/, '!') : key + '!';
+      var vi = l[2].replace(/<[^>]+>/g, '').replace(/([^!?.]{1,30})[!?.].*/, '$1').trim() + '!';
+      return [l[0], en, vi, l[3]];
+    });
+  }
+  function spL2Lines(s) { return s.lines.slice(0, 5); }
   function segs(u) {
     var s = spCur(u), nm = kidName(), nmHtml = '<b class="sp-nm">' + (nm ? esc(nm) : "_____") + "</b>";
     /* bài đã có câu tuổi (I'm five.) thì lời chào không nói tuổi nữa; câu đó đổi theo tuổi bé, hình đổi thành 🎂 */
@@ -649,7 +662,8 @@
     var out = [s.hello ? { ic: "👋", html: s.hello[0].replace("{name}", nmHtml), vi: s.hello[1], cue: s.hello[2], wide: true }
       : { ic: "👋", html: "Hi teacher and everyone!<br>My name is " + nmHtml + "." + (kidAge() && !hasAge ? " I'm " + AGE_EN[kidAge()] + " years old." : ""), vi: "Chào cô và các bạn! Tớ tên là …" + (kidAge() && !hasAge ? " Tớ " + AGE_VI[kidAge()] + " tuổi." : ""), wide: true }];
     if (s.intro) out.push({ ic: u.ic, html: s.intro[0], vi: s.intro[1], wide: true });
-    s.lines.forEach(function (l) { out.push({ ic: l[0], html: l[1], vi: l[2], cue: l[3] }); });
+    var lvl = SP.lvl || 3; var ll = s.l1 && lvl === 1 ? s.l1 : s.l2 && lvl === 2 ? s.l2 : lvl === 1 ? spL1Lines(s) : lvl === 2 ? spL2Lines(s) : s.lines;
+    ll.forEach(function (l) { out.push({ ic: l[0], html: l[1], vi: l[2], cue: l[3] }); });
     out.push(s.bye ? { ic: "🙇", html: s.bye[0], vi: s.bye[1], cue: s.bye[2], wide: true }
       : { ic: "🙇", html: s.end[0] + "<br><span class=\"sp-ty\">Thank you for listening!</span>", vi: s.end[1] + " Cảm ơn mọi người đã lắng nghe!", wide: true });
     /* chưa nhập tên thì bỏ câu có chỗ trống khi đọc mẫu */
@@ -677,6 +691,7 @@
     return KID.panel("speech", { cls: "speech", id: "speech", extra: '<span class="muted">' + esc(s.t) + "</span>", body:
       (L.length > 1 ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' + L.map(function (x, k) {
         return '<button class="chip" type="button" data-sp="pick" data-k="' + k + '" aria-pressed="' + (x === s) + '"><span class="sp-thumb" aria-hidden="true">' + (x.lines && x.lines[0] && x.lines[0][0] || u.ic || "🎤") + '</span><small>' + esc(x.t) + '</small></button>'; }).join("") + "</div>" : "") +
+      '<div class="sp-lvls" role="group" aria-label="Speech level">' + [["1","🌱","Easy"],["2","🌿","Medium"],["3","🌳","Full"]].map(function (lv) { var on = +(SP.lvl || 3) === +lv[0]; return '<button class="chip' + (on ? " on" : "") + '" type="button" data-sp="lvl" data-lvl="' + lv[0] + '" aria-pressed="' + on + '">' + lv[1] + " " + lv[2] + "</button>"; }).join("") + "</div>" +
       '<p class="muted sp-tip">Speak loud. Look at your friends. Smile! 😊</p>' +
       '<div class="sp-modes">' + modes.map(function (m) { return '<button class="sp-mode ' + m[0] + '" type="button" data-sp="' + m[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + m[1] + "</span><b>" + m[2] + "</b><small>" + m[3] + "</small></button>"; }).join("") + "</div>" +
       '<div class="sp-bar"><label>✏️ My name: <input id="spName" type="text" maxlength="24" placeholder="Bin" autocomplete="off" value="' + esc(kidName()) + '"></label>' + ageSel("spAge") + speedBar() +
@@ -886,6 +901,11 @@
     if (a === "pick" && cur) {
       spStop(); SP.k = +b.getAttribute("data-k");
       var old = $("#speech"); if (old) { old.outerHTML = speechBlock(cur); $("#speech").scrollIntoView({ block: "nearest" }); }
+      return;
+    }
+    if (a === "lvl" && cur) {
+      spStop(); SP.lvl = +b.getAttribute("data-lvl") || 3;
+      var old = $("#speech"); if (old) { old.outerHTML = speechBlock(cur); }
       return;
     }
     if ((a === "prevsp" || a === "nextsp") && cur) {
