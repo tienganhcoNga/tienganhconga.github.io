@@ -976,8 +976,22 @@
     document.body.classList.toggle("in-unit", !!u); /* bài học chỉ tiếng Anh: ẩn phần giới thiệu tiếng Việt ở đầu trang */
     if (u) { if (cur !== u) { SP.k = 0; STEP = null; } cur = u; STEP = STEP || "words"; view.innerHTML = unitView(u); startGame(0); showStep(STEP, false); }
     else if (id === "answers") { cur = null; G = null; view.innerHTML = guideView(); if (window.LopHocPIN) LopHocPIN.guard($("#answerBox"), guideBody); else guideBody($("#answerBox")); }
-    else { cur = null; G = null; view.innerHTML = roadmap(); }
+    else { cur = null; G = null; view.innerHTML = roadmap(); collapseRoadmap(); }
     var nav = $(".nav"); if (nav && nav.getBoundingClientRect().top <= 0) view.scrollIntoView();
+  }
+  function collapseRoadmap() {
+    $$('#view .block h3').forEach(function (h3) {
+      var blk = h3.parentElement;
+      var btn = document.createElement('button');
+      btn.className = 'blk-tog'; btn.type = 'button'; btn.setAttribute('aria-label', 'Thu gọn/mở');
+      btn.textContent = '▾';
+      h3.appendChild(btn);
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        var col = blk.classList.toggle('blk-collapsed');
+        btn.textContent = col ? '▸' : '▾';
+      };
+    });
   }
   window.addEventListener("hashchange", route);
   route();

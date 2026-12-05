@@ -361,3 +361,8 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 /* trình chiếu: nhiều hình thì nhỏ lại, câu xuống dòng có khoảng thở */
 .sp-big.many{font-size:clamp(1.8rem,4.5vw,2.8rem);word-break:normal}
 .sp-line{line-height:1.35}
+
+/* Collapse sections in roadmap */
+.blk-tog{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--accent);margin-left:8px;padding:0 2px;vertical-align:middle;line-height:1}
+.blk-tog:hover{opacity:.7}
+.blk-collapsed>*:not(h3){display:none!important}
