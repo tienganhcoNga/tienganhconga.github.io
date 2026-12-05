@@ -400,7 +400,7 @@
     box.insertAdjacentHTML("beforeend", ok ? '<div class="feedback good"><b>✅ Yes!</b> <span class="en">' + esc(text || "") + "</span></div>"
       : '<div class="feedback bad"><b>🤔 Try again!</b></div>');
   }
-  function renderRound() { var box = $("#game"), t = G.cfg.type; ({ pick: pick, count: count, scene: scene, basket: basket, phrase: phrase, mystery: mystery })[t](box); }
+  function renderRound() { var box = $("#game"), t = G.cfg.type; ({ pick: pick, count: count, scene: scene, basket: basket, phrase: phrase, mystery: mystery })[t](box); if (box) box.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   function retryWrong() {
     var w = wrongs(); if (!w.length) return;
     G = { cfg: G.cfg, k: G.k, i: 0, ok: 0, miss: false, res: [], order: shuffle(w), heard: true };

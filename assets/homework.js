@@ -319,6 +319,7 @@
     function show() {
       var box = $("#hwBox"); if (!box || !G) return;
       if (G.i >= G.list.length) return end();
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
       G.miss = false; G.pos = 0;
       var t = G.t, it = G.list[G.i], h = "";
       if (t.extra) return showExtra(box);

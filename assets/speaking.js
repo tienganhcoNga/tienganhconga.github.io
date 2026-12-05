@@ -1073,6 +1073,7 @@
   function gameShow() {
     var box = gbox(); if (!box || !G) return;
     if (G.i >= G.list.length) return gameEnd();
+    box.scrollIntoView({ block: "nearest", behavior: "smooth" });
     var it = G.list[G.i]; G.miss = false;
     if (G.type === "listen") {
       box.innerHTML = gTop() + '<div class="sk-gq"><button class="sk-sbtn go" type="button" data-g="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
