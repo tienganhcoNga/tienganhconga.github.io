@@ -880,7 +880,7 @@
     var o = document.createElement("div"); o.className = "sk-stage z-stage"; o.id = "skStage";
     o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Lên sân khấu");
     o.innerHTML = '<div class="sk-curtain l" aria-hidden="true"></div><div class="sk-curtain r" aria-hidden="true"></div>' +
-      '<div class="sk-top"><button class="sk-sbtn sm" type="button" data-st="close">✕ Thoát</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● Đang ghi</span></div>' +
+      '<div class="sk-top"><button class="sp-btn sm" type="button" data-st="close">✕ Thoát</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● Đang ghi</span></div>' +
       '<div class="sk-scard" id="skCard"></div><div class="sk-ctl" id="skCtl"></div>';
     document.body.appendChild(o); document.documentElement.classList.add("sk-lock");
     var c = $("#skCard"); c.className = "sk-scard c1 enter";
@@ -888,7 +888,7 @@
       (t.type === "talk" ? '<p class="sk-ssub">🎭 ' + esc(t.roles.A[3]) + " & " + esc(t.roles.B[3]) + "</p>" : t.type === "compare" ? '<p class="sk-ssub">👫 Hai bạn, mỗi bạn một bên</p>' : "") +
       '<p class="sk-ssub">Đứng thẳng, nhìn mọi người, nói thật to!</p>' +
       (canRec ? '<label class="sk-check"><input type="checkbox" id="skRecBox"> 🎙️ Ghi âm giọng mình</label>' : "");
-    $("#skCtl").innerHTML = '<button class="sk-sbtn go" type="button" data-st="start">Bắt đầu ▶</button>';
+    $("#skCtl").innerHTML = '<button class="sp-btn go" type="button" data-st="start">Bắt đầu ▶</button>';
     speak("准备好了吗？开始！");
   }
   function stageShow() {
@@ -897,10 +897,10 @@
     c.className = "sk-scard c" + (ST.i % 6 + 1); void c.offsetWidth; c.classList.add("enter");
     c.innerHTML = stWho(g) + '<span class="sk-big" aria-hidden="true">' + icon(g.ic) + '</span><p class="sk-sline' + (ST.text ? "" : " hid") + '">' + line3(sentBr(g.zh), g.py, g.vi) + "</p>";
     $("#skDots").innerHTML = ST.L.map(function (_, k) { return '<i class="' + (k < ST.i ? "ok" : k === ST.i ? "now" : "") + '"></i>'; }).join("");
-    $("#skCtl").innerHTML = '<button class="sk-sbtn" type="button" data-st="prev"' + (ST.i ? "" : " disabled") + ' aria-label="Câu trước">◀</button>' +
-      '<button class="sk-sbtn" type="button" data-st="hint">🔊 Nhắc</button>' +
-      '<button class="sk-sbtn" type="button" data-st="text">' + (ST.text ? "🙈 Ẩn chữ" : "👀 Hiện chữ") + "</button>" +
-      '<button class="sk-sbtn go" type="button" data-st="next">' + (ST.i === ST.L.length - 1 ? "Xong! 🎉" : "Tiếp ▶") + "</button>";
+    $("#skCtl").innerHTML = '<button class="sp-btn" type="button" data-st="prev"' + (ST.i ? "" : " disabled") + ' aria-label="Câu trước">◀</button>' +
+      '<button class="sp-btn" type="button" data-st="hint">🔊 Nhắc</button>' +
+      '<button class="sp-btn" type="button" data-st="text">' + (ST.text ? "🙈 Ẩn chữ" : "👀 Hiện chữ") + "</button>" +
+      '<button class="sp-btn go" type="button" data-st="next">' + (ST.i === ST.L.length - 1 ? "Xong! 🎉" : "Tiếp ▶") + "</button>";
     chime(true);
   }
   function stageEnd() {
@@ -908,9 +908,9 @@
     $("#skDots").innerHTML = ST.L.map(function () { return '<i class="ok"></i>'; }).join("");
     var c = $("#skCard"); c.className = "sk-scard c3 enter";
     c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">' + line3("太棒了！", "Tài bàng le!", "Giỏi quá!") + '</p><p class="sk-ssub">Mọi người vỗ tay nào! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
-    $("#skCtl").innerHTML = (ST.rec ? '<button class="sk-sbtn go" type="button" data-st="play" id="skPlay" hidden>▶ Nghe lại giọng mình</button>' :
-      ST.recFail ? '<button class="sk-sbtn" type="button" disabled>🎙️ Chưa ghi âm được<small style="display:block;font-size:.7rem;font-weight:500">' + esc(REC.err || "?") + "</small></button>" : "") +
-      '<button class="sk-sbtn" type="button" data-st="again">↺ Nói lại</button><button class="sk-sbtn" type="button" data-st="close">✕ Đóng</button>';
+    $("#skCtl").innerHTML = (ST.rec ? '<button class="sp-btn go" type="button" data-st="play" id="skPlay" hidden>▶ Nghe lại giọng mình</button>' :
+      ST.recFail ? '<button class="sp-btn" type="button" disabled>🎙️ Chưa ghi âm được<small style="display:block;font-size:.7rem;font-weight:500">' + esc(REC.err || "?") + "</small></button>" : "") +
+      '<button class="sp-btn" type="button" data-st="again">↺ Nói lại</button><button class="sp-btn" type="button" data-st="close">✕ Đóng</button>';
     applause(3.5); confetti(110); if (window.KID) KID.mark("tasks");
     setTimeout(function () { if (ST && !REC.audio) speak("太棒了！"); }, 900);
   }

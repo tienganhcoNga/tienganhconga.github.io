@@ -337,11 +337,6 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .sk-check{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
 .sk-check input{width:20px;height:20px}
 .sk-ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.sk-sbtn{font-family:var(--f-display);font-weight:800;font-size:1.15rem;border:3px solid #1d2a44;background:#fff;color:#1d2a44;border-radius:999px;padding:8px 20px;cursor:pointer;box-shadow:0 4px 0 #1d2a44}
-.sk-sbtn.sm{font-size:.95rem;padding:4px 14px}
-.sk-sbtn.go{background:#ff4f86;color:#fff}
-.sk-sbtn:disabled{opacity:.4;cursor:default}
-.sk-sbtn:not(:disabled):hover{transform:translateY(-2px)}
 .sk-stars{font-size:3rem}
 .sk-confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .sk-confetti span{position:absolute;top:-40px;font-size:1.8rem;animation:skFall linear forwards}

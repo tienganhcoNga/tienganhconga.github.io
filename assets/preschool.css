@@ -272,14 +272,9 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .sp-check{display:flex;gap:8px;align-items:center;font-weight:700;background:#fff;border:2px solid #1d2a44;border-radius:12px;padding:6px 12px;cursor:pointer}
 .sp-check input{width:20px;height:20px}
 .sp-ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.sp-btn{font-family:var(--f-display);font-weight:800;font-size:1.1rem;border:3px solid #1d2a44;background:#fff;color:#1d2a44;border-radius:999px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 0 #1d2a44}
-.sp-btn:hover:not([disabled]){transform:translateY(-2px)}
-.sp-btn[disabled]{opacity:.4;cursor:default}
-.sp-btn.sm{font-size:.95rem;padding:4px 14px}
-.sp-btn.go{background:#ff4f86;color:#fff;font-size:1.35rem;padding:10px 30px}
 .sp-confetti span{position:fixed;top:-50px;font-size:1.9rem;z-index:70;pointer-events:none;animation-name:spFall;animation-timing-function:linear;animation-fill-mode:forwards}
 @keyframes spFall{to{transform:translateY(115vh) rotate(560deg)}}
-@media (max-width:560px){ .sp-note.wide{flex-direction:column;text-align:center} .sp-btn{font-size:1rem;padding:7px 14px} .sp-btn.go{font-size:1.15rem;padding:9px 22px} }
+@media (max-width:560px){ .sp-note.wide{flex-direction:column;text-align:center} }
 @media (prefers-reduced-motion: reduce){ .sp-note,.sp-note:hover,.sp-card,.sp-card.enter,.sp-jump{transition:none;animation:none;transform:none} .sp-confetti{display:none} .sp-turn i::after{animation-duration:0s} }
 .gside[hidden],.sp-bar [hidden],.sp-ctl [hidden],.sp-rec-on[hidden]{display:none!important}
 

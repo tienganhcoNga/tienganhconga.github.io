@@ -1,5 +1,5 @@
 /* Nút "bấm tiếp đây": mỗi lúc chỉ MỘT nút kêu gọi hành động (CTA) được nhún và có vệt sáng (lớp .cta-now, kiểu ở course.css).
-   - Nút CTA: nút chính màu đậm (.btn.primary, .sk-sbtn.go, .sp-btn.go, .go-next), nút chọn cách học trong bài nói
+   - Nút CTA: nút chính màu đậm (.btn.primary, .sp-btn.go, .go-next), nút chọn cách học trong bài nói
      (👂 Listen → 🦜 Say after me → 🙈 By myself → 🌟 On stage: .sk-mode, .sp-mode) và ô chọn trò chơi (.gtabs/.sk-gtabs .chip,
      chỉ khi bé chưa chọn trò nào; đã chọn thì nhường cho nút trong trò chơi).
    - Thứ tự: từ trái sang phải, từ trên xuống dưới. Bé bấm nút nào rồi thì nút đó thôi nhún, nút kế tiếp nhún.
@@ -8,7 +8,7 @@
    - Đang mở sân khấu (On stage) hay hộp thoại thì chỉ xét các nút trong đó.
    - Bỏ qua phần của ba mẹ (🔒 Đáp án, 🗺️ Lộ trình, nút in) và nút bị khóa. */
 (function () {
-  var SEL = ".btn.primary, .sk-sbtn.go, .sp-btn.go, .go-next, .sk-mode, .sp-mode, .gtabs .chip, .sk-gtabs .chip";
+  var SEL = ".btn.primary, .sp-btn.go, .go-next, .sk-mode, .sp-mode, .gtabs .chip, .sk-gtabs .chip";
   var SKIP = "#answers, #lo-trinh, .pin-box, .ans, .teach, #printCopy, .kn-pop";
   var cur = null, timer = null;
 

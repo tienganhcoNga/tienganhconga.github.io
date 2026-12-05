@@ -51,6 +51,12 @@ main{padding-block:24px 40px;scroll-margin-top:64px}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .btn.big{font-size:1.2rem;padding:10px 22px}
+.sp-btn{font-family:var(--f-display);font-weight:800;font-size:1.1rem;border:3px solid #1d2a44;background:#fff;color:#1d2a44;border-radius:999px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 0 #1d2a44}
+.sp-btn.sm{font-size:.95rem;padding:4px 14px}
+.sp-btn.go{background:#ff4f86;color:#fff;font-size:1.35rem;padding:10px 30px}
+.sp-btn:disabled,.sp-btn[disabled]{opacity:.4;cursor:default}
+.sp-btn:not(:disabled):not([disabled]):hover{transform:translateY(-2px)}
+@media (max-width:560px){ .sp-btn{font-size:1rem;padding:7px 14px} .sp-btn.go{font-size:1.15rem;padding:9px 22px} }
 .chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-weight:700;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .say{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:32px;height:32px;display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;color:var(--accent)}
@@ -155,10 +161,10 @@ body.in-unit .stp .e{font-size:1.9rem}
 .go-next.cta-now.cta-now.cta-now{animation:goNudge 1.8s ease-in-out infinite,ctaShine 2.4s ease-in-out infinite}
 @keyframes ctaHop{0%,58%,100%{transform:none}68%{transform:translateY(-5px) scale(1.07)}78%{transform:translateY(0) scale(.97)}88%{transform:translateY(-2px) scale(1.03)}}
 @keyframes ctaShine{0%,45%{background-position:130% 0}75%,100%{background-position:-30% 0}}
-.btn.primary,.sk-sbtn.go,.sp-btn.go,.go-next{transition:transform .12s ease}
+.btn.primary,.sp-btn.go,.go-next{transition:transform .12s ease}
 .cta-now.cta-now.cta-now:hover{animation-play-state:paused}
-.btn.primary:not(:disabled):hover,.sk-sbtn.go:not(:disabled):hover,.sp-btn.go:not(:disabled):hover,.go-next:hover{transform:translateY(-2px) scale(1.04)}
-.btn.primary:not(:disabled):active,.sk-sbtn.go:not(:disabled):active,.sp-btn.go:not(:disabled):active,.go-next:active{animation:none;transform:translateY(3px) scale(.95)}
+.btn.primary:not(:disabled):hover,.sp-btn.go:not(:disabled):not([disabled]):hover,.go-next:hover{transform:translateY(-2px) scale(1.04)}
+.btn.primary:not(:disabled):active,.sp-btn.go:not(:disabled):not([disabled]):active,.go-next:active{animation:none;transform:translateY(3px) scale(.95)}
 @media (prefers-reduced-motion:reduce){ .cta-now{animation:none!important} }
 
 /* Collapse sections in roadmap/guide */

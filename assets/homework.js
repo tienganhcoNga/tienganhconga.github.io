@@ -313,8 +313,8 @@
     /* nút ◀ Next ▶ dưới mỗi câu, giống nút ◀ ▶ của On Stage (speaking.js stageShow): bé bấm Next để xem câu sau
        dù chưa trả lời (không tính sai, xem end()), bấm ◀ để xem lại câu trước. */
     function gNav(noNext) {
-      return '<div class="sk-ctl" style="margin-top:10px"><button class="sk-sbtn" type="button" data-hw="g-prev"' + (G.i ? "" : " disabled") + ' aria-label="Back">◀</button>' +
-        (noNext ? "" : '<button class="sk-sbtn go" type="button" data-hw="g-next">Next ▶</button>') + "</div>";
+      return '<div class="sk-ctl" style="margin-top:10px"><button class="sp-btn" type="button" data-hw="g-prev"' + (G.i ? "" : " disabled") + ' aria-label="Back">◀</button>' +
+        (noNext ? "" : '<button class="sp-btn go" type="button" data-hw="g-next">Next ▶</button>') + "</div>";
     }
     function show() {
       var box = $("#hwBox"); if (!box || !G) return;
@@ -324,7 +324,7 @@
       var t = G.t, it = G.list[G.i], h = "";
       if (t.extra) return showExtra(box);
       if (t.id === "listen") {
-        h = '<div class="sk-gq"><button class="sk-sbtn go" type="button" data-hw="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
+        h = '<div class="sk-gq"><button class="sp-btn go" type="button" data-hw="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
           shuffle(others(G.P, it, "ic", 3).concat([it])).map(function (o) { return '<button class="sk-opt" type="button" data-hw="ans" data-v="' + esc(o.w) + '" aria-label="picture">' + icon(o.ic) + "</button>"; }).join("") + "</div>";
         setTimeout(function () { speak(it.w); }, 300);
       } else if (t.id === "look") {
@@ -351,17 +351,17 @@
         G.hint = 0;
         h = '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + "</span>" + spk(it.w) + "</div>" +
           '<div class="hw-wr"><input id="hwIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Write the word" placeholder="' + new Array(it.w.length + 1).join("_ ").trim() + '">' +
-          '</div><div class="sk-ctl"><button class="sk-sbtn go" type="button" data-hw="check">✔ Check</button><button class="sk-sbtn" type="button" data-hw="whint">💡 Help</button></div>';
+          '</div><div class="sk-ctl"><button class="sp-btn go" type="button" data-hw="check">✔ Check</button><button class="sp-btn" type="button" data-hw="whint">💡 Help</button></div>';
       } else if (t.id === "trace") {
         h = '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + "</span>" + spk(it.w) + "</div>" +
           '<div class="hw-pad"><canvas class="g" aria-hidden="true"></canvas><canvas class="ink" aria-label="Write here"></canvas></div>' +
-          '<div class="sk-ctl"><button class="sk-sbtn" type="button" data-hw="pclr">🧽 Clear</button><button class="sk-sbtn go" type="button" data-hw="pok">✔ Done</button></div>';
+          '<div class="sk-ctl"><button class="sp-btn" type="button" data-hw="pclr">🧽 Clear</button><button class="sp-btn go" type="button" data-hw="pok">✔ Done</button></div>';
         setTimeout(function () { speak(it.w); }, 300);
       } else if (t.id === "wsent") {
         G.hint = 0;
         h = '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + "</span>" + spk(it.w) + (it.vi ? (HD.showVi ? '<p class="hw-hint">' + esc(it.vi) + "</p>" : vi(it.vi)) : "") + "</div>" +
           '<div class="hw-wr wide"><input id="hwIn" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Write the sentence"></div>' +
-          '<div class="sk-ctl"><button class="sk-sbtn go" type="button" data-hw="check">✔ Check</button><button class="sk-sbtn" type="button" data-hw="whint">💡 Help</button></div>';
+          '<div class="sk-ctl"><button class="sp-btn go" type="button" data-hw="check">✔ Check</button><button class="sp-btn" type="button" data-hw="whint">💡 Help</button></div>';
         setTimeout(function () { speak(it.w, { rate: 0.75 }); }, 300);
       } else if (t.id === "gap") {
         var gap = fill(it.ex).replace(/<b>[\s\S]*?<\/b>/, '<span class="sk-gap">____</span>');
@@ -371,11 +371,11 @@
         G.tok = tokens(it);
         h = '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + '</span></div><div class="hw-sent" id="hwSent"></div>' +
           '<div class="hw-tl wd">' + mix(G.tok.map(function (x, j) { return { x: x, j: j }; })).map(function (o) { return '<button type="button" data-hw="tok" data-v="' + esc(o.x) + '">' + esc(o.x) + "</button>"; }).join("") + "</div>" +
-          '<div class="sk-ctl"><button class="sk-sbtn sm" type="button" data-hw="ohint">🔊 Help</button></div>';
+          '<div class="sk-ctl"><button class="sp-btn sm" type="button" data-hw="ohint">🔊 Help</button></div>';
       } else if (t.id === "say") {
         h = '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gword" id="hwWord" hidden>' + esc(it.w) + '</p><p class="sk-gmsg" id="hwMsg">' + (SR ? "Say the word!" : "Say the word, then check!") + "</p></div>" +
-          '<div class="sk-ctl">' + (SR ? '<button class="sk-sbtn go" type="button" data-hw="mic">🎤 Say it</button>' : "") +
-          '<button class="sk-sbtn" type="button" data-hw="shint">🔊 Help</button><button class="sk-sbtn" type="button" data-hw="said">' + (SR ? "Next ▶" : "✓ I said it!") + "</button></div>";
+          '<div class="sk-ctl">' + (SR ? '<button class="sp-btn go" type="button" data-hw="mic">🎤 Say it</button>' : "") +
+          '<button class="sp-btn" type="button" data-hw="shint">🔊 Help</button><button class="sp-btn" type="button" data-hw="said">' + (SR ? "Next ▶" : "✓ I said it!") + "</button></div>";
       } else if (t.id === "talk") return showTalk(box);
       else if (t.id === "qa") return showQA(box);
       box.innerHTML = gh() + h + (t.id === "match" ? "" : gNav(t.id === "say"));
@@ -555,7 +555,7 @@
         card(3, "This or that?", "Câu hỏi lựa chọn", YOUNG ? "Hỏi hai lựa chọn, con chỉ cần nói một từ." : "Hỏi hai lựa chọn, con trả lời cả câu.", ln(P, T[2][0]) + ln(Kd, T[2][1])) +
         card(4, "Look and talk", "Đọc tranh, sách trước khi ngủ", "Chỉ vào tranh trong sách hoặc đồ thật rồi hỏi.", ln(P, T[3][0]) + ln(Kd, T[3][1])) +
         (T[4] ? '<p class="vi-t note" lang="vi">🏠 Từ dùng thêm ở nhà: ' + esc(T[4]) + "</p>" : "") +
-        '</div><div class="sk-ctl" style="margin-top:12px"><button class="sk-sbtn go" type="button" data-hw="tdone">✓ We talked today!</button></div>';
+        '</div><div class="sk-ctl" style="margin-top:12px"><button class="sp-btn go" type="button" data-hw="tdone">✓ We talked today!</button></div>';
     }
     function showQA(box) {
       var L = pickN(qaPool(G.g), 6);
@@ -563,7 +563,7 @@
         return '<div class="hw-tc"><h5>' + (k + 1) + ".</h5>" +
           '<div class="hw-ln p"><span class="who" aria-hidden="true">🙋</span><span class="t">' + esc(q[0]) + vi(q[2]) + "</span>" + spk(q[0]) + "</div>" +
           '<div class="hw-ln k"><span class="who" aria-hidden="true">🧒</span><span class="t hid">' + esc(q[1]) + vi(q[3]) + '</span><button class="hw-sp" type="button" data-hw="peek" aria-label="Show">👀</button>' + spk(q[1]) + "</div></div>";
-      }).join("") + '</div><div class="sk-ctl" style="margin-top:12px"><button class="sk-sbtn go" type="button" data-hw="tdone">✓ I can answer!</button></div>';
+      }).join("") + '</div><div class="sk-ctl" style="margin-top:12px"><button class="sp-btn go" type="button" data-hw="tdone">✓ I can answer!</button></div>';
     }
     /* ---------- bài riêng của Unit ---------- */
     function showExtra(box) {
@@ -572,11 +572,11 @@
         G.hint = 0;
         h = '<div class="sk-gq col"><span class="hw-txt">' + esc(it.txt) + "</span>" + spk(it.a) + "</div>" +
           '<div class="hw-wr"><input id="hwIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Write the word"></div>' +
-          '<div class="sk-ctl"><button class="sk-sbtn go" type="button" data-hw="check">✔ Check</button><button class="sk-sbtn" type="button" data-hw="whint">💡 Help</button></div>';
+          '<div class="sk-ctl"><button class="sp-btn go" type="button" data-hw="check">✔ Check</button><button class="sp-btn" type="button" data-hw="whint">💡 Help</button></div>';
       } else if (x.kind === "speak") {
         h = '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + it.pic + "</span></div>" +
           '<div class="hw-tc">' + it.lines.map(function (l) { return '<div class="hw-ln"><span class="who" aria-hidden="true">🧒</span><span class="t">' + esc(l) + "</span>" + spk(l) + "</div>"; }).join("") + "</div>" +
-          '<div class="sk-ctl" style="margin-top:12px"><button class="sk-sbtn" type="button" data-hw="sall">▶ Listen to all</button><button class="sk-sbtn go" type="button" data-hw="said">✓ I said it!</button></div>';
+          '<div class="sk-ctl" style="margin-top:12px"><button class="sp-btn" type="button" data-hw="sall">▶ Listen to all</button><button class="sp-btn go" type="button" data-hw="said">✓ I said it!</button></div>';
       } else {
         var top = it.s ? '<div class="hw-seq">' + it.s.map(function (v) { return v === null ? '<span class="gp">?</span>' : "<span>" + v + "</span>"; }).join("") + "</div>"
           : it.txt != null ? '<span class="hw-txt">' + esc(it.txt) + "</span>" : '<span class="hw-pic" aria-hidden="true">' + it.pic + "</span>";

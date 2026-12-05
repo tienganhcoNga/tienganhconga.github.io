@@ -934,7 +934,7 @@
     var o = document.createElement("div"); o.className = "sk-stage"; o.id = "skStage";
     o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "On stage");
     o.innerHTML = '<div class="sk-curtain l" aria-hidden="true"></div><div class="sk-curtain r" aria-hidden="true"></div>' +
-      '<div class="sk-top"><button class="sk-sbtn sm" type="button" data-sk="st-close">✕ Exit</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● REC</span></div>' +
+      '<div class="sk-top"><button class="sp-btn sm" type="button" data-sk="st-close">✕ Exit</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● REC</span></div>' +
       '<div class="sk-scard" id="skCard"></div><div class="sk-ctl" id="skCtl"></div>';
     document.body.appendChild(o); document.documentElement.classList.add("sk-lock");
     var c = $("#skCard"); c.className = "sk-scard c1 enter";
@@ -943,7 +943,7 @@
       (t.type === "talk" ? " · " + esc(roleName(t, "A")) + " & " + esc(roleName(t, "B")) : t.type === "compare" ? " · two friends, one side each" : "") + "</p>" +
       '<p class="sk-ssub">Stand tall. Look at your friends. Speak loud!</p>' +
       (canRec ? '<label class="sk-check"><input type="checkbox" id="skRecBox"> 🎙️ Record my voice</label>' : "");
-    $("#skCtl").innerHTML = '<button class="sk-sbtn go" type="button" data-sk="st-start">Start ▶</button>';
+    $("#skCtl").innerHTML = '<button class="sp-btn go" type="button" data-sk="st-start">Start ▶</button>';
     speak("Ready? Let's go!");
     var s = $("#skCtl button"); if (s) s.focus();
   }
@@ -977,10 +977,10 @@
     c.className = "sk-scard " + CARD_C[ST.i % CARD_C.length]; void c.offsetWidth; c.classList.add("enter");
     c.innerHTML = whoTag(g) + '<span class="sk-big" aria-hidden="true">' + icon(g.ic || (ST.t.type === "talk" ? ST.t.roles[g.who][0] : "🎤")) + '</span><p class="sk-sline' + (ST.text ? "" : " hid") + '">' + sentLines(g.html) + "</p>"; bigFit(c);
     $("#skDots").innerHTML = ST.L.map(function (_, k) { return '<i class="' + (k < ST.i ? "ok" : k === ST.i ? "now" : "") + '"></i>'; }).join("");
-    $("#skCtl").innerHTML = '<button class="sk-sbtn" type="button" data-sk="st-prev"' + (ST.i ? "" : " disabled") + ' aria-label="Back">◀</button>' +
-      '<button class="sk-sbtn" type="button" data-sk="st-hint">🔊 Help</button>' +
-      '<button class="sk-sbtn" type="button" data-sk="st-text">' + (ST.text ? "🙈 Hide words" : "👀 Show words") + "</button>" +
-      '<button class="sk-sbtn go" type="button" data-sk="st-next">' + (ST.i === ST.L.length - 1 ? "Finish! 🎉" : "Next ▶") + "</button>";
+    $("#skCtl").innerHTML = '<button class="sp-btn" type="button" data-sk="st-prev"' + (ST.i ? "" : " disabled") + ' aria-label="Back">◀</button>' +
+      '<button class="sp-btn" type="button" data-sk="st-hint">🔊 Help</button>' +
+      '<button class="sp-btn" type="button" data-sk="st-text">' + (ST.text ? "🙈 Hide words" : "👀 Show words") + "</button>" +
+      '<button class="sp-btn go" type="button" data-sk="st-next">' + (ST.i === ST.L.length - 1 ? "Finish! 🎉" : "Next ▶") + "</button>";
     chime(true);
   }
   function stageEnd() {
@@ -988,10 +988,10 @@
     $("#skDots").innerHTML = ST.L.map(function () { return '<i class="ok"></i>'; }).join("");
     var c = $("#skCard"); c.className = "sk-scard c3 enter";
     c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">Wonderful!</p><p class="sk-ssub">Everyone, clap your hands! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
-    $("#skCtl").innerHTML = (ST.rec ? '<button class="sk-sbtn go" type="button" data-sk="st-play" id="skPlay" hidden>▶ Hear my voice</button>' :
+    $("#skCtl").innerHTML = (ST.rec ? '<button class="sp-btn go" type="button" data-sk="st-play" id="skPlay" hidden>▶ Hear my voice</button>' :
       /* đã tick ghi âm mà micro không mở được: báo rõ, kèm lý do */
-      ST.recFail ? '<button class="sk-sbtn" type="button" disabled>🎙️ No recording<span class="vi-t" lang="vi">Chưa ghi âm được</span><small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(REC.err || "?") + "</small></button>" : "") +
-      '<button class="sk-sbtn" type="button" data-sk="st-again">↺ Again</button><button class="sk-sbtn" type="button" data-sk="st-close">✕ Close</button>';
+      ST.recFail ? '<button class="sp-btn" type="button" disabled>🎙️ No recording<span class="vi-t" lang="vi">Chưa ghi âm được</span><small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(REC.err || "?") + "</small></button>" : "") +
+      '<button class="sp-btn" type="button" data-sk="st-again">↺ Again</button><button class="sp-btn" type="button" data-sk="st-close">✕ Close</button>';
     applause(3.5); confetti(110); markStep("talk"); setTimeout(function () { if (ST && !REC.audio) speak("Wonderful! Great job!"); }, 900);
   }
   function closeStage() {
@@ -1067,8 +1067,8 @@
   /* nút ◀ Next ▶ dưới mỗi câu, giống nút ◀ ▶ của On Stage (stageShow): bé bấm Next để xem câu sau dù chưa trả lời
      (không tính sai, xem gameEnd), bấm ◀ để xem lại câu trước. "say" đã có nút tiến (said/mic) nên chỉ thêm ◀. */
   function gNav() {
-    var back = '<button class="sk-sbtn" type="button" data-g="g-prev"' + (G.i ? "" : " disabled") + ' aria-label="Back">◀</button>';
-    return '<div class="sk-ctl" style="margin-top:10px">' + back + (G.type === "say" ? "" : '<button class="sk-sbtn go" type="button" data-g="g-next">Next ▶</button>') + "</div>";
+    var back = '<button class="sp-btn" type="button" data-g="g-prev"' + (G.i ? "" : " disabled") + ' aria-label="Back">◀</button>';
+    return '<div class="sk-ctl" style="margin-top:10px">' + back + (G.type === "say" ? "" : '<button class="sp-btn go" type="button" data-g="g-next">Next ▶</button>') + "</div>";
   }
   function gameShow() {
     var box = gbox(); if (!box || !G) return;
@@ -1076,7 +1076,7 @@
     box.scrollIntoView({ block: "nearest", behavior: "smooth" });
     var it = G.list[G.i]; G.miss = false;
     if (G.type === "listen") {
-      box.innerHTML = gTop() + '<div class="sk-gq"><button class="sk-sbtn go" type="button" data-g="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
+      box.innerHTML = gTop() + '<div class="sk-gq"><button class="sp-btn go" type="button" data-g="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
         options(it, 4, "ic").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '" aria-label="picture">' + icon(o.ic) + "</button>"; }).join("") + "</div>" + gNav();
       setTimeout(function () { speak(it.w, { rate: 0.8, queue: true }); }, 300);
     } else if (G.type === "look") {
@@ -1089,9 +1089,9 @@
     } else if (G.type === "say") {
       box.innerHTML = gTop() + '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gword" id="gWord" hidden>' + esc(it.w) + "</p>" +
         '<p class="sk-gmsg" id="gMsg">' + (SR ? "Say the word!" : "Say the word, then check!") + "</p></div>" +
-        '<div class="sk-ctl">' + (SR ? '<button class="sk-sbtn go" type="button" data-g="mic">🎤 Say it</button>' : "") +
-        '<button class="sk-sbtn" type="button" data-g="hint">🔊 Help</button>' +
-        '<button class="sk-sbtn" type="button" data-g="said">' + (SR ? "Next ▶" : "✓ I said it!") + "</button></div>" + gNav();
+        '<div class="sk-ctl">' + (SR ? '<button class="sp-btn go" type="button" data-g="mic">🎤 Say it</button>' : "") +
+        '<button class="sp-btn" type="button" data-g="hint">🔊 Help</button>' +
+        '<button class="sp-btn" type="button" data-g="said">' + (SR ? "Next ▶" : "✓ I said it!") + "</button></div>" + gNav();
     }
   }
   function gameAnswer(btn) {
