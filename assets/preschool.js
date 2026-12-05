@@ -95,8 +95,16 @@
 
   /* ---------- roadmap ---------- */
   function roadmap() {
-    var S = P.sessionParts, total = P.units.length * S.length, perWeek = 2, weeks = total / perWeek;
-    var h = '<div class="v-head"><span class="v-ic" aria-hidden="true">🗺️</span><div><span class="v-n">' + esc(P.phase) + "</span><h2>Lộ trình " + esc(P.span) + '</h2><span class="v-vi">' + weeks + " tuần · " + total + " buổi · mỗi tuần 2 buổi · mỗi buổi 30–45 phút</span></div></div>";
+    var S = P.sessionParts, total = P.units.length * S.length, perWeek = 2, weeks = total / perWeek,
+      pre = P.extra && P.extra.start && P.extra.start.weeks && P.weekStart ? P.extra.start.weeks.length : 0;
+    var h = '<div class="v-head"><span class="v-ic" aria-hidden="true">🗺️</span><div><span class="v-n">' + esc(P.phase) + "</span><h2>Lộ trình " + esc(P.span) + '</h2><span class="v-vi">' + (pre ? (pre + weeks) + " tuần · " + pre * 2 + " buổi làm quen + " + total + " buổi học Unit" : weeks + " tuần · " + total + " buổi") + " · mỗi tuần 2 buổi · mỗi buổi 30–45 phút</span></div></div>";
+    if (pre) {
+      var m0 = P.monthStart, u0 = P.weekStart || 1, mEnd = m0 + Math.ceil(weeks / 4) - 1;
+      h += '<div class="block"><h3>🗓️ Thời gian cả giai đoạn</h3><ul>' +
+        "<li><b>Tháng 1–" + (m0 - 1) + " (Tuần 1–" + pre + "): " + pre * 2 + " buổi làm quen</b>, ngoài giáo án. Bé xem video, hát, làm động tác, chơi game (xem mục 🎬 bên dưới).</li>" +
+        "<li><b>Tháng " + m0 + "–" + mEnd + " (Tuần " + u0 + "–" + (u0 + weeks - 1) + "): " + total + " buổi học giáo án</b>, " + P.units.length + " Unit, mỗi Unit " + S.length + " buổi (1 tuần rưỡi). Lịch từng buổi ở bảng theo tháng bên dưới.</li>" +
+        "<li><b>Tổng:</b> " + (pre + weeks) + " tuần, " + (pre * 2 + total) + " buổi, khoảng " + mEnd + " tháng.</li></ul></div>";
+    }
     h += '<div class="block"><h3>Mục tiêu sau giai đoạn này</h3><ul class="goals">' + P.goals.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul></div>";
     /* Xem và chơi thêm (P.extra): video làm quen cho tuần đầu, rồi game Wordwall, video YouTube theo từng Unit.
        start:{ note, links:[[kiểu,"tên","url"]] }, units:[[mã Unit, [[kiểu,"tên","url"]]]] (kiểu: "game" | "video" | "song") */
