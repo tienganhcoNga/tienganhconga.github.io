@@ -292,7 +292,9 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 
 /* trò chơi */
 .sk-gtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.sk-gbox{background:var(--accent-soft);border-radius:16px;padding:16px;min-height:200px}
+/* Ô trò chơi: khóa chiều rộng theo nội dung (tối đa 560px + đệm) để không to khoảng trống thừa trên màn hình rộng
+   (cô dặn 2026-12-05: ô to mà chỉ thấy vài thẻ nhỏ lọt thỏm giữa khoảng trống xanh) */
+.sk-gbox{background:var(--accent-soft);border-radius:16px;padding:16px;min-height:200px;max-width:624px;margin:0 auto}
 .sk-gstart{text-align:center;padding:40px 0;font-size:1.1rem}
 .sk-gtop{display:flex;justify-content:space-between;font-weight:700;color:var(--muted);margin-bottom:8px}
 .sk-gq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:6px 0 16px;min-height:70px}
