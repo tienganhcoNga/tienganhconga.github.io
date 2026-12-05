@@ -160,3 +160,9 @@ body.in-unit .stp .e{font-size:1.9rem}
 .btn.primary:not(:disabled):hover,.sk-sbtn.go:not(:disabled):hover,.sp-btn.go:not(:disabled):hover,.go-next:hover{transform:translateY(-2px) scale(1.04)}
 .btn.primary:not(:disabled):active,.sk-sbtn.go:not(:disabled):active,.sp-btn.go:not(:disabled):active,.go-next:active{animation:none;transform:translateY(3px) scale(.95)}
 @media (prefers-reduced-motion:reduce){ .cta-now{animation:none!important} }
+
+/* Collapse sections in roadmap/guide */
+.blk-tog{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--accent);margin-left:8px;padding:0 2px;vertical-align:middle;line-height:1}
+.blk-tog:hover{opacity:.7}
+.blk-collapsed>*:not(h3):not(.b-head){display:none!important}
+.blk-collapsed>.b-head>*:not(h3){display:none!important}

@@ -764,7 +764,7 @@
       if (window.LopHocPIN) window.LopHocPIN.guard($("#notesBox"), notesBody); else notesBody($("#notesBox"));
     }
     else if (hw && hw.hub) { cur.r = null; main.innerHTML = HW.hub(); }
-    else { cur.r = null; id = "lo-trinh"; main.innerHTML = guide(); }
+    else { cur.r = null; id = "lo-trinh"; main.innerHTML = guide(); collapseGuide(); }
     $$("#units a[data-id]").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("data-id") === id ? "page" : "false"); });
     var on = $('#units a[aria-current="page"]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
     document.title = (hwPage ? "Homework " + unitLabel(hw.g) + ": " + D.units[hw.g].en : r ? r.n + ": " + r.title : id === "answers" ? "Cẩm nang" : hw && hw.hub ? "Homework" : "Lộ trình") + " · " + D.pageName;

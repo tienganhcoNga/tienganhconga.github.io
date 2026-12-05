@@ -1246,7 +1246,7 @@
     if (!u) { id = "lo-trinh"; curUnit = null; onShowFn = null; }
     syncBar(u);
     $("#view").classList.toggle("is-unit", !!u);
-    if (u) unitView(u); else $("#view").innerHTML = roadmap();
+    if (u) unitView(u); else { $("#view").innerHTML = roadmap(); collapseRoadmap(); }
     document.title = (u ? u.n + " · " + u.zh : "Lộ trình") + " · Tiếng Trung";
     window.scrollTo(0, 0);
   }
