@@ -1,6 +1,6 @@
 /* Nút "bấm tiếp đây": mỗi lúc chỉ MỘT nút kêu gọi hành động (CTA) được nhún và có vệt sáng (lớp .cta-now, kiểu ở course.css).
    - Nút CTA: nút chính màu đậm (.btn.primary, .sp-btn.go, .go-next), nút chọn cách học trong bài nói
-     (👂 Listen → 🦜 Say after me → 🙈 By myself → 🌟 On stage: .sk-mode, .sp-mode) và ô chọn trò chơi (.gtabs/.sk-gtabs .chip,
+     (👂 Listen → 🦜 Repeat → 🙈 By myself → 🌟 On stage: .sk-mode, .sp-mode) và ô chọn trò chơi (.gtabs/.sk-gtabs .chip,
      chỉ khi bé chưa chọn trò nào; đã chọn thì nhường cho nút trong trò chơi).
    - Thứ tự: từ trái sang phải, từ trên xuống dưới. Bé bấm nút nào rồi thì nút đó thôi nhún, nút kế tiếp nhún.
    - Nút rời khỏi Unit/bài đang học (link sang Unit khác, bài khác) xếp sau cùng: chỉ nhún khi trong bài không còn nút nào khác

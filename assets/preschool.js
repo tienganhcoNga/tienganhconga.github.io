@@ -672,7 +672,7 @@
   function speechBlock(u) {
     if (!u.speech) return "";
     var S = segs(u), L = spList(u), s = spCur(u);
-    var modes = [["listen", "👂", "Listen", "Listen and look"], ["repeat", "🦜", "Say after me", "Listen and say it"],
+    var modes = [["listen", "👂", "Listen", "Listen and look"], ["repeat", "🦜", "Repeat", "Listen and say it"],
       ["stage", "🌟", "On stage!", "Speak to the class"]];
     return KID.panel("speech", { cls: "speech", id: "speech", extra: '<span class="muted">' + esc(s.t) + "</span>", body:
       (L.length > 1 ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' + L.map(function (x, k) {
