@@ -388,8 +388,8 @@
     if (t.type === "talk") m.push(["roleA", t.roles.A[0], "Be " + roleName(t, "A"), "You say " + roleName(t, "A") + "'s part"], ["roleB", t.roles.B[0], "Be " + roleName(t, "B"), "You say " + roleName(t, "B") + "'s part"]);
     else m.push(["repeat", "🦜", "Repeat", "Listen and say it"]);
     m.push(["self", "🙈", "Say it alone", "Look at the pictures"], ["stage", "🌟", "On stage!", "Speak to the class"]);
-    return '<div class="sk-modes">' + m.map(function (x) {
-      return '<button class="sk-mode m-' + x[0] + '" type="button" data-sk="' + x[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + x[1] + "</span><b>" + esc(x[2]) + "</b><small>" + esc(x[3]) + vi(MODE_VI[x[0]]) + "</small></button>";
+    return '<div class="sp-modes">' + m.map(function (x) {
+      return '<button class="sp-mode m-' + x[0] + '" type="button" data-sk="' + x[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + x[1] + "</span><b>" + esc(x[2]) + "</b><small>" + esc(x[3]) + vi(MODE_VI[x[0]]) + "</small></button>";
     }).join("") + "</div>";
   }
 
@@ -803,7 +803,7 @@
     RUN.id = null; RUN.timers.forEach(clearTimeout); RUN.timers = [];
     if (hasSpeech) speechSynthesis.cancel();
     $$(".sk-ln").forEach(function (n) { n.classList.remove("on", "turn"); });
-    $$(".sk-mode.m-listen,.sk-mode.m-repeat,.sk-mode.m-roleA,.sk-mode.m-roleB").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    $$(".sp-mode.m-listen,.sp-mode.m-repeat,.sp-mode.m-roleA,.sp-mode.m-roleB").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
     var st = $("#skStop"); if (st) st.hidden = true; status("");
   }
   function sayThen(g, rate, then) {
@@ -818,7 +818,7 @@
     var t = curTask(); if (!t) return;
     stop(); var L = lines(t), els = $$("#skArea .sk-ln"), i = 0, mine = mode === "roleA" ? "A" : mode === "roleB" ? "B" : null;
     RUN.id = {}; $("#skStop").hidden = false;
-    $$(".sk-mode.m-" + mode).forEach(function (b) { b.setAttribute("aria-pressed", "true"); });
+    $$(".sp-mode.m-" + mode).forEach(function (b) { b.setAttribute("aria-pressed", "true"); });
     var slow = mode === "listen" ? (D.rate || 0.85) : (D.rate || 0.85) - 0.1;
     (function step() {
       els.forEach(function (n) { n.classList.remove("on", "turn"); });

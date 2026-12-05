@@ -124,15 +124,15 @@ img.sk-img{display:inline-block;width:1.2em;height:1.2em;object-fit:contain;vert
 .sk-use{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:.8rem;color:var(--muted);margin-top:4px}
 .sk-use span{border:1px solid var(--line);border-radius:999px;padding:0 8px;background:var(--bg)}
 .sk-use span.new{border-color:var(--pink);color:var(--pink);font-weight:700}
-.sk-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:12px}
-.sk-mode{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;cursor:pointer;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
-.sk-mode .e{grid-row:span 2;font-size:1.7rem;line-height:1}
-.sk-mode b{font-family:var(--f-display);font-size:1.02rem;line-height:1.2}
-.sk-mode small{color:var(--muted);font-size:.78rem;line-height:1.25}
-.sk-mode:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
-.sk-mode[aria-pressed="true"]{background:var(--gold-soft);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
-.sk-mode.m-stage{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--pink) 60%,#000)}
-.sk-mode.m-stage small{color:#fff}
+.sp-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:12px}
+.sp-mode{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;cursor:pointer;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.sp-mode .e{grid-row:span 2;font-size:1.7rem;line-height:1}
+.sp-mode b{font-family:var(--f-display);font-size:1.02rem;line-height:1.2}
+.sp-mode small{color:var(--muted);font-size:.78rem;line-height:1.25}
+.sp-mode:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.sp-mode[aria-pressed="true"]{background:var(--gold-soft);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.sp-mode.m-stage{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--pink) 60%,#000)}
+.sp-mode.m-stage small{color:#fff}
 .sk-bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:14px}
 .sk-bar label{font-weight:700}
 .sk-bar input{font:inherit;font-family:var(--f-display);font-weight:700;font-size:1.05rem;border:2px solid var(--line);border-radius:10px;padding:2px 10px;width:10em;max-width:55vw;background:var(--surface);color:var(--ink)}
@@ -271,7 +271,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
   .sk-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sk-stage{padding-left:calc(var(--cw) + 4px);padding-right:calc(var(--cw) + 4px)}
 }
-@media (prefers-reduced-motion:reduce){ .sk-scard.enter,.sk-confetti span{animation:none} .sk-ln,.sk-mode{transition:none} }
+@media (prefers-reduced-motion:reduce){ .sk-scard.enter,.sk-confetti span{animation:none} .sk-ln,.sp-mode{transition:none} }
 .sk-badge{display:inline-block;margin-left:6px;font-size:.72rem;letter-spacing:.04em;background:var(--gold);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle}
 
 /* thẻ từ có câu ví dụ */
@@ -348,12 +348,12 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .sk-mc:not(.up):not(.ok) .vi-t{visibility:hidden} /* Song ngữ không lộ nghĩa trên thẻ chưa lật */
 /* Bước Talk gọn lại (iPad thấy được nhiều lời thoại hơn): nút chọn cách học chỉ còn hình + tên trên một hàng,
    dòng giải thích nhỏ vẫn còn cho máy đọc màn hình. */
-.sk-modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-bottom:8px;counter-reset:sk-step}
-.sk-mode{display:flex;justify-content:center;gap:6px;padding:6px 8px}
-.sk-mode .e{font-size:1.4rem}
-.sk-mode b{white-space:nowrap}
-.sk-mode b::before{counter-increment:sk-step;content:counter(sk-step)". "}
-.sk-mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sp-modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-bottom:8px;counter-reset:sp-step}
+.sp-mode{display:flex;justify-content:center;gap:6px;padding:6px 8px}
+.sp-mode .e{font-size:1.4rem}
+.sp-mode b{white-space:nowrap}
+.sp-mode b::before{counter-increment:sp-step;content:counter(sp-step)". "}
+.sp-mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Bước Talk gọn hơn:
    - thẻ chọn bài nói giữ loại bài + tên bài (không tràn ra ngoài); tiêu đề to bên dưới đã bỏ vì trùng với thẻ đang chọn.
    - Song ngữ: nghĩa tiếng Việt trên thẻ và trên các nút Listen / Be Mom / On stage xuống dòng riêng, không bị cắt. */
@@ -365,8 +365,8 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){ .sk-tab{transition:none} }
 .sk-tab .e{grid-row:span 3}
 .sk-tab > *{min-width:0}
-html.bi .sk-mode b .vi-t{display:block;margin:0;font-size:.75em}
-.sk-mode.m-stage .vi-t{color:#fff}
+html.bi .sp-mode b .vi-t{display:block;margin:0;font-size:.75em}
+.sp-mode.m-stage .vi-t{color:#fff}
 .sk-bar{border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
 /* Listen (kho từ) cho bé: hàng nút ➕ More words / 🗂️ All topics; NEW ghi một lần cạnh tên nhóm */
 .wb-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 4px}
