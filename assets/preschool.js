@@ -673,7 +673,7 @@
     if (!u.speech) return "";
     var S = segs(u), L = spList(u), s = spCur(u);
     var modes = [["listen", "👂", "Listen", "Listen and look"], ["repeat", "🦜", "Say after me", "Listen and say it"],
-      ["self", "🙈", "By myself", "Look at the pictures"], ["stage", "🌟", "On stage!", "Speak to the class"]];
+      ["stage", "🌟", "On stage!", "Speak to the class"]];
     return KID.panel("speech", { cls: "speech", id: "speech", extra: '<span class="muted">' + esc(s.t) + "</span>", body:
       (L.length > 1 ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' + L.map(function (x, k) {
         return '<button class="chip" type="button" data-sp="pick" data-k="' + k + '" aria-pressed="' + (x === s) + '">🎤 ' + esc(x.t) + "</button>"; }).join("") + "</div>" : "") +
@@ -684,7 +684,12 @@
       '<div class="sp-paper" id="spPaper">' + S.map(function (g, k) {
         return '<button class="sp-note c-' + NOTE_C[k % NOTE_C.length] + (g.wide ? " wide" : "") + '" type="button" data-sp-s="' + k + '"><span class="sp-art" aria-hidden="true">' + g.ic + "</span>" +
           '<span class="sp-body"><span class="sp-txt">' + g.html + "</span>" + vi(g.vi) + cueTag(g.cue) + '<span class="sp-turn" aria-hidden="true">🎤 Your turn!<i></i></span></span></button>';
-      }).join("") + "</div>" });
+      }).join("") + "</div>" +
+      /* Nút qua bài nói khác trong Unit, không cần kéo lên bấm lại chip 🎤 ở trên (cô dặn 2026-12-05) */
+      (L.length > 1 ? '<div class="u-nav">' +
+        ((SP.k || 0) > 0 ? '<button class="btn" type="button" data-sp="prevsp">← ' + esc(L[(SP.k || 0) - 1].t) + "</button>" : "<span></span>") +
+        ((SP.k || 0) < L.length - 1 ? '<button class="btn primary" type="button" data-sp="nextsp">' + esc(L[(SP.k || 0) + 1].t) + " →</button>" : "") +
+        "</div>" : "") });
   }
   function later(fn, ms) { SP.timers.push(setTimeout(fn, ms)); }
   function spStatus(t) { var s = $("#spStatus"); if (s) s.textContent = t || ""; }
@@ -881,6 +886,11 @@
     if (a === "pick" && cur) {
       spStop(); SP.k = +b.getAttribute("data-k");
       var old = $("#speech"); if (old) { old.outerHTML = speechBlock(cur); $("#speech").scrollIntoView({ block: "nearest" }); }
+      return;
+    }
+    if ((a === "prevsp" || a === "nextsp") && cur) {
+      spStop(); SP.k = (SP.k || 0) + (a === "nextsp" ? 1 : -1);
+      var old2 = $("#speech"); if (old2) { old2.outerHTML = speechBlock(cur); $("#speech").scrollIntoView({ block: "nearest" }); }
       return;
     }
     if (a === "listen") spRun(false);
