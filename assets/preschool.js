@@ -367,6 +367,12 @@
   function idx(cfg) { return cfg.only || cur.words.map(function (_, j) { return j; }); }
   function fill(t, o) { return t.replace("{w}", o.en).replace("{s}", o.x && o.x.sound || "").replace("{a}", /^[aeiou]/i.test(o.en) ? "an" : "a"); }
   function top() { setTimeout(side, 0); return '<div class="g-top"><span class="stars">' + "⭐".repeat(G.ok) + "</span></div>"; }
+  /* nút ‹ › dưới mỗi câu: bé bấm Tiếp để xem câu sau dù chưa trả lời (không tính sai), bấm ‹ để xem lại câu trước.
+     Giống nút ‹ › bé quen dùng ở thanh chuyển bài (assets/kidnav.js). Chỉ dùng cho trò có G.order (pick/count/scene/basket/phrase). */
+  function navRow() {
+    return '<div class="g-nav"><button class="gn-arw' + (G.i ? "" : " hide") + '" type="button" data-act="g-prev" aria-label="Back">‹</button>' +
+      '<button class="gn-arw" type="button" data-act="g-next" aria-label="Next">›</button></div>';
+  }
   /* Khung điểm bên phải: mỗi câu một ô, xanh = đúng ngay lần đầu, đỏ = có chọn sai. */
   function wrongs() { return G.order.filter(function (_, i) { return G.res[i] === false; }); }
   function side() {
@@ -392,9 +398,12 @@
     renderRound();
   }
   function done(box) {
-    /* luật sao: KID.score trong assets/steps.js (đúng hết 3 sao, sai quá 70% 1 sao kèm lời động viên) */
-    var w = G.order ? wrongs().length : 0, n = G.order ? G.order.length : G.ok;
-    var S = KID.score({ ok: G.ok, n: n, res: G.order ? G.order.map(function (_, i) { return G.res[i] !== false; }) : null });
+    /* luật sao: KID.score trong assets/steps.js (đúng hết 3 sao, sai quá 70% 1 sao kèm lời động viên).
+       Câu bé bấm Tiếp bỏ qua (chưa trả lời, G.res[i] undefined) không tính vào tổng, không tính sai. */
+    var answered = G.order ? G.order.map(function (_, i) { return i; }).filter(function (i) { return G.res[i] !== undefined; }) : null;
+    var w = G.order ? wrongs().length : 0, n = answered ? answered.length : G.ok;
+    var ok = answered ? answered.filter(function (i) { return G.res[i] === true; }).length : G.ok;
+    var S = KID.score({ ok: ok, n: n, res: answered ? answered.map(function (i) { return G.res[i] === true; }) : null });
     box.innerHTML = '<div class="done"><div class="big">' + (S.stars === 1 ? "💪" : "🎉") + "</div>" + S.html +
       '<div class="row-tools center">' + (w ? '<button class="btn primary big" type="button" data-act="g-wrong" aria-label="Try the missed ones again">🔁 Try again</button>' : "") +
       '<button class="btn big' + (w ? "" : " primary") + '" type="button" data-act="replay" aria-label="Play again">↺ Again</button></div></div>';
@@ -420,7 +429,7 @@
     var say = fill(cfg.prompt || "{w}", o);
     G.ans = k; G.miss = false; G.say = say;
     box.innerHTML = top() + '<div class="g-ask"><button class="btn primary big" type="button" data-act="hear">🔊 Listen</button>' + (cfg.showText ? '<span class="ask-t">' + esc(say) + "</span>" : "") + "</div>" +
-      '<div class="g-opts n' + opts.length + '">' + opts.map(function (j) { var w = W(cur.words[j]); return '<button class="opt" type="button" data-j="' + j + '" aria-label="' + esc(w.en) + '">' + vis(w) + "</button>"; }).join("") + "</div>";
+      '<div class="g-opts n' + opts.length + '">' + opts.map(function (j) { var w = W(cur.words[j]); return '<button class="opt" type="button" data-j="' + j + '" aria-label="' + esc(w.en) + '">' + vis(w) + "</button>"; }).join("") + "</div>" + navRow();
   }
   function answerPick(btn) {
     var j = +btn.getAttribute("data-j"), o = W(cur.words[G.ans]);
@@ -439,7 +448,7 @@
     var opts = shuffle([n].concat(others)); G.ans = n; G.miss = false; G.say = "How many?";
     box.innerHTML = top() + '<div class="g-ask"><button class="btn primary big" type="button" data-act="hear">🔊 How many?</button></div>' +
       '<div class="tray-items" aria-label="' + n + '">' + new Array(n + 1).join('<span aria-hidden="true">' + item + "</span>") + "</div>" +
-      '<div class="g-opts n3">' + opts.map(function (x) { return '<button class="opt num" type="button" data-n="' + x + '">' + x + "<small>" + NUM[x] + "</small></button>"; }).join("") + "</div>";
+      '<div class="g-opts n3">' + opts.map(function (x) { return '<button class="opt num" type="button" data-n="' + x + '">' + x + "<small>" + NUM[x] + "</small></button>"; }).join("") + "</div>" + navRow();
   }
   /* simon: cô bấm, máy đọc lệnh, bé làm theo */
   function simon(box, cfg) {
@@ -463,7 +472,7 @@
     var all = idx(cfg), spots = shuffle(SPOTS);
     box.innerHTML = top() + '<div class="g-ask"><button class="btn primary big" type="button" data-act="hear">🔊 ' + esc(G.say) + "</button></div>" +
       '<div class="scene ' + (cfg.bg || "") + '">' + (cfg.deco || []).map(function (d) { return '<span class="deco" style="left:' + d[1] + "%;top:" + d[2] + '%" aria-hidden="true">' + d[0] + "</span>"; }).join("") +
-      all.map(function (j, n) { var w = W(cur.words[j]), s = spots[n % spots.length]; return '<button class="spot" type="button" data-j="' + j + '" style="left:' + s[0] + "%;top:" + s[1] + '%" aria-label="' + esc(w.en) + '">' + w.ic + "</button>"; }).join("") + "</div>";
+      all.map(function (j, n) { var w = W(cur.words[j]), s = spots[n % spots.length]; return '<button class="spot" type="button" data-j="' + j + '" style="left:' + s[0] + "%;top:" + s[1] + '%" aria-label="' + esc(w.en) + '">' + w.ic + "</button>"; }).join("") + "</div>" + navRow();
   }
   /* basket: bỏ đồ vào giỏ */
   function basket(box) {
@@ -471,7 +480,7 @@
     var cfg = G.cfg, k = G.order[G.i], o = W(cur.words[k]); G.ans = k; G.miss = false; G.say = fill(cfg.prompt, o);
     box.innerHTML = top() + '<div class="g-ask"><button class="btn primary big" type="button" data-act="hear">🔊 Listen</button></div>' +
       '<div class="room"><div class="floor">' + G.left.map(function (j) { var w = W(cur.words[j]); return '<button class="opt" type="button" data-j="' + j + '" aria-label="' + esc(w.en) + '">' + vis(w) + "</button>"; }).join("") +
-      '</div><div class="bin" aria-label="Basket"><span class="bin-ic" aria-hidden="true">' + (cfg.bin || "🧺") + '</span><div class="in">' + G.order.slice(0, G.i).map(function (j) { return '<span aria-hidden="true">' + cur.words[j][0] + "</span>"; }).join("") + "</div></div></div>";
+      '</div><div class="bin" aria-label="Basket"><span class="bin-ic" aria-hidden="true">' + (cfg.bin || "🧺") + '</span><div class="in">' + G.order.slice(0, G.i).map(function (j) { return '<span aria-hidden="true">' + cur.words[j][0] + "</span>"; }).join("") + "</div></div></div>" + navRow();
   }
   /* match: nối con vật với việc nó làm được */
   function match(box, cfg) {
@@ -490,14 +499,14 @@
       /* bậc nghe: chỉ có loa và các hình; máy tự đọc câu hỏi kèm câu trả lời */
       G.say = (it.say || it.en || "") + " " + it.o[it.a][1];
       box.innerHTML = top() + '<div class="situ lis"><button class="btn primary big-ear" type="button" data-act="hear" aria-label="Listen again">🔊</button><span class="sv">' + esc(it.say || it.en || "") + "</span></div>" +
-        '<p class="muted center">Listen and tap the picture.</p><div class="phr lis">' + opts.map(function (j) { return '<button class="opt ph lis" type="button" data-p="' + j + '" aria-label="' + esc(it.o[j][1]) + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span></button>"; }).join("") + "</div>";
+        '<p class="muted center">Listen and tap the picture.</p><div class="phr lis">' + opts.map(function (j) { return '<button class="opt ph lis" type="button" data-p="' + j + '" aria-label="' + esc(it.o[j][1]) + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span></button>"; }).join("") + "</div>" + navRow();
       if (G.heard) speak(G.say); G.heard = true;
       return;
     }
     /* dãy hình dài (quy luật, phép cộng trừ) thu nhỏ để nằm trên một dòng */
     var n = /<svg/.test(it.pic) ? 1 : Array.from(String(it.pic).replace(/<img[^>]*>/g, "x").replace(/[\s️‍]/g, "")).length; /* tranh cảnh vị trí (POS.scene) là một hình */
     box.innerHTML = top() + '<div class="situ"><span class="big' + (n > 8 ? " xl" : n > 3 ? " lg" : "") + '" aria-hidden="true">' + it.pic + '</span><span class="sv">' + esc(it.en || "") + "</span>" + (it.say ? '<span class="sv said">“' + esc(it.say) + "”</span>" : "") + '<button class="btn primary" type="button" data-act="hear">🔊 Listen</button></div>' +
-      '<p class="muted center">What do you say? Tap to listen.</p><div class="phr">' + opts.map(function (j) { return '<button class="opt ph" type="button" data-p="' + j + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span>" + esc(it.o[j][1]) + "</button>"; }).join("") + "</div>";
+      '<p class="muted center">What do you say? Tap to listen.</p><div class="phr">' + opts.map(function (j) { return '<button class="opt ph" type="button" data-p="' + j + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span>" + esc(it.o[j][1]) + "</button>"; }).join("") + "</div>" + navRow();
   }
 
   document.addEventListener("click", function (e) {
@@ -510,6 +519,8 @@
       if (act === "g-wrong") retryWrong();
       if (act === "cmd") nextCmd(false);
       if (act === "cmd-again" && G.i >= 0) nextCmd(true);
+      if (act === "g-prev" && G.i > 0) { G.i--; renderRound(); }
+      if (act === "g-next") { G.i++; renderRound(); }
       if (act === "all-words") { if (hasSpeech) speechSynthesis.cancel(); var cards = $$(".card"); cur.words.forEach(function (w, k) { speak(w[1].replace(/ \/ /g, ", "), { queue: true, onstart: function () { cards.forEach(function (c) { c.classList.remove("on"); }); cards[k].classList.add("on"); }, onend: function () { cards[k].classList.remove("on"); } }); }); }
       if (act === "all-song") singLines($$(".verses .v-line"));
       if (act === "all-talk") { if (hasSpeech) speechSynthesis.cancel(); var bs = $$(".bub"); cur.talk.forEach(function (x, k) { speak(x[0], { queue: true, voice: x[2] || 0, onstart: function () { bs.forEach(function (c) { c.classList.remove("on"); }); bs[k].classList.add("on"); }, onend: function () { bs[k].classList.remove("on"); } }); }); }

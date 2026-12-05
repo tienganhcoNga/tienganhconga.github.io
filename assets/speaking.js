@@ -1063,27 +1063,33 @@
   }
   /* tiến độ bằng chấm tròn (bé chưa đọc số), sao là số câu đúng ngay */
   function gTop() { return '<div class="sk-gtop"><span class="sk-prog" aria-label="' + (G.i + 1) + " / " + G.list.length + '">' + G.list.map(function (_, i) { return '<i class="' + (i < G.i ? "d" : i === G.i ? "c" : "") + '"></i>'; }).join("") + "</span><span>" + (G.score ? "⭐".repeat(G.score) : "") + "</span></div>"; }
+  /* nút ◀ Next ▶ dưới mỗi câu, giống nút ◀ ▶ của On Stage (stageShow): bé bấm Next để xem câu sau dù chưa trả lời
+     (không tính sai, xem gameEnd), bấm ◀ để xem lại câu trước. "say" đã có nút tiến (said/mic) nên chỉ thêm ◀. */
+  function gNav() {
+    var back = '<button class="sk-sbtn" type="button" data-g="g-prev"' + (G.i ? "" : " disabled") + ' aria-label="Back">◀</button>';
+    return '<div class="sk-ctl" style="margin-top:10px">' + back + (G.type === "say" ? "" : '<button class="sk-sbtn go" type="button" data-g="g-next">Next ▶</button>') + "</div>";
+  }
   function gameShow() {
     var box = gbox(); if (!box || !G) return;
     if (G.i >= G.list.length) return gameEnd();
     var it = G.list[G.i]; G.miss = false;
     if (G.type === "listen") {
       box.innerHTML = gTop() + '<div class="sk-gq"><button class="sk-sbtn go" type="button" data-g="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
-        options(it, 4, "ic").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '" aria-label="picture">' + icon(o.ic) + "</button>"; }).join("") + "</div>";
+        options(it, 4, "ic").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '" aria-label="picture">' + icon(o.ic) + "</button>"; }).join("") + "</div>" + gNav();
       setTimeout(function () { speak(it.w, { rate: 0.8, queue: true }); }, 300);
     } else if (G.type === "look") {
       box.innerHTML = gTop() + '<div class="sk-gq"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><span class="muted">What is it?</span></div><div class="sk-opts words">' +
-        options(it, 4, "w").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>";
+        options(it, 4, "w").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>" + gNav();
     } else if (G.type === "fill") {
       var gap = fill(it.ex).replace(/<b>[\s\S]*?<\/b>/, '<span class="sk-gap">____</span>');
       box.innerHTML = gTop() + '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gsent">' + gap + '</p></div><div class="sk-opts words">' +
-        options(it, 3, "w").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>";
+        options(it, 3, "w").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>" + gNav();
     } else if (G.type === "say") {
       box.innerHTML = gTop() + '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gword" id="gWord" hidden>' + esc(it.w) + "</p>" +
         '<p class="sk-gmsg" id="gMsg">' + (SR ? "Say the word!" : "Say the word, then check!") + "</p></div>" +
         '<div class="sk-ctl">' + (SR ? '<button class="sk-sbtn go" type="button" data-g="mic">🎤 Say it</button>' : "") +
         '<button class="sk-sbtn" type="button" data-g="hint">🔊 Help</button>' +
-        '<button class="sk-sbtn" type="button" data-g="said">' + (SR ? "Next ▶" : "✓ I said it!") + "</button></div>";
+        '<button class="sk-sbtn" type="button" data-g="said">' + (SR ? "Next ▶" : "✓ I said it!") + "</button></div>" + gNav();
     }
   }
   function gameAnswer(btn) {
@@ -1162,10 +1168,12 @@
     });
   }
   function gameEnd() {
-    /* luật sao: KID.score trong assets/steps.js. Memory: lật mỗi cặp đúng = 1 lượt; tối đa gấp đôi số cặp vẫn 3 sao */
+    /* luật sao: KID.score trong assets/steps.js. Memory: lật mỗi cặp đúng = 1 lượt; tối đa gấp đôi số cặp vẫn 3 sao.
+       Câu bé bấm Next bỏ qua (chưa trả lời, G.res[i] undefined) không tính vào tổng, không tính sai. */
+    var doneRes = G.res.filter(function (r) { return r !== undefined; });
     var S = G.type === "memory" ? KID.score({ ok: G.pairs, n: G.moves, stars: (G.moves - G.pairs) / G.moves > 0.7 ? 1 : G.moves <= G.pairs * 2 ? 3 : 2,
         count: ["✅ " + G.pairs + " pairs · " + G.moves + " moves", G.pairs + " cặp · " + G.moves + " lượt lật"] })
-      : KID.score({ ok: G.score, n: G.list.length, res: G.res });
+      : KID.score({ ok: doneRes.filter(Boolean).length, n: doneRes.length, res: doneRes });
     gbox().innerHTML = '<div class="sk-gend">' + S.html +
       '<button class="btn primary" type="button" data-g="start"' + (G.wb ? ' data-wbp="1"' : "") + ' data-gt="' + G.type + '">↺ Play again</button></div>';
     speak(S.say); if (S.stars === 3) confetti(); if (!G.wb) markStep("games");
@@ -1188,6 +1196,8 @@
     if (a === "mic") micListen();
     if (a === "hint") { G.miss = true; var w = $("#gWord"); if (w) w.hidden = false; speak(G.list[G.i].w, { rate: 0.75 }); }
     if (a === "said") sayResult(true);
+    if (a === "g-prev" && G.i > 0) { G.i--; gameShow(); }
+    if (a === "g-next") { G.i++; gameShow(); }
   });
 
   /* ---------- sự kiện ---------- */

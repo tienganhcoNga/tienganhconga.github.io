@@ -310,6 +310,12 @@
         (count === false ? "" : '<div class="sk-gtop"><span>' + (G.i + 1) + " / " + G.list.length + "</span><span>⭐ " + G.score + "</span></div>");
     }
     var spk = function (t) { return '<button class="hw-sp" type="button" data-say="' + esc(t) + '" aria-label="Listen">🔊</button>'; };
+    /* nút ◀ Next ▶ dưới mỗi câu, giống nút ◀ ▶ của On Stage (speaking.js stageShow): bé bấm Next để xem câu sau
+       dù chưa trả lời (không tính sai, xem end()), bấm ◀ để xem lại câu trước. */
+    function gNav(noNext) {
+      return '<div class="sk-ctl" style="margin-top:10px"><button class="sk-sbtn" type="button" data-hw="g-prev"' + (G.i ? "" : " disabled") + ' aria-label="Back">◀</button>' +
+        (noNext ? "" : '<button class="sk-sbtn go" type="button" data-hw="g-next">Next ▶</button>') + "</div>";
+    }
     function show() {
       var box = $("#hwBox"); if (!box || !G) return;
       if (G.i >= G.list.length) return end();
@@ -371,7 +377,7 @@
           '<button class="sk-sbtn" type="button" data-hw="shint">🔊 Help</button><button class="sk-sbtn" type="button" data-hw="said">' + (SR ? "Next ▶" : "✓ I said it!") + "</button></div>";
       } else if (t.id === "talk") return showTalk(box);
       else if (t.id === "qa") return showQA(box);
-      box.innerHTML = gh() + h;
+      box.innerHTML = gh() + h + (t.id === "match" ? "" : gNav(t.id === "say"));
       if (t.id === "trace") padInit(it.w);
       var inp = $("#hwIn"); if (inp) inp.focus();
     }
@@ -576,7 +582,7 @@
         h = '<div class="sk-gq col">' + top + (it.q ? '<p class="hw-q">' + esc(it.q) + " " + spk(it.q) + vi(it.qv) + "</p>" : "") + "</div>" +
           '<div class="sk-opts words">' + it.o.map(function (o) { return '<button class="sk-opt" type="button" data-hw="ans" data-v="' + esc(o) + '">' + esc(o) + "</button>"; }).join("") + "</div>";
       }
-      box.innerHTML = gh() + h;
+      box.innerHTML = gh() + h + gNav(x.kind === "speak");
       var inp = $("#hwIn"); if (inp) inp.focus();
     }
     function extraAnswer(btn, it, v) {
@@ -585,11 +591,14 @@
       right(btn, it.say != null ? String(it.say) : String(it.a));
     }
     function end() {
-      /* luật sao: KID.score trong assets/steps.js (đúng hết 3 sao, sai quá 70% 1 sao) */
+      /* luật sao: KID.score trong assets/steps.js (đúng hết 3 sao, sai quá 70% 1 sao).
+         Câu bé bấm Next bỏ qua (chưa trả lời, G.res[i] undefined) không tính vào tổng, không tính sai
+         (match/talk/qa không dùng G.res theo từng câu nên vẫn tính theo G.score như cũ). */
       var n = G.t.id === "match" ? G.list.reduce(function (s, x) { return s + x.length; }, 0) : G.list.length, pairs = G.list.length;
       var S = G.t.id === "memory" ? window.KID.score({ ok: pairs, n: G.moves, stars: (G.moves - pairs) / G.moves > 0.7 ? 1 : G.moves <= pairs * 2 ? 3 : 2,
           count: ["✅ " + pairs + " pairs · " + G.moves + " moves", pairs + " cặp · " + G.moves + " lượt lật"] })
-        : window.KID.score({ ok: G.score, n: n, res: G.res.length === n ? G.res : null });
+        : (G.t.id === "match" || G.t.id === "talk" || G.t.id === "qa") ? window.KID.score({ ok: G.score, n: n, res: G.res.length === n ? G.res : null })
+        : (function () { var d = G.res.filter(function (r) { return r !== undefined; }); return window.KID.score({ ok: d.filter(Boolean).length, n: d.length, res: d }); })();
       saveStars(G.g, G.t.id, S.stars); refreshTiles();
       var T = typesFor(G.g), k = T.map(function (t) { return t.id; }).indexOf(G.t.id), nx = T[k + 1];
       $("#hwBox").innerHTML = gh(false) + '<div class="sk-gend">' + S.html +
@@ -707,6 +716,8 @@
       if (a === "mic") micListen();
       if (a === "shint") { G.miss = true; var w = $("#hwWord"); if (w) w.hidden = false; speak(G.list[G.i].w, { rate: 0.75 }); }
       if (a === "said") { if (G.t.extra) { G.score++; G.res[G.i] = true; K.chime(true); cheer(); G.i++; show(); } else sayResult(true); }
+      if (a === "g-prev" && G.i > 0) { G.i--; show(); }
+      if (a === "g-next") { G.i++; show(); }
       if (a === "sall") { var L = G.list[G.i].lines; K.speak(L[0]); L.slice(1).forEach(function (l) { K.speak(l, { queue: true }); }); }
       if (a === "peek") { var t = b.parentNode.querySelector(".t"); if (t) t.classList.remove("hid"); }
       if (a === "tdone") { $$("#hwBox .t.hid").forEach(function (t) { t.classList.remove("hid"); }); cheer(true); G.score = G.list.length; G.i = G.list.length; end(); }
