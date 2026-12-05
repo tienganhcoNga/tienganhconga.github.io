@@ -682,7 +682,7 @@
   var STEP_INFO = {
     words: { k: "words", ic: "👂", t: "Listen", say: "Tap a card and listen!", vi: "Bấm vào thẻ để nghe" },
     games: { k: "games", ic: "🎮", t: "Play", say: "Let's play a game!", vi: "Cùng chơi nào" },
-    talk: { k: "talk", ic: "🗣️", t: "Talk", say: "Let's talk! Listen first, then say it.", vi: "Cùng nói nào: nghe mẫu trước rồi nói theo" },
+    talk: { k: "talk", ic: "🗣️", t: "Speak", say: "Let's speak! Listen first, then say it.", vi: "Cùng nói nào: nghe mẫu trước rồi nói theo" },
     home: { k: "home", ic: "🏠", t: "Home", say: "Homework time! Choose your unit and play.", vi: "Bài tập về nhà: chọn Unit rồi chơi" }
   };
   KID.setup({ store: "lophoc.sk.steps." + (D.pageName || location.pathname), id: function () { return cur.r && cur.r.id; }, say: function (t) { speak(t); },
