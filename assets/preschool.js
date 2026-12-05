@@ -980,12 +980,13 @@
     var nav = $(".nav"); if (nav && nav.getBoundingClientRect().top <= 0) view.scrollIntoView();
   }
   function collapseRoadmap() {
-    $$('#view .block h3').forEach(function (h3) {
+    $$('#view .block h3').forEach(function (h3, idx) {
       var blk = h3.parentElement;
       var btn = document.createElement('button');
       btn.className = 'blk-tog'; btn.type = 'button'; btn.setAttribute('aria-label', 'Thu gọn/mở');
       btn.textContent = '▾';
       h3.appendChild(btn);
+      if (idx >= 2) { blk.classList.add('blk-collapsed'); btn.textContent = '▸'; }
       btn.onclick = function (e) {
         e.stopPropagation();
         var col = blk.classList.toggle('blk-collapsed');
