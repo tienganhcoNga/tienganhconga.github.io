@@ -358,7 +358,7 @@ function route(){
   dStop();
   var id=location.hash.slice(1), main=$("#unit");
   function collapseGuide() {
-    var blocks = $$('#main .block');
+    var blocks = $$('#unit .block');
     blocks.forEach(function (blk, idx) {
       var h3 = blk.querySelector('h3'); if (!h3) return;
       var btn = document.createElement('button');

@@ -1254,5 +1254,21 @@
 
   head();
   route();
+  function collapseGuide() {
+    var blocks = $$('#view .block, #main .block');
+    blocks.forEach(function (blk, idx) {
+      var h3 = blk.querySelector('h3'); if (!h3) return;
+      var btn = document.createElement('button');
+      btn.className = 'blk-tog'; btn.type = 'button'; btn.setAttribute('aria-label', 'Thu gon/mo');
+      btn.textContent = idx < 2 ? '▾' : '▸';
+      h3.appendChild(btn);
+      if (idx >= 2) blk.classList.add('blk-collapsed');
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        var col = blk.classList.toggle('blk-collapsed');
+        btn.textContent = col ? '▸' : '▾';
+      };
+    });
+  }
   window.addEventListener("hashchange", function () { route(); var m = $("#view"); if (m && document.documentElement.scrollTop > m.offsetTop) m.scrollIntoView(); });
 })();
