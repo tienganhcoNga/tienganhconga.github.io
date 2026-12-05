@@ -716,7 +716,7 @@
         var T = TYPES[t.type];
         if (k > 0 && sameGroup(r, k - 1, k)) return ""; /* nhóm Level: chỉ một tab */
         /* thẻ chọn bài nói: loại bài (Talk together…) và ngay dưới là tên bài (tóm tắt đề bài) */
-        return '<button class="sk-tab" type="button" role="tab" data-ti="' + k + '" aria-selected="' + sameGroup(r, k, cur.ti) + '"><span class="e" aria-hidden="true">' + icon(t.ic || T.ic) + "</span><b>" + esc(T.en) + "</b>" + vi(T.vi) + "<small>" + (t.badge ? esc(t.badge) + " · " : "") + fill(t.title) + "</small></button>";
+        return '<button class="sk-tab" type="button" role="tab" data-ti="' + k + '" data-type="' + t.type + '" aria-selected="' + sameGroup(r, k, cur.ti) + '"><span class="sk-thumb" aria-hidden="true">' + icon(t.ic || T.ic) + '</span><span class="sk-tab-body"><b>' + esc(T.en) + "</b>" + vi(T.vi) + "<small>" + (t.badge ? esc(t.badge) + " · " : "") + fill(t.title) + "</small></span></button>";
       }).join("") + "</div>" +
       '<div id="taskBox">' + taskView(r, cur.ti) + "</div>" } : null) +
       KID.panel("home", parts.home) +
