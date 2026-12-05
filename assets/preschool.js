@@ -642,16 +642,17 @@
     return (u._spl = sc.map(function (x) { return L[x[1]]; }));
   }
   function spCur(u) { var L = spList(u); return L[Math.min(SP.k || 0, L.length - 1)]; }
-  /* Level 1: từ khoá chính (in đậm) + âm thanh con vật; Level 2: 5 dòng đầu; Level 3: đầy đủ */
+  /* Level 1: 3 dòng đầu, mỗi câu rút gọn còn vế đầu; Level 2: 5 dòng đầu; Level 3: đầy đủ */
+  function spShorten(html, maxWords) {
+    var text = html.replace(/<[^>]+>/g, '');
+    var first = text.split(/\.\s+/)[0]; /* lấy trước dấu ". " */
+    if (first.split(/\s+/).length > (maxWords || 7)) first = first.split(/\s+/).slice(0, maxWords || 7).join(' ');
+    first = first.replace(/\s+(?:and|or|but|so|then|with|too|a|an|the)$/i, ''); /* bỏ từ thừa cuối */
+    return first.replace(/[.!?]*$/, '') + '!';
+  }
   function spL1Lines(s) {
-    return s.lines.slice(0, 4).map(function (l) {
-      var bolds = []; l[1].replace(/<b>([^<]+)<\/b>/gi, function (_, w) { bolds.push(w); });
-      var snd = (l[1].replace(/<[^>]+>/g, '').match(/\b(?:Moo|Oink|Baa|Meow|Woof|Quack|Hee-haw|Squeak|Peep|Splash|Boom|Whoosh|Crunch|Cock-a-doodle-doo)!?/i) || [])[0] || '';
-      var key = bolds[0] || l[1].replace(/<[^>]+>/g, '').split(/[\s,.!?]+/).filter(Boolean)[0] || '';
-      key = key.charAt(0).toUpperCase() + key.slice(1);
-      var en = snd ? key + '! ' + snd.charAt(0).toUpperCase() + snd.slice(1).replace(/!?$/, '!') : key + '!';
-      var vi = l[2].replace(/<[^>]+>/g, '').replace(/([^!?.]{1,30})[!?.].*/, '$1').trim() + '!';
-      return [l[0], en, vi, l[3]];
+    return s.lines.slice(0, 3).map(function (l) {
+      return [l[0], spShorten(l[1], 7), spShorten(l[2], 8), l[3]];
     });
   }
   function spL2Lines(s) { return s.lines.slice(0, 5); }
