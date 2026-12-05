@@ -346,12 +346,14 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 /* Bước Speak gọn lại (để iPad thấy được nhiều nội dung bài nói hơn): 4 nút chọn cách học trên một hàng,
    mỗi nút chỉ còn hình + tên (dòng giải thích nhỏ vẫn còn cho máy đọc màn hình), ẩn dòng nhắc "Speak loud…" (sân khấu đã nhắc). */
 .speech .sp-tip{display:none}
-.sp-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 8px}
+.sp-pick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.sp-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 8px;counter-reset:sp-step}
 .sp-mode{display:flex;justify-content:center;gap:6px;padding:6px 8px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 #1d2a44}
 .sp-mode .e{font-size:1.5rem}
 .sp-mode b{font-size:1rem;white-space:nowrap}
+.sp-mode b::before{counter-increment:sp-step;content:counter(sp-step)". "}
 .sp-mode small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sp-bar{margin-bottom:10px}
+.sp-bar{border-top:1px solid var(--line);padding-top:10px;margin-bottom:10px}
 @media (max-width:560px){ .sp-modes{grid-template-columns:repeat(2,minmax(0,1fr))} .sp-mode b{font-size:.92rem} }
 /* 👂 Listen and find (bậc nghe của trò vị trí): loa to thay cho hình câu hỏi, đáp án chỉ có hình */
 .situ.lis .big-ear{font-size:3rem;width:5.2rem;height:5.2rem;border-radius:50%;padding:0;display:grid;place-items:center}
