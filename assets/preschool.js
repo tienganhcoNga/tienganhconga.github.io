@@ -104,7 +104,7 @@
       var KI = { game: "🎮", video: "📺", song: "🎵" };
       var lk = function (L) { return '<ul class="ex-links">' + L.map(function (x) { return '<li><span aria-hidden="true">' + (KI[x[0]] || "🔗") + '</span> <a href="' + esc(x[2]) + '" target="_blank" rel="noopener">' + esc(x[1]) + "</a></li>"; }).join("") + "</ul>"; };
       var st = P.extra.start;
-      h += '<div class="block"><h3>🎬 ' + (st.weeks ? st.weeks.length + " tuần đầu" : "Tuần đầu") + ': xem video, chơi game để làm quen trước Unit 1</h3>' + (st.note ? "<p>" + st.note + "</p>" : "") +
+      h += '<div class="block"><h3>🎬 ' + (st.weeks ? st.weeks.length + " tuần đầu" : "Tuần đầu") + (st.span ? " (" + st.span + ")" : "") + ': xem video, chơi game để làm quen trước Unit 1</h3>' + (st.note ? "<p>" + st.note + "</p>" : "") + (st.guide ? st.guide.map(function (g) { return "<h4>" + g[0] + "</h4><ul>" + g[1].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }).join("") : "") +
         (st.weeks ? st.weeks.map(function (w) { return "<p><b>" + esc(w[0]) + "</b><br><span class=\"muted\">🎯 " + esc(w[1]) + "</span></p>" + lk(w[2]); }).join("") : lk(st.links)) + (st.hw ? "<p>📹 " + esc(st.hw) + "</p>" : "") + "</div>";
       if (st.talk) h += '<div class="block"><h3>💬 Mẫu câu bé trả lời cô</h3><ul class="ex-links">' + st.talk.map(function (t) { return t.length < 2 ? '<li style="margin-top:8px"><b>' + esc(t[0]) + "</b></li>" : '<li><b lang="en">' + esc(t[0]) + "</b> → " + esc(t[1]) + "</li>"; }).join("") + "</ul></div>";
       h += '<div class="block"><h3>🎮 Xem và chơi thêm ở nhà theo từng Unit</h3><p class="muted">' + esc(P.extra.note || "") + "</p>" +
