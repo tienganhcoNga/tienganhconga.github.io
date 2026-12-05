@@ -348,7 +348,7 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .speech .sp-tip{display:none}
 .sp-pick{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 10px;gap:10px;scrollbar-width:thin;margin-bottom:10px}
 .sp-pick .chip{border-radius:14px;flex:none;max-width:160px;text-align:left;padding:8px 12px;line-height:1.35;font-size:.88rem;align-items:flex-start;min-height:52px;border-width:2px}
-.sp-pick .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);border-width:3px;box-shadow:0 4px 0 var(--accent);transform:scale(1.04);position:relative;z-index:1}
+.sp-pick .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);border-width:3px;box-shadow:0 4px 0 var(--accent);transform:scale(1.04);position:relative;z-index:1;color:var(--ink)}
 .sp-modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 8px;counter-reset:sp-step}
 .sp-mode{display:flex;justify-content:center;gap:6px;padding:6px 8px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 #1d2a44}
 .sp-mode .e{font-size:1.5rem}
