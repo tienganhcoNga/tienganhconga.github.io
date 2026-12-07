@@ -479,5 +479,23 @@ LopHocVocab.add("chuyen-nganh", {
     ["🗺️","journey","hành trình","Our <b>journey</b> to the leading position started five years ago.","Hành trình để đạt vị trí dẫn đầu của chúng tôi đã bắt đầu từ năm năm trước."],
     ["👑","leading","dẫn đầu","We aim to become the <b>leading</b> platform in the region.","Chúng tôi đặt mục tiêu trở thành nền tảng dẫn đầu trong khu vực."],
     ["📣","announcement","thông báo","The <b>announcement</b> will go out on Monday morning.","Thông báo sẽ được gửi vào sáng thứ Hai."]
+  ]},
+  u23: { n:"Unit 23 · B1–C1", en:"Writing a bug report", vi:"Viết bug report", ic:"📝", w:[
+    ["📋","bug report","báo cáo lỗi","Write a clear <b>bug report</b> that someone else can reproduce.","Viết một báo cáo lỗi rõ ràng để người khác có thể tái hiện được."],
+    ["📊","impact level","mức độ ảnh hưởng","Pick one <b>impact level</b> before you log the bug.","Chọn một mức độ ảnh hưởng trước khi log lỗi."],
+    ["💸","money impact","ảnh hưởng đến tiền","A wrong price is a <b>money impact</b>, so it gets a high priority.","Giá sai là ảnh hưởng đến tiền, nên được ưu tiên cao."],
+    ["🗄️","data impact","ảnh hưởng đến dữ liệu hoặc quyền truy cập","A user who sees another person's record has a <b>data impact</b>.","Người dùng xem được hồ sơ của người khác là ảnh hưởng đến dữ liệu."],
+    ["🛣️","core flow","luồng chính","A button that does nothing blocks the <b>core flow</b>.","Nút bấm không phản hồi làm chặn luồng chính."],
+    ["👯","duplicate check","kiểm tra trùng lặp","Run a <b>duplicate check</b> before you create a new bug.","Kiểm tra trùng lặp trước khi tạo bug mới."],
+    ["🔙","regression","lỗi hồi quy, lỗi quay lại","This bug is a <b>regression</b> of a fixed issue, so say it in the title.","Lỗi này là lỗi hồi quy của một lỗi đã sửa, nên ghi rõ trong tiêu đề."],
+    ["✨","UI polish","chỉnh sửa giao diện","Add the spacing issue to the <b>UI polish</b> item for this feature.","Thêm lỗi khoảng cách vào mục chỉnh sửa giao diện của tính năng này."],
+    ["📎","evidence","bằng chứng","Attach the screenshot as <b>evidence</b> next to the actual result.","Đính kèm ảnh chụp làm bằng chứng cạnh kết quả thực tế."],
+    ["🔁","reproducibility","khả năng tái hiện","Write the <b>reproducibility</b> only when you have measured it.","Chỉ ghi khả năng tái hiện khi đã đo được."],
+    ["🗃️","case","trường hợp","Split the bug into two <b>cases</b> because the results are different.","Tách lỗi thành hai trường hợp vì kết quả khác nhau."],
+    ["🎬","scenario","kịch bản","Each <b>scenario</b> needs its own steps and its own evidence.","Mỗi kịch bản cần các bước và bằng chứng riêng."],
+    ["❔","need confirmation","cần xác nhận","If the expected result is unclear, log it as <b>need confirmation</b>.","Nếu kết quả mong đợi chưa rõ, hãy log là cần xác nhận."],
+    ["🧑‍💼","product owner","người phụ trách sản phẩm","Ask the <b>product owner</b> before you write the expected result.","Hỏi người phụ trách sản phẩm trước khi viết kết quả mong đợi."],
+    ["🖼️","mock-up","bản thiết kế mẫu","Compare the page with the <b>mock-up</b> and note each difference.","So sánh trang với bản thiết kế mẫu và ghi lại từng khác biệt."],
+    ["🏷️","title","tiêu đề","A good <b>title</b> has 12 to 15 words and names the place and the defect.","Tiêu đề tốt có 12 đến 15 từ, nêu được vị trí và lỗi."]
   ]}
 });
