@@ -27,7 +27,7 @@
 <script src="../assets/vocab.js?v=20261207ck"></script>
 <script src="../assets/vocab/chuyen-nganh.js?v=20261207ck"></script>
 <script>
-/* Ôn tập nói tiếng Anh chuyên ngành (đi cùng giao-an.html, 10 Unit). Sau mỗi hai Unit có một bài ôn gom từ của TẤT CẢ các Unit đã học.
+/* Ôn tập nói tiếng Anh chuyên ngành (đi cùng giao-an.html, 13 Unit). Sau mỗi hai Unit có một bài ôn gom từ của TẤT CẢ các Unit đã học.
    Mỗi bài ôn có một hội thoại viết tay nối các Unit lại với nhau; engine thêm các bài nói từ câu ví dụ của Unit mới.
    Bài tập về nhà (🏠) nằm cuối mỗi bài ôn, chia theo Unit (assets/homework.js).
    Bài học chỉ có tiếng Anh. Tiếng Việt chỉ nằm ở 🗺️ Lộ trình, lời dạy (tip) và Cẩm nang (khóa PIN). */
@@ -40,10 +40,10 @@ window.SPEAK={ bankLevel:4,
   guideTitle:'Ôn tập nói · Phát triển phần mềm', guideSub:'', guideTypes:false,
   tableTitle:'Lịch ôn tập', tableHead:['Bài ôn','Khi nào','Từ của','Hội thoại'],
   units:LopHocVocab.units("chuyen-nganh") /* từ vựng: assets/vocab/chuyen-nganh.js */,
-  /* 🏠 Bài tập về nhà theo Unit (assets/homework.js): khối cuối mỗi bài ôn, tab là các Unit mới; #hw = bảng 10 Unit, #hw-u5 = Unit 5. */
+  /* 🏠 Bài tập về nhà theo Unit (assets/homework.js): khối cuối mỗi bài ôn, tab là các Unit mới; #hw = bảng 13 Unit, #hw-u5 = Unit 5. */
   homework:{key:'lophoc.hw.cn',maxWords:10,
    note:'Chọn Unit vừa học trên lớp. Mỗi ngày làm 2–3 bài, khoảng 15 phút; làm sai cứ chọn lại, mỗi bài có sao. Bấm 🖨️ Worksheet để in phiếu có đáp án.'},
-  guide:"<h3>Vì sao có bài ôn nói?</h3>\n<p>Trang này đi cùng <b>Giáo án chuyên ngành</b> (10 Unit). Cứ học xong hai Unit, bạn có một buổi ôn nói gom từ và mẫu câu của <b>tất cả</b> các Unit đã học, để dùng từ cũ và từ mới trong cùng một đoạn hội thoại.</p>\n<h3>Khi nào ôn?</h3>\n<ul><li><b>Speaking 1</b>: sau Unit 2 (buổi 4), từ của Unit 1–2.</li><li><b>Speaking 2</b>: sau Unit 4 (buổi 8), từ của Unit 1–4.</li><li><b>Speaking 3</b>: sau Unit 6 (buổi 12), từ của Unit 1–6.</li><li><b>Speaking 4</b>: sau Unit 8 (buổi 16), từ của Unit 1–8.</li><li><b>Big Show</b>: sau Unit 9 (buổi 18), từ của cả 9 Unit.</li></ul>\n<h3>Một buổi ôn (25–30 phút)</h3>\n<ol><li><b>Khởi động (3 phút):</b> mở Word bank, nghe nhanh từ của 2 Unit mới.</li>\n<li><b>Hội thoại (10–15 phút):</b> 👂 Listen, rồi 🗣️ Speak theo hai vai. Nghe mẫu trước, nói theo sau, cuối cùng tự nói không cần mẫu.</li>\n<li><b>Nói theo việc thật (7 phút):</b> thay chi tiết trong hội thoại bằng ticket, bản build và việc của chính bạn.</li>\n<li><b>Hỏi thêm (5 phút):</b> người hướng dẫn hỏi thêm; bạn trả lời bằng câu của mình và thêm một chi tiết.</li></ol>\n<p>Các bài còn lại để buổi sau hoặc luyện ở nhà. Bài tập về nhà nằm ở cuối mỗi bài ôn, chia theo Unit.</p>\n",
+  guide:"<h3>Vì sao có bài ôn nói?</h3>\n<p>Trang này đi cùng <b>Giáo án chuyên ngành</b> (13 Unit). Cứ học xong hai Unit, bạn có một buổi ôn nói gom từ và mẫu câu của <b>tất cả</b> các Unit đã học, để dùng từ cũ và từ mới trong cùng một đoạn hội thoại.</p>\n<h3>Khi nào ôn?</h3>\n<ul><li><b>Speaking 1</b>: sau Unit 2 (buổi 4), từ của Unit 1–2.</li><li><b>Speaking 2</b>: sau Unit 4 (buổi 8), từ của Unit 1–4.</li><li><b>Speaking 3</b>: sau Unit 6 (buổi 12), từ của Unit 1–6.</li><li><b>Speaking 4</b>: sau Unit 8 (buổi 16), từ của Unit 1–8.</li><li><b>Big Show</b>: sau Unit 9 (buổi 18), từ của cả 9 Unit.</li></ul>\n<h3>Một buổi ôn (25–30 phút)</h3>\n<ol><li><b>Khởi động (3 phút):</b> mở Word bank, nghe nhanh từ của 2 Unit mới.</li>\n<li><b>Hội thoại (10–15 phút):</b> 👂 Listen, rồi 🗣️ Speak theo hai vai. Nghe mẫu trước, nói theo sau, cuối cùng tự nói không cần mẫu.</li>\n<li><b>Nói theo việc thật (7 phút):</b> thay chi tiết trong hội thoại bằng ticket, bản build và việc của chính bạn.</li>\n<li><b>Hỏi thêm (5 phút):</b> người hướng dẫn hỏi thêm; bạn trả lời bằng câu của mình và thêm một chi tiết.</li></ol>\n<p>Các bài còn lại để buổi sau hoặc luyện ở nhà. Bài tập về nhà nằm ở cuối mỗi bài ôn, chia theo Unit.</p>\n",
   reviews:[
   {"id":"r1","auto":0,"n":"Speaking 1","ic":"🏷️","title":"Stand-up and Tickets","span":"Units 1–2","when":"Sau Buổi 4","units":["u1","u2"],"fresh":["u1","u2"],tasks:[
    {"type":"talk","title":"Stand-up Update","ic":"🏷️","roles":{"A":["👩‍💻","Mai"],"B":["🧑‍💻","{name}"]},"tip":"Đứng cạnh nhau như họp đứng buổi sáng. Mai hỏi trạng thái, bé báo lỗi theo ticket: nói lỗi ở đâu, mức ảnh hưởng và cách tạm thời. Nhắc bé dùng đúng từ Unit 1 và Unit 2.","lines":[
@@ -84,7 +84,7 @@ window.SPEAK={ bankLevel:4,
     ["B","Agreed. The goal is <b>nebulous</b>, so let's clarify it with Product first. Don't <b>conflate</b> the two cases.","Đồng ý. Mục tiêu còn mơ hồ, nên mình làm rõ với Product trước. Đừng nhập nhằng hai trường hợp."]
    ]}
   ]},
-  {"id":"r5","auto":0,"n":"Big Show","ic":"🏆","title":"Ship It!","span":"All 10 units","when":"Buổi 20 · sau Unit 10","units":["u1","u2","u3","u4","u5","u6","u7","u8","u9","u10"],"fresh":["u9","u10"],tasks:[
+  {"id":"r5","auto":0,"n":"Big Show","ic":"🏆","title":"Ship It!","span":"All 13 units","when":"Buổi 26 · sau Unit 13","units":["u1","u2","u3","u4","u5","u6","u7","u8","u9","u10","u11","u12","u13"],"fresh":["u9","u10","u11","u12","u13"],tasks:[
    {"type":"talk","title":"Ship It!","ic":"🏆","roles":{"A":["👩‍💼","Hoa"],"B":["🧑‍💻","{name}"]},"tip":"Đây là bài tổng kết: Hoa hỏi tiến độ phát hành, bé trả lời bằng các mẫu câu của Unit 9 và từ của các Unit trước. Cho bé nói cả đoạn, không đọc lại từ trên màn hình.","lines":[
     ["A","Hi {name}, <b>any update</b> on the release? The team is waiting.","Chào {name}, bản phát hành có cập nhật gì chưa? Cả nhóm đang chờ."],
     ["B","The <b>merge request</b> is <b>approved</b>, and the fix is <b>in Deploy</b> now.","Merge request đã được duyệt, và bản sửa đang triển khai."],
