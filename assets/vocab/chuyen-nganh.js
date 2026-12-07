@@ -425,7 +425,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🎬","demo","buổi trình diễn sản phẩm","The team will run a <b>demo</b> for the client on Friday.","Cả nhóm sẽ trình diễn sản phẩm cho khách hàng vào thứ Sáu."],
     ["📚","evidence-based","dựa trên bằng chứng","Our decisions should be <b>evidence-based</b>, with logs and data.","Các quyết định của chúng ta nên dựa trên bằng chứng, có log và dữ liệu đi kèm."]
   ]},
-  u21: { n:"Unit 22 · C1", en:"QC roadmap, products and test data", vi:"Lộ trình QC, sản phẩm và dữ liệu test", ic:"🗺️", w:[
+  u21: { n:"Unit 22 · C1", en:"QC roadmap: products and accounts", vi:"Lộ trình QC: sản phẩm và tài khoản", ic:"🗺️", w:[
     ["🏠","rent guarantee","bảo lãnh thuê nhà","Check that the <b>rent guarantee</b> is active before the lease starts.","Kiểm tra bảo lãnh thuê nhà còn hiệu lực trước khi hợp đồng bắt đầu."],
     ["🛡️","tenant insurance","bảo hiểm cho người thuê","Explain the <b>tenant insurance</b> options clearly on the checkout page.","Giải thích rõ các gói bảo hiểm cho người thuê ở trang thanh toán."],
     ["⏩","pre-purchase","mua trước","The <b>pre-purchase</b> flow must show the price before the lease is signed.","Luồng mua trước phải hiện giá trước khi ký hợp đồng."],
@@ -442,7 +442,9 @@ LopHocVocab.add("chuyen-nganh", {
     ["💵","currency","tiền tệ","Check the <b>currency</b> on the invoice: CAD or USD.","Kiểm tra tiền tệ trên hóa đơn: CAD hay USD."],
     ["🧾","tax rate","thuế suất","The <b>tax rate</b> depends on the province of the rental unit.","Thuế suất phụ thuộc vào tỉnh bang của căn nhà cho thuê."],
     ["🏘️","address mismatch","địa chỉ không khớp","The landlord and tenant see an <b>address mismatch</b> on the same lease.","Chủ nhà và người thuê thấy địa chỉ không khớp trên cùng một hợp đồng."],
-    ["📶","network drop","mất kết nối mạng","Test what happens after a <b>network drop</b> during checkout.","Test chuyện gì xảy ra khi mất mạng giữa lúc thanh toán."],
+    ["📶","network drop","mất kết nối mạng","Test what happens after a <b>network drop</b> during checkout.","Test chuyện gì xảy ra khi mất mạng giữa lúc thanh toán."]
+  ]},
+  u24: { n:"Unit 23 · C1", en:"QC roadmap: edge cases and test plan", vi:"Lộ trình QC: trường hợp biên và kế hoạch test", ic:"🧫", w:[
     ["📏","boundary value","giá trị biên","Test the <b>boundary value</b> of the amount field: 0.01 and 999,999.","Test giá trị biên của ô số tiền: 0.01 và 999,999."],
     ["🔣","special characters","ký tự đặc biệt","Enter <b>special characters</b> such as & and ' in the name field.","Nhập ký tự đặc biệt như & và ' vào ô tên."],
     ["␣","trailing space","khoảng trắng cuối chuỗi","Add a <b>trailing space</b> in the email field and see if it is saved.","Thêm khoảng trắng ở cuối ô email rồi xem có bị lưu không."],
@@ -460,7 +462,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["☀️","daily goals","mục tiêu trong ngày","Post your <b>daily goals</b> at the start of the day.","Đăng mục tiêu trong ngày vào đầu giờ làm việc."],
     ["🧪","test environment","môi trường test","Use the <b>test environment</b>, not production, for every check.","Dùng môi trường test, không dùng production, cho mọi bước kiểm tra."]
   ]},
-  u22: { n:"Unit 23 · B2", en:"Company news and announcements", vi:"Tin tức và thông báo của công ty", ic:"🗞️", w:[
+  u22: { n:"Unit 24 · B2", en:"Company news and announcements", vi:"Tin tức và thông báo của công ty", ic:"🗞️", w:[
     ["🏅","recognition","sự ghi nhận, vinh danh","The award is a welcome <b>recognition</b> of the team's hard work.","Giải thưởng là sự ghi nhận đáng mừng cho công sức của cả nhóm."],
     ["🚩","milestone","cột mốc quan trọng","Launching the new release is a big <b>milestone</b> for us.","Ra mắt bản phát hành mới là một cột mốc lớn của chúng tôi."],
     ["🎖️","prestigious","danh giá","We were selected for a <b>prestigious</b> programme this year.","Năm nay chúng tôi được chọn vào một chương trình danh giá."],
