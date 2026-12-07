@@ -25,7 +25,7 @@
   function loadVoices() { voices = hasSpeech ? speechSynthesis.getVoices().filter(function (v) { return /^en[-_]/i.test(v.lang); }) : []; }
   if (hasSpeech) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } else document.documentElement.classList.add("no-speech");
   /* tốc độ đọc chung cho mọi trang (Rất chậm / Chậm / Bình thường), lưu trên trình duyệt */
-  var SPEEDS = [[0.65, "🐌", "Very slow"], [0.8, "🐢", "Slow"], [1, "🐇", "Normal"]];
+  var SPEEDS = [[0.65, "🐌", "Very slow"], [0.8, "🐢", "Slow"], [1, "🐇", "Normal"], [1.2, "🐆", "Native"]];
   var SPEED = (function () { try { var v = parseFloat(localStorage.getItem("lophoc.speed")); if (v > 0) return v; } catch (e) {} return 1; })();
   function speedBar() {
     return '<span class="speed" role="group" aria-label="Speaking speed">' + SPEEDS.map(function (s) {
