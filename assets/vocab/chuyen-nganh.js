@@ -173,5 +173,22 @@ LopHocVocab.add("chuyen-nganh", {
     ["🗓️","Could we triage this before the cycle starts?","Chúng ta phân loại việc này trước khi chu kỳ bắt đầu được không?","New bugs came in. <b>Could we triage this before the cycle starts?</b>","Có thêm lỗi mới. Chúng ta phân loại việc này trước khi chu kỳ bắt đầu được không?"],
     ["🔂","The fix should be idempotent, so a retry is safe.","Bản sửa nên idempotent để thử lại an toàn.","<b>The fix should be idempotent, so a retry is safe.</b>","Bản sửa nên idempotent để thử lại an toàn."],
     ["❔","The requirement is ambiguous. Could you clarify the goal?","Yêu cầu chưa rõ. Bạn làm rõ mục tiêu giúp tôi được không?","The ticket is unclear. <b>Could you clarify the goal?</b>","Ticket chưa rõ. Bạn làm rõ mục tiêu giúp tôi được không?"]
+  ]},
+  u10: { n:"Unit 10 · B1–B2", en:"Screening tenants with SingleKey", vi:"Sàng lọc người thuê với SingleKey", ic:"🏘️", w:[
+    ["🔖","tenant screening report","báo cáo sàng lọc người thuê","Run a comprehensive <b>tenant screening report</b> before you approve anyone.","Hãy chạy báo cáo sàng lọc người thuê toàn diện trước khi duyệt ai."],
+    ["📇","credit check","kiểm tra tín dụng","A full <b>credit check</b> takes only a few minutes.","Kiểm tra tín dụng đầy đủ chỉ mất vài phút."],
+    ["✍️","rental application","đơn thuê nhà","The applicant fills in the <b>rental application</b> online.","Người nộp đơn điền đơn thuê nhà trên mạng."],
+    ["💼","income and employment","thu nhập và việc làm","We verify the <b>income and employment</b> details first.","Trước hết chúng tôi xác minh thông tin thu nhập và việc làm."],
+    ["📚","public record search","tra cứu hồ sơ công khai","The <b>public record search</b> checks for past court cases.","Tra cứu hồ sơ công khai kiểm tra các vụ kiện trước đây."],
+    ["🚨","document fraud check","kiểm tra giấy tờ giả mạo","The <b>document fraud check</b> flags altered pay stubs.","Kiểm tra giấy tờ giả mạo sẽ báo các phiếu lương đã bị sửa."],
+    ["🆔","ID verification","xác minh giấy tờ tùy thân","Finish the <b>ID verification</b> with a photo of your passport.","Hoàn tất xác minh giấy tờ tùy thân bằng ảnh hộ chiếu của bạn."],
+    ["🛏️","vacancy","căn trống chờ người thuê","Fill your <b>vacancy</b> faster with a screening report.","Lấp đầy căn trống nhanh hơn nhờ báo cáo sàng lọc."],
+    ["🧑‍💼","property manager","người quản lý bất động sản","The <b>property manager</b> reviews every application.","Người quản lý bất động sản xem xét từng hồ sơ."],
+    ["🏡","realtor","môi giới bất động sản","A <b>realtor</b> can send the link to their client.","Môi giới bất động sản có thể gửi link cho khách hàng của họ."],
+    ["💰","rent payments","tiền thuê hằng tháng","Your <b>rent payments</b> are protected every month.","Tiền thuê hằng tháng của bạn được bảo vệ mỗi tháng."],
+    ["🔌","integrated platform","nền tảng tích hợp","Screen, collect and manage risks on one <b>integrated platform</b>.","Sàng lọc, thu thập và quản lý rủi ro trên một nền tảng tích hợp."],
+    ["💡","applicant insights","thông tin chi tiết về người nộp đơn","The report gives you full <b>applicant insights</b> before you decide.","Báo cáo cho bạn đầy đủ thông tin chi tiết về người nộp đơn trước khi quyết định."],
+    ["📞","book a call","đặt lịch gọi","<b>Book a call</b> with our team to learn more.","Đặt lịch gọi với đội ngũ của chúng tôi để tìm hiểu thêm."],
+    ["🌊","in-depth","chi tiết, sâu","The report gives an <b>in-depth</b> picture of the tenant.","Báo cáo cho một bức tranh chi tiết về người thuê."]
   ]}
 });
