@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi" data-grade="chuyen-nganh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software English · Giáo án</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261207ck">
+<script src="../assets/cta.js?v=20261207ck" defer></script>
+<link rel="stylesheet" href="../assets/speaking.css?v=20261207ck">
+<style>:root{--accent:var(--lacquer);--accent-soft:var(--lacquer-soft,var(--sky-soft))}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Software English · Plan</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+  </header>
+</div>
+<nav class="nav" aria-label="Các bài"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer><a href="../index.html">← Về trang chủ</a></footer></div>
+
+<script src="../assets/vocab.js?v=20261207ck"></script>
+<script src="../assets/vocab/chuyen-nganh.js?v=20261207ck"></script>
+<script>
+/* Tiếng Anh chuyên ngành · Phát triển phần mềm: 9 Unit (từ vựng ở assets/vocab/chuyen-nganh.js).
+   Mỗi Unit có một bài nói viết tay (hội thoại trong team); engine tự dựng thêm các bài nói từ câu ví dụ của Unit.
+   Dữ liệu được ghép tự động; cách ghi một bài nói: xem đầu file assets/speaking.js.
+   Bài học chỉ có tiếng Anh. Tiếng Việt chỉ nằm ở 🗺️ Lộ trình, lời dạy (tip) và Cẩm nang (khóa PIN). */
+window.SPEAK={
+  pageName:'Software English plan',
+  title:'Software <span>English</span>',
+  lead:'Words and short talks for developers and testers: 9 units, from A2 to C2.',
+  kid:'Minh', rate:0.88, waitWord:650, guideName:'Lộ trình',
+  hello:'Hello, everyone. My name is {name}. I work in software.',
+  guideTitle:'Tiếng Anh chuyên ngành · Phát triển phần mềm',
+  guideSub:'', guideTypes:false, cards:true, games:true,
+  tableTitle:'Lịch học', tableHead:['Unit','Khi nào','Nội dung','Hội thoại'],
+  units:LopHocVocab.units("chuyen-nganh") /* từ vựng: assets/vocab/chuyen-nganh.js */,
+  guide:"<h3>9 Unit, từ A2 đến C2</h3>\n<ul><li><b>Unit 1–6</b> (A2–B2): từ theo việc hằng ngày của team: trạng thái ticket, viết ticket, quy trình và phát hành, kiểm thử, lỗi kỹ thuật, nghiệp vụ cho thuê nhà.</li>\n<li><b>Unit 7</b> (C1): từ dùng khi xử lý sự cố và báo cáo với trưởng nhóm.</li>\n<li><b>Unit 8</b> (C2): từ dùng khi review và viết test, để nói chính xác và tinh tế.</li>\n<li><b>Unit 9</b> (A2–C1): mẫu câu thường dùng khi làm việc trong team.</li></ul>\n<h3>Nhịp học</h3>\n<ul><li>Mỗi Unit học trong 2 buổi, mỗi buổi 20–25 phút.</li>\n<li>Cứ hai Unit có một buổi 🎤 Ôn tập nói (Speaking 1–4); sau Unit 9 là Big Show.</li>\n<li>🏠 Bài tập về nhà nằm cuối mỗi bài ôn, chia theo Unit.</li></ul>\n<h3>Dùng ba bước của mỗi Unit</h3>\n<ol><li><b>👂 Listen:</b> bấm vào từng thẻ để nghe từ và câu ví dụ. Nghe trước, đọc sau.</li>\n<li><b>🎮 Play:</b> chơi trò chơi với từ của Unit (nghe chọn hình, ghép, điền chỗ trống).</li>\n<li><b>🗣️ Speak (Talk):</b> nghe hội thoại mẫu, bấm Be A hoặc Be B để đóng vai, đến lượt mình thì tự nói, rồi nghe lại để so sánh.</li></ol>\n<p>Từ in đậm trong câu là từ khóa của Unit. Khi nói, cố gắng dùng đúng từ ấy trong câu của mình.</p>\n",
+  reviews:[
+  {"id":"u1","n":"Unit 1","ic":"🏷️","title":"Status and labels on Linear","span":"Status and labels on Linear · A2–B1","when":"Buổi 1–2","units":["u1"],"fresh":["u1"],tasks:[
+   {"type":"talk","title":"Stand-up","ic":"🏷️","roles":{"A":["👩‍💻","Mai"],"B":["🧑‍💻","{name}"]},"tip":"Hai người đứng cạnh nhau như đang họp đứng buổi sáng. Mai hỏi tiến độ, bé trả lời theo trạng thái trên Linear; đọc to từ in đậm (In QA, staging, label, Done) trước khi nói câu đầy đủ.","lines":[
+    ["A","Hi {name}, what's the <b>status</b> of the login ticket?","Chào {name}, ticket đăng nhập đang ở trạng thái nào rồi?"],
+    ["B","It's <b>In QA</b> now. I'm testing it on <b>staging</b>.","Bây giờ nó đang ở In QA. Mình đang test trên staging."],
+    ["A","Did you find any <b>bugs</b>?","Bạn có tìm thấy lỗi nào không?"],
+    ["B","Yes, one on the password reset. I'll <b>label</b> it and move it back.","Có, một lỗi ở phần đặt lại mật khẩu. Mình sẽ gắn nhãn rồi chuyển ticket về lại."],
+    ["A","I'll move it to <b>In Progress</b> after lunch.","Mình sẽ chuyển nó sang In Progress sau bữa trưa."],
+    ["B","Perfect. Let me know when it's <b>Done</b>.","Tuyệt. Báo mình khi nào nó Done nhé."]
+   ]}
+  ]},
+  {"id":"u2","n":"Unit 2","ic":"🎫","title":"Writing a ticket","span":"Writing a ticket · A2–B2","when":"Buổi 3–4","units":["u2"],"fresh":["u2"],tasks:[
+   {"type":"talk","title":"Write the Ticket","ic":"🎫","roles":{"A":["👩‍💼","Linh"],"B":["🧑‍💻","{name}"]},"tip":"Linh là người làm sản phẩm (product), nhờ bé viết ticket lỗi upload. Bé hỏi lại mục tiêu, rồi lần lượt đọc các phần: steps, expected, actual, impact, workaround. Nhắc bé nói ngắn, đúng thứ tự.","lines":[
+    ["A","Hi {name}, could you write the <b>ticket</b> for the upload bug?","Chào {name}, bạn viết giúp mình ticket cho lỗi tải file lên được không?"],
+    ["B","Sure. What's the <b>goal</b> of the ticket?","Được. Mục tiêu của ticket là gì?"],
+    ["A","The <b>goal</b> is to let users upload PDF files up to 20 MB.","Mục tiêu là để người dùng tải lên file PDF dưới 20 MB."],
+    ["B","OK. Here are the <b>steps</b>: open the form, choose a 15 MB PDF, and click Upload. <b>Expected</b>: the file uploads and a success message appears. <b>Actual</b>: the page freezes.","Được. Các bước là: mở form, chọn một file PDF 15 MB rồi bấm Upload. Mong đợi: file được tải lên và hiện thông báo thành công. Thực tế: trang bị đơ."],
+    ["A","What's the <b>impact</b>? How many users are affected?","Mức ảnh hưởng thế nào? Có bao nhiêu người dùng bị ảnh hưởng?"],
+    ["B","It's high. Landlords can't send their documents. For now, the <b>workaround</b> is to email the file to support.","Mức cao. Chủ nhà không gửi được hồ sơ. Hiện tại, cách tạm là gửi file qua email cho bộ phận hỗ trợ."],
+    ["A","Thanks! I'll add it to the sprint.","Cảm ơn! Mình sẽ thêm vào sprint."]
+   ]}
+  ]},
+  {"id":"u3","n":"Unit 3","ic":"🔀","title":"Team process and releases","span":"Team process and releases · A2–B1","when":"Buổi 5–6","units":["u3"],"fresh":["u3"],tasks:[
+   {"type":"talk","title":"Release Process","ic":"🔀","roles":{"A":["👨‍💻","Tuan"],"B":["🧑‍💻","{name}"]},"tip":"Tuấn là dev trưởng nhóm, hỏi bé (QA) về quy trình. Bé trả lời theo đúng thứ tự: người được giao, nhánh nào, bản phát hành khi nào, cần duyệt gì, test lại ra sao, và hotfix khi gấp.","lines":[
+    ["A","Hi {name}, are you the <b>assignee</b> for the checkout ticket?","Chào {name}, bạn là người được giao ticket thanh toán đúng không?"],
+    ["B","Yes, it's mine. Which <b>branch</b> should I test?","Đúng, ticket của mình. Mình nên test nhánh nào?"],
+    ["A","Use the <b>branch</b> fix-checkout. It's based on main.","Dùng nhánh fix-checkout nhé. Nhánh này được tạo từ main."],
+    ["B","Got it. When is the next <b>release</b>?","Rõ rồi. Bản phát hành tiếp theo là khi nào?"],
+    ["A","It's on Friday. The <b>merge request</b> needs one <b>approval</b> before then.","Thứ Sáu. Merge request cần một người duyệt trước hôm đó."],
+    ["B","Okay. After your fix, I'll <b>retest</b> it on staging.","Được. Sau khi bạn sửa xong, mình sẽ test lại trên staging."],
+    ["A","Thanks. If it's urgent, we can make a <b>hotfix</b> and skip the release.","Cảm ơn. Nếu gấp, mình có thể làm hotfix và không chờ bản phát hành."]
+   ]}
+  ]},
+  {"id":"u4","n":"Unit 4","ic":"🧪","title":"Testing and QA","span":"Testing and QA · A2–B2","when":"Buổi 7–8","units":["u4"],"fresh":["u4"],tasks:[
+   {"type":"talk","title":"Smoke Test Check","ic":"🧪","roles":{"A":["🧪","Hana"],"B":["🕵️","{name}"]},"tip":"Hana là QA lead, hỏi bé về kết quả test sau khi deploy. Bé báo kết quả theo mẫu The test passed/failed on…, nhắc từ screenshot và flaky rõ ràng.","lines":[
+    ["A","Hi {name}, the new build is out. Did you run a <b>smoke test</b>?","Chào {name}, bản build mới đã lên. Bạn chạy smoke test chưa?"],
+    ["B","Yes, the <b>smoke test</b> passed. The app opens and the login works.","Rồi, smoke test đã đạt. Ứng dụng mở được và đăng nhập được."],
+    ["A","Good. Did you check the cart too? We had a <b>regression</b> there last time.","Tốt. Bạn có kiểm tra giỏ hàng chưa? Lần trước ở đó có lỗi hồi quy."],
+    ["B","Yes, I found one <b>regression</b>: the total is wrong after a coupon is added.","Có, mình thấy một lỗi hồi quy: tổng tiền sai sau khi thêm mã giảm giá."],
+    ["A","Please attach a <b>screenshot</b> as evidence, and test it on <b>desktop</b> and <b>mobile</b>.","Làm ơn đính kèm ảnh chụp làm bằng chứng, và test trên máy tính lẫn điện thoại."],
+    ["B","Sure. Also, the checkout test is <b>flaky</b>. It fails about one time in five.","Được. Ngoài ra, test thanh toán không ổn định, khoảng năm lần thì fail một lần."],
+    ["A","Okay. Don't <b>skip</b> it. Let's fix the test this week.","Được. Đừng bỏ qua test đó. Tuần này mình sẽ sửa nó."]
+   ]}
+  ]},
+  {"id":"u5","n":"Unit 5","ic":"🐛","title":"Bugs and tech words","span":"Bugs and tech words · A2–B2","when":"Buổi 9–10","units":["u5"],"fresh":["u5"],tasks:[
+   {"type":"talk","title":"Crash Report","ic":"🐛","roles":{"A":["👨‍💻","Sam"],"B":["🧑‍💻","{name}"]},"tip":"Sam là người trực lỗi (on-call) hỏi về sự cố tối qua. Bé đọc to các từ kỹ thuật (Sentry, traceback, webhook, rate limit) chậm và rõ, rồi tóm tắt nguyên nhân đã biết và việc sẽ làm.","lines":[
+    ["A","Hi {name}, the app <b>crashed</b> last night. Can you check it?","Chào {name}, tối qua ứng dụng bị sập. Bạn kiểm tra giúp mình được không?"],
+    ["B","Sure. I'll check <b>Sentry</b> first. I see a 500 <b>error</b> in the upload API, about 200 times.","Được. Mình sẽ xem Sentry trước. Mình thấy lỗi 500 ở API tải file, khoảng 200 lần."],
+    ["A","Do we know the <b>root cause</b>?","Mình đã biết nguyên nhân gốc chưa?"],
+    ["B","Not yet. The <b>traceback</b> points to a <b>timeout</b> in the <b>webhook</b>.","Chưa. Chuỗi lỗi chỉ vào một lỗi timeout ở webhook."],
+    ["A","Did you clear the <b>cache</b> on the server?","Bạn đã xóa cache trên máy chủ chưa?"],
+    ["B","Yes, but the bug is still <b>intermittent</b>. I'll add a fix for the <b>rate limit</b> today.","Rồi, nhưng lỗi vẫn xảy ra không thường xuyên. Hôm nay mình sẽ thêm bản sửa cho giới hạn số lần gọi."]
+   ]}
+  ]},
+  {"id":"u6","n":"Unit 6","ic":"🏠","title":"Rental business words","span":"Rental business words · A2–B2","when":"Buổi 11–12","units":["u6"],"fresh":["u6"],tasks:[
+   {"type":"talk","title":"Screening Questions","ic":"🏠","roles":{"A":["👩‍💼","Hoa"],"B":["🧑‍💻","{name}"]},"tip":"Hoa là người làm sản phẩm, hỏi về nghiệp vụ cho thuê nhà như người trong team. Bé trả lời ngắn, dùng đúng các từ nghiệp vụ: screening, applicant, tenant, landlord, lease.","lines":[
+    ["A","Hi {name}, how long does a <b>screening</b> take for a new <b>applicant</b>?","Chào {name}, một lượt sàng lọc cho người nộp đơn mới mất bao lâu?"],
+    ["B","It takes about five minutes, but the <b>credit score</b> can be slow.","Khoảng năm phút, nhưng điểm tín dụng có thể chậm."],
+    ["A","What if the <b>credit score</b> is missing?","Nếu thiếu điểm tín dụng thì sao?"],
+    ["B","Then the page shows <b>N/A</b>, and the screening still continues.","Khi đó trang hiện N/A, và việc sàng lọc vẫn tiếp tục."],
+    ["A","Good. Can the <b>landlord</b> send the <b>lease</b> after that?","Tốt. Sau đó chủ nhà có gửi hợp đồng thuê được không?"],
+    ["B","Yes, once the <b>tenant</b> passes the check. Not before.","Được, khi người thuê vượt qua bước kiểm tra. Trước đó thì không."],
+    ["A","Perfect. Please add that rule to the ticket.","Tuyệt. Làm ơn thêm quy tắc đó vào ticket."]
+   ]}
+  ]},
+  {"id":"u7","n":"Unit 7","ic":"🚀","title":"Advanced words: C1","span":"Advanced words: C1 · C1","when":"Buổi 13–14","units":["u7"],"fresh":["u7"],tasks:[
+   {"type":"talk","title":"Double Charge","ic":"🚀","roles":{"A":["👨‍💼","Khoa"],"B":["🧑‍💻","{name}"]},"tip":"Khoa là trưởng nhóm hỏi bé về lỗi trừ tiền hai lần. Bé báo cáo theo ba ý: nguyên nhân, việc đã làm, việc sẽ làm. Nhấn các từ C1 in đậm và nói chậm, rõ ý.","lines":[
+    ["A","Hi {name}, what's going on with the double charges?","Chào {name}, chuyện khách bị trừ tiền hai lần là sao vậy?"],
+    ["B","It looks like a <b>race condition</b>. Two requests run at the same time. I'll <b>triage</b> it now and <b>escalate</b> it to you, since it's critical.","Có vẻ là lỗi race condition: hai yêu cầu chạy cùng lúc. Mình sẽ phân loại ngay và báo lên bạn, vì đây là lỗi nghiêm trọng."],
+    ["A","Thanks. What have you done so far?","Cảm ơn. Bạn đã làm gì rồi?"],
+    ["B","We <b>mitigated</b> it with a <b>feature flag</b>, so the new flow is off for now.","Chúng tôi đã giảm nhẹ vấn đề bằng feature flag, nên luồng mới đang tắt."],
+    ["A","Good. Long term, we should <b>decouple</b> the payment service from the order flow.","Tốt. Về lâu dài, mình nên tách dịch vụ thanh toán khỏi luồng đặt hàng."],
+    ["B","Agreed. The fix must be <b>idempotent</b>, so a retry never charges twice. I'll <b>backfill</b> the missing records tomorrow morning.","Đồng ý. Bản sửa phải idempotent, để việc thử lại không bao giờ trừ tiền hai lần. Sáng mai mình sẽ bổ sung các bản ghi còn thiếu."]
+   ]}
+  ]},
+  {"id":"u8","n":"Unit 8","ic":"🎓","title":"Advanced words: C2","span":"Advanced words: C2 · C2","when":"Buổi 15–16","units":["u8"],"fresh":["u8"],tasks:[
+   {"type":"talk","title":"A Test That Proves Nothing","ic":"🎓","roles":{"A":["👨‍🏫","Duc"],"B":["🧑‍💻","{name}"]},"tip":"Đức là QA senior, nhận xét một test vô nghĩa khi review. Bé nói câu dài hơn, rõ ràng và có lập luận; tập nói chậm, nhấn các từ C2 như vacuously true, tautological, nebulous.","lines":[
+    ["A","Hi {name}, the new test always passes. Is it useful?","Chào {name}, test mới lần nào cũng pass. Nó có hữu ích không?"],
+    ["B","Honestly, no. It's <b>tautological</b>. It just repeats the code under test.","Thật ra là không. Nó chỉ lặp lại chính logic của code đang test."],
+    ["A","So it passes, but it proves nothing?","Vậy là nó pass nhưng không chứng minh được gì?"],
+    ["B","Exactly. The assertion is <b>vacuously true</b>. I'll <b>scaffold</b> a better test with real expected values.","Đúng vậy. Câu khẳng định đúng một cách vô nghĩa. Mình sẽ dựng khung một test tốt hơn, với giá trị mong đợi thật."],
+    ["A","Good. But what's the goal of the feature? The requirement is quite <b>nebulous</b>.","Tốt. Nhưng mục tiêu của tính năng là gì? Yêu cầu khá mơ hồ."],
+    ["B","You're right. Let's clarify the goal with Product before we write more tests.","Bạn nói đúng. Mình hãy làm rõ mục tiêu với bên Product trước khi viết thêm test."],
+    ["A","Also, don't <b>conflate</b> the two cases: the refund flow and the invoice flow.","Ngoài ra, đừng nhầm hai trường hợp: luồng hoàn tiền và luồng hóa đơn."],
+    ["B","Got it. These two changes are <b>orthogonal</b>, so they can ship separately.","Rõ rồi. Hai thay đổi này độc lập nhau, nên có thể phát hành riêng."]
+   ]}
+  ]},
+  {"id":"u9","n":"Unit 9","ic":"💬","title":"Useful phrases at work","span":"Useful phrases at work · A2–C1","when":"Buổi 17–18","units":["u9"],"fresh":["u9"],tasks:[
+   {"type":"talk","title":"Phrases at Work","ic":"💬","roles":{"A":["👨‍💻","Tuan"],"B":["🧑‍💻","{name}"]},"tip":"Tuấn hỏi tiến độ một lỗi thanh toán. Bé dùng các câu mẫu nguyên văn trong bài (Any update?, Looks good to me…), nói tự nhiên như trong chat của team, không cần dịch từng chữ.","lines":[
+    ["A","Hi {name}, <b>Any update?</b> Is the payment bug fixed yet?","Chào {name}, có cập nhật gì chưa? Lỗi thanh toán đã sửa xong chưa?"],
+    ["B","Not yet. <b>I can reproduce it on staging.</b> It's blocking the release, so I'll hurry.","Chưa. Mình tái hiện được lỗi trên staging. Việc này đang chặn bản phát hành nên mình sẽ làm nhanh."],
+    ["A","Thanks. <b>Let me know if you need more information.</b>","Cảm ơn. Cho mình biết nếu bạn cần thêm thông tin."],
+    ["B","Will do. I'll push the fix this afternoon. <b>Please retest after the fix</b> on desktop and mobile.","Được. Mình sẽ đẩy bản sửa chiều nay. Làm ơn test lại sau khi sửa trên máy tính và điện thoại."],
+    ["A","I've tested it. <b>Looks good to me.</b>","Mình đã test. Mình thấy ổn."],
+    ["B","Great, thanks! I'll merge it now.","Tuyệt, cảm ơn! Mình sẽ gộp code ngay."]
+   ]}
+  ]}
+  ]
+};
+</script>
+<script src="../assets/pin.js?v=20261207ck"></script>
+<script src="../assets/bilingual.js?v=20261207ck"></script>
+<script src="../assets/voice.js?v=20261207ck"></script>
+<script src="../assets/wordbank.js?v=20261207ck"></script>
+<script src="../assets/steps.js?v=20261207ck"></script>
+<script src="../assets/mystery.js?v=20261207ck"></script>
+<script src="../assets/speaking.js?v=20261207ck"></script>
+<script src="../assets/kidnav.js?v=20261207ck"></script>
+<script src="../assets/flags.js?v=20261207ck"></script>
+</body>
+</html>
