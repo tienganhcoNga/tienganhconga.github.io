@@ -174,7 +174,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🔂","The fix should be idempotent, so a retry is safe.","Bản sửa nên idempotent để thử lại an toàn.","<b>The fix should be idempotent, so a retry is safe.</b>","Bản sửa nên idempotent để thử lại an toàn."],
     ["❔","The requirement is ambiguous. Could you clarify the goal?","Yêu cầu chưa rõ. Bạn làm rõ mục tiêu giúp tôi được không?","The ticket is unclear. <b>Could you clarify the goal?</b>","Ticket chưa rõ. Bạn làm rõ mục tiêu giúp tôi được không?"]
   ]},
-  u10: { n:"Unit 10 · B1–B2", en:"Screening tenants with SingleKey", vi:"Sàng lọc người thuê với SingleKey", ic:"🏘️", w:[
+  u10: { n:"Unit 10 · B1–B2", en:"Screening tenants", vi:"Sàng lọc người thuê", ic:"🏘️", w:[
     ["🔖","tenant screening report","báo cáo sàng lọc người thuê","Run a comprehensive <b>tenant screening report</b> before you approve anyone.","Hãy chạy báo cáo sàng lọc người thuê toàn diện trước khi duyệt ai."],
     ["📇","credit check","kiểm tra tín dụng","A full <b>credit check</b> takes only a few minutes.","Kiểm tra tín dụng đầy đủ chỉ mất vài phút."],
     ["✍️","rental application","đơn thuê nhà","The applicant fills in the <b>rental application</b> online.","Người nộp đơn điền đơn thuê nhà trên mạng."],
