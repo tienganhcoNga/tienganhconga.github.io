@@ -38,7 +38,7 @@ lop-hoc/
 │   ├── su-viet-ioe.html    ← Bài Sử Việt IOE lớp 4
 │   └── tieng-anh-ioe.html  ← Tiếng Anh IOE lớp 4 (từ vựng, ngữ pháp, hội thoại, luyện đề, tập chép)
 ├── chuyen-nganh/
-│   ├── giao-an.html        ← Tiếng Anh chuyên ngành: 🗺️ Lộ trình và Từ vựng theo Unit 0–23, 5 giai đoạn (u0–u23), mỗi Unit có Listen / Play / Talk
+│   ├── giao-an.html        ← Tiếng Anh chuyên ngành: 🗺️ Lộ trình và Từ vựng theo Unit 0–23, 5 giai đoạn (u0–u23), sắp theo nền tảng, chung, nhánh vai trò, nâng cao, QC, mỗi Unit có Listen / Play / Talk
 │   ├── on-tap-noi.html     ← Ôn tập nói chuyên ngành (r1–r4: ôn sau mỗi giai đoạn, Big Show) + 🏠 Bài tập về nhà theo Unit 0–23 (hw-u0…hw-u23)
 │   └── phong-van.html      ← Phỏng vấn chuyên ngành (7 bài: giới thiệu, kinh nghiệm test, đánh giá Dev, Claude AI cho test tự động và e2e, giao tiếp, tự đánh giá). Không có từ vựng Unit; hội thoại và tự kể.
 ├── tieng-trung/           ← 🐼 Tiếng Trung cô Ngà (link: /tieng-trung/). Chỉ có chữ Hán, pinyin, nghĩa tiếng Việt, không xen tiếng Anh. Tên của cô trong bài: 秋芽 Qiūyá (Thu Ngà)
