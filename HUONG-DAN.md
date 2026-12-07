@@ -18,7 +18,7 @@ lop-hoc/
 │   ├── vocab.js            ← 📚 Kho từ vựng dùng chung (LopHocVocab): mỗi khối lớp MỘT file trong assets/vocab/, các trang chỉ trỏ tới Unit, không chép từ. Cách dùng ghi ở đầu file
 │   ├── vocab/mau-giao.js   ← TỪ VỰNG MẦM NON (26 Unit a1–a8, b1–b8, c1–c10). Sửa từ ở đây là trang Giai đoạn 1–3, Ôn tập nói Mầm non và 📒 Words I know của Giáo án lớp 1 cùng đổi
 │   ├── vocab/lop-1.js      ← TỪ VỰNG LỚP 1 (g1–g16, Math, Science, truyện, chủ đề thêm). Sửa ở đây là Giáo án lớp 1 và Ôn tập nói lớp 1 (Word bank, Bài tập về nhà) cùng đổi
-│   ├── vocab/chuyen-nganh.js ← TỪ VỰNG TIẾNG ANH CHUYÊN NGÀNH (Tiếng Anh chuyên ngành, u1–u9, nguồn bộ từ vựng của team, A2–C2)
+│   ├── vocab/chuyen-nganh.js ← TỪ VỰNG TIẾNG ANH CHUYÊN NGÀNH (u0–u23, 24 Unit theo 5 giai đoạn, nguồn bộ từ vựng của team, A2–C2)
 │   ├── img/                ← Hình vẽ tay (SVG) cho từ không có emoji phù hợp; trong kho từ ghi hình là "i:ten-file.svg"
 │   ├── bilingual.js        ← Nút 🇻🇳 Song ngữ cho phụ huynh (Mầm non, Lớp 1, Lớp 4: Từ vựng và Ôn tập nói): mặc định chỉ tiếng Anh; bật lên thì hiện các <span class="vi-t"> (nghĩa tiếng Việt). Nút nằm trên thanh chọn bài (kidnav.js), nạp trước kidnav.js; preschool.js và speaking.js tự ghi nghĩa từ, câu, tiêu đề
 │   ├── vi-dict.js          ← Từ điển Song ngữ (bilingual.js tự nạp): bật Song ngữ thì mọi chữ tiếng Anh trên trang có trong từ điển (nút, tên bài, câu hỏi, lời bài hát, lời nhắc trong trò chơi…) tự hiện thêm nghĩa. Cặp Anh–Việt có sẵn trong dữ liệu trang cũng tự được dùng. Thêm bài mới: mở trang với ?vimiss (vd. on-tap-noi.html?vimiss#r1) để xem chữ còn thiếu nghĩa, rồi thêm vào phần dict
@@ -40,7 +40,7 @@ lop-hoc/
 ├── chuyen-nganh/
 │   ├── giao-an.html        ← Tiếng Anh chuyên ngành: 🗺️ Lộ trình và Từ vựng theo Unit 0–23, 5 giai đoạn (u0–u23), sắp theo nền tảng, chung, nhánh vai trò, nâng cao, QC, mỗi Unit có Listen / Play / Talk
 │   ├── on-tap-noi.html     ← Ôn tập nói chuyên ngành (r1–r4: ôn sau mỗi giai đoạn, Big Show) + 🏠 Bài tập về nhà theo Unit 0–23 (hw-u0…hw-u23)
-│   └── phong-van.html      ← Phỏng vấn chuyên ngành (7 bài: giới thiệu, kinh nghiệm test, đánh giá Dev, Claude AI cho test tự động và e2e, giao tiếp, tự đánh giá). Không có từ vựng Unit; hội thoại và tự kể.
+│   └── phong-van.html      ← Phỏng vấn chuyên ngành (9 vòng: giới thiệu, kinh nghiệm test, đánh giá Dev, Claude AI cho test tự động và e2e, viết e2e, giao tiếp, tự đánh giá, tư duy BA; mỗi vòng có hội thoại và phần tự kể). Không có từ vựng Unit; hội thoại và tự kể.
 ├── tieng-trung/           ← 🐼 Tiếng Trung cô Ngà (link: /tieng-trung/). Chỉ có chữ Hán, pinyin, nghĩa tiếng Việt, không xen tiếng Anh. Tên của cô trong bài: 秋芽 Qiūyá (Thu Ngà)
 │   ├── index.html          ← Trang chủ tiếng Trung: chép bố cục trang chủ tiếng Anh (menu trái Khối lớp → phần → bài, bài mở trong khung, ⋯). Danh sách bài ở GRADES (sinh từ dữ liệu từng khối); thêm khối lớp mới thì thêm một mục vào đây
 │   ├── zh.js / zh.css      ← Phần chạy chung mọi trang bài tiếng Trung: thanh ‹ Unit › … Pinyin · Nghĩa · ☰ Tất cả · ⚙️ (tốc độ, giọng zh-CN, bỏ giọng Quảng Đông), các bước dùng assets/steps.js (👂 Nghe → 📝 Câu mẫu (nếu có) → 🗣️ Nói theo → 🎮 Chơi → 🎤 Tự nói → 💡 Mẹo). Trò tự sinh: Ai kêu thế?, nghe chọn hình, nhìn chữ chọn hình, nối chữ với hình, điền từ vào câu; moreGames = trò viết tay. Cách ghi dữ liệu ở đầu zh.js
