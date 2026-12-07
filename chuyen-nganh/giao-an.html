@@ -43,8 +43,8 @@ window.SPEAK={ bankLevel:4,
   units:LopHocVocab.units("chuyen-nganh") /* từ vựng: assets/vocab/chuyen-nganh.js */,
   guide:"<h3>17 Unit, từ A2 đến C2</h3>\n<ul><li><b>Unit 1–6</b> (A2–B2): từ theo việc hằng ngày của team: trạng thái ticket, viết ticket, quy trình và phát hành, kiểm thử, lỗi kỹ thuật, nghiệp vụ cho thuê nhà.</li>\n<li><b>Unit 7</b> (C1): từ dùng khi xử lý sự cố và báo cáo với trưởng nhóm.</li>\n<li><b>Unit 8</b> (C2): từ dùng khi review và viết test, để nói chính xác và tinh tế.</li>\n<li><b>Unit 9</b> (A2–C1): mẫu câu thường dùng khi làm việc trong team.</li></ul>\n<h3>Nhịp học</h3>\n<ul><li>Mỗi Unit học trong 2 buổi, mỗi buổi 20–25 phút.</li>\n<li>Cứ hai Unit có một buổi 🎤 Ôn tập nói (Speaking 1–4); sau Unit 9 là Big Show.</li>\n<li>🏠 Bài tập về nhà nằm cuối mỗi bài ôn, chia theo Unit.</li></ul>\n<h3>Dùng ba bước của mỗi Unit</h3>\n<ol><li><b>👂 Listen:</b> bấm vào từng thẻ để nghe từ và câu ví dụ. Nghe trước, đọc sau.</li>\n<li><b>🎮 Play:</b> chơi trò chơi với từ của Unit (nghe chọn hình, ghép, điền chỗ trống).</li>\n<li><b>🗣️ Speak (Talk):</b> nghe hội thoại mẫu, bấm Be A hoặc Be B để đóng vai, đến lượt mình thì tự nói, rồi nghe lại để so sánh.</li></ol>\n<p>Từ in đậm trong câu là từ khóa của Unit. Khi nói, cố gắng dùng đúng từ ấy trong câu của mình.</p>\n",
   reviews:[
-  {"id":"u1","n":"Unit 1","ic":"🏷️","title":"Status and labels on Linear","span":"Status and labels on Linear · A2–B1","when":"Buổi 1–2","units":["u1"],"fresh":["u1"],tasks:[
-   {"type":"talk","title":"Stand-up","ic":"🏷️","roles":{"A":["👩‍💻","Mai"],"B":["🧑‍💻","{name}"]},"tip":"Hai người đứng cạnh nhau như đang họp đứng buổi sáng. Mai hỏi tiến độ, bé trả lời theo trạng thái trên Linear; đọc to từ in đậm (In QA, staging, label, Done) trước khi nói câu đầy đủ.","lines":[
+  {"id":"u1","n":"Unit 1","ic":"🏷️","title":"Status and labels in Linear (task tool)","span":"Status and labels in Linear (task tool) · A2–B1","when":"Buổi 1–2","units":["u1"],"fresh":["u1"],tasks:[
+   {"type":"talk","title":"Stand-up","ic":"🏷️","roles":{"A":["👩‍💻","Mai"],"B":["🧑‍💻","{name}"]},"tip":"Hai người đứng cạnh nhau như đang họp đứng buổi sáng. Mai hỏi tiến độ, bé trả lời theo trạng thái trên Linear (công cụ quản lý nhiệm vụ/dự án); đọc to từ in đậm (In QA, staging, label, Done) trước khi nói câu đầy đủ.","lines":[
     ["A","Hi {name}, what's the <b>status</b> of the login ticket?","Chào {name}, ticket đăng nhập đang ở trạng thái nào rồi?"],
     ["B","It's <b>In QA</b> now. I'm testing it on <b>staging</b>.","Bây giờ nó đang ở In QA. Mình đang test trên staging."],
     ["A","Did you find any <b>bugs</b>?","Bạn có tìm thấy lỗi nào không?"],
@@ -89,7 +89,7 @@ window.SPEAK={ bankLevel:4,
   {"id":"u5","n":"Unit 5","ic":"🐛","title":"Bugs and tech words","span":"Bugs and tech words · A2–B2","when":"Buổi 9–10","units":["u5"],"fresh":["u5"],tasks:[
    {"type":"talk","title":"Crash Report","ic":"🐛","roles":{"A":["👨‍💻","Sam"],"B":["🧑‍💻","{name}"]},"tip":"Sam là người trực lỗi (on-call) hỏi về sự cố tối qua. Bé đọc to các từ kỹ thuật (Sentry, traceback, webhook, rate limit) chậm và rõ, rồi tóm tắt nguyên nhân đã biết và việc sẽ làm.","lines":[
     ["A","Hi {name}, the app <b>crashed</b> last night. Can you check it?","Chào {name}, tối qua ứng dụng bị sập. Bạn kiểm tra giúp mình được không?"],
-    ["B","Sure. I'll check <b>Sentry</b> first. I see a 500 <b>error</b> in the upload API, about 200 times.","Được. Mình sẽ xem Sentry trước. Mình thấy lỗi 500 ở API tải file, khoảng 200 lần."],
+    ["B","Sure. I'll check <b>Sentry</b> first. I see a 500 <b>error</b> in the upload API, many times.","Được. Mình sẽ xem Sentry trước. Mình thấy lỗi 500 ở API tải file, nhiều lần."],
     ["A","Do we know the <b>root cause</b>?","Mình đã biết nguyên nhân gốc chưa?"],
     ["B","Not yet. The <b>traceback</b> points to a <b>timeout</b> in the <b>webhook</b>.","Chưa. Chuỗi lỗi chỉ vào một lỗi timeout ở webhook."],
     ["A","Did you clear the <b>cache</b> on the server?","Bạn đã xóa cache trên máy chủ chưa?"],
@@ -124,7 +124,7 @@ window.SPEAK={ bankLevel:4,
     ["A","So it passes, but it proves nothing?","Vậy là nó pass nhưng không chứng minh được gì?"],
     ["B","Exactly. The assertion is <b>vacuously true</b>. I'll <b>scaffold</b> a better test with real expected values.","Đúng vậy. Câu khẳng định đúng một cách vô nghĩa. Mình sẽ dựng khung một test tốt hơn, với giá trị mong đợi thật."],
     ["A","Good. But what's the goal of the feature? The requirement is quite <b>nebulous</b>.","Tốt. Nhưng mục tiêu của tính năng là gì? Yêu cầu khá mơ hồ."],
-    ["B","You're right. Let's clarify the goal with Product before we write more tests.","Bạn nói đúng. Mình hãy làm rõ mục tiêu với bên Product trước khi viết thêm test."],
+    ["B","You're right. Let's clarify the goal with the product owner before we write more tests.","Bạn nói đúng. Mình hãy làm rõ mục tiêu với người phụ trách sản phẩm trước khi viết thêm test."],
     ["A","Also, don't <b>conflate</b> the two cases: the refund flow and the invoice flow.","Ngoài ra, đừng nhầm hai trường hợp: luồng hoàn tiền và luồng hóa đơn."],
     ["B","Got it. These two changes are <b>orthogonal</b>, so they can ship separately.","Rõ rồi. Hai thay đổi này độc lập nhau, nên có thể phát hành riêng."]
    ]}
@@ -176,7 +176,7 @@ window.SPEAK={ bankLevel:4,
     ["A","Is there a <b>co-signer</b> too? Then the lease needs <b>joint and several liability</b>.","Có người đồng ký nữa không? Vậy hợp đồng cần trách nhiệm liên đới."],
     ["B","Yes. The co-signer will <b>counter-sign</b> after the owner signs.","Có. Người đồng ký sẽ ký đối ứng sau khi chủ nhà ký."],
     ["A","Before move-in, check the <b>deductible</b> and the <b>certificate of insurance</b>.","Trước khi dọn vào, kiểm tra mức tự trả và giấy chứng nhận bảo hiểm."],
-    ["B","Will do. The coverage only works in the provinces listed, because of <b>geofencing</b>.","Được. Bảo hiểm chỉ có hiệu lực ở các tỉnh được liệt kê, vì giới hạn theo khu vực địa lý."]
+    ["B","Will do. The coverage only works in the regions listed, because of <b>geofencing</b>.","Được. Bảo hiểm chỉ có hiệu lực ở các khu vực được liệt kê, vì giới hạn theo khu vực địa lý."]
    ]}
   ]},
   {"id":"u14","n":"Unit 14","ic":"⚙️","title":"CI pipelines and runners","span":"CI pipelines and runners · B1–B2","when":"Buổi 27–28","units":["u14"],"fresh":["u14"],tasks:[
@@ -196,7 +196,7 @@ window.SPEAK={ bankLevel:4,
     ["A","Is <b>throughput</b> up too? Let's check the <b>trend</b> over three months, not one.","Năng suất có tăng không? Mình xem xu hướng trong ba tháng, đừng chỉ nhìn một tháng."],
     ["B","It rose a little. The <b>bulk change</b> last week skewed the <b>lines deleted</b> count.","Có tăng một chút. Thay đổi hàng loạt tuần trước làm lệch số dòng code bị xóa."],
     ["A","Please keep every <b>commit</b> message clear, so the <b>diff</b> is easy to review.","Nhớ viết thông điệp commit rõ ràng để diff dễ xem lại."],
-    ["B","Will do. I'll <b>sync</b> the Linear data tonight and <b>join</b> it with the commit history.","Được. Tối nay tôi sẽ đồng bộ dữ liệu Linear và ghép với lịch sử commit."]
+    ["B","Will do. I'll <b>sync</b> the task tool data tonight and <b>join</b> it with the commit history.","Được. Tối nay tôi sẽ đồng bộ dữ liệu công cụ quản lý nhiệm vụ và ghép với lịch sử commit."]
    ]}
   ]},
   {"id":"u16","n":"Unit 16","ic":"🎭","title":"Writing Playwright tests","span":"Writing Playwright tests · B1–B2","when":"Buổi 31–32","units":["u16"],"fresh":["u16"],tasks:[
