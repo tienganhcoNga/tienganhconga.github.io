@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
    - Mỗi lúc chỉ mở một khối, và trong khối chỉ mở một phần, nên danh sách luôn ngắn.
    - Tự mở sẵn đúng nhánh của bài đang học và cuộn tới bài đó.
    - Ô 🔎 Tìm bài ở trên cùng (phím / để vào ô tìm). */
-.side{background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;padding:14px 12px 24px max(12px,env(safe-area-inset-left,0px))}
+.side{background:var(--surface);border-right:1px solid var(--line);overflow-x:hidden;overflow-y:auto;min-width:0;padding:14px 12px 24px max(12px,env(safe-area-inset-left,0px))}
 .side h2{font-size:1.05rem;color:var(--muted);margin:2px 6px 8px}
 .side-search{position:sticky;top:-14px;z-index:2;display:block;background:var(--surface);padding:4px 0 8px;margin:0 0 2px}
 .side-search .si{position:absolute;left:11px;top:calc(50% - 2px);transform:translateY(-50%);font-size:.95rem;pointer-events:none}
@@ -90,7 +90,8 @@ button{font:inherit;color:inherit}
 .parent:hover,.parent[aria-expanded="true"]{border-color:var(--c)}
 .parent .dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 .parent.here .dot{box-shadow:0 0 0 3px var(--c-soft),0 0 0 5px var(--c)}
-.parent .pn{white-space:nowrap}
+.parent{min-width:0}
+.parent .pn{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
 .parent .cnt{margin-left:auto;font-family:var(--f-body);font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .parent .chev,.sec-h .chev,.grp-h .chev{flex:none;transition:transform .2s;display:inline-block}
 .parent .chev{color:var(--c)}
@@ -99,7 +100,8 @@ button{font:inherit;color:inherit}
 .sec-h{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px 8px;font-weight:700;font-size:.95rem;line-height:1.25;cursor:pointer;color:var(--ink)}
 .sec-h:hover{background:var(--c-soft)}
 .sec-h .ic{flex:none;width:1.4em;text-align:center}
-.sec-h .nm{flex:1;min-width:0}
+.sec-h{min-width:0}
+.sec-h .nm{flex:1;min-width:0;overflow-wrap:anywhere}
 .sec-h .n,.grp-h .n{flex:none;font-size:.72rem;font-weight:700;color:var(--muted);background:var(--bg);border-radius:999px;padding:1px 8px}
 .sec-h .chev{color:var(--muted);font-size:.8rem}
 .sec-h.here{color:var(--c)}
@@ -886,7 +888,7 @@ mobile.addEventListener('change',()=>{syncMenuBtn();closeMore();});
 
 /* Desktop: kéo thanh dọc giữa menu và bài học để đổi độ rộng (nhớ trên trình duyệt) */
 (function(){
-  const app=document.querySelector('.app'),bar=$('#resizer'),MIN=180,DEF=290;
+  const app=document.querySelector('.app'),bar=$('#resizer'),MIN=240,DEF=290;
   const max=()=>Math.max(MIN,Math.min(640,window.innerWidth-360));
   function setW(w,save){
     w=Math.round(Math.min(max(),Math.max(MIN,w)));
