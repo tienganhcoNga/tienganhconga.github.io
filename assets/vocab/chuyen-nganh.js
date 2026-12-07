@@ -459,5 +459,25 @@ LopHocVocab.add("chuyen-nganh", {
     ["🟢","ready for test","sẵn sàng để test","Move the task to <b>Ready for Test</b> when the code is merged.","Chuyển task sang Ready for Test khi code đã được merge."],
     ["☀️","daily goals","mục tiêu trong ngày","Post your <b>daily goals</b> at the start of the day.","Đăng mục tiêu trong ngày vào đầu giờ làm việc."],
     ["🧪","test environment","môi trường test","Use the <b>test environment</b>, not production, for every check.","Dùng môi trường test, không dùng production, cho mọi bước kiểm tra."]
+  ]},
+  u22: { n:"Unit 22 · B1–C1", en:"Company news and announcements", vi:"Tin tức và thông báo của công ty", ic:"🗞️", w:[
+    ["🏅","recognition","sự ghi nhận, vinh danh","The award is a welcome <b>recognition</b> of the team's hard work.","Giải thưởng là sự ghi nhận đáng mừng cho công sức của cả nhóm."],
+    ["🚩","milestone","cột mốc quan trọng","Launching the new release is a big <b>milestone</b> for us.","Ra mắt bản phát hành mới là một cột mốc lớn của chúng tôi."],
+    ["🎖️","prestigious","danh giá","We were selected for a <b>prestigious</b> programme this year.","Năm nay chúng tôi được chọn vào một chương trình danh giá."],
+    ["👥","cohort","nhóm học viên cùng đợt","Our new <b>cohort</b> starts the training next month.","Nhóm học viên mới của chúng tôi bắt đầu đào tạo vào tháng sau."],
+    ["📈","fast-growing","tăng trưởng nhanh","The company is one of the <b>fast-growing</b> firms in the region.","Công ty là một trong những doanh nghiệp tăng trưởng nhanh nhất khu vực."],
+    ["🥇","tech leader","đơn vị dẫn đầu về công nghệ","They are a <b>tech leader</b> in their market.","Họ là đơn vị dẫn đầu về công nghệ trong thị trường của mình."],
+    ["📛","be named","được vinh danh, được gọi tên","She was <b>named</b> employee of the year.","Chị ấy được vinh danh là nhân viên của năm."],
+    ["😊","proud","tự hào","I'm <b>proud</b> of what the team delivered this quarter.","Tôi tự hào về những gì cả nhóm đã làm được trong quý này."],
+    ["✅","accomplish","đạt được, hoàn thành","We <b>accomplished</b> more than we planned this year.","Năm nay chúng tôi đã đạt được nhiều hơn kế hoạch."],
+    ["💰","pay off","mang lại kết quả tốt","All the testing effort <b>paid off</b> at the release.","Mọi công sức kiểm thử đã mang lại kết quả tốt khi phát hành."],
+    ["💪","work hard","làm việc chăm chỉ","The whole team had to <b>work hard</b> to hit the deadline.","Cả nhóm phải làm việc chăm chỉ để kịp hạn chót."],
+    ["🏔️","feat","kỳ tích, thành tựu lớn","Shipping the feature in two weeks was quite a <b>feat</b>.","Đưa tính năng lên trong hai tuần là một thành tựu không hề nhỏ."],
+    ["🥊","up against","phải cạnh tranh với","We are <b>up against</b> big brands with much larger budgets.","Chúng tôi đang phải cạnh tranh với những thương hiệu lớn có ngân sách nhiều hơn rất nhiều."],
+    ["📼","outdated","lỗi thời","Some old systems are <b>outdated</b> and hard to maintain.","Một số hệ thống cũ đã lỗi thời và khó bảo trì."],
+    ["🤫","quiet","im ắng, ít đăng tin","The team has been <b>quiet</b> online because they were busy with the release.","Nhóm im ắng trên mạng vì đang bận với bản phát hành."],
+    ["🗺️","journey","hành trình","Our <b>journey</b> to the leading position started five years ago.","Hành trình để đạt vị trí dẫn đầu của chúng tôi đã bắt đầu từ năm năm trước."],
+    ["👑","leading","dẫn đầu","We aim to become the <b>leading</b> platform in the region.","Chúng tôi đặt mục tiêu trở thành nền tảng dẫn đầu trong khu vực."],
+    ["📣","announcement","thông báo","The <b>announcement</b> will go out on Monday morning.","Thông báo sẽ được gửi vào sáng thứ Hai."]
   ]}
 });
