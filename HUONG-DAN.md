@@ -38,8 +38,8 @@ lop-hoc/
 │   ├── su-viet-ioe.html    ← Bài Sử Việt IOE lớp 4
 │   └── tieng-anh-ioe.html  ← Tiếng Anh IOE lớp 4 (từ vựng, ngữ pháp, hội thoại, luyện đề, tập chép)
 ├── chuyen-nganh/
-│   ├── giao-an.html        ← Tiếng Anh chuyên ngành: 🗺️ Lộ trình và Từ vựng theo 17 Unit (u1–u17), mỗi Unit có Listen / Play / Talk
-│   └── on-tap-noi.html     ← Ôn tập nói chuyên ngành (r1–r5, Big Show) + 🏠 Bài tập về nhà theo 17 Unit (hw-u1…hw-u17)
+│   ├── giao-an.html        ← Tiếng Anh chuyên ngành: 🗺️ Lộ trình và Từ vựng theo 18 Unit, 4 giai đoạn (u0–u17), mỗi Unit có Listen / Play / Talk
+│   └── on-tap-noi.html     ← Ôn tập nói chuyên ngành (r1–r4: ôn sau mỗi giai đoạn, Big Show) + 🏠 Bài tập về nhà theo 18 Unit (hw-u0…hw-u17)
 ├── tieng-trung/           ← 🐼 Tiếng Trung cô Ngà (link: /tieng-trung/). Chỉ có chữ Hán, pinyin, nghĩa tiếng Việt, không xen tiếng Anh. Tên của cô trong bài: 秋芽 Qiūyá (Thu Ngà)
 │   ├── index.html          ← Trang chủ tiếng Trung: chép bố cục trang chủ tiếng Anh (menu trái Khối lớp → phần → bài, bài mở trong khung, ⋯). Danh sách bài ở GRADES (sinh từ dữ liệu từng khối); thêm khối lớp mới thì thêm một mục vào đây
 │   ├── zh.js / zh.css      ← Phần chạy chung mọi trang bài tiếng Trung: thanh ‹ Unit › … Pinyin · Nghĩa · ☰ Tất cả · ⚙️ (tốc độ, giọng zh-CN, bỏ giọng Quảng Đông), các bước dùng assets/steps.js (👂 Nghe → 📝 Câu mẫu (nếu có) → 🗣️ Nói theo → 🎮 Chơi → 🎤 Tự nói → 💡 Mẹo). Trò tự sinh: Ai kêu thế?, nghe chọn hình, nhìn chữ chọn hình, nối chữ với hình, điền từ vào câu; moreGames = trò viết tay. Cách ghi dữ liệu ở đầu zh.js
