@@ -5,7 +5,7 @@
    Mỗi từ: [hình, từ tiếng Anh, nghĩa, câu ví dụ (từ chính trong <b>…</b>), nghĩa câu ví dụ]
      hình: emoji (bản 12 trở xuống). Cách dùng chung: xem đầu file assets/vocab.js. */
 LopHocVocab.add("chuyen-nganh", {
-  u0: { n:"Unit 1 · A2–B1", en:"Everyday work words", vi:"Công việc hằng ngày", ic:"🗂️", w:[
+  u0: { n:"Unit 0 · A2–B1", en:"Everyday work words", vi:"Công việc hằng ngày", ic:"🗂️", w:[
     ["🧑‍🤝‍🧑","meeting","buổi họp nhóm","We have a team <b>meeting</b> at ten o'clock every Monday.","Chúng ta có buổi họp nhóm lúc 10 giờ mỗi thứ Hai."],
     ["⏰","deadline","hạn chót","The <b>deadline</b> for this task is Friday afternoon.","Hạn chót của công việc này là chiều thứ Sáu."],
     ["📧","email","thư điện tử","Please send me an <b>email</b> with the details.","Làm ơn gửi cho tôi một email kèm chi tiết."],
@@ -23,7 +23,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["📁","project","dự án","This <b>project</b> starts next month.","Dự án này bắt đầu vào tháng sau."],
     ["✅","task","công việc","Each <b>task</b> needs an owner before we start.","Mỗi công việc cần có người phụ trách trước khi bắt đầu."]
   ]},
-  u1: { n:"Unit 2 · A2–B1", en:"Status and labels in Linear (task tool)", vi:"Trạng thái và nhãn trong Linear (công cụ quản lý nhiệm vụ/dự án)", ic:"🏷️", w:[
+  u1: { n:"Unit 1 · A2–B1", en:"Status and labels in Linear (task tool)", vi:"Trạng thái và nhãn trong Linear (công cụ quản lý nhiệm vụ/dự án)", ic:"🏷️", w:[
     ["✅","done","hoàn thành","The ticket is <b>done</b>. Great work!","Ticket xong rồi. Làm tốt lắm!"],
     ["🐛","bug","lỗi","I found a <b>bug</b> on the login page.","Tôi thấy một lỗi ở trang đăng nhập."],
     ["🧪","staging","môi trường thử","Please test it on <b>staging</b> first.","Hãy test trên staging trước nhé."],
@@ -38,7 +38,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🚫","canceled","đã hủy","We <b>canceled</b> the old plan.","Chúng tôi đã hủy kế hoạch cũ."],
     ["👩‍💻","developer","người phát triển (dev)","Please assign it to the <b>developer</b> on the team.","Làm ơn giao cho developer trong nhóm."]
   ]},
-  u2: { n:"Unit 3 · A2–B2", en:"Writing a ticket", vi:"Viết ticket", ic:"🎫", w:[
+  u2: { n:"Unit 2 · A2–B2", en:"Writing a ticket", vi:"Viết ticket", ic:"🎫", w:[
     ["🎯","goal","mục tiêu","The <b>goal</b> is to let landlords send a screening request.","Mục tiêu là để chủ nhà gửi được yêu cầu sàng lọc."],
     ["📋","steps","các bước làm","Write the <b>steps</b> to reproduce the bug.","Viết các bước để tái hiện lỗi."],
     ["✔️","expected","kết quả mong đợi","<b>Expected</b>: a success message appears.","Mong đợi: hiện thông báo thành công."],
@@ -52,7 +52,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🔁","reproduce","tái hiện lỗi","I can <b>reproduce</b> the bug on staging.","Tôi tái hiện được lỗi trên staging."],
     ["🗒️","agent notes","ghi chú kỹ thuật","Check the <b>Agent notes</b> at the bottom of the ticket.","Xem phần Agent notes ở cuối ticket."]
   ]},
-  u3: { n:"Unit 5 · A2–B1", en:"Team process and releases", vi:"Quy trình làm việc và phát hành", ic:"🔀", w:[
+  u3: { n:"Unit 4 · A2–B1", en:"Team process and releases", vi:"Quy trình làm việc và phát hành", ic:"🔀", w:[
     ["🙋","assignee","người được giao việc","The <b>assignee</b> for this ticket is Tuan.","Người được giao ticket này là Tuấn."],
     ["🔀","merge","gộp code","I'll <b>merge</b> the code after the review.","Tôi sẽ gộp code sau khi review xong."],
     ["🌿","branch","nhánh code","Create a new <b>branch</b> from main for this feature.","Tạo một nhánh mới từ main cho tính năng này."],
@@ -67,7 +67,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["⏪","rollback","quay lại bản cũ","We may need a <b>rollback</b> if the release fails.","Có thể cần rollback nếu bản phát hành bị lỗi."],
     ["👍","approve","phê duyệt","The reviewer has <b>approved</b> the MR.","Người review đã duyệt MR."]
   ]},
-  u4: { n:"Unit 6 · A2–B2", en:"Testing and QA", vi:"Kiểm thử và QA", ic:"🧪", w:[
+  u4: { n:"Unit 5 · A2–B2", en:"Testing and QA", vi:"Kiểm thử và QA", ic:"🧪", w:[
     ["📑","test case","ca kiểm thử","Write a <b>test case</b> for the login form.","Viết một test case cho form đăng nhập."],
     ["🕵️","QA","kiểm thử chất lượng","<b>QA</b> has tested the feature on staging.","QA đã test tính năng này trên staging."],
     ["🔙","regression","lỗi hồi quy","This change caused a <b>regression</b> on the login page.","Thay đổi này gây ra lỗi hồi quy ở trang đăng nhập."],
@@ -83,7 +83,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🛤️","end-to-end test","kiểm thử đầu cuối (e2e)","We added an <b>end-to-end test</b> for the sign-up flow.","Chúng tôi đã thêm một e2e test cho luồng đăng ký."],
     ["🆎","A/B test","thử nghiệm A/B","The new button is in an <b>A/B test</b>.","Nút mới đang nằm trong một thử nghiệm A/B."]
   ]},
-  u5: { n:"Unit 7 · A2–B2", en:"Bugs and tech words", vi:"Lỗi và từ kỹ thuật", ic:"🐛", w:[
+  u5: { n:"Unit 6 · A2–B2", en:"Bugs and tech words", vi:"Lỗi và từ kỹ thuật", ic:"🐛", w:[
     ["⚠️","error","lỗi","The API returns a 500 <b>error</b> when the form is empty.","API trả về lỗi 500 khi form để trống."],
     ["💥","crash","bị sập","The app <b>crashes</b> after I tap Save.","Ứng dụng bị sập sau khi tôi bấm Save."],
     ["⌛","timeout","hết thời gian chờ","The upload hits a <b>timeout</b> after 30 seconds.","Việc tải lên bị timeout sau 30 giây."],
@@ -100,7 +100,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🧹","refactor","sắp xếp lại code","This is a <b>refactor</b>, so the behaviour must not change.","Đây là refactor nên hành vi không được thay đổi."],
     ["👯","duplicate","trùng lặp","This ticket is a <b>duplicate</b> of last week's one, so let's close it.","Ticket này trùng với ticket tuần trước, nên mình đóng nó nhé."]
   ]},
-  u6: { n:"Unit 13 · A2–B2", en:"Rental business words", vi:"Từ nghiệp vụ cho thuê nhà", ic:"🏠", w:[
+  u6: { n:"Unit 12 · A2–B2", en:"Rental business words", vi:"Từ nghiệp vụ cho thuê nhà", ic:"🏠", w:[
     ["🔑","landlord","chủ nhà cho thuê","The <b>landlord</b> sends a screening request.","Chủ nhà gửi yêu cầu sàng lọc."],
     ["🧳","tenant","người thuê nhà","The <b>tenant</b> pays the rent on the first day of the month.","Người thuê trả tiền nhà vào ngày đầu tháng."],
     ["📄","applicant","người nộp đơn thuê","Each <b>applicant</b> must upload an ID.","Mỗi người nộp đơn phải tải lên giấy tờ tùy thân."],
@@ -124,7 +124,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🗺️","state tier","mức giá theo bang","The price depends on the <b>state tier</b>.","Giá phụ thuộc vào mức theo bang."],
     ["🏛️","Equifax","công ty dữ liệu tín dụng","The <b>Equifax</b> report is still processing.","Báo cáo của Equifax vẫn đang xử lý."]
   ]},
-  u7: { n:"Unit 17 · C1", en:"Advanced words: C1", vi:"Từ nâng cao C1", ic:"🚀", w:[
+  u7: { n:"Unit 16 · C1", en:"Advanced words: C1", vi:"Từ nâng cao C1", ic:"🚀", w:[
     ["🩺","triage","phân loại ưu tiên","Let's <b>triage</b> the new bugs before standup.","Mình phân loại các lỗi mới trước buổi họp đứng."],
     ["⬆️","escalate","đẩy lên cấp cao hơn","I'll <b>escalate</b> the outage to the team lead.","Tôi sẽ báo lên trưởng nhóm vì hệ thống bị gián đoạn."],
     ["📉","deprecate","đánh dấu lỗi thời","The v1 API is <b>deprecated</b> and will be removed in June.","API v1 đã được đánh dấu lỗi thời và sẽ gỡ vào tháng Sáu."],
@@ -151,7 +151,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🕰️","retroactively","áp dụng ngược về trước","The price change applies <b>retroactively</b> to May.","Thay đổi giá áp dụng ngược về trước tới tháng Năm."],
     ["🗓️","provisional","tạm thời","The <b>provisional</b> quote is valid for 30 days.","Báo giá tạm thời có hiệu lực trong 30 ngày."]
   ]},
-  u8: { n:"Unit 18 · C2", en:"Advanced words: C2", vi:"Từ nâng cao C2", ic:"🎓", w:[
+  u8: { n:"Unit 17 · C2", en:"Advanced words: C2", vi:"Từ nâng cao C2", ic:"🎓", w:[
     ["🎰","nondeterministic","kết quả không cố định","The test is <b>nondeterministic</b> under heavy load.","Test cho kết quả không cố định khi tải nặng."],
     ["🕳️","vacuously true","đúng một cách vô nghĩa","The assertion is <b>vacuously true</b>, so it proves nothing.","Câu khẳng định đúng một cách vô nghĩa nên không chứng minh được gì."],
     ["📐","orthogonal","độc lập, không ảnh hưởng nhau","These two fixes are <b>orthogonal</b>, so they can ship separately.","Hai bản sửa này độc lập nhau nên có thể phát hành riêng."],
@@ -178,7 +178,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["☁️","nebulous","mơ hồ, không rõ ràng","The goal is <b>nebulous</b>. Let's define success first.","Mục tiêu còn mơ hồ. Hãy xác định thế nào là thành công trước."],
     ["↔️","equivocal","nước đôi, nhập nhằng","The wording about refunds is <b>equivocal</b>.","Cách diễn đạt về hoàn tiền còn nhập nhằng."]
   ]},
-  u9: { n:"Unit 4 · A2–C1", en:"Useful phrases at work", vi:"Mẫu câu khi làm việc", ic:"💬", w:[
+  u9: { n:"Unit 3 · A2–C1", en:"Useful phrases at work", vi:"Mẫu câu khi làm việc", ic:"💬", w:[
     ["🔍","Could you check this?","Bạn kiểm tra giúp tôi được không?","<b>Could you check this?</b> The login page looks broken.","Bạn kiểm tra giúp tôi được không? Trang đăng nhập có vẻ bị lỗi."],
     ["🔁","I can reproduce it on staging.","Tôi tái hiện được lỗi trên staging.","Yes, <b>I can reproduce it on staging</b>.","Vâng, tôi tái hiện được lỗi trên staging."],
     ["🤔","I can't reproduce it.","Tôi không tái hiện được lỗi.","Sorry, <b>I can't reproduce it</b> on my machine.","Xin lỗi, tôi không tái hiện được lỗi trên máy của mình."],
@@ -192,7 +192,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🔂","The fix should be idempotent, so a retry is safe.","Bản sửa nên idempotent để thử lại an toàn.","<b>The fix should be idempotent, so a retry is safe.</b>","Bản sửa nên idempotent để thử lại an toàn."],
     ["❔","The requirement is ambiguous. Could you clarify the goal?","Yêu cầu chưa rõ. Bạn làm rõ mục tiêu giúp tôi được không?","The ticket is unclear. <b>Could you clarify the goal?</b>","Ticket chưa rõ. Bạn làm rõ mục tiêu giúp tôi được không?"]
   ]},
-  u10: { n:"Unit 14 · B1–B2", en:"Screening tenants", vi:"Sàng lọc người thuê", ic:"🏘️", w:[
+  u10: { n:"Unit 13 · B1–B2", en:"Screening tenants", vi:"Sàng lọc người thuê", ic:"🏘️", w:[
     ["🔖","tenant screening report","báo cáo sàng lọc người thuê","Run a comprehensive <b>tenant screening report</b> before you approve anyone.","Hãy chạy báo cáo sàng lọc người thuê toàn diện trước khi duyệt ai."],
     ["📇","credit check","kiểm tra tín dụng","A full <b>credit check</b> takes only a few minutes.","Kiểm tra tín dụng đầy đủ chỉ mất vài phút."],
     ["✍️","rental application","đơn thuê nhà","The applicant fills in the <b>rental application</b> online.","Người nộp đơn điền đơn thuê nhà trên mạng."],
@@ -209,7 +209,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["📞","book a call","đặt lịch gọi","<b>Book a call</b> with our team to learn more.","Đặt lịch gọi với đội ngũ của chúng tôi để tìm hiểu thêm."],
     ["🌊","in-depth","chi tiết, sâu","The report gives an <b>in-depth</b> picture of the tenant.","Báo cáo cho một bức tranh chi tiết về người thuê."]
   ]},
-  u11: { n:"Unit 8 · B1–B2", en:"QA, acceptance and handoff", vi:"Tiêu chí, kiểm thử QA và bàn giao", ic:"🧪", w:[
+  u11: { n:"Unit 7 · B1–B2", en:"QA, acceptance and handoff", vi:"Tiêu chí, kiểm thử QA và bàn giao", ic:"🧪", w:[
     ["🧾","acceptance criteria","tiêu chí chấp nhận","Please check the <b>acceptance criteria</b> before you start coding.","Vui lòng kiểm tra tiêu chí chấp nhận trước khi bắt đầu viết code."],
     ["🧭","edge case","trường hợp biên, ngoại lệ","Test the <b>edge case</b> where the address has no unit number.","Kiểm thử trường hợp biên khi địa chỉ không có số căn hộ."],
     ["😊","happy path","luồng chạy đúng như mong đợi","Confirm the <b>happy path</b> works before you test the error messages.","Xác nhận luồng chạy đúng như mong đợi trước khi kiểm tra các thông báo lỗi."],
@@ -221,7 +221,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🥖","stale data","dữ liệu cũ, chưa cập nhật","The page showed <b>stale data</b> until the user refreshed the browser.","Trang hiển thị dữ liệu cũ cho đến khi người dùng làm mới trình duyệt."],
     ["📒","audit trail","nhật ký ghi lại mọi thao tác","Every change to a payment is saved in the <b>audit trail</b> for compliance.","Mọi thay đổi với khoản thanh toán đều được lưu trong nhật ký kiểm toán để tuân thủ."]
   ]},
-  u12: { n:"Unit 15 · A2–C1", en:"Sales funnel, partners and payments", vi:"Phễu bán hàng, đối tác và thanh toán", ic:"💼", w:[
+  u12: { n:"Unit 14 · A2–C1", en:"Sales funnel, partners and payments", vi:"Phễu bán hàng, đối tác và thanh toán", ic:"💼", w:[
     ["🔁","subscription","gói đăng ký định kỳ","The monthly <b>subscription</b> renews automatically unless the customer cancels.","Gói đăng ký hằng tháng sẽ tự động gia hạn trừ khi khách hàng hủy."],
     ["🔗","shareable link","link chia sẻ dùng chung","Send the <b>shareable link</b> to new users so they can apply right away.","Gửi liên kết chia sẻ cho người dùng mới để họ nộp đơn ngay."],
     ["📝","pre-screen","sàng lọc sơ bộ, miễn phí","Ask renters to complete a <b>pre-screen</b> questionnaire before you book any viewings.","Yêu cầu người thuê hoàn thành bảng khảo sát sơ bộ trước khi bạn đặt lịch xem nhà."],
@@ -241,7 +241,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["↩️","chargeback","khiếu nại đòi lại tiền qua ngân hàng","The card issuer opened a <b>chargeback</b>, so we must hold the refund for review.","Ngân hàng phát hành thẻ đã mở khiếu nại hoàn tiền, nên chúng ta phải giữ khoản hoàn lại để xem xét."],
     ["🔐","auth-then-capture","giữ tiền trước, thu sau","Our <b>auth-then-capture</b> flow should reserve the amount first and charge it later.","Luồng giữ tiền trước, thu sau của chúng ta chỉ thu tiền sau khi đã giữ số tiền."]
   ]},
-  u13: { n:"Unit 16 · B1–C1", en:"Identity, risk, insurance and leases", vi:"Xác minh, rủi ro, bảo hiểm và hợp đồng thuê", ic:"🔐", w:[
+  u13: { n:"Unit 15 · B1–C1", en:"Identity, risk, insurance and leases", vi:"Xác minh, rủi ro, bảo hiểm và hợp đồng thuê", ic:"🔐", w:[
     ["🆔","identity verification","xác minh danh tính","Each user must finish <b>identity verification</b> before the report is released.","Mỗi người dùng phải hoàn tất xác minh danh tính trước khi báo cáo được mở."],
     ["✅","consent","sự đồng ý của người được kiểm tra","Never run a credit check without written <b>consent</b> from the person.","Không bao giờ kiểm tra tín dụng khi chưa có sự đồng ý bằng văn bản của người đó."],
     ["🕵️","background check","kiểm tra lý lịch","A basic <b>background check</b> covers criminal records and eviction history.","Kiểm tra lý lịch cơ bản bao gồm hồ sơ hình sự và lịch sử bị đuổi nhà."],
@@ -259,7 +259,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["📰","adverse media","thông tin bất lợi trên báo chí, mạng","The <b>adverse media</b> search found an old news story and flagged it for review.","Tìm kiếm thông tin bất lợi trên truyền thông thấy một bài báo cũ và đánh dấu để xem xét."],
     ["🌐","geofencing","giới hạn theo khu vực địa lý","Coverage is limited by <b>geofencing</b> to the regions listed on the policy.","Bảo hiểm bị giới hạn theo khu vực địa lý trong các khu vực được liệt kê."]
   ]},
-  u14: { n:"Unit 9 · B1–B2", en:"CI pipelines and runners", vi:"Pipeline CI và máy chạy job", ic:"⚙️", w:[
+  u14: { n:"Unit 8 · B1–B2", en:"CI pipelines and runners", vi:"Pipeline CI và máy chạy job", ic:"⚙️", w:[
     ["💼","job","một công việc trong pipeline","If one <b>job</b> fails, the whole pipeline is marked as failed.","Nếu một job lỗi, cả pipeline bị đánh dấu là thất bại."],
     ["🔄","pipeline","chuỗi job chạy tự động","Every push starts a <b>pipeline</b> that runs lint and unit tests.","Mỗi lần push đều chạy một pipeline gồm lint và unit test."],
     ["🏁","stage","nhóm job chạy theo thứ tự","The test <b>stage</b> only starts after the build stage passes.","Stage test chỉ bắt đầu sau khi stage build chạy xong."],
@@ -277,7 +277,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🏷️","runner tag","nhãn chọn đúng loại runner","Add a <b>runner tag</b> so the job runs only on our own machines.","Thêm runner tag để job chỉ chạy trên máy của chúng tôi."],
     ["🧱","infrastructure as code","hạ tầng viết bằng code","We keep the runner servers in <b>infrastructure as code</b>, so changes are reviewed.","Chúng tôi quản lý máy chủ runner bằng infrastructure as code nên mọi thay đổi đều được xem lại."]
   ]},
-  u15: { n:"Unit 10 · B1–C1", en:"Delivery metrics and code changes", vi:"Chỉ số giao việc và thay đổi code", ic:"📊", w:[
+  u15: { n:"Unit 9 · B1–C1", en:"Delivery metrics and code changes", vi:"Chỉ số giao việc và thay đổi code", ic:"📊", w:[
     ["📌","commit","một lần lưu thay đổi code","Please write a clear <b>commit</b> message that explains why the change exists.","Hãy viết commit message rõ ràng, giải thích vì sao có thay đổi này."],
     ["📦","repository","kho lưu trữ code","Each <b>repository</b> has its own pipeline settings and runner tags.","Mỗi repository có cấu hình pipeline và runner tag riêng."],
     ["📏","estimate point","điểm ước lượng công việc","Each task gets an <b>estimate point</b> value before we start coding.","Mỗi việc được gán điểm ước lượng trước khi bắt đầu code."],
@@ -296,7 +296,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🔗","correlation","mức tương quan giữa số liệu","The <b>correlation</b> between size and time is weak, so estimates matter.","Mức tương quan giữa kích thước và thời gian thấp, nên ước lượng vẫn quan trọng."],
     ["📉","log scale","trục logarit trên biểu đồ","Switch the chart to a <b>log scale</b> so small and large values both show.","Chuyển biểu đồ sang log scale để cả giá trị nhỏ và lớn đều hiện rõ."]
   ]},
-  u16: { n:"Unit 11 · B1–B2", en:"Writing Playwright tests", vi:"Viết test Playwright", ic:"🎭", w:[
+  u16: { n:"Unit 10 · B1–B2", en:"Writing Playwright tests", vi:"Viết test Playwright", ic:"🎭", w:[
     ["✅","assertion","câu kiểm tra làm test fail","Every <b>assertion</b> should have a clear message that says what must be true.","Mỗi assertion nên có thông báo rõ ràng về điều phải đúng."],
     ["🏷️","tag","nhãn để lọc test","Filter the suite by <b>tag</b> to run only the checks for one feature.","Lọc bộ test theo tag để chỉ chạy kiểm tra của một tính năng."],
     ["🌱","seed data","dữ liệu mẫu nạp sẵn","Reload the <b>seed data</b> in the local database before each full run.","Nạp lại seed data trong database local trước mỗi lần chạy đầy đủ."],
@@ -315,7 +315,7 @@ LopHocVocab.add("chuyen-nganh", {
     ["🐳","Docker Compose","công cụ chạy nhiều container","Start the database with <b>Docker Compose</b> before you run any test.","Khởi động database bằng Docker Compose trước khi chạy bất kỳ test nào."],
     ["🌤️","soft assertion","kiểm tra không dừng test ngay","Use a <b>soft assertion</b> so one run lists every wrong value at once.","Dùng soft assertion để một lần chạy liệt kê mọi giá trị sai cùng lúc."]
   ]},
-  u17: { n:"Unit 12 · B1–C1", en:"Locators, git and code review", vi:"Locator, git và review code", ic:"🔎", w:[
+  u17: { n:"Unit 11 · B1–C1", en:"Locators, git and code review", vi:"Locator, git và review code", ic:"🔎", w:[
     ["💬","dialog","hộp thoại pop-up","Wait for the confirmation <b>dialog</b> before you click Save.","Đợi hộp thoại xác nhận hiện ra rồi mới bấm Save."],
     ["🔖","getByLabel","tìm ô nhập theo nhãn","Use <b>getByLabel</b> to fill the email field by its visible label.","Dùng getByLabel để điền ô email theo nhãn hiển thị."],
     ["🥞","squash","gộp nhiều commit thành một","Our project requires you to <b>squash</b> commits before the change lands.","Dự án yêu cầu bạn squash các commit trước khi thay đổi được gộp."],
