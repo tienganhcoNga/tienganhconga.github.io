@@ -346,6 +346,8 @@
         if (its.length >= 2) u._gs.push({ type: "phrase", listen: true, name: "👂 Listen and find", items: its });
       });
       if (window.MysteryBox) u._gs.push({ type: "mystery", name: "🎁 Mystery box" });
+      /* 🏎️ 🎣 🚂 💂 (assets/word-games.js, bản Mầm non: chỉ nghe và hình, không có chữ) */
+      if (window.WordGames) WordGames.list(true).forEach(function (g) { u._gs.push({ type: "wg", kind: g[0], name: g[1] + " " + g[2] }); });
     }
     return u._gs;
   }
@@ -354,7 +356,7 @@
   var GI = { pick: "Listen and tap the picture!", count: "Count and tap the number!", scene: "Listen and find it!", basket: "Listen and put it in the basket!",
     match: "Tap an animal. Then tap what it can do!", phrase: "What do you say?", simon: "Stand up! Listen and do it!" };
   function gameIntro() {
-    if (!G || G.cfg.type === "mystery") return; /* Mystery box tự hỏi "What's in the box?" */
+    if (!G || G.cfg.type === "mystery" || G.cfg.type === "wg") return; /* hai loại này tự đọc lời hướng dẫn */ /* Mystery box tự hỏi "What's in the box?" */
     speak(G.cfg.listen ? "Listen and find it!" : GI[G.cfg.type] || "Let's play!");
     if (G.say && ROUND[G.cfg.type]) speak(G.say, { queue: true });
   }
@@ -363,8 +365,12 @@
     var cfg = gamesOf(cur)[k];
     G = { cfg: cfg, k: k, i: 0, ok: 0, miss: false, res: [] };
     if (window.MysteryBox) MysteryBox.stop();
+    if (window.WordGames) WordGames.stop();
     var box = $("#game");
     side();
+    if (cfg.type === "wg") return WordGames.start(cfg.kind, box, { young: true, words: cur.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }),
+      icon: function (h) { return h; }, speak: speak, esc: esc, viT: function (t) { return vi(t); }, shuffle: shuffle, KID: KID, chime: chime, SPK: SPK,
+      onEnd: function (st) { if (st === 3) confetti(); markStep("games"); } });
     if (cfg.type === "mystery") { G.order = pickN(cur.words.map(function (_, j) { return j; }), 8); return mystery(box); }
     if (cfg.type === "simon") return simon(box, cfg);
     if (cfg.type === "match") return match(box, cfg);

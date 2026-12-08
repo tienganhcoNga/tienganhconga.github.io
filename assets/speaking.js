@@ -365,7 +365,7 @@
     GP = shownWords(cur.r, t).map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, ex: "", exVi: "", st: x.st }; });
     box.hidden = false;
     box.innerHTML = '<div class="wb-gh"><span class="e" aria-hidden="true">' + t.ic + "</span><h4>🎮 " + esc(t.en) + vi(t.vi, true) + '</h4><button class="btn" type="button" data-wb="gclose">✕</button></div>' +
-      '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill"; }).map(function (g) {
+      '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill" && g[0].indexOf("wg-") !== 0; }).map(function (g) {
         return '<button class="chip gt" type="button" data-g="start" data-wbp="1" data-gt="' + g[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + g[1] + "</span><small>" + g[2] + "</small></button>";
       }).join("") + '</div><div class="sk-gbox" id="wbGameBox"></div>';
     var tc = $("#wb-" + id); if (tc) tc.insertAdjacentElement("afterend", box);
@@ -1041,6 +1041,9 @@
   var GAMES = [["listen", "👂", "Listen and choose"], ["look", "👀", "Look and choose"], ["fill", "✏️", "Fill the gap"], ["memory", "🎴", "Memory"], ["say", "🎤", "Say it!"]];
   /* 🎁 Mystery box (assets/mystery.js): chỉ trang nào nạp mystery.js mới có (Mầm non, Lớp 1) */
   if (window.MysteryBox) GAMES.push(["mystery", "🎁", "Mystery box"]);
+  /* 🏎️ 🎣 🚇/🚂 💂 (assets/word-games.js): chỉ trang nào nạp word-games.js mới có (Giáo án Lớp 1). Mầm non dùng bản chỉ nghe và hình. */
+  var WG_YOUNG = LV === 1;
+  if (window.WordGames) WordGames.list(WG_YOUNG).forEach(function (g) { GAMES.push(["wg-" + g[0], g[1], g[2]]); });
   var G = null, GP = null; /* GP: từ của chủ đề đang chơi trong Word bank */
   function gbox() { return $(G && G.wb ? "#wbGameBox" : "#gameBox"); }
   /* game của Word bank: hỏi từ đã học trước, rồi mới đến từ mở rộng */
@@ -1049,7 +1052,7 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function gamesBlock(r) {
     var P = poolOf(r), ex = P.some(function (x) { return x.ex; });
-    return { cls: "sk-games", id: "games", body: '<div class="sk-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill" || ex; }).map(function (g) {
+    return { cls: "sk-games", id: "games", body: '<div class="sk-gtabs">' + GAMES.filter(function (g) { return (g[0] !== "fill" && g[0] !== "wg-metro") || ex; }).map(function (g) {
         return '<button class="chip gt" type="button" data-g="start" data-gt="' + g[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + g[1] + "</span><small>" + g[2] + "</small></button>";
       }).join("") + '</div><div class="sk-gbox" id="gameBox"><p class="muted sk-gstart">Choose a game! 👆</p></div>' };
   }
@@ -1069,6 +1072,11 @@
     G = { type: type, wb: !!wb, pool: pool, list: (wb ? learnedFirst(pool) : shuffle(pool)).slice(0, Math.min(8, pool.length)), i: 0, score: 0, miss: false, res: [] };
     $$((wb ? ".wb-gtabs" : ".sk-gtabs:not(.wb-gtabs)") + " .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-gt") === type ? "true" : "false"); });
     if (window.MysteryBox) MysteryBox.stop();
+    if (window.WordGames) WordGames.stop();
+    if (type.indexOf("wg-") === 0) return WordGames.start(type.slice(3), gbox(), { words: pool.map(function (x) { return [x.ic, x.w]; }),
+      sentences: pool.filter(function (x) { return x.ex; }).map(function (x) { return plain(fill(x.ex)); }), young: WG_YOUNG,
+      speak: speak, icon: icon, esc: esc, viT: vi, shuffle: shuffle, KID: KID, chime: chime, SPK: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
+      onEnd: function (st) { if (st === 3) confetti(); if (!wb) markStep("games"); } });
     if (type === "mystery") return mysStart(); /* trò này tự hỏi "What's in the box?" */
     speak(GI[type] || "Let's play!");
     if (type === "memory") return memStart();

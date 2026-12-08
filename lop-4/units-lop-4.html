@@ -145,7 +145,7 @@ window.L4_SPEAK={r1:'Speaking 1',r2:'Speaking 2',r3:'Speaking 3',r4:'Speaking 4'
 <script src="../assets/lop4-words.js?v=20261205neg"></script>
 <script src="../assets/lop4-dialogues.js?v=20261205story"></script>
 <script src="../assets/lop4-unit-talks.js?v=20261208b"></script>
-<script src="../assets/l4-games.js?v=20261208g"></script>
+<script src="../assets/word-games.js?v=20261208w"></script>
 <script>
 (function(){
 "use strict";
@@ -258,7 +258,7 @@ function unitView(id){
   KID.panel("words",{id:"wordsBlock",extra:'<button class="btn all" type="button" id="playWords" aria-label="Listen to all">🔊 All</button>',body:'<div class="words">'+u.w.map(function(w){return '<button class="word" type="button" data-t="'+esc(w[1])+'"><span class="ic" aria-hidden="true">'+icon(w[0])+'</span><span class="w">'+esc(w[1])+'</span>'+viT(w[2])+'</button>'}).join("")+'</div>'})+
   KID.panel("pats",{extra:'<button class="btn all" type="button" id="playPat" aria-label="Listen to all">🔊 All</button>',body:'<div class="pats">'+u.p.map(function(p){return '<button class="pat" type="button" data-t="'+esc(p[0])+'"><span class="say" aria-hidden="true">'+SPK+'</span><span><span class="q">'+esc(p[0])+'</span>'+viT(p[1])+'</span></button>'}).join("")+'</div>'})+
   KID.panel("dlg",dl?{id:"dlgBlock",body:dl}:null)+
-  KID.panel("play",{cls:"game-wrap",body:'<div class="gtabs" role="tablist">'+[["listen","👂 Listen and choose"],["mean","👀 Look and choose"],["spell","✍️ Write the word"]].concat(window.L4Games?L4Games.list.map(function(g){return [g[0],g[1]+" "+g[2]]}):[]).map(function(x){var m=/^(\S+)\s+(.*)$/.exec(x[1]);return '<button class="chip gt" type="button" data-game="'+x[0]+'" aria-pressed="'+(G.type===x[0])+'"><span class="e" aria-hidden="true">'+m[1]+'</span><small>'+esc(m[2])+'</small></button>'}).join("")+'</div><div class="game" id="game" aria-live="polite"></div>'+(sp?'<div class="sp-link"><span class="e" aria-hidden="true">🎤</span><p><b>Speaking time!</b> After this unit, practise with <b>'+esc(SPK_N[sp])+'</b>: use the words from all the units you have learnt.'+viT('Học xong Unit này, con ôn nói với bài '+SPK_N[sp]+': gom từ của tất cả các Unit đã học.')+'</p><a class="btn primary" href="on-tap-noi.html#'+sp+'">Go to '+esc(SPK_N[sp])+' →</a></div>':'')})+
+  KID.panel("play",{cls:"game-wrap",body:'<div class="gtabs" role="tablist">'+[["listen","👂 Listen and choose"],["mean","👀 Look and choose"],["spell","✍️ Write the word"]].concat(window.WordGames?WordGames.list(false,{sentences:u.p.map(function(p){return p[0]})}).map(function(g){return [g[0],g[1]+" "+g[2]]}):[]).map(function(x){var m=/^(\S+)\s+(.*)$/.exec(x[1]);return '<button class="chip gt" type="button" data-game="'+x[0]+'" aria-pressed="'+(G.type===x[0])+'"><span class="e" aria-hidden="true">'+m[1]+'</span><small>'+esc(m[2])+'</small></button>'}).join("")+'</div><div class="game" id="game" aria-live="polite"></div>'+(sp?'<div class="sp-link"><span class="e" aria-hidden="true">🎤</span><p><b>Speaking time!</b> After this unit, practise with <b>'+esc(SPK_N[sp])+'</b>: use the words from all the units you have learnt.'+viT('Học xong Unit này, con ôn nói với bài '+SPK_N[sp]+': gom từ của tất cả các Unit đã học.')+'</p><a class="btn primary" href="on-tap-noi.html#'+sp+'">Go to '+esc(SPK_N[sp])+' →</a></div>':'')})+
   '<div class="u-nav">'+(prev?'<a class="btn" href="#'+prev+'">← '+esc(label(prev))+'</a>':'<a class="btn" href="#lo-trinh">← 🗺️ Lộ trình</a>')+(next?'<a class="btn primary" href="#'+next+'">'+esc(label(next))+' →</a>':'')+'</div>';
 }
 
@@ -307,7 +307,7 @@ function dRun(di,mine,btn){
 
 /* trò chơi: 8 câu mỗi lượt */
 function newGame(){
-  if(window.L4Games){L4Games.stop();if(L4Games.has(G.type)){L4Games.start(G.type,$("#game"),{u:U[G.id],speak:speak,icon:icon,esc:esc,viT:viT,shuffle:shuffle,KID:KID,SPK:SPK});return}}
+  if(window.WordGames){WordGames.stop();if(WordGames.has(G.type)){WordGames.start(G.type,$("#game"),{u:U[G.id],speak:speak,icon:icon,esc:esc,viT:viT,shuffle:shuffle,KID:KID,SPK:SPK});return}}
   var u=U[G.id]; G.qs=shuffle(u.w).slice(0,8); G.i=0; G.score=0; G.tries=0; showQ();
 }
 function opts(ans){
@@ -366,7 +366,7 @@ function check(){
 
 /* ---------- định tuyến ---------- */
 function route(){
-  dStop(); if(window.L4Games)L4Games.stop();
+  dStop(); if(window.WordGames)WordGames.stop();
   var id=location.hash.slice(1), main=$("#unit");
   function collapseGuide() {
     var blocks = $$('#unit .block');
