@@ -80,6 +80,8 @@
 .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff;background:var(--accent)}
 .ln.alt .av{background:var(--lacquer)}
 .ln.nar .av{background:var(--muted)}
+.ln.pic .av{background:var(--accent-soft);font-size:1.3rem;width:38px;height:38px;border-radius:12px}
+.ln .en b{color:var(--lacquer)}
 .tx{min-width:0}
 .tx .who{display:block;font-size:.75rem;font-weight:800;color:var(--muted)}
 .tx .en{font-size:1.02rem}
@@ -142,6 +144,7 @@ window.L4_SPEAK={r1:'Speaking 1',r2:'Speaking 2',r3:'Speaking 3',r4:'Speaking 4'
 <script src="../assets/steps.js?v=20261202cheer"></script>
 <script src="../assets/lop4-words.js?v=20261205neg"></script>
 <script src="../assets/lop4-dialogues.js?v=20261205story"></script>
+<script src="../assets/lop4-unit-talks.js?v=20261208a"></script>
 <script>
 (function(){
 "use strict";
@@ -239,7 +242,8 @@ var G={id:null,type:"listen",qs:[],i:0,score:0,tries:0};
    Mỗi lần chỉ hiện một bước (data-step), vào bước nào máy đọc lời hướng dẫn, cuối bước có nút ▶ to, xong bước được ⭐ (localStorage). */
 var KID=window.KID, STEP=null;
 var STEP_INFO={words:{k:"words",ic:"📚",t:"Words",say:"Tap a word and listen!",vi:"Bấm vào từ để nghe"},pats:{k:"pats",ic:"💬",t:"Say",say:"Listen and say the sentences!",vi:"Nghe rồi nói theo các mẫu câu"},
-  dlg:{k:"dlg",ic:"🗣️",t:"Talk",say:"Listen to the dialogue. Then act it out!",vi:"Nghe hội thoại rồi đóng vai"},play:{k:"play",ic:"🎮",t:"Play",say:"Let's play with the words!",vi:"Cùng chơi với từ"}};
+  dlg:{k:"dlg",ic:"🗣️",t:"Talk",say:"Listen to the dialogue. Then act it out!",vi:"Nghe hội thoại rồi đóng vai"},
+  dlg2:{k:"dlg",ic:"🗣️",t:"Talk",say:"Listen to the story. Then tell it yourself!",vi:"Nghe bài nói rồi tự kể lại"},play:{k:"play",ic:"🎮",t:"Play",say:"Let's play with the words!",vi:"Cùng chơi với từ"}};
 KID.setup({store:"lophoc.l4.steps",id:function(){return G.id},say:function(t){speak(t)},stop:function(){dStop();if(hasSpeech)speechSynthesis.cancel()},talk:function(st){STEP=st.k;speak(st.say)}});
 function markStep(key){KID.mark(key)}
 function showStep(key,talk){KID.show(key,talk);STEP=KID.cur()}
@@ -247,7 +251,7 @@ function unitView(id){
   var u=U[id], k=ORDER.indexOf(id), sp=speakOf(id), prev=ORDER[k-1], next=ORDER[k+1];
   var dl=dialogs(id);
   /* Khong dua nut cuoi buoc (K.next END): cuoi trang da co nut "Unit sau ->" o .u-nav roi, bo cho khoi trung */
-  STEP=KID.use([STEP_INFO.words,STEP_INFO.pats,dl?STEP_INFO.dlg:null,STEP_INFO.play],STEP);
+  STEP=KID.use([STEP_INFO.words,STEP_INFO.pats,dl?(UT[id]?STEP_INFO.dlg2:STEP_INFO.dlg):null,STEP_INFO.play],STEP);
   return '<div class="u-head"><span class="u-ic" aria-hidden="true">'+u.ic+'</span><div><div class="u-n">'+esc(u.n)+'</div><h2>'+esc(u.en)+viT(u.vi)+'</h2><div class="u-vi">'+u.w.length+' words</div></div></div>'+'<div class="goal">🎯 <b>After this unit, I can say:</b>'+viT('Học xong Unit này con nói được:',1)+' '+u.p.map(function(p){return '<i>'+esc(p[0].split(" – ")[0])+'</i>'}).join(" · ")+'</div>'+
   KID.bar()+
   KID.panel("words",{id:"wordsBlock",extra:'<button class="btn all" type="button" id="playWords" aria-label="Listen to all">🔊 All</button>',body:'<div class="words">'+u.w.map(function(w){return '<button class="word" type="button" data-t="'+esc(w[1])+'"><span class="ic" aria-hidden="true">'+icon(w[0])+'</span><span class="w">'+esc(w[1])+'</span>'+viT(w[2])+'</button>'}).join("")+'</div>'})+
@@ -258,19 +262,27 @@ function unitView(id){
 }
 
 /* ---------- hội thoại trong bài (window.L4_DLG, file assets/lop4-dialogues.js) ---------- */
-var DLG=window.L4_DLG||{}, KIND={book:"📖 Book",listen:"🎧 Listening",chant:"🎵 Chant"};
+/* Unit có bài nói mới (window.L4_UNIT_TALK, assets/lop4-unit-talks.js, cô dặn 2026-12-08: không theo sách) thì dùng bài nói mới thay hội thoại sách */
+var UT=window.L4_UNIT_TALK||{}, DLG0=window.L4_DLG||{}, DLG={};
+Object.keys(DLG0).forEach(function(k){DLG[k]=DLG0[k]}); Object.keys(UT).forEach(function(k){if(UT[k]&&UT[k].length)DLG[k]=UT[k]});
+var KIND={book:"📖 Book",listen:"🎧 Listening",chant:"🎵 Chant",show:"🎤 Show and tell",talk:"🗣️ Talk together"};
+function rich(s){return esc(s).replace(/&lt;(\/?)b&gt;/g,"<$1b>")}
+function bare(s){return String(s).replace(/<[^>]+>/g,"")}
 function speakers(d){var s=[];d.lines.forEach(function(l){if(l[0]&&s.indexOf(l[0])<0)s.push(l[0])});return s}
 function dialogs(id){
   var list=DLG[id]; if(!list||!list.length)return "";
-  return '<p class="muted" style="margin:0 0 12px">Tap a line to listen. <b>🎭 Role-play</b>: choose a person. The computer reads the other part and waits for you to say yours.'+viT('Bấm từng câu để nghe. Đóng vai: chọn một bạn, máy đọc vai còn lại, đến câu của con thì máy chờ con nói.')+'</p><div class="dlgs">'+
+  var isNew=!!UT[id];
+  return '<p class="muted" style="margin:0 0 12px">Tap a line to listen. '+(isNew?'<b>🎤 I tell it</b>: the computer stays quiet and you say every line. <b>🎭</b> in a dialogue: choose a person.'+viT('Bấm từng câu để nghe. 🎤 I tell it: máy im lặng, con tự kể từng câu. Hội thoại thì chọn 🎭 một bạn để đóng vai.'):'<b>🎭 Role-play</b>: choose a person. The computer reads the other part and waits for you to say yours.'+viT('Bấm từng câu để nghe. Đóng vai: chọn một bạn, máy đọc vai còn lại, đến câu của con thì máy chờ con nói.'))+'</p><div class="dlgs">'+
    list.map(function(d,di){
-     var sp=speakers(d);
-     return '<div class="dlg" data-di="'+di+'"><div class="dlg-h"><span class="dlg-k '+esc(d.k)+'">'+(KIND[d.k]||esc(d.k))+'</span><b>'+esc(d.t)+'</b></div>'+
+     var sp=speakers(d), show=!sp.length&&isNew;
+     return '<div class="dlg" data-di="'+di+'"><div class="dlg-h"><span class="dlg-k '+esc(d.k)+'">'+(KIND[d.k]||esc(d.k))+'</span><b>'+(d.ic?'<span aria-hidden="true">'+d.ic+'</span> ':'')+esc(d.t)+'</b></div>'+
+      (d.tip?viT(d.tip):'')+
       '<div class="dlg-tools"><button class="chip" type="button" data-dplay="'+di+'">🔊 Listen to all</button>'+
       (sp.length>=2&&sp.length<=4?sp.map(function(n){return '<button class="chip" type="button" data-drole="'+di+'" data-who="'+esc(n)+'">🎭 '+esc(n)+'</button>'}).join(""):"")+'</div>'+
       d.lines.map(function(l,li){
-        var k=sp.indexOf(l[0]), cls=!l[0]?" nar":k%2===1?" alt":"";
-        return '<button class="ln'+cls+'" type="button" data-di="'+di+'" data-li="'+li+'"><span class="av" aria-hidden="true">'+(l[0]?esc(l[0].slice(0,2)):"♪")+'</span><span class="tx">'+(l[0]?'<span class="who">'+esc(l[0])+'</span>':'')+'<span class="en">'+esc(l[1])+'</span>'+viT(l[2]||"")+'</span></button>';
+      (show?'<button class="chip" type="button" data-drole="'+di+'" data-who="*">🎤 I tell it</button>':'')+
+        var k=sp.indexOf(l[0]), cls=!l[0]?(l[3]?" pic":" nar"):k%2===1?" alt":"";
+        return '<button class="ln'+cls+'" type="button" data-di="'+di+'" data-li="'+li+'"><span class="av" aria-hidden="true">'+(l[0]?esc(l[0].slice(0,2)):(l[3]?icon(l[3]):"♪"))+'</span><span class="tx">'+(l[0]?'<span class="who">'+esc(l[0])+'</span>':'')+'<span class="en">'+rich(l[1])+'</span>'+viT(l[2]||"")+'</span></button>';
       }).join("")+'</div>';
    }).join("")+'</div>';
 }
@@ -287,11 +299,11 @@ function dRun(di,mine,btn){
     if(i>=d.lines.length){dStop();if(mine)speak("Great job!");return}
     var l=d.lines[i], n=els[i]; n.scrollIntoView({block:"nearest",behavior:"smooth"});
     var next=function(){if(DRUN.tok!==tok)return;i++;DRUN.timers.push(setTimeout(step,350))};
-    if(mine&&l[0]===mine){n.classList.add("turn");DRUN.timers.push(setTimeout(next,Math.max(2500,l[1].split(" ").length*650+1500)));return}
+    if(mine&&(mine==="*"||l[0]===mine)){n.classList.add("turn");DRUN.timers.push(setTimeout(next,Math.max(2500,bare(l[1]).split(" ").length*650+1500)));return}
     n.classList.add("speaking");
     if(!hasSpeech){DRUN.timers.push(setTimeout(next,1500));return}
     var v=voiceOf(d,l[0]),done=false,go=function(){if(!done){done=true;next()}};
-    speak(l[1],{voice:v.voice,pitch:v.pitch,onend:go}); DRUN.timers.push(setTimeout(go,4000+l[1].length*150));
+    speak(bare(l[1]),{voice:v.voice,pitch:v.pitch,onend:go}); DRUN.timers.push(setTimeout(go,4000+l[1].length*150));
   })();
 }
 
@@ -386,7 +398,7 @@ document.addEventListener("click",function(e){
   var dp=t.closest("[data-dplay]"); if(dp){if(dp.getAttribute("aria-pressed")==="true")dStop();else dRun(+dp.getAttribute("data-dplay"),null,dp);return}
   var dr=t.closest("[data-drole]"); if(dr){if(dr.getAttribute("aria-pressed")==="true")dStop();else dRun(+dr.getAttribute("data-drole"),dr.getAttribute("data-who"),dr);return}
   var ln=t.closest(".ln"); if(ln){dStop();var d=DLG[G.id][+ln.getAttribute("data-di")],l=d.lines[+ln.getAttribute("data-li")],v=voiceOf(d,l[0]);
-    ln.classList.add("speaking");speak(l[1],{voice:v.voice,pitch:v.pitch,onend:function(){ln.classList.remove("speaking")}});return}
+    ln.classList.add("speaking");speak(bare(l[1]),{voice:v.voice,pitch:v.pitch,onend:function(){ln.classList.remove("speaking")}});return}
   var hd=t.closest("#hideDvi"); if(hd){var on2=hd.getAttribute("aria-pressed")!=="true";hd.setAttribute("aria-pressed",on2);$("#dlgBlock").classList.toggle("hide-dvi",on2);return}
   var w=t.closest(".word,.pat"); if(w){$$(".speaking").forEach(function(x){x.classList.remove("speaking")});speak(w.getAttribute("data-t"));return}
   var d=t.closest(".d-row"); if(d){speak(d.getAttribute("data-say"));return}
