@@ -873,6 +873,14 @@
     return "";
   }
   function audioSession(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} }
+  /* Lý do micro không mở được, nói bằng tiếng Việt (iPad hay gặp khi Google Meet đang giữ micro) */
+  function micReason(e) {
+    var n = (e && e.name) || "";
+    if (n === "NotAllowedError" || n === "SecurityError") return "chưa cho phép micro: vào Cài đặt > Safari > Micro rồi cho phép";
+    if (n === "NotReadableError" || n === "AbortError" || n === "TrackStartError") return "micro đang bị ứng dụng khác dùng (ví dụ Google Meet): thoát Meet hoặc tắt micro trong Meet rồi thử lại";
+    if (n === "NotFoundError" || n === "DevicesNotFoundError") return "không tìm thấy micro trên máy này";
+    return "mic: " + (n || (e && e.message) || "?");
+  }
   function recStart(cb) {
     REC.err = "";
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
@@ -885,11 +893,13 @@
         stream.getTracks().forEach(function (t) { t.stop(); }); if (REC.stream === stream) REC.stream = null;
         audioSession("playback");
         if (REC.url) URL.revokeObjectURL(REC.url);
+        var got = REC.chunks.reduce(function (t, c) { return t + c.size; }, 0);
+        if (got < 1500) REC.err = "micro thu gần như không có tiếng: thường do Google Meet đang giữ micro. Thoát Meet hoặc tắt micro trong Meet, rồi thử lại";
         REC.url = REC.chunks.length ? URL.createObjectURL(new Blob(REC.chunks, { type: (REC.chunks[0].type || r.mimeType || ty || "audio/webm") })) : null;
-        var b = $("#skPlay"); if (b) { b.hidden = false; if (!REC.url) { b.disabled = true; b.innerHTML = "🎙️ No sound – try ↺ Again" + '<span class="vi-t" lang="vi">Chưa thu được tiếng, bấm ↺ Again để thử lại</span>'; } }
+        var b = $("#skPlay"); if (b) { b.hidden = false; if (!REC.url) { b.disabled = true; b.innerHTML = "🎙️ No sound – try ↺ Again" + '<span class="vi-t" lang="vi">Chưa thu được tiếng, bấm ↺ Again để thử lại</span>' + (REC.err ? '<small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(REC.err) + "</small>" : ""); } }
       };
       r.start(); cb(true);
-    }).catch(function (e) { REC.err = "mic: " + ((e && (e.name || e.message)) || "?"); cb(false); });
+    }).catch(function (e) { REC.err = micReason(e); cb(false); });
   }
   function recStop() { if (REC.rec && REC.rec.state !== "inactive") REC.rec.stop(); REC.rec = null; }
   /* nghe lại bản thu: bấm lần nữa (⏹ Stop), ✕ Close hoặc ↺ Again là dừng */
