@@ -703,6 +703,8 @@
       talk: r.tasks.length ? { cls: "sk-talk", body: "" } : null,
       home: HW && !r.noHome ? HW.parts(r) : null /* noHome: bài ôn theo chủ đề (Toán, Khoa học…) không có khối Bài tập về nhà */
     };
+    /* D.only: chỉ giữ một số bước (vd. ["talk"] ở lop-4/noi-unit.html, phần nói nhúng vào bước Talk của từng Unit lớp 4) */
+    if (D.only) Object.keys(parts).forEach(function (k) { if (D.only.indexOf(k) < 0) parts[k] = null; });
     /* Không đưa nút 🏆 cuối bước (K.next END): cuối trang đã có nút "Bài sau →" ở .u-nav rồi,
        hai nút giống hệt nhau đứng sát nhau dễ khiến bé bấm nhầm qua bài khác (cô dặn 2026-12-05). */
     STEP = KID.use(["words", "games", "talk", "home"].filter(function (k) { return parts[k]; }).map(function (k) { return STEP_INFO[k]; }), STEP);

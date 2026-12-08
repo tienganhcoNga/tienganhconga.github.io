@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi" data-grade="lop-4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speak · Lớp 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261205cl">
+<link rel="stylesheet" href="../assets/speaking.css?v=20261205sp2">
+<style>
+:root{--accent:var(--jade);--accent-soft:var(--jade-soft)}
+/* Trang nhúng: phần nói của một Unit lớp 4, hiện trong bước 🗣️ Talk của units-lop-4.html (khung iframe).
+   Chỉ giữ bước Speak của speaking.js: ẩn đầu trang, thanh bài, thanh bước, tên bài, nút chuyển bài. */
+body{background:transparent;margin:0}
+.hero,.nav,footer,.bi-btn,.u-head,.steps,#view>.u-nav,.step-head,.step-next{display:none!important}
+.block.kstep{border:0;padding:0;margin:0;background:transparent}
+html,body{overflow:hidden}
+.wrap{max-width:none;padding:0}
+main.wrap{padding:0}
+.vi-t{display:none}
+</style>
+</head>
+<body class="in-unit">
+<div class="wrap" hidden><header class="hero"><h1 id="pTitle"></h1><p id="pLead"></p></header></div>
+<nav class="nav" hidden><div class="wrap" id="units"></div></nav>
+<main class="wrap" id="view"></main>
+
+<script src="../assets/lop4-words.js?v=20261205neg"></script>
+<script src="../assets/lop4-unit-talks.js?v=20261208b"></script>
+<script>
+/* Mỗi Unit lớp 4 có bài nói trong assets/lop4-unit-talks.js thành một "bài" của speaking.js, chỉ có bước Speak (only:["talk"]). */
+(function(){
+  var U=window.L4.units, T=window.L4_UNIT_TALK||{};
+  window.SPEAK={
+    pageName:'Speak lớp 4', title:'', lead:'', kid:'Minh', rate:0.9, waitWord:600, viUI:false, guideName:'Lộ trình',
+    hello:'Good morning, everyone. My name is {name}. I\'m in grade four.',
+    units:U, only:['talk'],
+    reviews:Object.keys(T).filter(function(id){return U[id]&&T[id].length}).map(function(id){
+      return {id:id,n:U[id].n,ic:U[id].ic,title:U[id].en,span:U[id].n,when:'',units:[id],fresh:[id],tasks:T[id],auto:0,noHome:true,noGames:true,noCards:true};
+    })
+  };
+})();
+</script>
+<script src="../assets/bilingual.js?v=20261202nat"></script>
+<script src="../assets/voice.js?v=20261127stop"></script>
+<script src="../assets/steps.js?v=20261202cheer"></script>
+<script src="../assets/speaking.js?v=20261208only"></script>
+<script>
+/* Song ngữ theo trang mẹ (units-lop-4.html); báo chiều cao để trang mẹ kéo khung vừa nội dung */
+(function(){
+  var root=document.documentElement, P=null;
+  try{P=window.parent!==window?window.parent.document.documentElement:null}catch(e){}
+  function syncBi(){if(P)root.classList.toggle("bi",P.classList.contains("bi"))}
+  syncBi(); if(P&&window.MutationObserver)new MutationObserver(syncBi).observe(P,{attributes:true,attributeFilter:["class"]});
+  /* 4. On stage!: speaking.js gắn lớp sk-lock lên <html> khi mở sân khấu → trang mẹ phóng khung ra toàn màn hình */
+  var stg=false;
+  function stage(){var on=root.classList.contains("sk-lock");if(on!==stg){stg=on;try{window.parent.postMessage({l4stage:on},"*")}catch(e){}}}
+  if(window.MutationObserver)new MutationObserver(stage).observe(root,{attributes:true,attributeFilter:["class"]});
+  var last=0;
+  function tell(){var h=Math.ceil(document.getElementById("view").getBoundingClientRect().height)+8;if(h!==last){last=h;try{window.parent.postMessage({l4talk:h},"*")}catch(e){}}}
+  if(window.ResizeObserver)new ResizeObserver(tell).observe(document.getElementById("view"));
+  setInterval(tell,700); window.addEventListener("load",tell);
+})();
+</script>
+</body>
+</html>
