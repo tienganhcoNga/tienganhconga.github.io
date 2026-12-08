@@ -499,5 +499,24 @@ LopHocVocab.add("chuyen-nganh", {
     ["🧑‍💼","product owner","người phụ trách sản phẩm","Ask the <b>product owner</b> before you write the expected result.","Hỏi người phụ trách sản phẩm trước khi viết kết quả mong đợi."],
     ["🖼️","mock-up","bản thiết kế mẫu","Compare the page with the <b>mock-up</b> and note each difference.","So sánh trang với bản thiết kế mẫu và ghi lại từng khác biệt."],
     ["🏷️","title","tiêu đề","A good <b>title</b> has 12 to 15 words and names the place and the defect.","Tiêu đề tốt có 12 đến 15 từ, nêu được vị trí và lỗi."]
+  ]},
+  u25: { n:"Lesson · Automation with Claude", en:"Automation with Claude", vi:"Tự động hóa với Claude", ic:"🤖", w:[
+    ["🧩","skill","kỹ năng: một thư mục có file SKILL.md","We wrote a <b>skill</b> that tells Claude how to run our test checklist.","Chúng tôi viết một skill để chỉ cho Claude cách chạy checklist kiểm thử."],
+    ["🔌","MCP server","máy chủ MCP: nơi cung cấp các công cụ cho Claude","The <b>MCP server</b> gives Claude a browser to open the staging page.","Máy chủ MCP cung cấp cho Claude một trình duyệt để mở trang staging."],
+    ["🛠️","tool","công cụ mà Claude có thể gọi","The browser <b>tool</b> can navigate, click and take a snapshot.","Công cụ trình duyệt có thể mở trang, bấm và chụp cấu trúc trang."],
+    ["🧑‍💼","agent","tác tử: Claude làm việc theo một mục tiêu","The <b>agent</b> runs the flow and writes the results to a file.","Tác tử chạy luồng và ghi kết quả ra file."],
+    ["🧭","subagent","tác tử con được giao một việc nhỏ","A <b>subagent</b> reads the design while the main agent writes the spec.","Tác tử con đọc thiết kế trong khi tác tử chính viết đặc tả."],
+    ["🗂️","project","dự án: thư mục làm việc có cấu hình riêng","Each <b>project</b> keeps its own settings and checklists.","Mỗi dự án giữ cấu hình và checklist riêng."],
+    ["📜","CLAUDE.md","file ghi quy tắc cho Claude trong dự án","Put the team rules in <b>CLAUDE.md</b> so Claude follows them every time.","Ghi quy tắc của nhóm vào CLAUDE.md để Claude luôn làm theo."],
+    ["🔐","permission","quyền: được phép hoặc bị cấm một thao tác","Set the <b>permission</b> so the agent cannot read stored passwords.","Đặt quyền để tác tử không đọc được mật khẩu đã lưu."],
+    ["✅","allowlist","danh sách được phép","Add the click tool to the <b>allowlist</b> for this project.","Thêm công cụ bấm vào danh sách được phép cho dự án này."],
+    ["🚫","denylist","danh sách bị cấm","Put the file upload tool on the <b>denylist</b> to stay safe.","Đưa công cụ tải file vào danh sách bị cấm để an toàn."],
+    ["🪝","hook","móc: lệnh tự chạy khi có sự kiện","A <b>hook</b> runs a check after every file change.","Một hook chạy kiểm tra sau mỗi lần thay đổi file."],
+    ["💬","prompt","câu lệnh gửi cho Claude","A clear <b>prompt</b> gives the agent the goal, the input and the output.","Một prompt rõ ràng cho tác tử biết mục tiêu, đầu vào và đầu ra."],
+    ["🔁","workflow","quy trình các bước nối tiếp nhau","The test <b>workflow</b> runs login first, then checkout.","Quy trình test chạy đăng nhập trước, rồi thanh toán."],
+    ["📋","runbook","sổ ghi các bước và giá trị đã chạy","Every run is recorded in the <b>runbook</b> for the next tester.","Mỗi lần chạy được ghi vào runbook cho người test sau."],
+    ["🎯","assertion","khẳng định: điều phải đúng trong test","One <b>assertion</b> checks that the total includes tax.","Một assertion kiểm tra tổng tiền đã gồm thuế."],
+    ["👻","headless","chạy trình duyệt không hiện cửa sổ","The suite runs <b>headless</b> on the build server.","Bộ test chạy headless trên máy chủ build."],
+    ["⏰","trigger","điều kiện kích hoạt việc chạy","A new commit is the <b>trigger</b> for the nightly run.","Một commit mới là điều kiện kích hoạt lần chạy ban đêm."]
   ]}
 });
