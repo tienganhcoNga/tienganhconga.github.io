@@ -604,8 +604,18 @@
   function enOf(l) { return plain(/^[LR]$/.test(l[0]) ? l[2] : l[1]); }
   function hard(t) { return (t.lines || []).reduce(function (n, l) { return n + enOf(l).split(/\s+/).length; }, 0); }
   function hasNeg(t) { return (t.lines || []).some(function (l) { return NEG.test(enOf(l)); }); }
+  /* Lớp 4 viết lại không theo sách (cô dặn 2026-12-08, assets/lop4-speaking.js): Speaking nào có bộ mới thì dùng nguyên bộ đó */
+  var SET = window.L4_SPEAK_SET || {};
+  (D.reviews || []).forEach(function (r) {
+    var S = SET[r.id]; if (r.teach || !S || !S.length) return;
+    r.tasks = S.map(function (s) {
+      var t = {}; for (var k in s) t[k] = s[k];
+      t.type = s.type || "show"; t.title = s.t || s.title; t.ic = s.ic || r.ic; delete t.t; return t;
+    }).concat((r.tasks || []).filter(function (t) { return t.gen; }));
+    r.auto = 0; r.l4new = 1;
+  });
   if (window.L4_TALK) (D.reviews || []).forEach(function (r) {
-    if (r.teach || !(r.tasks || []).length) return;
+    if (r.teach || r.l4new || !(r.tasks || []).length) return;
     var per = (r.fresh || []).map(function (id) {
       var U = D.units[id] || {};
       return (window.L4_TALK[id] || []).map(function (s) { return { type: "show", ic: s.ic || U.ic, title: s.t, tip: s.tip, lines: s.lines }; }).sort(function (a, b) { return hard(a) - hard(b); });
