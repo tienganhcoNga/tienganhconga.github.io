@@ -97,8 +97,8 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
   <header class="hero">
     <div class="eyebrow">Grade 1 · Vietnam<span class="vi-t in">Lớp 1 · Việt Nam</span></div>
     <h1><span class="r">Vietnam</span> <span class="y">Quiz</span><span class="vi-t">Câu đố văn hóa truyền thống Việt Nam</span></h1>
-    <p class="lead">Our country, nature, famous places, culture, festivals, and chats with new friends in Vietnam. Tap 🔊 to listen!<span class="vi-t">Đất nước, thiên nhiên, địa điểm nổi tiếng, văn hóa, lễ hội và trò chuyện với bạn mới ở Việt Nam. Bấm 🔊 để nghe đọc!</span></p>
-    <p class="note" lang="vi">Bộ câu hỏi về văn hóa truyền thống Việt Nam cho lớp 1: 28 câu đố trong 5 phần, cộng 4 phần hội thoại (32 câu điền câu, 4 lựa chọn, dùng từ vựng Lớp 1) về các bạn nhỏ nước ngoài sang Việt Nam giao lưu. Bật <b>🇻🇳 Song ngữ</b> để xem câu hỏi bằng tiếng Việt. Đáp án và bảng lễ hội ở mục 🔒 Đáp án.</p>
+    <p class="lead">Our country, nature, famous places, culture, festivals, chats with new friends, the world around us, and our green Earth. Tap 🔊 to listen!<span class="vi-t">Đất nước, thiên nhiên, địa điểm nổi tiếng, văn hóa, lễ hội, trò chuyện với bạn mới, thế giới quanh ta và Trái Đất xanh. Bấm 🔊 để nghe đọc!</span></p>
+    <p class="note" lang="vi">Bộ câu hỏi về văn hóa truyền thống Việt Nam cho lớp 1: 44 câu đố trong 7 phần, cộng 7 phần hội thoại (56 câu điền câu, 4 lựa chọn, dùng từ vựng Lớp 1) về các bạn nhỏ nước ngoài sang Việt Nam giao lưu. Có thêm thẻ hoạt động nhìn – chạm – làm: bản sắc Việt Nam, thế giới quanh ta, sống tử tế và bảo vệ Trái Đất. Bật <b>🇻🇳 Song ngữ</b> để xem câu hỏi bằng tiếng Việt. Đáp án và bảng lễ hội ở mục 🔒 Đáp án.</p>
   </header>
 </div>
 <nav class="nav" aria-label="Parts"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
@@ -291,7 +291,141 @@ const PARTS=[
   {pic:'⚽',d:[['Ben','Let’s play football!','Mình đá bóng đi!'],['Nam',null],['Ben','Yay! Kick the ball to me!','A! Đá bóng sang mình nào!']],
    o:[['','No, I’m sleepy.','Thôi, mình buồn ngủ.'],['','OK! Let’s play!','Được! Chơi thôi!'],['','Sorry, I’m full.','Xin lỗi, mình no rồi.'],['','It’s my bike.','Đó là xe đạp của mình.']],a:1},
   {pic:'☔',d:[['Tom','Oh no, it’s raining!','Ôi không, trời mưa rồi!'],['Linh',null],['Tom','Thanks! Now I’m not wet.','Cảm ơn bạn! Giờ mình không bị ướt nữa.']],
-   o:[['','Let’s swim in the lake!','Mình bơi ở hồ đi!'],['','Here, have an ice cream.','Đây, bạn ăn kem đi.'],['','Put on your shoes.','Bạn đi giày vào đi.'],['','Here’s an umbrella.','Ô của bạn đây.']],a:3}]}
+   o:[['','Let’s swim in the lake!','Mình bơi ở hồ đi!'],['','Here, have an ice cream.','Đây, bạn ăn kem đi.'],['','Put on your shoes.','Bạn đi giày vào đi.'],['','Here’s an umbrella.','Ô của bạn đây.']],a:3}]},
+ /* ===== Mở rộng theo 3 mảng: Giữ bản sắc · Khám phá thế giới · Công dân toàn cầu nhỏ tuổi =====
+    cards = thẻ hoạt động "nhìn – chạm – làm" hiện trên câu đố: [hình, tên Anh, tên Việt, cách làm Anh, cách làm Việt]; cardsT = tiêu đề [Anh, Việt]. */
+ {id:'proud',ic:'🌾',en:'Proud of Vietnam',vi:'Tự hào quê hương',talk:true,
+  cardsT:['Let’s make and show!','Cùng làm và giới thiệu!'],cards:[
+   ['🐦','Make tò he','Nặn tò he','Use play dough. Roll it and make a bird, a fish or a buffalo.','Dùng đất nặn, lăn tròn rồi nặn con chim, con cá hay con trâu.'],
+   ['💌','Draw a postcard','Vẽ bưu thiếp','Draw your favourite place in Vietnam. Give it to a new friend.','Vẽ nơi con thích nhất ở Việt Nam, tặng một người bạn mới.'],
+   ['🎶','Sing a folk song','Hát dân ca','Sing “Bắc Kim Thang” together and clap your hands.','Cùng hát “Bắc Kim Thang” và vỗ tay theo nhịp.'],
+   ['🥢','Roll a spring roll','Cuốn gỏi cuốn','With a grown-up, put rice noodles, vegetables and shrimp on rice paper. Roll it up!','Cùng người lớn đặt bún, rau, tôm lên bánh tráng rồi cuộn lại.'],
+   ['🎤','Show and tell','Giới thiệu đồ vật','Bring a nón lá or an áo dài. Say: “This is my … It’s from Vietnam.”','Mang nón lá hoặc áo dài đến lớp và nói: “This is my … It’s from Vietnam.”']],qs:[
+  {pic:'aodai',d:[['Lucy','Your dress is so pretty! What is it?','Váy của bạn đẹp quá! Đó là gì thế?'],['Mai',null]],
+   o:[['','It’s a nón lá.','Đó là nón lá.'],['','It’s my school bag.','Đó là cặp sách của mình.'],['','It’s an áo dài. We wear it at Tết.','Đó là áo dài. Bọn mình mặc vào dịp Tết.'],['','It’s a kite.','Đó là con diều.']],a:2,
+   f:'The áo dài is a long dress. Girls and boys can wear it.',fv:'Áo dài là trang phục dài, cả bạn gái và bạn trai đều mặc được.'},
+  {pic:'oanquan',d:[['Ben',null],['Nam','It’s ô ăn quan. We play it with little stones.','Đó là ô ăn quan. Bọn mình chơi bằng những viên sỏi nhỏ.']],
+   o:[['','Where’s your school?','Trường bạn ở đâu?'],['','What game is this?','Đây là trò chơi gì?'],['','What’s your name?','Bạn tên là gì?'],['','How old is he?','Bạn ấy bao nhiêu tuổi?']],a:1},
+  {pic:'💪',d:[['Linh','Let’s play tug of war!','Mình chơi kéo co đi!'],['Tom',null],['Linh','We hold the rope and pull. Pull, pull, pull!','Bọn mình cầm dây rồi kéo. Kéo, kéo, kéo!']],
+   o:[['','How do we play?','Chơi thế nào hả bạn?'],['','What colour is it?','Nó màu gì?'],['','Who’s that?','Kia là ai?'],['','Are you hungry?','Bạn đói không?']],a:0},
+  {pic:'🐦',d:[['Lucy','Wow! What’s this little bird?','Ồ! Con chim nhỏ này là gì vậy?'],['Nam',null],['Lucy','You can eat it? Cool!','Ăn được à? Hay quá!']],
+   o:[['','It’s a real bird.','Đó là con chim thật.'],['','It’s a robot.','Đó là rô-bốt.'],['','It’s a teddy bear.','Đó là gấu bông.'],['','It’s a tò he toy. It’s made of rice flour.','Đó là tò he, làm bằng bột gạo.']],a:3,
+   f:'Tò he toys are made of colourful rice dough.',fv:'Tò he được nặn từ bột gạo nhuộm nhiều màu.'},
+  {pic:'🌸',d:[['Ben','What do you do at Tết?','Tết bạn làm gì?'],['Mai',null]],
+   o:[['','We make a snowman.','Bọn mình làm người tuyết.'],['','We visit our grandparents and get lucky money.','Bọn mình đi thăm ông bà và được lì xì.'],['','We go to school.','Bọn mình đi học.'],['','We eat mooncakes.','Bọn mình ăn bánh Trung thu.']],a:1},
+  {pic:'⭐',d:[['Linh','At Mid-Autumn, we carry star lanterns.','Trung thu, bọn mình rước đèn ông sao.'],['Tom',null],['Linh','Yes, you can! Here’s one for you.','Được chứ! Cái này cho bạn.']],
+   o:[['','Do you like stars?','Bạn có thích ngôi sao không?'],['','Is it your lantern?','Đó là đèn của bạn à?'],['','Can I carry one too?','Mình cầm một cái được không?'],['','Where’s the moon?','Mặt trăng ở đâu?']],a:2},
+  {pic:'🟩',d:[['Ben',null],['Mai','It’s bánh chưng. It’s a square rice cake for Tết.','Đó là bánh chưng, bánh gạo hình vuông ăn dịp Tết.']],
+   o:[['','How old are you?','Bạn bao nhiêu tuổi?'],['','Is it raining?','Trời có mưa không?'],['','What’s this square cake?','Cái bánh vuông này là gì?'],['','Where’s the kitchen?','Bếp ở đâu?']],a:2,
+   f:'Bánh chưng is wrapped in green leaves.',fv:'Bánh chưng được gói bằng lá dong xanh.'},
+  {pic:'🎶',d:[['Nam','This is a Vietnamese song. Let’s sing together!','Đây là một bài hát Việt Nam. Mình cùng hát nhé!'],['Lucy',null]],
+   o:[['','No, it’s yucky.','Không, dở lắm.'],['','OK! Can you teach me?','Được! Bạn dạy mình nhé?'],['','Goodbye!','Tạm biệt!'],['','It’s on the shelf.','Nó ở trên giá.']],a:1}]},
+ {id:'world',ic:'🌏',en:'Around the world',vi:'Một vòng quanh thế giới',
+  cardsT:['Say hello around the world!','Chào nhau khắp thế giới!'],cards:[
+   ['🗻','Japan: Konnichiwa','Nhật Bản: Konnichiwa','Bow a little and say “Konnichiwa!”','Cúi chào nhẹ và nói “Konnichiwa!”'],
+   ['🐼','China: Nǐ hǎo','Trung Quốc: Nǐ hǎo','Smile and say “Nǐ hǎo!”','Mỉm cười và nói “Nǐ hǎo!”'],
+   ['🙏','Thailand: Sawasdee','Thái Lan: Sawasdee','Put your hands together and say “Sawasdee!”','Chắp hai tay và nói “Sawasdee!”'],
+   ['🥐','France: Bonjour','Pháp: Bonjour','Say “Bonjour!” In France, friends kiss on the cheek.','Nói “Bonjour!”. Ở Pháp, bạn bè chào bằng cách áp má.'],
+   ['🌮','Mexico: Hola','Mê-hi-cô: Hola','Wave and say “Hola!”','Vẫy tay và nói “Hola!”']],qs:[
+  {q:'In Japan, how do children say “hello”?',qv:'Ở Nhật Bản, các bạn nhỏ chào thế nào?',
+   o:[['🗻','Konnichiwa','Konnichiwa'],['🐼','Nǐ hǎo','Nǐ hǎo'],['🥐','Bonjour','Bonjour']],a:0,
+   f:'In Japan, people often bow when they say hello.',fv:'Ở Nhật, mọi người thường cúi chào.'},
+  {q:'In Thailand, people put their hands together and say…',qv:'Ở Thái Lan, mọi người chắp tay và nói…',
+   o:[['👋','Hello','Hello'],['🙏','Sawasdee','Sawasdee'],['🌮','Hola','Hola']],a:1,
+   f:'Thailand is near Vietnam. People there say “Sawasdee” with a big smile.',fv:'Thái Lan ở gần Việt Nam. Người Thái chào “Sawasdee” với nụ cười tươi.'},
+  {q:'Giant pandas eat bamboo. Which country are they from?',qv:'Gấu trúc ăn tre. Gấu trúc đến từ nước nào?',
+   o:[['🏮','China','Trung Quốc'],['🗽','America','Mỹ'],['🐫','Egypt','Ai Cập']],a:0,
+   f:'Giant pandas live in the mountains of China.',fv:'Gấu trúc sống ở vùng núi Trung Quốc.'},
+  {q:'Kangaroos jump around in which country?',qv:'Chuột túi nhảy tung tăng ở nước nào?',
+   o:[['🗻','Japan','Nhật Bản'],['🐘','Laos','Lào'],['🌏','Australia','Úc']],a:2,
+   f:'Baby kangaroos live in their mother’s pocket!',fv:'Chuột túi con ở trong túi của mẹ!'},
+  {q:'Sushi is rice with fish. It’s a famous food from…',qv:'Sushi là cơm cuộn với cá. Đó là món ăn nổi tiếng của nước nào?',
+   o:[['🗻','Japan','Nhật Bản'],['🍕','Italy','Ý'],['🌮','Mexico','Mê-hi-cô']],a:0,
+   f:'People in Japan eat sushi with chopsticks, like us!',fv:'Người Nhật ăn sushi bằng đũa, giống chúng mình!'},
+  {q:'The Eiffel Tower is very tall. Where is it?',qv:'Tháp Eiffel rất cao. Tháp ở đâu?',
+   o:[['🥐','France','Pháp'],['🗽','America','Mỹ'],['🐫','Egypt','Ai Cập']],a:0,
+   f:'The Eiffel Tower is in Paris, France.',fv:'Tháp Eiffel ở thủ đô Paris của nước Pháp.'},
+  {q:'Where are the big, old pyramids?',qv:'Những kim tự tháp to và cổ ở đâu?',
+   o:[['💂','England','Anh'],['🐫','Egypt','Ai Cập'],['🐘','Thailand','Thái Lan']],a:1,
+   f:'The pyramids in Egypt are thousands of years old.',fv:'Kim tự tháp Ai Cập đã mấy nghìn năm tuổi.'},
+  {q:'At which festival do children in many countries get presents from Santa Claus?',qv:'Ở lễ hội nào trẻ em nhiều nước được ông già Noel tặng quà?',
+   o:[['🧧','Tết','Tết'],['🎄','Christmas','Giáng sinh'],['🥮','Mid-Autumn','Trung thu']],a:1,
+   f:'At Christmas, people put up a tree with lights. At Tết, we have peach blossoms!',fv:'Giáng sinh mọi người trang trí cây thông có đèn. Còn Tết, nhà mình có cành đào!'}]},
+ {id:'same',ic:'🔍',en:'Same and different',vi:'Giống và khác nhau',talk:true,qs:[
+  {pic:'👕',d:[['Ben','In England, I wear a uniform to school.','Ở Anh, mình mặc đồng phục đi học.'],['Mai',null]],
+   o:[['','It’s a big bus.','Đó là một chiếc xe buýt to.'],['','Me too! I wear a uniform to school.','Mình cũng thế! Mình mặc đồng phục đi học.'],['','I’m seven.','Mình bảy tuổi.'],['','No, thank you.','Không, cảm ơn.']],a:1},
+  {pic:'😴',d:[['Tom','In Australia, I eat lunch at school.','Ở Úc, mình ăn trưa ở trường.'],['Linh',null],['Tom','Wow! You sleep at school?','Ồ! Các bạn ngủ ở trường à?']],
+   o:[['','We go home and watch TV.','Bọn mình về nhà xem ti vi.'],['','I don’t like lunch.','Mình không thích bữa trưa.'],['','Me too! Then we have a nap.','Mình cũng vậy! Ăn xong bọn mình ngủ trưa.'],['','It’s in the canteen.','Nó ở trong căng-tin.']],a:2,
+   f:'Lots of Vietnamese children have lunch and a nap at school.',fv:'Nhiều bạn nhỏ Việt Nam ăn trưa và ngủ trưa ở trường.'},
+  {pic:'🍴',d:[['Lucy','At home, I eat with a knife and fork.','Ở nhà, mình ăn bằng dao và nĩa.'],['Nam',null]],
+   o:[['','We eat with chopsticks.','Bọn mình ăn bằng đũa.'],['','We eat at six o’clock.','Bọn mình ăn lúc sáu giờ.'],['','We eat in the kitchen.','Bọn mình ăn trong bếp.'],['','I’m full.','Mình no rồi.']],a:0},
+  {pic:'⛄',d:[['Ben','Does it snow in Hà Nội?','Hà Nội có tuyết rơi không?'],['Mai',null]],
+   o:[['','No, it isn’t.','Không, không phải.'],['','Yes, I do.','Có, mình có.'],['','No, I can’t.','Không, mình không làm được.'],['','No, it doesn’t. But it’s cold in winter.','Không có tuyết. Nhưng mùa đông trời lạnh.']],a:3},
+  {pic:'🦶',d:[['Tom','In Australia, we play hopscotch.','Ở Úc, bọn mình chơi nhảy lò cò.'],['Linh',null],['Tom','Great! Let’s play together.','Tuyệt! Mình chơi cùng nhau đi.']],
+   o:[['','We play it too! We call it “nhảy lò cò”.','Bọn mình cũng chơi! Bọn mình gọi là “nhảy lò cò”.'],['','It’s a hat.','Đó là cái mũ.'],['','I’m sleepy.','Mình buồn ngủ.'],['','It’s on the desk.','Nó ở trên bàn.']],a:0},
+  {pic:'⏰',d:[['Lucy',null],['Nam','At seven o’clock in the morning.','Lúc bảy giờ sáng.']],
+   o:[['','How do you go to school?','Bạn đi học bằng gì?'],['','What time do you go to school?','Mấy giờ bạn đi học?'],['','Where’s your school?','Trường bạn ở đâu?'],['','Do you like school?','Bạn có thích đi học không?']],a:1,
+   f:'Many schools in Vietnam start early in the morning.',fv:'Nhiều trường ở Việt Nam vào học từ sáng sớm.'},
+  {pic:'🎄',d:[['Ben','At Christmas, we say “Merry Christmas!” What do you say at Tết?','Giáng sinh, bọn mình nói “Merry Christmas!”. Tết các bạn nói gì?'],['Mai',null]],
+   o:[['','We say “Goodbye!”','Bọn mình nói “Tạm biệt!”'],['','We say “Sorry!”','Bọn mình nói “Xin lỗi!”'],['','We say “Chúc mừng năm mới!” It means “Happy New Year!”','Bọn mình nói “Chúc mừng năm mới!”, nghĩa là “Happy New Year!”'],['','We say “Good night!”','Bọn mình nói “Chúc ngủ ngon!”']],a:2},
+  {pic:'🤝',d:[['Lucy','We’re different, but we’re friends!','Bọn mình khác nhau, nhưng bọn mình là bạn!'],['Linh',null]],
+   o:[['','No, thank you.','Không, cảm ơn.'],['','It’s raining.','Trời mưa.'],['','I’m sorry.','Mình xin lỗi.'],['','Yes! And we both love to play.','Đúng thế! Và cả hai đứa mình đều thích chơi.']],a:3}]},
+ {id:'kind',ic:'🤗',en:'Be kind',vi:'Tôn trọng và thân thiện',talk:true,
+  cardsT:['Kind words to say','Những lời nói dễ thương'],cards:[
+   ['🙏','Please and thank you','Làm ơn và cảm ơn','Say “please” when you ask. Say “thank you” when you get something.','Nhờ ai thì nói “please”, nhận gì thì nói “thank you”.'],
+   ['👂','Listen to your friend','Lắng nghe bạn','Look at your friend and wait. Then it’s your turn to talk.','Nhìn bạn và chờ bạn nói xong, rồi đến lượt mình.'],
+   ['🤝','Work together','Cùng làm việc nhóm','Share your ideas. “You draw, and I write!”','Chia sẻ ý tưởng: “Bạn vẽ, mình viết nhé!”'],
+   ['🌈','Everyone is different','Mỗi người một vẻ','Different words, clothes and food are OK. We never laugh at a friend.','Khác ngôn ngữ, quần áo, món ăn đều không sao. Mình không bao giờ trêu bạn.'],
+   ['📱','Be kind online','Lịch sự trên thiết bị số','Send nice messages. Ask a grown-up before you play. Put it away after a little while.','Chỉ gửi lời hay, hỏi người lớn trước khi chơi, chơi một lúc rồi cất đi.']],qs:[
+  {pic:'💬',d:[['Ben','I can’t speak Vietnamese.','Mình không nói được tiếng Việt.'],['Mai',null]],
+   o:[['','Ha ha! You can’t speak!','Ha ha! Bạn không biết nói!'],['','That’s OK! I can help you.','Không sao đâu! Mình giúp bạn nhé.'],['','Go away!','Đi chỗ khác đi!'],['','I’m hungry.','Mình đói.']],a:1,
+   f:'We never laugh at friends. We help them.',fv:'Mình không bao giờ cười bạn, mình giúp bạn.'},
+  {pic:'🥪',d:[['Nam','What’s in your lunch box?','Hộp cơm của bạn có gì thế?'],['Lucy','It’s a cheese sandwich.','Bánh mì kẹp phô mai.'],['Nam',null]],
+   o:[['','Yuck! That’s smelly!','Eo! Hôi quá!'],['','Cool! It looks yummy.','Hay thế! Trông ngon quá.'],['','It’s my lunch box.','Đó là hộp cơm của mình.'],['','I’m seven.','Mình bảy tuổi.']],a:1},
+  {pic:'🖍️',d:[['Teacher','Let’s make a poster in groups.','Các con làm áp phích theo nhóm nhé.'],['Tom',null],['Linh','Good idea! You draw, and I write.','Ý hay! Bạn vẽ, mình viết.']],
+   o:[['','Let’s work together!','Mình làm cùng nhau đi!'],['','I’m sleepy.','Mình buồn ngủ.'],['','Bye!','Tạm biệt!'],['','No! It’s my pen!','Không! Bút của tớ!']],a:0},
+  {pic:'✏️',d:[['Mai','Oh no! I don’t have a pencil.','Ôi! Mình không có bút chì.'],['Ben',null],['Mai','Thank you, Ben!','Cảm ơn Ben nhé!']],
+   o:[['','Ha ha!','Ha ha!'],['','I like pencils.','Mình thích bút chì.'],['','Here you are. You can use mine.','Đây, bạn dùng bút của mình nhé.'],['','No, it’s my pencil!','Không, bút của tớ!']],a:2},
+  {pic:'🤕',d:[['Ben','Ouch! Sorry, Nam. I bumped into you.','Ối! Xin lỗi Nam, mình va vào bạn.'],['Nam',null]],
+   o:[['','Happy birthday!','Chúc mừng sinh nhật!'],['','That’s OK.','Không sao đâu.'],['','Thank you!','Cảm ơn bạn!'],['','Me too!','Mình cũng vậy!']],a:1},
+  {pic:'📱',d:[['Tom','Mum, can I play on the tablet?','Mẹ ơi, con chơi máy tính bảng được không?'],['Mum',null],['Tom','OK! Then I’ll go outside and play.','Vâng ạ! Xong con ra ngoài chơi.']],
+   o:[['','Yes, all day and all night!','Được, chơi cả ngày cả đêm!'],['','Yes, for a little while. Then put it away.','Được, chơi một lúc thôi rồi cất đi nhé.'],['','No, it’s a dog.','Không, đó là con chó.'],['','It’s raining.','Trời mưa.']],a:1},
+  {pic:'😟',d:[['Lucy','Someone sent a mean message to my friend.','Có người gửi tin nhắn xấu cho bạn mình.'],['Nam',null]],
+   o:[['','Let’s send a mean message too!','Mình cũng gửi tin xấu lại đi!'],['','Let’s laugh!','Mình cười đi!'],['','Let’s tell a grown-up.','Mình nói với người lớn nhé.'],['','It’s my phone.','Đó là điện thoại của mình.']],a:2,
+   f:'If something online makes you sad, tell a grown-up.',fv:'Thấy điều gì trên mạng làm con buồn thì nói với người lớn.'},
+  {pic:'🌈',d:[['Tom','My new friend wears different clothes.','Bạn mới của mình mặc quần áo khác mình.'],['Linh',null]],
+   o:[['','That’s funny! Ha ha!','Buồn cười quá! Ha ha!'],['','Go away!','Đi chỗ khác đi!'],['','I don’t like her.','Mình không thích bạn ấy.'],['','That’s OK! Everyone is different.','Không sao! Mỗi người một khác mà.']],a:3}]},
+ {id:'green',ic:'🌱',en:'Our green Earth',vi:'Trái Đất xanh của chúng mình',
+  cardsT:['My Earth promises','Lời hứa với Trái Đất'],cards:[
+   ['💡','I turn off the lights.','Con tắt đèn khi ra khỏi phòng.','Leave the room? Click! Lights off.','Ra khỏi phòng là tắt đèn.'],
+   ['🚰','I turn off the tap.','Con khóa vòi nước.','Turn off the tap when you brush your teeth.','Khóa vòi khi đánh răng.'],
+   ['♻️','I sort my rubbish.','Con phân loại rác.','Paper and bottles go in the recycling bin. Food goes in the food bin.','Giấy, chai lọ cho vào thùng tái chế, thức ăn thừa cho vào thùng riêng.'],
+   ['👜','I bring a cloth bag.','Con mang túi vải.','Take a cloth bag to the market. Say no to plastic bags.','Mang túi vải đi chợ, nói không với túi ni lông.'],
+   ['🌳','I plant a tree.','Con trồng cây.','Plant a seed in a pot. Water it every day and watch it grow.','Gieo hạt vào chậu, tưới mỗi ngày và xem cây lớn.']],qs:[
+  {q:'You leave your room. What do you do with the lights?',qv:'Con ra khỏi phòng. Con làm gì với đèn?',
+   o:[['🔌','Turn them off','Tắt đèn đi'],['💡','Leave them on','Để đèn sáng'],['🔦','Turn on more lights','Bật thêm đèn']],a:0,
+   f:'Turn off the lights to save electricity.',fv:'Tắt đèn để tiết kiệm điện.'},
+  {q:'You’re brushing your teeth. What do you do with the tap?',qv:'Con đang đánh răng. Con làm gì với vòi nước?',
+   o:[['🌊','Leave it running','Để nước chảy'],['🚰','Turn it off','Khóa vòi lại'],['🛁','Fill the bath','Xả đầy bồn tắm']],a:1,
+   f:'Turn off the tap and save water!',fv:'Khóa vòi lại để tiết kiệm nước!'},
+  {q:'Where does an empty plastic bottle go?',qv:'Chai nhựa rỗng thì bỏ vào đâu?',
+   o:[['🏞️','In the river','Xuống sông'],['🌳','Under a tree','Dưới gốc cây'],['♻️','In the recycling bin','Vào thùng rác tái chế']],a:2,
+   f:'Old bottles can become new things!',fv:'Chai cũ có thể làm thành đồ vật mới!'},
+  {q:'Where do banana peels go?',qv:'Vỏ chuối thì bỏ vào đâu?',
+   o:[['🍂','In the food waste bin','Vào thùng rác thức ăn thừa'],['🛣️','On the street','Ra đường'],['🏖️','In the sea','Xuống biển']],a:0,
+   f:'Banana peels can become food for plants.',fv:'Vỏ chuối có thể ủ làm phân bón cho cây.'},
+  {q:'Your school is near your home. How can you get there?',qv:'Trường ở gần nhà. Con đi học bằng cách nào?',
+   o:[['✈️','By plane','Đi máy bay'],['🚶','Walk or ride a bike','Đi bộ hoặc đạp xe'],['🚢','By ship','Đi tàu thủy']],a:1,
+   f:'Walking and riding a bike keep the air clean.',fv:'Đi bộ và đạp xe giúp không khí trong lành.'},
+  {q:'At the market, what can we use instead of plastic bags?',qv:'Đi chợ, mình dùng gì thay cho túi ni lông?',
+   o:[['👜','A cloth bag','Túi vải'],['🛍️','Lots of plastic bags','Thật nhiều túi ni lông'],['🎈','Balloons','Bóng bay']],a:0,
+   f:'We can use a cloth bag again and again.',fv:'Túi vải dùng được nhiều lần.'},
+  {q:'What can we do to help the Earth?',qv:'Mình làm gì để giúp Trái Đất?',
+   o:[['🗑️','Drop rubbish on the ground','Vứt rác ra đất'],['🌱','Plant a tree','Trồng cây'],['🔥','Burn rubbish','Đốt rác']],a:1,
+   f:'Trees give us clean air and shade.',fv:'Cây cho chúng mình không khí sạch và bóng mát.'},
+  {q:'Who can help the Earth?',qv:'Ai có thể giúp Trái Đất?',
+   o:[['👑','Only kings','Chỉ có vua'],['🦸','Only superheroes','Chỉ có siêu anh hùng'],['🌍','You and me, everyone!','Bạn và mình, tất cả mọi người!']],a:2,
+   f:'Children all over the world can help, every day!',fv:'Trẻ em khắp thế giới đều giúp được, mỗi ngày!'}]}
 ];
 /* Thẻ lễ hội (phần Festivals): ic, tên Anh/Việt, thời gian – địa điểm, di sản, hoạt động đặc trưng */
 const FESTS=[
@@ -323,7 +457,16 @@ const NONLA='<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M30 6L4 38c8 5
   '<path d="M30 6L18 37M30 6L42 37M30 6v33" stroke="#C9A55E" stroke-width="1.4" fill="none"/><path d="M14 40q16 10 32 0" stroke="#D7261E" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
 const DRAGONFRUIT='<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="34" rx="20" ry="22" fill="#E3417F" stroke="#A3245A" stroke-width="2"/>'+
   '<path d="M14 26q-8-6-6-14 8 4 12 10M46 26q8-6 6-14-8 4-12 10M24 14q-2-8 6-12 2 8 0 12M30 44q-10 4-12 12 8 0 14-6M34 40q10 2 14 10-8 2-14-4" fill="#6CBF3C" stroke="#3E8A22" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+/* áo dài và bàn ô ăn quan */
+const AODAI='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M23 40h14l3 18h-7l-3-12-3 12h-7z" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.5" stroke-linejoin="round"/>'+
+  '<path d="M25 5h10l9 10-5 5-3-3v39l-6-5-6 5V17l-3 3-5-5z" fill="#D7261E" stroke="#8A1410" stroke-width="2" stroke-linejoin="round"/><path d="M26 5h8v4h-8z" fill="#F3C623"/><path d="M30 9l-4 8M34 12l-4 8" stroke="#F3C623" stroke-width="1.5" fill="none"/></svg>';
+const OANQUAN='<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M12 8h36a12 12 0 0 1 0 24H12A12 12 0 0 1 12 8z" fill="#E9D3A6" stroke="#9C7A3C" stroke-width="2"/>'+
+  '<path d="M14 8v24M46 8v24M14 20h32M22 8v24M30 8v24M38 8v24" stroke="#9C7A3C" stroke-width="1.5"/>'+
+  '<circle cx="8" cy="20" r="3.5" fill="#555"/><circle cx="52" cy="20" r="3.5" fill="#555"/>'+
+  '<g fill="#777"><circle cx="17" cy="14" r="1.6"/><circle cx="19" cy="16" r="1.6"/><circle cx="26" cy="14" r="1.6"/><circle cx="34" cy="15" r="1.6"/><circle cx="42" cy="14" r="1.6"/><circle cx="18" cy="26" r="1.6"/><circle cx="26" cy="25" r="1.6"/><circle cx="28" cy="27" r="1.6"/><circle cx="34" cy="26" r="1.6"/><circle cx="42" cy="26" r="1.6"/></g></svg>';
 function ico(s){
+  if(s==='aodai')return AODAI;
+  if(s==='oanquan')return OANQUAN;
   if(s==='nonla')return NONLA;
   if(s==='dragonfruit')return DRAGONFRUIT;
   if(s.startsWith('t:'))return `<span class="lt">${esc(s.slice(2))}</span>`;
@@ -371,10 +514,18 @@ function start(p){
   $('#unit').innerHTML=
     `<div class="p-head"><span class="p-ic" aria-hidden="true">${p.ic}</span><div><div class="u-n">${p===BIG?'All parts':'Part '+(n+1)}${vi(p===BIG?'Tất cả các phần':'Phần '+(n+1),1)}</div>`+
     `<h2>${esc(p.en)}${vi(p.vi)}</h2></div></div>`+
-    (p.fest?festCards():'')+
+    (p.fest?festCards():'')+(p.cards?actCards(p):'')+
     (p.fest?`<h3 class="sub">Festival quiz${vi('Câu đố về lễ hội',1)}</h3>`:'')+
+    (p.cards?`<h3 class="sub">${p.talk?'Let’s talk':'Quiz time'}${vi(p.talk?'Cùng trò chuyện':'Câu đố',1)}</h3>`:'')+
     `<div id="qArea"></div>`;
   show();
+}
+/* thẻ hoạt động "nhìn – chạm – làm" của một phần */
+function actCards(p){
+  return `<h3 class="sub">${esc(p.cardsT[0])}${vi(p.cardsT[1],1)}</h3><div class="fests">`+p.cards.map(c=>
+    `<article class="fest"><div class="fest-top"><span class="fi" aria-hidden="true">${ico(c[0])}</span><h3>${esc(c[1])}${vi(c[2])}</h3>`+
+    `<button type="button" class="say" data-say="${esc(c[1]+' '+c[3])}" aria-label="Listen">${SAY}</button></div>`+
+    `<p>${esc(c[3])}${vi(c[4])}</p></article>`).join('')+`</div>`;
 }
 function festCards(){
   return `<h3 class="sub">Festivals and heritage${vi('Lễ hội & Di sản văn hóa gắn liền',1)}</h3><div class="fests">`+FESTS.map(f=>
@@ -386,7 +537,7 @@ function festCards(){
 }
 function dots(){return `<span class="q-dots" aria-hidden="true">${S.qs.map((q,k)=>`<i class="${k<S.i?(S.first[k]?'ok':'no'):''}${k===S.i?' now':''}"></i>`).join('')}</span>`;}
 /* tên người nói (tiếng Việt khi bật Song ngữ) */
-const WHO={'Seller':'Cô bán hàng','Mrs Hoa':'Cô Hoa'};
+const WHO={'Seller':'Cô bán hàng','Mrs Hoa':'Cô Hoa','Teacher':'Cô giáo','Mum':'Mẹ'};
 function dlgText(q,ans){return q.d.map(l=>l[0]+': '+(l[1]===null?(ans||'...'):l[1])).join(' ');}
 function readQ(q){if(q.d)return dlgText(q)+' '+q.o.map((o,k)=>KEYS[k]+'. '+o[1]).join(' ');return q.q+' '+q.o.map((o,k)=>KEYS[k]+'. '+o[1]+'.').join(' ');}
 function show(){
@@ -463,14 +614,14 @@ if(window.LopHocPIN){
     const q3=PARTS.filter(p=>p.talk).map(p=>`<p style="margin-top:4px"><b>${esc(p.vi)}:</b> ${p.qs.map((q,k)=>(k+1)+'-'+KEYS[q.a]).join(' · ')}</p>`).join('');
     let c=0;const q1=PARTS.filter(p=>!p.fest&&!p.talk).flatMap(p=>p.qs).map(q=>(++c)+'-'+KEYS[q.a]).join(' · ');
     const q2=PARTS.find(p=>p.fest).qs.map((q,k)=>(k+1)+'-'+KEYS[q.a]).join(' · ');
-    box.innerHTML=`<div class="ans-part"><h3>Đáp án nhanh</h3><p><b>Câu 1–23:</b> ${q1}</p><p style="margin-top:4px"><b>Lễ hội:</b> ${q2}</p>${q3}</div>`+parts+talks+
+    box.innerHTML=`<div class="ans-part"><h3>Đáp án nhanh</h3><p><b>Câu đố 1–${c}:</b> ${q1}</p><p style="margin-top:4px"><b>Lễ hội:</b> ${q2}</p>${q3}</div>`+parts+talks+
       `<div class="ans-part"><h3>Bảng tổng hợp Lễ hội & Di sản văn hóa gắn liền</h3><div class="tbl"><table><thead><tr><th>Tên lễ hội</th><th>Thời gian & Địa điểm</th><th>Di sản văn hóa gắn liền</th><th>Hình ảnh / Hoạt động đặc trưng</th></tr></thead><tbody>`+
       FESTS.map(f=>`<tr><td><b>${f[0]} ${esc(f[2])}</b></td><td>${esc(f[4])}</td><td>${esc(f[6])}</td><td>${esc(f[8])}</td></tr>`).join('')+`</tbody></table></div></div>`+
       `<div class="ans-part"><h3>Gợi ý cho phụ huynh</h3><ul style="margin:0;padding-left:1.3em">`+
-      `<li>Mỗi lần làm 1 phần (5–6 câu). Bấm 🔊 để nghe câu hỏi và 3 lựa chọn bằng tiếng Anh; bật <b>🇻🇳 Song ngữ</b> nếu con cần đọc tiếng Việt.</li>`+
+      `<li><b>Phần mở rộng</b> theo 3 mảng: Giữ bản sắc (Proud of Vietnam), Khám phá thế giới (Around the world, Same and different), Công dân toàn cầu nhỏ tuổi (Be kind, Our green Earth). Mỗi phần có thẻ hoạt động <i>nhìn – chạm – làm</i> (nặn tò he, vẽ bưu thiếp, hát dân ca, cuốn gỏi cuốn, chào kiểu các nước, lời hứa với Trái Đất…), làm ở nhà, ở lớp hay trong ngày hội văn hóa, rồi mới chơi câu đố.</li><li>Mỗi lần làm 1 phần (5–8 câu). Bấm 🔊 để nghe câu hỏi và 3 lựa chọn bằng tiếng Anh; bật <b>🇻🇳 Song ngữ</b> nếu con cần đọc tiếng Việt.</li>`+
       `<li>Chọn sai thì đáp án đó mờ đi, con chọn lại. Sao ⭐ tính theo số câu đúng ngay lần đầu.</li>`+
       `<li>Sau mỗi câu đúng có một câu giải thích ngắn: đọc cùng con, hỏi thêm “Con đã đến đó chưa?”, “Nhà mình có tranh Đông Hồ không?”.</li>`+
-      `<li><b>Hội thoại</b> (4 phần, 32 câu, dùng từ vựng Lớp 1): các bạn nhỏ nước ngoài Ben, Lucy, Tom sang Việt Nam giao lưu với Mai, Nam, Linh. Con đọc cả đoạn rồi chọn câu đúng điền vào chỗ trống. Gợi ý: nhìn câu NGAY SAU chỗ trống (ví dụ trả lời “Yes, I can” thì câu hỏi phải là “Can you…?”). Chơi xong, ba mẹ đóng vai một bạn, con đóng vai bạn kia, đọc to cả đoạn.</li><li><b>⭐ Big quiz</b> lấy ngẫu nhiên 10 câu trong cả 60 câu, mỗi lần chơi một khác.</li></ul></div>`;
+      `<li><b>Hội thoại</b> (7 phần, 56 câu, dùng từ vựng Lớp 1): các bạn nhỏ nước ngoài Ben, Lucy, Tom sang Việt Nam giao lưu với Mai, Nam, Linh. Con đọc cả đoạn rồi chọn câu đúng điền vào chỗ trống. Gợi ý: nhìn câu NGAY SAU chỗ trống (ví dụ trả lời “Yes, I can” thì câu hỏi phải là “Can you…?”). Chơi xong, ba mẹ đóng vai một bạn, con đóng vai bạn kia, đọc to cả đoạn.</li><li><b>⭐ Big quiz</b> lấy ngẫu nhiên 10 câu trong cả 100 câu, mỗi lần chơi một khác.</li></ul></div>`;
   });
 }
 })();
