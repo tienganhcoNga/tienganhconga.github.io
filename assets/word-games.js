@@ -190,14 +190,18 @@
   }
 
   /* ---------- 🚇 Metro (bé đọc được chữ) ---------- */
-  function sentences(c) {
-    var out = [];
+  /* c.maxWords (vd. 5 cho Lớp 1 Unit 1–4): tách thêm theo dấu . ! ? và chỉ giữ câu ngắn; không đủ 2 câu thì dùng câu thường */
+  function sentences(c, max) {
+    var out = [], lim = max || c.maxWords || 9;
     (c.sentences || []).forEach(function (p) {
-      String(p).replace(/<[^>]+>/g, "").split(/\s+[–\/]\s+/).forEach(function (s) {
-        s = s.trim(); var n = s.split(/\s+/).length;
-        if (n >= 3 && n <= 9 && out.indexOf(s) < 0 && !/_{2,}|…|\{/.test(s)) out.push(s);
+      String(p).replace(/<[^>]+>/g, "").split(/\s+[–\/]\s+/).forEach(function (part) {
+        ((max || c.maxWords) ? (part.match(/[^.!?]+[.!?]*/g) || []) : [part]).forEach(function (s) {
+          s = s.trim(); var n = s.split(/\s+/).length;
+          if (n >= 3 && n <= lim && out.indexOf(s) < 0 && !/_{2,}|…|\{/.test(s)) out.push(s);
+        });
       });
     });
+    if (c.maxWords && !max && out.length < 2) { var keep = c.maxWords; c.maxWords = 0; out = sentences(c); c.maxWords = keep; }
     return out;
   }
   function metro(c) { S.qs = c.shuffle(sentences(c)).slice(0, 5); S.n = S.qs.length; metroQ(c); }

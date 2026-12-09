@@ -146,6 +146,51 @@
     "@media (prefers-reduced-motion:reduce){.mg-rk,.mg-rk.go,.mg-witch,.mg-mw{transition:none}.mg-star .s,.mg-head.fly,.mg-seg,.mg-star.wrong,.mg-mw.wrong{animation:none}.mg-car .chip.gt{transition:none}.lg-say.mg-say,.mg-cloud,.mg-bal,.mg-frog,.mg-frog.hop,.mg-rk i,.mg-rk::after,.mg-pad::before,.mg-plane svg,.mg-sway,.mg-look,.mg-radio,.mg-radio i,.mg-tilt,.mg-witch .wb,.mg-head,.mg-seg,.mg-ball{animation:none}.mg-blur{transition:none}}";
   document.head.appendChild(css);
 
+  /* ---------- trò cũ của Lớp 1 (speaking.js: Listen / Look / Fill / Memory / Say it; word-games.js: Word race, Go fishing, Metro, Royal guard)
+     thêm chuyển động và nút loa to (cô dặn 2026-12-09). Chỉ áp cho html[data-grade="lop-1"], không đụng Mầm non và Lớp 4 ---------- */
+  var old = document.createElement("style");
+  old.textContent =
+    "html[data-grade=\"lop-1\"] .sk-gq{animation:mgIn .35s ease-out}" +
+    "html[data-grade=\"lop-1\"] .sk-gpic{display:inline-block;animation:mgFloatY 2.4s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .sk-gq [data-g=hear]{font-size:1.35rem;padding:14px 30px;animation:mgCall 1.6s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .sk-ctl [data-g=mic]{animation:mgCall 1.6s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .sk-opt{transition:transform .15s,box-shadow .15s;animation:mgPopIn .35s ease-out backwards}" +
+    "html[data-grade=\"lop-1\"] .sk-opt:nth-child(2){animation-delay:.07s}" +
+    "html[data-grade=\"lop-1\"] .sk-opt:nth-child(3){animation-delay:.14s}" +
+    "html[data-grade=\"lop-1\"] .sk-opt:nth-child(4){animation-delay:.21s}" +
+    "html[data-grade=\"lop-1\"] .sk-opt:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 6px 12px rgba(0,0,0,.1)}" +
+    "html[data-grade=\"lop-1\"] .sk-opt.ok{animation:mgJoy .55s ease-out;box-shadow:0 0 0 6px rgba(76,175,80,.25)}" +
+    "html[data-grade=\"lop-1\"] .sk-opt.bad{animation:skShake .3s}" +
+    "html[data-grade=\"lop-1\"] .sk-gap{animation:mgBlink .9s ease-in-out infinite alternate}" +
+    "html[data-grade=\"lop-1\"] .sk-gword{animation:mgJoy .55s ease-out}" +
+    "html[data-grade=\"lop-1\"] .sk-prog i.c{animation:mgDot 1s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .sk-mc{transition:transform .15s}html[data-grade=\"lop-1\"] .sk-mc:hover:not(.up):not(.ok){transform:translateY(-4px) rotate(-2deg)}" +
+    "html[data-grade=\"lop-1\"] .sk-mc.up{animation:mgFlip .3s ease-out}html[data-grade=\"lop-1\"] .sk-mc.ok{animation:mgJoy .55s ease-out}" +
+    "html[data-grade=\"lop-1\"] .sk-mc:not(.up):not(.ok) .back{display:inline-block;animation:mgWob 2.6s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .sk-gend>*,html[data-grade=\"lop-1\"] .lg-done>*{animation:mgPopIn .45s ease-out backwards}" +
+    "html[data-grade=\"lop-1\"] .sk-gend>*:nth-child(2),html[data-grade=\"lop-1\"] .lg-done>*:nth-child(2){animation-delay:.15s}" +
+    "html[data-grade=\"lop-1\"] .sk-gend>*:nth-child(3),html[data-grade=\"lop-1\"] .lg-done>*:nth-child(3){animation-delay:.3s}" +
+    "html[data-grade=\"lop-1\"] .sk-gend>*:nth-child(4),html[data-grade=\"lop-1\"] .lg-done>*:nth-child(4){animation-delay:.45s}" +
+    "html[data-grade=\"lop-1\"] .lg-say,html[data-grade=\"lop-1\"] .lg-say.sm{width:84px;height:84px;border-width:4px;box-shadow:0 4px 0 var(--lg-line)}html[data-grade=\"lop-1\"] .lg-say svg,html[data-grade=\"lop-1\"] .lg-say.sm svg{width:42px;height:42px}" +
+    "html[data-grade=\"lop-1\"] .lg-say:not(.heard){animation:mgCall 1.6s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .lg-head{animation:mgIn .35s ease-out}html[data-grade=\"lop-1\"] .lg-head .lg-pic{display:inline-block;animation:mgFloatY 2.4s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .lg-opt{transition:transform .15s,box-shadow .15s;animation:mgPopIn .35s ease-out backwards}" +
+    "html[data-grade=\"lop-1\"] .lg-opt:nth-child(2){animation-delay:.07s}" +
+    "html[data-grade=\"lop-1\"] .lg-opt:nth-child(3){animation-delay:.14s}" +
+    "html[data-grade=\"lop-1\"] .lg-opt:nth-child(4){animation-delay:.21s}" +
+    "html[data-grade=\"lop-1\"] .lg-opt:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 6px 12px rgba(0,0,0,.1)}" +
+    "html[data-grade=\"lop-1\"] .lg-opt.right{animation:mgJoy .55s ease-out;box-shadow:0 0 0 6px rgba(76,175,80,.25)}html[data-grade=\"lop-1\"] .lg-opt.shake{animation:lgShake .35s}" +
+    "html[data-grade=\"lop-1\"] .lg-car{animation:mgVroom .25s ease-in-out infinite alternate}html[data-grade=\"lop-1\"] .lg-finish{display:inline-block;transform-origin:20% 100%;animation:mgSway 1.2s ease-in-out infinite}" +
+    "html[data-grade=\"lop-1\"] .lg-pond::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 4px,transparent 5px),radial-gradient(circle,rgba(255,255,255,.4) 0 2px,transparent 3px);background-size:170px 210px,113px 150px;background-position:10px 0,60px 40px;animation:mgBubbles 6s linear infinite}" +
+    "html[data-grade=\"lop-1\"] .lg-fish{z-index:1}" +
+    "html[data-grade=\"lop-1\"] .lg-train{animation:mgVroomX .3s ease-in-out infinite alternate}html[data-grade=\"lop-1\"] .lg-st.on{animation:mgJoy .4s ease-out}" +
+    "html[data-grade=\"lop-1\"] .lg-tile{transition:transform .15s;animation:mgPopIn .3s ease-out backwards}html[data-grade=\"lop-1\"] .lg-tile:hover{transform:translateY(-3px)}html[data-grade=\"lop-1\"] .lg-tile.wrong{animation:lgShake .35s}" +
+    "html[data-grade=\"lop-1\"] .lg-slot.on{animation:mgJoy .45s ease-out}" +
+    "html[data-grade=\"lop-1\"] .lg-gate>span:nth-child(3){display:inline-block;animation:mgMarch 1s ease-in-out infinite}html[data-grade=\"lop-1\"] .lg-gate .in{animation:mgFloatY 1.2s ease-in-out infinite}html[data-grade=\"lop-1\"] .lg-bub{animation:mgPopIn .4s ease-out}" +
+    "@keyframes mgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes mgPopIn{from{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}to{opacity:1;transform:none}}@keyframes mgJoy{0%{transform:scale(1)}35%{transform:scale(1.15) rotate(-3deg)}65%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}@keyframes mgBlink{from{opacity:1}to{opacity:.35}}@keyframes mgDot{0%,100%{transform:scale(1.3)}50%{transform:scale(1.6)}}@keyframes mgFlip{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}@keyframes mgWob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}@keyframes mgVroom{from{margin-top:0}to{margin-top:-2px}}@keyframes mgVroomX{from{margin-top:0}to{margin-top:-3px}}@keyframes mgBubbles{from{background-position:10px 0,60px 40px}to{background-position:10px -210px,60px -110px}}@keyframes mgMarch{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}" +
+    "@media (prefers-reduced-motion:reduce){html[data-grade=\"lop-1\"] .sk-gq,html[data-grade=\"lop-1\"] .sk-gpic,html[data-grade=\"lop-1\"] .sk-gq [data-g=hear],html[data-grade=\"lop-1\"] .sk-ctl [data-g=mic],html[data-grade=\"lop-1\"] .sk-opt,html[data-grade=\"lop-1\"] .sk-gap,html[data-grade=\"lop-1\"] .sk-gword,html[data-grade=\"lop-1\"] .sk-prog i.c,html[data-grade=\"lop-1\"] .sk-mc,html[data-grade=\"lop-1\"] .sk-mc .back,html[data-grade=\"lop-1\"] .sk-gend>*,html[data-grade=\"lop-1\"] .lg-done>*,html[data-grade=\"lop-1\"] .lg-say,html[data-grade=\"lop-1\"] .lg-head,html[data-grade=\"lop-1\"] .lg-head .lg-pic,html[data-grade=\"lop-1\"] .lg-opt,html[data-grade=\"lop-1\"] .lg-car,html[data-grade=\"lop-1\"] .lg-finish,html[data-grade=\"lop-1\"] .lg-pond::after,html[data-grade=\"lop-1\"] .lg-train,html[data-grade=\"lop-1\"] .lg-st.on,html[data-grade=\"lop-1\"] .lg-tile,html[data-grade=\"lop-1\"] .lg-slot.on,html[data-grade=\"lop-1\"] .lg-gate>span,html[data-grade=\"lop-1\"] .lg-gate .in,html[data-grade=\"lop-1\"] .lg-bub{animation:none!important}}";
+  document.head.appendChild(old);
+
   /* ---------- dùng chung ---------- */
   var vi = function (c, t) { return c.viT ? c.viT(t) : ""; };
   function top() { return '<div class="lg-top"><span>' + (S.i + 1) + " / " + S.n + "</span><span>" + (S.ok ? "⭐".repeat(S.ok) : "") + "</span></div>"; }
