@@ -44,7 +44,7 @@
     ".mg-pad{position:relative;flex:0 0 84px;height:230px;border-radius:16px;overflow:hidden;background:linear-gradient(#0b1d4a,#2c4f9e 70%,#7fb2e5)}" +
     ".mg-pad::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 55%,#fff 1px,transparent 2px),radial-gradient(circle at 40% 75%,#fff 1px,transparent 2px);background-size:40px 40px}" +
     ".mg-moon{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:2rem;line-height:1}" +
-    ".mg-rk{position:absolute;left:50%;bottom:6%;font-size:2.4rem;line-height:1;transform:translateX(-50%) rotate(-45deg);transition:bottom .5s ease}" +
+    ".mg-rk{position:absolute;left:50%;bottom:6%;font-size:2.4rem;line-height:1;transform:translateX(-50%);transition:bottom .5s ease}" +
     ".mg-rk.go{bottom:115%;transition:bottom 1.3s ease-in}" +
     ".mg-main{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}" +
     /* 🧹 Magic broom */
@@ -56,7 +56,7 @@
     ".mg-star.wrong{animation:lgShake .35s}.mg-star.wrong .w{border-color:var(--lg-bad);background:var(--lg-badb)}" +
     ".mg-star.got{opacity:0;transition:opacity .5s .4s;pointer-events:none}" +
     ".mg-witch{position:absolute;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;transition:left .6s ease,top .6s ease;z-index:2;pointer-events:none}" +
-    ".mg-witch b{display:block;font-size:1.6rem;margin-top:-14px;transform:rotate(-60deg);font-weight:400}" +
+    ".mg-witch .wb{display:inline-block;animation:mgFloatY 1.6s ease-in-out infinite}.mg-witch b{display:block;font-size:1.6rem;margin-top:-14px;transform:rotate(-60deg);font-weight:400}" +
     "@keyframes mgTw{from{transform:scale(.9)}to{transform:scale(1.1)}}" +
     /* 🐒 Mix-up */
     ".mg-mix{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px auto;max-width:620px}" +
@@ -65,8 +65,8 @@
     ".mg-mw.wrong{border-color:var(--lg-bad);background:var(--lg-badb);animation:lgShake .35s}" +
     /* 🐛 Caterpillar */
     ".mg-cat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;min-height:70px;margin:10px 0 16px}" +
-    ".mg-seg{background:#8bc34a;border:3px solid #558b2f;color:#1b3a0c;border-radius:999px;padding:8px 14px;font-weight:800;font-size:1.15rem;margin-left:-6px;animation:mgPop .3s ease-out}" +
-        ".mg-head{font-size:2.6rem;line-height:1;margin-right:4px}.mg-head.fly{animation:mgFly 1.4s ease-in-out infinite alternate}" +
+    ".mg-seg{background:#8bc34a;border:3px solid #558b2f;color:#1b3a0c;border-radius:999px;padding:8px 14px;font-weight:800;font-size:1.15rem;margin-left:-6px;animation:mgPop .3s ease-out,mgWave 1.2s ease-in-out .3s infinite}.mg-seg:nth-child(even){animation-delay:0s,.9s}" +
+        ".mg-head{display:inline-block;font-size:2.6rem;line-height:1;margin-right:4px;animation:mgWiggle .9s ease-in-out infinite}.mg-head.fly{animation:mgFly 1.4s ease-in-out infinite alternate}" +
     "@keyframes mgPop{from{transform:scale(.3)}to{transform:scale(1)}}@keyframes mgFly{from{transform:translateY(4px)}to{transform:translateY(-10px)}}" +
     ".mg-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:420px;margin:0 auto}" +
     /* loa to */
@@ -76,7 +76,7 @@
     ".mg-pond{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:18px 12px;border-radius:18px;background:linear-gradient(#bfe8ff,#5fb3e6);margin:8px 0 14px}" +
     ".mg-lily{background:#66bb6a;border:3px solid #2e7d32;color:#0d2b0f;border-radius:50%/60% 60% 40% 40%;padding:10px 14px;font-weight:800;font-size:1.15rem}" +
     ".mg-lily.gap{background:rgba(255,255,255,.35);border-style:dashed;color:#fff;min-width:3em;text-align:center}.mg-lily.gap.on{background:#a5d6a7;border-style:solid;color:#0d2b0f}" +
-    ".mg-frog{font-size:2.2rem;line-height:1}.mg-frog.hop{animation:mgHop .24s ease-out}.mg-goal{font-size:2rem;line-height:1}@keyframes mgHop{50%{transform:translateY(-16px)}}" +
+    ".mg-frog{display:inline-block;font-size:2.2rem;line-height:1;animation:mgBreath 1.3s ease-in-out infinite;transform-origin:50% 100%}.mg-frog.hop{animation:mgHop .24s ease-out}.mg-goal{font-size:2rem;line-height:1}@keyframes mgHop{50%{transform:translateY(-16px)}}" +
     /* 🧩 */
     ".mg-pz{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:10px auto}.mg-pz .col{display:flex;flex-direction:column;gap:12px}" +
     ".mg-pc{font:inherit;font-size:1.15rem;font-weight:800;padding:12px 14px;border:3px solid var(--lg-line);background:var(--lg-bg);color:var(--lg-ink);cursor:pointer}" +
@@ -98,7 +98,7 @@
     "@keyframes mgBob{from{margin-top:-4px}to{margin-top:4px}}@keyframes mgOut{to{transform:translateY(-50%) scale(1.5);opacity:0}}" +
     /* 🔮 */
     ".mg-ballw{display:flex;flex-direction:column;align-items:center;margin:6px 0 14px}" +
-    ".mg-ball{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#e1bee7 22%,#9575cd 70%,#5e35b1);box-shadow:inset 0 -10px 30px rgba(0,0,0,.25)}" +
+    ".mg-ball{animation:mgGlow 2.4s ease-in-out infinite;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#e1bee7 22%,#9575cd 70%,#5e35b1);box-shadow:inset 0 -10px 30px rgba(0,0,0,.25)}" +
     ".mg-stand{width:120px;height:26px;margin-top:-8px;border-radius:10px 10px 4px 4px;background:#8d6e63;border:3px solid #5d4037}" +
     ".mg-blur{font-size:4.6rem;line-height:1;filter:blur(18px);transition:filter 9s linear}.mg-blur img{height:1em;width:auto}.mg-blur.clear{filter:blur(0)}.mg-blur.now{filter:none;transition:filter .3s}" +
     /* 📮 */
@@ -116,8 +116,34 @@
     ".mg-bal::after{content:'';position:absolute;left:50%;bottom:-18px;width:2px;height:18px;background:#9e9e9e}" +
     ".mg-bal.wrong{animation:lgShake .35s}.mg-bal.pop{transform:scale(1.5);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none;animation:none}" +
     "@keyframes mgFloat{from{transform:translateY(-5px)}to{transform:translateY(5px)}}" +
+    /* nhân vật chuyển động (cô dặn 2026-12-09: "có animation bay bay, cho nhân vật chuyển động") */
+    ".mg-rk i{display:inline-block;font-style:normal;animation:mgRk .5s ease-in-out infinite alternate}" +
+    ".mg-rk::after{content:'';position:absolute;left:50%;top:92%;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 50% 30%,#fffde7,#ffd54f 35%,#ff7043 70%,transparent 72%);transform-origin:50% 0;animation:mgFlick .12s ease-in-out infinite alternate}" +
+    ".mg-pad::before{animation:mgStars 5s linear infinite}" +
+    ".mg-spark{position:absolute;transform:translate(-50%,-50%);font-size:1.2rem;pointer-events:none;animation:mgSpark 1.2s ease-out forwards}" +
+    "@keyframes mgSpark{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-20%) scale(.3)}}" +
+    ".mg-plane svg{animation:mgPlane 1.8s ease-in-out infinite}" +
+    ".mg-sway{display:inline-block;transform-origin:50% 90%;animation:mgSway 1.6s ease-in-out infinite}" +
+    ".mg-look{display:inline-block;animation:mgLook 2.2s ease-in-out infinite}" +
+    ".mg-radio{position:relative;display:inline-block;animation:mgBeat .5s ease-in-out infinite alternate}" +
+    ".mg-radio i{position:absolute;top:-6px;font-style:normal;font-size:1.3rem;opacity:0;animation:mgNote 2s ease-out infinite}.mg-radio i:first-of-type{right:-18px}.mg-radio i:last-of-type{left:-16px;animation-delay:1s}" +
+    ".mg-tilt{animation:mgTilt 3s ease-in-out infinite}" +
+    "@keyframes mgFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}" +
+    "@keyframes mgRk{from{transform:rotate(-45deg) translate(0,0)}to{transform:rotate(-45deg) translate(1px,-2px)}}" +
+    "@keyframes mgFlick{from{transform:scaleY(.7);opacity:.8}to{transform:scaleY(1.25);opacity:1}}" +
+    "@keyframes mgStars{from{background-position:0 0}to{background-position:0 40px}}" +
+    "@keyframes mgPlane{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg)}}" +
+    "@keyframes mgSway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}" +
+    "@keyframes mgLook{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-4px)}50%{transform:translate(0,-8px)}75%{transform:translate(-6px,-4px)}}" +
+    "@keyframes mgBeat{from{transform:scale(1)}to{transform:scale(1.07) rotate(2deg)}}" +
+    "@keyframes mgNote{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px) rotate(15deg)}}" +
+    "@keyframes mgTilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}" +
+    "@keyframes mgWiggle{0%,100%{transform:translateX(0) scaleX(1)}50%{transform:translateX(-3px) scaleX(1.1)}}" +
+    "@keyframes mgWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}" +
+    "@keyframes mgBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.08,.92)}}" +
+    "@keyframes mgGlow{0%,100%{box-shadow:inset 0 -10px 30px rgba(0,0,0,.25),0 0 10px rgba(149,117,205,.4)}50%{box-shadow:inset 0 -10px 30px rgba(0,0,0,.25),0 0 30px rgba(186,104,200,.9)}}" +
     "@media (max-width:560px){.mg-launch{flex-direction:row}.mg-pad{flex-basis:64px}.mg-star .w{font-size:.95rem;padding:2px 9px}}" +
-    "@media (prefers-reduced-motion:reduce){.mg-rk,.mg-rk.go,.mg-witch,.mg-mw{transition:none}.mg-star .s,.mg-head.fly,.mg-seg,.mg-star.wrong,.mg-mw.wrong{animation:none}.mg-car .chip.gt{transition:none}.lg-say.mg-say,.mg-cloud,.mg-bal,.mg-frog.hop{animation:none}.mg-blur{transition:none}}";
+    "@media (prefers-reduced-motion:reduce){.mg-rk,.mg-rk.go,.mg-witch,.mg-mw{transition:none}.mg-star .s,.mg-head.fly,.mg-seg,.mg-star.wrong,.mg-mw.wrong{animation:none}.mg-car .chip.gt{transition:none}.lg-say.mg-say,.mg-cloud,.mg-bal,.mg-frog,.mg-frog.hop,.mg-rk i,.mg-rk::after,.mg-pad::before,.mg-plane svg,.mg-sway,.mg-look,.mg-radio,.mg-radio i,.mg-tilt,.mg-witch .wb,.mg-head,.mg-seg,.mg-ball{animation:none}.mg-blur{transition:none}}";
   document.head.appendChild(css);
 
   /* ---------- dùng chung ---------- */
@@ -175,7 +201,7 @@
     if (S.i >= S.n) return finish(c, "🚀 Blast off! You reached the moon!", "Phóng! Con đã bay tới Mặt Trăng!");
     S.words = S.qs[S.i].split(/\s+/); S.pos = 0; S.tries = 0;
     c.box.innerHTML = top() + head(c, "Tap the words in order. Fly the rocket to the moon!", "Bấm các chữ theo đúng thứ tự để tên lửa bay lên Mặt Trăng") +
-      '<div class="mg-launch"><div class="mg-pad" aria-hidden="true"><span class="mg-moon">🌕</span><span class="mg-rk">🚀</span></div><div class="mg-main">' + sentSlots(c) +
+      '<div class="mg-launch"><div class="mg-pad" aria-hidden="true"><span class="mg-moon">🌕</span><span class="mg-rk"><i>🚀</i></span></div><div class="mg-main">' + sentSlots(c) +
       '<div class="lg-tiles" data-no-vi>' + mixed(c, S.words).map(function (t) { return '<button class="lg-tile" type="button" data-mg="rtile" data-w="' + c.esc(t) + '">' + c.esc(t) + "</button>"; }).join("") + "</div></div></div>";
   }
   function rocketPick(c, b) {
@@ -196,7 +222,7 @@
     S.words = S.qs[S.i].split(/\s+/); S.pos = 0; S.tries = 0;
     var cells = c.shuffle(CELLS.slice()), order = mixed(c, S.words);
     c.box.innerHTML = top() + head(c, "Fly to the stars in order and make a sentence!", "Bay tới các ngôi sao theo đúng thứ tự để ghép thành câu") +
-      '<div class="mg-night" data-no-vi><span class="mg-witch" style="left:7%;top:86%" aria-hidden="true">🧙‍♀️<b>🧹</b></span>' +
+      '<div class="mg-night" data-no-vi><span class="mg-witch" style="left:7%;top:86%" aria-hidden="true"><span class="wb">🧙‍♀️<b>🧹</b></span></span>' +
       order.map(function (t, k) {
         var p = cells[k], x = p[0] + (Math.random() * 6 - 3), y = p[1] + (Math.random() * 6 - 3);
         return '<button class="mg-star" type="button" data-mg="star" data-w="' + c.esc(t) + '" style="left:' + x.toFixed(1) + "%;top:" + y.toFixed(1) + '%"><span class="s" aria-hidden="true">⭐</span><span class="w">' + c.esc(t) + "</span></button>";
@@ -206,7 +232,19 @@
     if (S.lock || b.classList.contains("got") || S.pos >= S.words.length) return;
     if (b.getAttribute("data-w") !== S.words[S.pos]) { S.tries++; shake(b); bad(c); return; }
     b.classList.remove("wrong"); b.classList.add("got"); fillSlot(c); S.pos++;
-    var wt = c.box.querySelector(".mg-witch"); if (wt) { wt.style.left = b.style.left; wt.style.top = b.style.top; }
+    var wt = c.box.querySelector(".mg-witch");
+    if (wt) {
+      /* vệt ✨ dọc đường bay */
+      var x0 = parseFloat(wt.style.left), y0 = parseFloat(wt.style.top), x1 = parseFloat(b.style.left), y1 = parseFloat(b.style.top);
+      [0, 1, 2, 3].forEach(function (k) {
+        later(function () {
+          var sp = document.createElement("span"); sp.className = "mg-spark"; sp.textContent = "✨";
+          sp.style.left = (x0 + (x1 - x0) * k / 4) + "%"; sp.style.top = (y0 + (y1 - y0) * k / 4) + "%";
+          if (wt.parentNode) wt.parentNode.appendChild(sp); later(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1200);
+        }, k * 140);
+      });
+      wt.style.left = b.style.left; wt.style.top = b.style.top;
+    }
     if (S.pos >= S.words.length) roundDone(c, broomQ, 500);
   }
 
@@ -224,7 +262,7 @@
     do { i = Math.floor(Math.random() * m); j = Math.floor(Math.random() * m); } while (i === j || S.words[i] === S.words[j]);
     S.cur = S.words.slice(); S.cur[i] = S.words[j]; S.cur[j] = S.words[i];
     c.box.innerHTML = top() +
-      '<div class="mg-tip" aria-hidden="true"><span>🐒</span><span class="lg-bub">Oops! I mixed up two words.' + vi(c, "Ối! Tớ tráo nhầm hai chữ rồi.") + '</span></div>' +
+      '<div class="mg-tip" aria-hidden="true"><span class="mg-sway">🐒</span><span class="lg-bub">Oops! I mixed up two words.' + vi(c, "Ối! Tớ tráo nhầm hai chữ rồi.") + '</span></div>' +
       head(c, "Tap two words to swap them back.", "Bấm hai chữ để đổi chỗ lại cho đúng") + '<div class="mg-mix" data-no-vi></div>';
     mixRow(c);
   }
@@ -398,7 +436,7 @@
     if (S.i >= S.n) return finish(c, "🕵️ Case closed! Great detective work!", "Xong vụ án! Thám tử giỏi lắm!");
     var it = S.items[S.i]; S.tries = 0;
     c.box.innerHTML = top() + headNo(c, "Is this sentence right or wrong?", "Câu này đúng hay sai?") +
-      '<div class="mg-case" data-no-vi><span aria-hidden="true" style="font-size:2.6rem">🕵️</span><span class="mg-note">' + c.esc(it.show) + '</span><span aria-hidden="true" style="font-size:2rem">🔍</span></div>' +
+      '<div class="mg-case" data-no-vi><span class="mg-sway" aria-hidden="true" style="font-size:2.6rem">🕵️</span><span class="mg-note">' + c.esc(it.show) + '</span><span class="mg-look" aria-hidden="true" style="font-size:2rem">🔍</span></div>' +
       '<div class="mg-fix" data-no-vi></div>' +
       '<div class="lg-yn"><button class="lg-opt" type="button" data-mg="det" data-v="1" aria-label="Right">👍</button><button class="lg-opt" type="button" data-mg="det" data-v="0" aria-label="Wrong">👎</button></div>';
   }
@@ -427,7 +465,7 @@
   function radioQ(c) {
     if (S.i >= S.n) return finish(c, "📻 You listened really well!", "Con nghe giỏi lắm!");
     var q = S.qs[S.i]; S.tries = 0;
-    c.box.innerHTML = top() + '<div class="mg-tip" aria-hidden="true"><span style="font-size:3rem">📻</span></div>' +
+    c.box.innerHTML = top() + '<div class="mg-tip" aria-hidden="true"><span class="mg-radio" style="font-size:3rem">📻<i>🎵</i><i>🎶</i></span></div>' +
       head(c, "Listen. Which sentence did you hear?", "Nghe rồi chọn đúng câu con vừa nghe") + optBtns(c, c.shuffle([q].concat(variants(c, q))), "radio", "mg-list");
     later(function () { if (S && S.kind === "radio") c.speak(q); }, 300);
   }
@@ -494,7 +532,7 @@
     var L = w[S.gap], pool = /[aeiou]/.test(L) ? "aeiou" : "bcdfghklmnprstw", opts = [L];
     while (opts.length < 3) { var x = pool[Math.floor(Math.random() * pool.length)]; if (opts.indexOf(x) < 0) opts.push(x); }
     c.box.innerHTML = top() + head(c, "Which letter is missing? Get a stamp for your album!", "Thiếu chữ cái nào? Chọn đúng để nhận tem cho album!") +
-      '<div class="mg-stw"><span class="mg-stamp big" aria-hidden="true">' + c.icon(q[0]) + '</span><div class="mg-spell" data-no-vi>' +
+      '<div class="mg-stw"><span class="mg-stamp big mg-tilt" aria-hidden="true">' + c.icon(q[0]) + '</span><div class="mg-spell" data-no-vi>' +
       w.split("").map(function (ch, k) { return k === S.gap ? '<span class="mg-lt gap">?</span>' : ch === " " ? '<span class="mg-sp"></span>' : '<span class="mg-lt">' + c.esc(ch) + "</span>"; }).join("") + "</div></div>" +
       optBtns(c, c.shuffle(opts), "letter") +
       '<div class="mg-album" aria-hidden="true">' + S.qs.map(function (x, k) { return '<span class="mg-slot2">' + (k < S.i ? '<span class="mg-stamp">' + c.icon(x[0]) + "</span>" : "") + "</span>"; }).join("") + "</div>";
