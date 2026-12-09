@@ -322,11 +322,12 @@
     if (S.sel === k) { S.sel = -1; mixRow(c); return; }
     var a = S.sel, t = S.cur[a]; S.cur[a] = S.cur[k]; S.cur[k] = t; S.sel = -1;
     if (S.cur.join(" ") === S.words.join(" ")) { mixRow(c, true); S.pos = S.words.length; return roundDone(c, mixQ, 200); }
-    /* đổi chưa đúng: hiện một chút rồi đổi về */
+    /* đổi chưa đúng: hoàn về ngay, rung hai nút */
+    t = S.cur[a]; S.cur[a] = S.cur[k]; S.cur[k] = t;
     S.tries++; bad(c); mixRow(c); S.lock = true;
     var bs = c.box.querySelectorAll(".mg-mw"); [a, k].forEach(function (x) { if (bs[x]) shake(bs[x]); });
     var mine = S;
-    later(function () { if (S !== mine) return; t = S.cur[a]; S.cur[a] = S.cur[k]; S.cur[k] = t; S.lock = false; mixRow(c); }, 800);
+    later(function () { if (S !== mine) return; S.lock = false; }, 600);
   }
 
   /* ---------- 🐛 Caterpillar: chọn 1 trong 2 chữ đi tiếp theo ---------- */
