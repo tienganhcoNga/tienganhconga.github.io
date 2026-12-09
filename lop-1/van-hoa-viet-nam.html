@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../assets/course.css?v=20261209nx">
 <script src="../assets/cta.js?v=20261202cta" defer></script>
 <style>
-/* Câu đố Văn hóa Việt Nam lớp 1: mỗi phần một bộ câu hỏi, hiện từng câu một; màu đỏ sơn mài và vàng như lá cờ. */
+/* Câu đố Văn hóa Việt Nam lớp 1: mỗi phần một bộ câu hỏi; màu đỏ sơn mài và vàng như lá cờ. */
 :root{--accent:var(--lacquer);--accent-soft:var(--lacquer-soft)}
 .vi-t{display:none}
 .hero{padding-block:28px 14px}
@@ -18,32 +18,41 @@
 .hero h1 span.y{color:var(--gold)}
 #answers[hidden],#unit[hidden]{display:none}
 
-/* đầu mỗi phần */
-.p-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+/* đầu mỗi phần – nền gradient nhẹ, bo tròn */
+.p-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;background:linear-gradient(135deg,var(--lacquer-soft) 0%,var(--gold-soft) 100%);border-radius:22px;padding:16px 20px;border:1px solid var(--line)}
 .p-ic{font-size:3.2rem;line-height:1;flex:none}
 .p-n{font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
 .p-head h2{font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800}
 
-/* câu hỏi */
-.qbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;max-width:720px}
-.q-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--muted);font-size:.95rem}
-.q-dots{display:flex;gap:5px;flex-wrap:wrap}
-.q-dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
-.q-dots i.ok{background:var(--ok)} .q-dots i.no{background:var(--gold)} .q-dots i.now{outline:2px solid var(--accent);outline-offset:1px}
-.q-text{display:flex;gap:10px;align-items:flex-start;margin:14px 0 16px}
+/* hộp câu hỏi – shadow thay border, overflow để clip header */
+.qbox{background:var(--surface);border:none;border-radius:24px;padding:16px;max-width:720px;box-shadow:0 4px 24px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.05);overflow:hidden}
+
+/* header dải màu: "Question N of M" + dots */
+.q-top{margin:-16px -16px 14px;padding:10px 16px;background:linear-gradient(to right,var(--lacquer-soft),var(--gold-soft));border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--muted);font-size:.95rem}
+.q-dots{display:flex;gap:6px;flex-wrap:wrap}
+.q-dots i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block;transition:background .2s,transform .2s}
+.q-dots i.ok{background:var(--ok)}
+.q-dots i.no{background:var(--gold)}
+.q-dots i.now{background:var(--accent);outline:3px solid var(--accent);outline-offset:2px;transform:scale(1.25)}
+.q-text{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px}
 .q-text p{font-family:var(--f-display);font-weight:700;font-size:clamp(1.3rem,3.6vw,1.6rem);line-height:1.25;flex:1;min-width:0}
 .opts{display:flex;flex-direction:column;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:3px solid var(--line);background:var(--bg);border-radius:18px;padding:10px 14px;min-height:68px;cursor:pointer;font-weight:700;font-size:1.15rem;line-height:1.25}
-.opt:hover:not([disabled]){border-color:var(--accent)}
-.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);font-family:var(--f-display);font-weight:800;font-size:1.05rem;color:var(--muted)}
+
+/* đáp án – 3D box-shadow, nhấc lên khi hover */
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:12px 16px;min-height:72px;cursor:pointer;font-weight:700;font-size:1.15rem;line-height:1.25;transition:transform .15s ease,box-shadow .15s ease,border-color .15s,background .15s;box-shadow:0 3px 0 var(--line)}
+.opt:hover:not([disabled]){border-color:var(--accent);transform:translateY(-3px);box-shadow:0 6px 0 var(--accent);background:var(--surface)}
+
+/* key (A/B/C) có màu accent */
+.opt .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);border:2px solid var(--accent);font-family:var(--f-display);font-weight:800;font-size:1.05rem;color:var(--accent);transition:background .15s,color .15s,border-color .15s}
 .opt .oi{flex:none;width:52px;display:grid;place-items:center;font-size:2.2rem;line-height:1}
 .opt .oi svg{width:52px;height:auto;display:block}
 .opt .oi .lt{font-family:var(--f-display);font-weight:800;font-size:2.3rem;color:var(--sky)}
 .opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
-.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 3px 0 var(--ok);transform:none}
 .opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--surface)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.65}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);box-shadow:none;opacity:.6}
 .opt[disabled]{cursor:default}
+
 /* hội thoại điền câu (phần talk) */
 .dlg{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .dlg-pic{flex:none;font-size:2.8rem;line-height:1;width:64px;display:grid;place-items:center}
@@ -56,20 +65,27 @@
 .ln .fill{color:var(--ok);border-bottom:3px solid var(--ok)}
 .opts.four{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:620px){ .opts.four{grid-template-columns:1fr} .dlg-pic{width:40px;font-size:2rem} .dlg-pic svg{width:38px} .ln{gap:6px} .ln .who{min-width:0} }
-.fact{margin-top:14px;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-weight:600}
+
+/* fact box – hiện ra với animation trượt lên */
+.fact{margin-top:14px;border-radius:18px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;font-weight:600;animation:factPop .3s ease both}
+@keyframes factPop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .fact.ok{background:var(--ok-soft);border:2px solid var(--ok)}
 .fact.try{background:var(--gold-soft);border:2px solid var(--gold)}
 .fact .fi{font-size:1.8rem;line-height:1;flex:none}
 .fact p{flex:1;min-width:0}
 .q-nav{display:flex;justify-content:flex-end;margin-top:14px}
 html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
-.done{background:var(--surface);border:1px solid var(--line);border-radius:20px;max-width:720px}
-.done .stars{letter-spacing:4px}
-.done .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* màn hình kết quả */
+.done{background:linear-gradient(135deg,var(--lacquer-soft) 0%,var(--gold-soft) 100%);border:1px solid var(--line);border-radius:24px;max-width:720px;padding:28px 24px;text-align:center}
+.done .stars{letter-spacing:4px;font-size:3.5rem;display:block;animation:starPop .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes starPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.done .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 
 /* thẻ lễ hội */
 .fests{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:22px}
-.fest{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fest{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .15s,box-shadow .15s;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.fest:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.10)}
 .fest-top{display:flex;align-items:center;gap:10px}
 .fest-top .fi{font-size:2.4rem;line-height:1;flex:none}
 .fest-top h3{font-size:1.2rem;flex:1;min-width:0}
@@ -88,7 +104,9 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
 .tbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
 .tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .tbl th{background:var(--accent-soft)}
-@media (max-width:560px){ .opt{font-size:1.05rem;padding:8px 10px;gap:8px} .opt .oi{width:42px;font-size:1.9rem} .opt .oi svg{width:42px} .p-ic{font-size:2.6rem} }
+.p-ic svg{width:52px;height:auto;display:block}
+.fest-top .fi svg{width:36px;height:auto;display:block}
+@media (max-width:560px){ .opt{font-size:1.05rem;padding:10px 12px;gap:8px} .opt .oi{width:42px;font-size:1.9rem} .opt .oi svg{width:42px} .p-ic{font-size:2.6rem} .p-head{padding:14px 16px} }
 @media print{ .nav,.hero .note,footer{display:none} }
 </style>
 </head>
@@ -464,11 +482,44 @@ const OANQUAN='<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M12 8h36a12 
   '<path d="M14 8v24M46 8v24M14 20h32M22 8v24M30 8v24M38 8v24" stroke="#9C7A3C" stroke-width="1.5"/>'+
   '<circle cx="8" cy="20" r="3.5" fill="#555"/><circle cx="52" cy="20" r="3.5" fill="#555"/>'+
   '<g fill="#777"><circle cx="17" cy="14" r="1.6"/><circle cx="19" cy="16" r="1.6"/><circle cx="26" cy="14" r="1.6"/><circle cx="34" cy="15" r="1.6"/><circle cx="42" cy="14" r="1.6"/><circle cx="18" cy="26" r="1.6"/><circle cx="26" cy="25" r="1.6"/><circle cx="28" cy="27" r="1.6"/><circle cx="34" cy="26" r="1.6"/><circle cx="42" cy="26" r="1.6"/></g></svg>';
+/* Tranh vẽ SVG cho các biểu tượng văn hóa Việt Nam */
+const VNMAP='<svg viewBox="0 0 60 90" aria-hidden="true"><path d="M36 5C46 5 52 13 48 21 44 29 32 31 30 39 28 47 36 53 36 61 36 69 28 79 20 83 14 86 10 83 12 79 14 75 20 71 22 65 26 57 20 49 20 41 20 33 28 27 32 21 36 15 30 7 36 5Z" fill="#DA251D"/><polygon points="30,41 32,47 38,47 33,51 35,57 30,53 25,57 27,51 22,47 28,47" fill="#FFDD00"/></svg>';
+const TURTLE='<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="28" rx="18" ry="13" fill="#4A7C59"/><ellipse cx="30" cy="28" rx="13" ry="9" fill="#6AAF7A"/><path d="M24 24L30 20L36 24L36 32L30 36L24 32Z" fill="none" stroke="#4A7C59" stroke-width="1.5"/><path d="M18 28L24 24M36 24L42 28M24 32L18 36M36 32L42 36" stroke="#4A7C59" stroke-width="1" fill="none"/><ellipse cx="30" cy="12" rx="6" ry="7" fill="#6AAF7A"/><circle cx="27" cy="10" r="2" fill="#1C2A36"/><circle cx="27.8" cy="9.5" r=".8" fill="white"/><ellipse cx="12" cy="30" rx="7" ry="4" fill="#6AAF7A" transform="rotate(-15,12,30)"/><ellipse cx="48" cy="30" rx="7" ry="4" fill="#6AAF7A" transform="rotate(15,48,30)"/><ellipse cx="16" cy="42" rx="6" ry="4" fill="#6AAF7A" transform="rotate(10,16,42)"/><ellipse cx="44" cy="42" rx="6" ry="4" fill="#6AAF7A" transform="rotate(-10,44,42)"/><path d="M28 42Q26 48 22 50" stroke="#6AAF7A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const DRAGON='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M0 42Q10 38 20 42Q30 46 40 42Q50 38 60 42L60 60L0 60Z" fill="#2F6F98" opacity=".5"/><path d="M0 46Q10 42 20 46Q30 50 40 46Q50 42 60 46L60 60L0 60Z" fill="#2F6F98" opacity=".8"/><path d="M14 38Q10 28 18 20Q24 14 32 18Q38 22 36 30Q34 36 28 36Q22 36 20 30Q18 24 24 22" fill="none" stroke="#4A7C59" stroke-width="3" stroke-linecap="round"/><ellipse cx="22" cy="22" rx="8" ry="6" fill="#4A7C59"/><circle cx="20" cy="20" r="2" fill="#FFDD00"/><path d="M18 18L14 14M24 18L28 14" stroke="#4A7C59" stroke-width="2"/><path d="M28 20L30 14M32 22L36 16M34 28L40 24" stroke="#6AAF7A" stroke-width="2" stroke-linecap="round"/><path d="M44 46Q46 36 50 36Q54 36 56 46Z" fill="#9CA3AF"/><path d="M38 46Q40 40 44 40Q48 40 50 46Z" fill="#6B7280"/></svg>';
+const CROWN='<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M6 36L10 16L22 28L30 8L38 28L50 16L54 36Z" fill="#D4AF37"/><rect x="6" y="36" width="48" height="10" rx="4" fill="#B8860B"/><circle cx="20" cy="41" r="4" fill="#DA251D"/><circle cx="30" cy="41" r="4" fill="#2F6F98"/><circle cx="40" cy="41" r="4" fill="#23824F"/><circle cx="30" cy="10" r="3" fill="#DA251D"/></svg>';
+const GONGSVG='<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="6" width="44" height="7" rx="3" fill="#6B4226"/><line x1="18" y1="13" x2="20" y2="22" stroke="#6B4226" stroke-width="2.5"/><line x1="42" y1="13" x2="40" y2="22" stroke="#6B4226" stroke-width="2.5"/><circle cx="30" cy="38" r="18" fill="#C9922A"/><circle cx="30" cy="38" r="14" fill="#E8B84A"/><circle cx="30" cy="38" r="10" fill="none" stroke="#C9922A" stroke-width="1.5"/><circle cx="30" cy="38" r="6" fill="#C9922A"/><circle cx="30" cy="38" r="4" fill="#D4AF37"/><line x1="20" y1="22" x2="16" y2="56" stroke="#6B4226" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="22" x2="44" y2="56" stroke="#6B4226" stroke-width="3" stroke-linecap="round"/><line x1="46" y1="30" x2="38" y2="38" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round"/><circle cx="46" cy="30" r="4" fill="#8B6914"/></svg>';
+const LANTERNSVG='<svg viewBox="0 0 60 72" aria-hidden="true"><line x1="30" y1="4" x2="30" y2="12" stroke="#8B4513" stroke-width="2"/><path d="M18 12Q30 8 42 12L40 16Q30 13 20 16Z" fill="#B8860B"/><path d="M20 16Q6 34 20 52Q30 58 40 52Q54 34 40 16Q30 13 20 16Z" fill="#DA251D"/><path d="M22 22Q30 26 38 22" stroke="#B22222" stroke-width="1.5" fill="none"/><path d="M18 32Q30 38 42 32" stroke="#B22222" stroke-width="1.5" fill="none"/><path d="M20 44Q30 50 40 44" stroke="#B22222" stroke-width="1.5" fill="none"/><ellipse cx="24" cy="30" rx="5" ry="10" fill="#FF8A80" opacity=".35"/><path d="M20 52Q30 56 40 52L38 56Q30 60 22 56Z" fill="#B8860B"/><line x1="30" y1="60" x2="30" y2="68" stroke="#B8860B" stroke-width="2"/><ellipse cx="30" cy="70" rx="5" ry="3" fill="#DA251D"/></svg>';
+const LIXIXI='<svg viewBox="0 0 60 50" aria-hidden="true"><rect x="5" y="8" width="50" height="38" rx="6" fill="#DA251D"/><path d="M5 8L30 24L55 8Z" fill="#C01E16"/><rect x="5" y="8" width="50" height="38" rx="6" fill="none" stroke="#FFDD00" stroke-width="2"/><circle cx="30" cy="34" r="8" fill="#FFDD00"/><circle cx="30" cy="34" r="5" fill="#DA251D"/><polygon points="30,30 31,33 34,33 32,35 33,38 30,36 27,38 28,35 26,33 29,33" fill="#FFDD00"/></svg>';
+const QUAITHAO='<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="30" rx="28" ry="10" fill="#F5E6B4"/><ellipse cx="30" cy="30" rx="28" ry="10" fill="none" stroke="#D4A820" stroke-width="1.5"/><path d="M14 30Q14 14 30 10Q46 14 46 30" fill="#F0D090"/><path d="M18 30Q22 18 30 14M24 30Q26 20 30 14M36 30Q34 20 30 14M42 30Q38 18 30 14" stroke="#D4A820" stroke-width="1" fill="none" opacity=".7"/><path d="M14 32Q10 40 8 46" stroke="#1C2A36" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M46 32Q50 40 52 46" stroke="#1C2A36" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M10 36Q8 40 12 42" stroke="#DA251D" stroke-width="2" fill="none"/><path d="M50 36Q52 40 48 42" stroke="#DA251D" stroke-width="2" fill="none"/></svg>';
+const HORSESVG='<svg viewBox="0 0 60 56" aria-hidden="true"><ellipse cx="28" cy="36" rx="18" ry="10" fill="#B0B8C0"/><path d="M38 30Q44 20 46 16" stroke="#B0B8C0" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="48" cy="14" rx="9" ry="7" fill="#B0B8C0"/><ellipse cx="56" cy="16" rx="5" ry="4" fill="#A0A8B0"/><circle cx="58" cy="17" r="1.5" fill="#6B7280"/><circle cx="50" cy="12" r="2.5" fill="#1C2A36"/><circle cx="50.8" cy="11.5" r="1" fill="white"/><path d="M42 10Q46 6 46 14" stroke="#6B7280" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="14" y="44" width="6" height="12" rx="3" fill="#B0B8C0"/><rect x="22" y="44" width="6" height="12" rx="3" fill="#B0B8C0"/><rect x="32" y="44" width="6" height="10" rx="3" fill="#B0B8C0"/><rect x="40" y="40" width="6" height="12" rx="3" fill="#B0B8C0"/><path d="M10 36Q4 30 6 20" stroke="#6B7280" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const MOUNTAINSVG='<svg viewBox="0 0 60 56" aria-hidden="true"><polygon points="10,52 36,14 54,52" fill="#94A3B8"/><polygon points="2,52 24,10 46,52" fill="#64748B"/><polygon points="18,22 24,10 30,22" fill="white"/><ellipse cx="46" cy="18" rx="10" ry="6" fill="white" opacity=".8"/><ellipse cx="52" cy="20" rx="8" ry="5" fill="white" opacity=".8"/><ellipse cx="40" cy="20" rx="8" ry="5" fill="white" opacity=".8"/></svg>';
+const PHOSVG='<svg viewBox="0 0 60 52" aria-hidden="true"><path d="M6 24Q8 48 30 48Q52 48 54 24Z" fill="#F0D5A0"/><ellipse cx="30" cy="24" rx="24" ry="8" fill="#C8831E"/><path d="M14 24Q18 28 22 24Q26 20 30 24Q34 28 38 24Q42 20 46 24" stroke="#F5E6C8" stroke-width="2.5" fill="none"/><path d="M16 28Q20 32 24 28Q28 24 32 28Q36 32 40 28" stroke="#F5E6C8" stroke-width="2" fill="none" opacity=".8"/><ellipse cx="20" cy="22" rx="4" ry="2.5" fill="#4A7C59" transform="rotate(-25,20,22)"/><ellipse cx="42" cy="22" rx="4" ry="2.5" fill="#4A7C59" transform="rotate(25,42,22)"/><ellipse cx="30" cy="20" rx="6" ry="3" fill="#8B4513" opacity=".8"/><path d="M22 12Q20 8 22 4M30 10Q28 6 30 2M38 12Q40 8 38 4" stroke="#bbb" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="34" y1="4" x2="44" y2="22" stroke="#6B4226" stroke-width="2" stroke-linecap="round"/><line x1="38" y1="4" x2="48" y2="22" stroke="#6B4226" stroke-width="2" stroke-linecap="round"/></svg>';
+const BANHMI='<svg viewBox="0 0 60 36" aria-hidden="true"><path d="M8 18Q6 6 30 4Q54 6 52 18Z" fill="#D4A555"/><path d="M8 18Q6 6 30 4Q54 6 52 18" fill="#E8C070"/><path d="M20 8Q30 6 40 8" stroke="#C49040" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M8 18Q20 22 30 20Q40 18 52 22" fill="#DA251D"/><path d="M8 20Q20 24 30 22Q40 20 52 24" fill="#8B4513"/><path d="M8 22Q20 26 30 24Q40 22 52 26" fill="#4A7C59"/><path d="M8 22Q8 30 30 32Q52 30 52 22Z" fill="#D4A555"/></svg>';
+const SPRINGROLLS='<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="44" rx="24" ry="6" fill="#E8D5A3" opacity=".7"/><rect x="10" y="26" width="40" height="14" rx="7" fill="#D4903A"/><rect x="10" y="26" width="40" height="14" rx="7" fill="none" stroke="#B8721E" stroke-width="1.5"/><line x1="18" y1="26" x2="18" y2="40" stroke="#B8721E" stroke-width="1" opacity=".5"/><line x1="30" y1="26" x2="30" y2="40" stroke="#B8721E" stroke-width="1" opacity=".5"/><line x1="42" y1="26" x2="42" y2="40" stroke="#B8721E" stroke-width="1" opacity=".5"/><rect x="12" y="18" width="38" height="12" rx="6" fill="#C88828"/><ellipse cx="48" cy="38" rx="8" ry="6" fill="#DA251D" opacity=".7"/><ellipse cx="16" cy="22" rx="5" ry="3" fill="#4A7C59" transform="rotate(-30,16,22)"/></svg>';
+const TRUNG='<svg viewBox="0 0 60 50" aria-hidden="true"><rect x="5" y="10" width="8" height="32" rx="4" fill="#8B9E5A"/><rect x="15" y="14" width="8" height="28" rx="4" fill="#6B7E3A"/><rect x="25" y="18" width="8" height="24" rx="4" fill="#8B9E5A"/><rect x="35" y="22" width="8" height="20" rx="4" fill="#6B7E3A"/><rect x="45" y="26" width="8" height="16" rx="4" fill="#8B9E5A"/><rect x="4" y="40" width="52" height="6" rx="3" fill="#6B4226"/><path d="M9 12Q22 8 31 10Q40 12 49 8" stroke="#8B4513" stroke-width="1.5" fill="none"/><line x1="34" y1="4" x2="30" y2="22" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="34" cy="4" rx="4" ry="3" fill="#8B6914"/></svg>';
+const BOAT='<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M0 36Q10 32 20 36Q30 40 40 36Q50 32 60 36L60 50L0 50Z" fill="#2F6F98" opacity=".5"/><path d="M6 36L10 28L50 28L54 36Z" fill="#D4A555"/><path d="M6 36Q12 44 30 44Q48 44 54 36Z" fill="#8B4513"/><line x1="30" y1="10" x2="30" y2="28" stroke="#6B4226" stroke-width="3"/><path d="M30 10L48 24L30 24Z" fill="#F5E6B4"/><path d="M30 10L14 24L30 24Z" fill="#E8D5A3"/><circle cx="20" cy="27" r="3" fill="#6B4226"/><circle cx="30" cy="27" r="3" fill="#6B4226"/><circle cx="40" cy="27" r="3" fill="#6B4226"/></svg>';
+const WHALE='<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M0 32Q10 28 20 32Q30 36 40 32Q50 28 60 32L60 50L0 50Z" fill="#2F6F98" opacity=".4"/><path d="M10 30Q6 20 14 14Q22 8 36 12Q50 16 56 24Q60 30 56 36Q40 46 24 42Q12 40 10 30Z" fill="#374E6B"/><path d="M14 30Q22 38 36 36Q48 34 54 28" fill="#6B84A0"/><path d="M10 30Q2 24 4 16" stroke="#374E6B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 30Q4 36 8 44" stroke="#374E6B" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="44" cy="20" r="3" fill="white"/><circle cx="44" cy="20" r="1.5" fill="#1C2A36"/><path d="M40 10Q38 4 36 2M44 10Q44 2 42 0M48 12Q48 6 46 4" stroke="#A0C8E0" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 function ico(s){
   if(s==='aodai')return AODAI;
   if(s==='oanquan')return OANQUAN;
   if(s==='nonla')return NONLA;
   if(s==='dragonfruit')return DRAGONFRUIT;
+  if(s==='🗺️')return VNMAP;
+  if(s==='🐢')return TURTLE;
+  if(s==='🐉')return DRAGON;
+  if(s==='👑')return CROWN;
+  if(s==='🔔')return GONGSVG;
+  if(s==='🏮')return LANTERNSVG;
+  if(s==='🧧')return LIXIXI;
+  if(s==='👒')return QUAITHAO;
+  if(s==='🐎')return HORSESVG;
+  if(s==='🏔️'||s==='⛰️')return MOUNTAINSVG;
+  if(s==='🍜')return PHOSVG;
+  if(s==='🥖')return BANHMI;
+  if(s==='🌯')return SPRINGROLLS;
+  if(s==='🎋')return TRUNG;
+  if(s==='🛶')return BOAT;
+  if(s==='🐳')return WHALE;
   if(s.startsWith('t:'))return `<span class="lt">${esc(s.slice(2))}</span>`;
   if(s==='f:vn')return flag('#DA251D',star(30,20,11,'#FFDD00'));
   if(s==='f:blue')return flag('#2F6FC0',star(30,20,11,'#FFFFFF'));
@@ -512,7 +563,7 @@ function start(p){
   S={p,qs,i:0,first:[],tried:[]};
   const n=ALL.indexOf(p);
   $('#unit').innerHTML=
-    `<div class="p-head"><span class="p-ic" aria-hidden="true">${p.ic}</span><div><div class="u-n">${p===BIG?'All parts':'Part '+(n+1)}${vi(p===BIG?'Tất cả các phần':'Phần '+(n+1),1)}</div>`+
+    `<div class="p-head"><span class="p-ic" aria-hidden="true">${ico(p.ic)}</span><div><div class="u-n">${p===BIG?'All parts':'Part '+(n+1)}${vi(p===BIG?'Tất cả các phần':'Phần '+(n+1),1)}</div>`+
     `<h2>${esc(p.en)}${vi(p.vi)}</h2></div></div>`+
     (p.fest?festCards():'')+(p.cards?actCards(p):'')+
     (p.fest?`<h3 class="sub">Festival quiz${vi('Câu đố về lễ hội',1)}</h3>`:'')+
@@ -529,7 +580,7 @@ function actCards(p){
 }
 function festCards(){
   return `<h3 class="sub">Festivals and heritage${vi('Lễ hội & Di sản văn hóa gắn liền',1)}</h3><div class="fests">`+FESTS.map(f=>
-    `<article class="fest"><div class="fest-top"><span class="fi" aria-hidden="true">${f[0]}</span><h3>${esc(f[1])}${vi(f[2])}</h3>`+
+    `<article class="fest"><div class="fest-top"><span class="fi" aria-hidden="true">${ico(f[0])}</span><h3>${esc(f[1])}${vi(f[2])}</h3>`+
     `<button type="button" class="say" data-say="${esc(f[1]+'. '+f[7])}" aria-label="Listen">${SAY}</button></div>`+
     `<dl><dt aria-label="When and where">📅</dt><dd>${esc(f[3])}${vi(f[4])}</dd>`+
     `<dt aria-label="Heritage">🏅</dt><dd>${esc(f[5])}${vi(f[6])}</dd>`+
