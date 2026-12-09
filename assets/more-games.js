@@ -35,7 +35,7 @@
     ".mg-car .chip.gt[aria-pressed=\"true\"] small{font-size:.85rem}" +
     ".mg-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:2px solid var(--line,#d9d4c7);background:var(--surface,#fff);color:var(--accent,#2b7a5f);font:inherit;font-size:1.5rem;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}" +
     ".mg-arr.l{left:0}.mg-arr.r{right:0}.mg-arr:disabled{opacity:.3;cursor:default}" +
-    ".mg-title{text-align:center;font-family:'Baloo 2',inherit;font-size:1.6rem;font-weight:800;line-height:1.2;color:var(--accent,#2b7a5f);margin:0 0 8px}" +
+    ".mg-title{cursor:pointer;text-align:center;font-family:'Baloo 2',inherit;font-size:1.6rem;font-weight:800;line-height:1.2;color:var(--accent,#2b7a5f);margin:0 0 8px}" +
     /* dùng chung */
     ".mg-tip{display:flex;align-items:center;justify-content:center;gap:8px;font-size:2.2rem;line-height:1;margin:4px 0}" +
     ".mg-ok{border-color:var(--lg-ok)!important;background:var(--lg-okb)!important}" +
@@ -77,12 +77,18 @@
     ".mg-lily{background:#66bb6a;border:3px solid #2e7d32;color:#0d2b0f;border-radius:50%/60% 60% 40% 40%;padding:10px 14px;font-weight:800;font-size:1.15rem}" +
     ".mg-lily.gap{background:rgba(255,255,255,.35);border-style:dashed;color:#fff;min-width:3em;text-align:center}.mg-lily.gap.on{background:#a5d6a7;border-style:solid;color:#0d2b0f}" +
     ".mg-frog{display:inline-block;font-size:2.2rem;line-height:1;animation:mgBreath 1.3s ease-in-out infinite;transform-origin:50% 100%}.mg-frog.hop{animation:mgHop .24s ease-out}.mg-goal{font-size:2rem;line-height:1}@keyframes mgHop{50%{transform:translateY(-16px)}}" +
-    /* 🧩 */
-    ".mg-pz{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:10px auto}.mg-pz .col{display:flex;flex-direction:column;gap:12px}" +
-    ".mg-pc{font:inherit;font-size:1.15rem;font-weight:800;padding:12px 14px;border:3px solid var(--lg-line);background:var(--lg-bg);color:var(--lg-ink);cursor:pointer}" +
-    ".mg-pc.l{border-radius:14px 4px 4px 14px;text-align:right}.mg-pc.r{border-radius:4px 14px 14px 4px;text-align:left}.mg-pc:hover{border-color:var(--lg-acc)}" +
-    ".mg-pc.sel{border-color:var(--gold,#e0a800);background:var(--gold-soft,#fff3cf)}.mg-pc.wrong{border-color:var(--lg-bad);background:var(--lg-badb);animation:lgShake .35s}" +
-    ".mg-pc.done{background:var(--pc);border-color:var(--pc);color:#1d1d1d;cursor:default;opacity:1}" +
+    /* 🧩 mảnh ghép: nửa đầu (cam) có núm lồi bên phải, nửa sau (xanh) có ngàm lõm bên trái */
+    ".mg-pzrow{display:flex;justify-content:center;align-items:stretch;margin:14px 0 20px}" +
+    ".mg-pzl{position:relative;z-index:1;background:#ffcc80;border:3px solid #ef6c00;color:#3e2000;border-radius:14px 4px 4px 14px;padding:14px 24px 14px 18px;font-weight:800;font-size:1.35rem}" +
+    ".mg-pzl::after{content:'';position:absolute;right:-15px;top:50%;width:24px;height:24px;margin-top:-15px;border-radius:50%;background:#ffcc80;border:3px solid #ef6c00;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(45deg)}" +
+    ".mg-pzslot{min-width:7em;margin-left:8px;border:3px dashed var(--lg-acc);border-radius:4px 14px 14px 4px;display:grid;place-items:center;color:var(--lg-acc);font-weight:800;font-size:1.35rem;background:rgba(255,255,255,.55);animation:mgBlink .9s ease-in-out infinite alternate}" +
+    ".mg-pzopts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}" +
+    ".mg-pzr{font:inherit;font-weight:800;font-size:1.25rem;padding:14px 20px 14px 28px;background:#90caf9;border:3px solid #1565c0;color:#0d2a4a;border-radius:4px 14px 14px 4px;cursor:pointer;transition:transform .15s;" +
+    "-webkit-mask:radial-gradient(circle 14px at 0 50%,transparent 13px,#000 14px);mask:radial-gradient(circle 14px at 0 50%,transparent 13px,#000 14px)}" +
+    ".mg-pzr:hover:not(:disabled){transform:translateY(-4px)}.mg-pzr.wrong{background:var(--lg-badb);border-color:var(--lg-bad);opacity:.55;animation:lgShake .35s}" +
+    ".mg-pzr.in{margin-left:0;cursor:default;display:grid;place-items:center;animation:mgSnap .4s ease-out}" +
+    ".mg-pzrow.done{animation:mgJoy .6s ease-out .35s}.mg-pzrow.done .mg-pzl,.mg-pzrow.done .mg-pzl::after,.mg-pzrow.done .mg-pzr{background:#a5d6a7;border-color:#2e7d32;color:#0d2b0f}.mg-pzrow.done .mg-pzl::after{border-left-color:transparent;border-bottom-color:transparent}" +
+    "@keyframes mgSnap{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}" +
     /* 🕵️ */
     ".mg-case{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}" +
     ".mg-note{background:#fffdf3;border:3px solid #e6d9a8;border-radius:12px;padding:16px 20px;font-size:1.4rem;font-weight:800;text-align:center;box-shadow:0 3px 0 #e6d9a8}" +
@@ -104,7 +110,9 @@
     /* 📮 */
     ".mg-stw{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:8px 0 14px}" +
     ".mg-spell{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.mg-sp{width:.8em}" +
-    ".mg-lt{min-width:1.3em;padding:2px 4px;border-bottom:3px solid var(--lg-line);font-size:1.8rem;font-weight:800;text-align:center}.mg-lt.gap{color:var(--gold,#e0a800)}.mg-lt.on{color:var(--lg-acc);border-color:var(--lg-acc)}" +
+    /* chữ cái to cho bé nhìn rõ (cô dặn 2026-12-09: "chữ cần chọn tăng 3 size") */
+    ".mg-letters .lg-opt{font-size:3rem;line-height:1.1;padding:8px 14px}" +
+    ".mg-lt{min-width:1.3em;padding:2px 4px;border-bottom:3px solid var(--lg-line);font-size:2.6rem;font-weight:800;text-align:center}.mg-lt.gap{color:var(--gold,#e0a800)}.mg-lt.on{color:var(--lg-acc);border-color:var(--lg-acc)}" +
     ".mg-stamp{display:inline-grid;place-items:center;width:64px;height:72px;background:#fff;border:4px dotted #c9b98a;font-size:2.2rem;box-shadow:0 2px 4px rgba(0,0,0,.12)}.mg-stamp img{height:1em;width:auto}" +
     ".mg-stamp.big{width:110px;height:124px;font-size:4rem}.mg-stamp.thunk{animation:mgThunk .45s ease-out}" +
     ".mg-album{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;padding:12px;background:#f3ead2;border-radius:14px}" +
@@ -112,7 +120,7 @@
     "@keyframes mgThunk{from{transform:scale(1.8) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}" +
     /* 🎈 */
     ".mg-balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;padding:10px 0 26px}" +
-    ".mg-bal{position:relative;width:58px;height:70px;border-radius:50% 50% 48% 48%;border:0;background:hsl(var(--h),75%,60%);color:#fff;font:inherit;font-size:1.6rem;font-weight:800;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.35);animation:mgFloat 2.4s ease-in-out var(--d) infinite alternate}" +
+    ".mg-bal{position:relative;width:70px;height:84px;border-radius:50% 50% 48% 48%;border:0;background:hsl(var(--h),75%,60%);color:#fff;font:inherit;font-size:2.2rem;font-weight:800;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.35);animation:mgFloat 2.4s ease-in-out var(--d) infinite alternate}" +
     ".mg-bal::after{content:'';position:absolute;left:50%;bottom:-18px;width:2px;height:18px;background:#9e9e9e}" +
     ".mg-bal.wrong{animation:lgShake .35s}.mg-bal.pop{transform:scale(1.5);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none;animation:none}" +
     "@keyframes mgFloat{from{transform:translateY(-5px)}to{transform:translateY(5px)}}" +
@@ -193,7 +201,22 @@
 
   /* ---------- dùng chung ---------- */
   var vi = function (c, t) { return c.viT ? c.viT(t) : ""; };
-  function top() { return '<div class="lg-top"><span>' + (S.i + 1) + " / " + S.n + "</span><span>" + (S.ok ? "⭐".repeat(S.ok) : "") + "</span></div>"; }
+  /* ◀ câu trước · Next ▶ câu sau (cô dặn 2026-12-09). Câu bỏ qua không tính sai: điểm tính theo các câu đã trả lời (S.ans). */
+  function navAdd() {
+    if (!S || S.over || !CTX || !CTX.box || CTX.box.querySelector(".lg-nav")) return;
+    CTX.box.insertAdjacentHTML("beforeend", '<div class="lg-nav"><button class="lg-navb" type="button" data-mg="prev"' + (S.i ? "" : " disabled") +
+      ' aria-label="Back">◀</button><button class="lg-navb go" type="button" data-mg="next">Next ▶</button></div>');
+  }
+  function mark() { S.ans[S.i] = S.tries === 0; S.ok = 0; for (var k in S.ans) if (S.ans[k]) S.ok++; }
+  function answered() { var r = []; for (var k = 0; k < S.n; k++) if (k in S.ans) r.push(S.ans[k]); return r; }
+  /* sang câu khác: S mới (chép S cũ) để các hẹn giờ của câu đang dở tự bỏ */
+  function jump(c, d) {
+    if (S.i + d < 0) return;
+    var o = {}, k; for (k in S) o[k] = S[k]; S = o; S.lock = false; S.i += d;
+    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+    QF[S.kind](c);
+  }
+  function top() { later(navAdd, 0); return '<div class="lg-top"><span>' + (S.i + 1) + " / " + S.n + "</span><span>" + (S.ok ? "⭐".repeat(S.ok) : "") + "</span></div>"; }
   /* loa TO (cô dặn 2026-12-09: để bé thấy và bấm nghe), nhún nhẹ tới khi bé bấm lần đầu */
   function say(c) { return '<button class="lg-say mg-say" type="button" data-mg="hear" aria-label="Listen">' + c.SPK + "</button>"; }
   function head(c, en, vn) { return '<div class="lg-head">' + say(c) + '<span class="muted">' + c.esc(en) + vi(c, vn) + "</span></div>"; }
@@ -201,7 +224,7 @@
   function bad(c) { if (c.chime) c.chime(false); }
   function shake(b) { b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); }
   function finish(c, extra, extraVi) {
-    var sc = c.KID.score({ ok: S.ok, n: S.n, res: S.res });
+    var res = answered(), sc = c.KID.score({ ok: S.ok, n: res.length || S.n, res: res });
     S.over = true;
     c.box.innerHTML = '<div class="lg-done"><p style="margin:0;font-size:1.3rem;font-weight:800">' + c.esc(extra) + vi(c, extraVi) + "</p>" + sc.html +
       '<button class="btn primary" type="button" data-mg="again">↺ Play again</button></div>';
@@ -234,7 +257,7 @@
   }
   /* xong một câu: chấm, đọc cả câu, rồi sang câu sau */
   function roundDone(c, next, wait) {
-    S.res.push(S.tries === 0); if (S.tries === 0) S.ok++; good(c); S.lock = true;
+    mark(); good(c); S.lock = true;
     var mine = S, done = false, go = function () { if (!done && S === mine) { done = true; S.lock = false; S.i++; next(c); } };
     later(function () { if (S === mine) c.speak(S.qs[S.i], { onend: function () { later(go, 600); } }); }, wait || 0);
     later(go, (wait || 0) + 2500 + S.words.length * 500);
@@ -358,7 +381,7 @@
   }
 
   /* ---------- dùng chung cho các trò sau ---------- */
-  function hit(c) { S.res.push(S.tries === 0); if (S.tries === 0) S.ok++; good(c); }
+  function hit(c) { mark(); good(c); }
   function nextQ(c, fn, ms) { S.lock = true; var mine = S; later(function () { if (S === mine) { S.lock = false; S.i++; fn(c); } }, ms); }
   function words(c) {
     var seen = {}, out = [];
@@ -374,7 +397,11 @@
     words(c).forEach(function (w) { if (LOW.test(w[1]) && out.indexOf(w[1]) < 0) out.push(w[1]); });
     return out;
   }
-  function headNo(c, en, vn) { return '<div class="lg-head"><span class="muted">' + c.esc(en) + vi(c, vn) + "</span></div>"; }
+  /* câu hỏi có loa đọc câu hỏi (cô dặn 2026-12-09: "nên có phần nghe đọc câu hỏi"); máy cũng tự đọc khi hiện câu */
+  function headNo(c, en, vn) {
+    later(function () { if (S && !S.over) c.speak(en); }, 250);
+    return '<div class="lg-head"><button class="lg-say mg-say" type="button" data-mg="ask" data-t="' + c.esc(en) + '" aria-label="Listen to the question">' + c.SPK + '</button><span class="muted">' + c.esc(en) + vi(c, vn) + "</span></div>";
+  }
   function optBtns(c, list, act, cls) {
     return '<div class="' + (cls || "lg-opts") + '" data-no-vi>' + list.map(function (t) { return '<button class="lg-opt" type="button" data-mg="' + act + '" data-w="' + c.esc(t) + '">' + c.esc(t) + "</button>"; }).join("") + "</div>";
   }
@@ -414,52 +441,32 @@
     nextQ(c, frogQ, 1200 + S.words.length * 500);
   }
 
-  /* ---------- 🧩 Puzzle: ghép nửa đầu với nửa sau ---------- */
-  var PC = ["#c8e6c9", "#bbdefb", "#ffe0b2"];
+  /* ---------- 🧩 Puzzle: máy đọc câu, bé chọn mảnh ghép nửa sau cho nửa đầu.
+     (Bản cũ ghép 3 cặp cùng lúc, cô thấy khó hiểu và có nhiều cách ghép đúng: 2026-12-09.)
+     Mảnh sai lấy nửa sau của câu khác, khác chữ (không chỉ khác dấu câu). ---------- */
   function halves(s) { var w = s.split(/\s+/), k = Math.ceil(w.length / 2); return [w.slice(0, k).join(" "), w.slice(k).join(" ")]; }
-  function puzzle(c) {
-    var all = c.shuffle(short(c)), sets = [], cur = [], used = {};
-    all.forEach(function (s) {
-      if (sets.length >= 2) return;
-      var h = halves(s), f = s.split(/\s+/)[0].toLowerCase();
-      if (used["l:" + h[0]] || used["r:" + h[1]] || used["f:" + f]) return;
-      used["l:" + h[0]] = used["r:" + h[1]] = used["f:" + f] = 1; cur.push(s);
-      if (cur.length === 3) { sets.push(cur); cur = []; used = {}; }
-    });
-    if (!sets.length && cur.length >= 2) sets.push(cur);
-    S.sets = sets; S.set = 0; S.n = 0; sets.forEach(function (x) { S.n += x.length; });
-    if (!S.n) { c.box.innerHTML = '<p class="muted sk-gstart">No short sentences in this unit yet.' + vi(c, "Unit này chưa có câu ngắn để chơi") + "</p>"; return; }
-    puzzleQ(c);
-  }
+  function bareT(t) { return t.toLowerCase().replace(/[^a-z' ]/g, "").trim(); }
+  function puzzle(c) { S.all = short(c); S.qs = c.shuffle(S.all).slice(0, 6); S.n = S.qs.length; puzzleQ(c); }
   function puzzleQ(c) {
-    if (S.set >= S.sets.length) return finish(c, "🧩 All the puzzles are done!", "Con đã ghép xong hết rồi!");
-    var set = S.sets[S.set]; S.pl = set.map(halves); S.left = c.shuffle(set.map(function (_, k) { return k; })); S.right = mixed(c, set.map(function (_, k) { return k; }));
-    S.selL = S.selR = -1; S.tries = 0; S.match = 0;
-    c.box.innerHTML = top() + headNo(c, "Match the two parts to make a sentence!", "Ghép hai nửa thành một câu!") +
-      '<div class="mg-pz" data-no-vi><div class="col">' + S.left.map(function (k) { return '<button class="mg-pc l" type="button" data-mg="pzl" data-k="' + k + '">' + c.esc(S.pl[k][0]) + "</button>"; }).join("") +
-      '</div><div class="col">' + S.right.map(function (k) { return '<button class="mg-pc r" type="button" data-mg="pzr" data-k="' + k + '">' + c.esc(S.pl[k][1]) + "</button>"; }).join("") + "</div></div>";
+    if (S.i >= S.n) return finish(c, "🧩 All the puzzles are done!", "Con đã ghép xong hết rồi!");
+    var q = S.qs[S.i], h = halves(q), seen = [bareT(h[1])], wrong = [];
+    c.shuffle(S.all).forEach(function (o) { var t = halves(o)[1], k = bareT(t); if (wrong.length < 2 && o !== q && seen.indexOf(k) < 0) { seen.push(k); wrong.push(t); } });
+    S.h = h; S.tries = 0;
+    c.box.innerHTML = top() + head(c, "Listen and finish the sentence!", "Nghe rồi chọn mảnh ghép để hoàn thành câu") +
+      '<div class="mg-pzrow" data-no-vi><span class="mg-pzl">' + c.esc(h[0]) + '</span><span class="mg-pzslot">?</span></div>' +
+      '<div class="mg-pzopts" data-no-vi>' + c.shuffle([h[1]].concat(wrong)).map(function (t) { return '<button class="mg-pzr" type="button" data-mg="pz" data-w="' + c.esc(t) + '">' + c.esc(t) + "</button>"; }).join("") + "</div>";
+    later(function () { if (S && S.kind === "puzzle") c.speak(q); }, 300);
   }
-  function pzPick(c, b, side) {
-    if (S.lock || b.classList.contains("done")) return;
-    var k = +b.getAttribute("data-k");
-    [].forEach.call(c.box.querySelectorAll(".mg-pc." + side), function (x) { x.classList.toggle("sel", x === b); });
-    if (side === "l") S.selL = k; else S.selR = k;
-    if (S.selL < 0 || S.selR < 0) return;
-    var L = c.box.querySelector('.mg-pc.l[data-k="' + S.selL + '"]'), R = c.box.querySelector('.mg-pc.r[data-k="' + S.selR + '"]');
-    if (S.selL !== S.selR) {
-      S.tries++; bad(c); [L, R].forEach(function (x) { x.classList.remove("sel"); shake(x); }); S.selL = S.selR = -1; return;
-    }
-    var col = PC[S.match % PC.length];
-    [L, R].forEach(function (x) { x.classList.remove("sel", "wrong"); x.classList.add("done"); x.style.setProperty("--pc", col); x.disabled = true; });
-    hit(c); S.tries = 0; S.match++; S.i++; S.selL = S.selR = -1;
-    var t = c.box.querySelector(".lg-top span"); if (t) t.textContent = Math.min(S.i + 1, S.n) + " / " + S.n;
-    var st = c.box.querySelector(".lg-top span:last-child"); if (st) st.textContent = S.ok ? "⭐".repeat(S.ok) : "";
-    var s = S.sets[S.set][S.selL < 0 ? +L.getAttribute("data-k") : S.selL], mine = S;
-    if (S.match < S.sets[S.set].length) { c.speak(s); return; }
-    S.lock = true;
-    c.speak(s, { onend: function () { later(go, 500); } });
-    var done = false, go = function () { if (!done && S === mine) { done = true; S.lock = false; S.set++; puzzleQ(c); } };
-    later(go, 4000);
+  function pzPick(c, b) {
+    if (S.lock) return;
+    if (b.getAttribute("data-w") !== S.h[1]) { if (!b.classList.contains("wrong")) S.tries++; b.classList.add("wrong"); b.disabled = true; bad(c); return; }
+    hit(c);
+    [].forEach.call(c.box.querySelectorAll(".mg-pzr[data-mg]"), function (x) { x.disabled = true; });
+    b.style.visibility = "hidden";
+    var sl = c.box.querySelector(".mg-pzslot"); if (sl) { sl.className = "mg-pzr in"; sl.textContent = S.h[1]; }
+    var row = c.box.querySelector(".mg-pzrow"); if (row) row.classList.add("done");
+    var q = S.qs[S.i]; later(function () { if (S && S.qs && S.qs[S.i] === q) c.speak(q); }, 300);
+    nextQ(c, puzzleQ, 1900 + q.split(/\s+/).length * 450);
   }
 
   /* ---------- 🕵️ Detective: câu đúng hay sai? (câu sai: tráo hai chữ cạnh nhau, không đọc to câu sai) ---------- */
@@ -580,8 +587,8 @@
     c.box.innerHTML = top() + head(c, "Which letter is missing? Get a stamp for your album!", "Thiếu chữ cái nào? Chọn đúng để nhận tem cho album!") +
       '<div class="mg-stw"><span class="mg-stamp big mg-tilt" aria-hidden="true">' + c.icon(q[0]) + '</span><div class="mg-spell" data-no-vi>' +
       w.split("").map(function (ch, k) { return k === S.gap ? '<span class="mg-lt gap">?</span>' : ch === " " ? '<span class="mg-sp"></span>' : '<span class="mg-lt">' + c.esc(ch) + "</span>"; }).join("") + "</div></div>" +
-      optBtns(c, c.shuffle(opts), "letter") +
-      '<div class="mg-album" aria-hidden="true">' + S.qs.map(function (x, k) { return '<span class="mg-slot2">' + (k < S.i ? '<span class="mg-stamp">' + c.icon(x[0]) + "</span>" : "") + "</span>"; }).join("") + "</div>";
+      optBtns(c, c.shuffle(opts), "letter", "lg-opts mg-letters") +
+      '<div class="mg-album" aria-hidden="true">' + S.qs.map(function (x, k) { return '<span class="mg-slot2">' + (k in S.ans ? '<span class="mg-stamp">' + c.icon(x[0]) + "</span>" : "") + "</span>"; }).join("") + "</div>";
   }
   function letterPick(c, b) {
     if (S.lock) return;
@@ -623,13 +630,14 @@
   }
 
   /* ---------- điều phối ---------- */
+  var QF = { rocket: rocketQ, broom: broomQ, mixup: mixQ, cater: caterQ, frog: frogQ, puzzle: puzzleQ, detect: detQ, radio: radioQ, plane: planeQ, ball: ballQ, stamp: stampQ, balloon: balloonQ };
   var RUN = { rocket: rocket, broom: broom, mixup: mixup, cater: cater, frog: frog, puzzle: puzzle, detect: detect, radio: radio, plane: plane, ball: ball, stamp: stamp, balloon: balloon };
   /* Mầm non (young) chưa đọc được chữ: không có trò nào */
   function enough(k, c) { return WORDS.test(k) ? words(c).length >= 3 : short(c).length >= (k === "puzzle" ? 3 : 2); }
   function list(young, c) { return young ? [] : LIST.filter(function (g) { return !c || enough(g[0], c); }); }
   function start(kind, box, c) {
     stop(); if (!box || !RUN[kind]) return;
-    c.box = box; CTX = c; S = { kind: kind, i: 0, ok: 0, res: [], n: 0 };
+    c.box = box; CTX = c; S = { kind: kind, i: 0, ok: 0, res: [], ans: {}, n: 0 };
     if (!enough(kind, c)) { box.innerHTML = '<p class="muted sk-gstart">Not enough words in this unit for this game.' + vi(c, "Unit này chưa đủ từ hay câu để chơi trò này") + "</p>"; S = null; return; }
     RUN[kind](c);
   }
@@ -638,14 +646,15 @@
     var a = b.getAttribute("data-mg"), c = CTX;
     if (a === "again") return start(S.kind, c.box, c);
     if (S.over) return;
+    if (a === "prev" || a === "next") return jump(c, a === "next" ? 1 : -1);
+    if (a === "ask") { c.speak(b.getAttribute("data-t")); b.classList.add("heard"); return; }
     if (a === "hear") { var q = S.qs && S.qs[S.i]; if (q) c.speak(Array.isArray(q) ? q[1] : q); b.classList.add("heard"); return; }
     if (a === "rtile") return rocketPick(c, b);
     if (a === "star") return broomPick(c, b);
     if (a === "mw") return mixPick(c, b);
     if (a === "cat") return caterPick(c, b);
     if (a === "frog") return frogPick(c, b);
-    if (a === "pzl") return pzPick(c, b, "l");
-    if (a === "pzr") return pzPick(c, b, "r");
+    if (a === "pz") return pzPick(c, b);
     if (a === "det") return detPick(c, b);
     if (a === "radio") return radioPick(c, b);
     if (a === "cloud") return cloudPick(c, b);
@@ -663,7 +672,7 @@
       car.parentNode.insertBefore(w, car); w.appendChild(car); car.classList.add("mg-car");
       w.insertAdjacentHTML("afterbegin", '<button class="mg-arr l" type="button" data-mgc="-1" aria-label="Previous game">‹</button>');
       w.insertAdjacentHTML("beforeend", '<button class="mg-arr r" type="button" data-mgc="1" aria-label="Next game">›</button>');
-      w.insertAdjacentHTML("afterend", '<div class="mg-title" aria-live="polite" hidden></div>');
+      w.insertAdjacentHTML("afterend", '<div class="mg-title" role="button" tabindex="0" title="New questions" aria-live="polite" hidden></div>');
       sync(car);
     });
   }
@@ -684,7 +693,29 @@
       try { car.scrollTo({ left: x, behavior: "smooth" }); } catch (e) { car.scrollLeft = x; }
     }
   }
-  function syncAll() { decorate(); [].forEach.call(document.querySelectorAll(".mg-car"), sync); }
+  /* trò cũ chỉ có chữ câu hỏi (Look and choose: "What is it?", Word race…): thêm loa đọc câu hỏi, chỉ trang Lớp 1 */
+  function askText(el) { var k = el.cloneNode(true); [].forEach.call(k.querySelectorAll(".vi-t"), function (x) { x.remove(); }); return k.textContent.trim(); }
+  function addAsk() {
+    if (document.documentElement.getAttribute("data-grade") !== "lop-1") return;
+    [].forEach.call(document.querySelectorAll(".sk-gq, .lg-head"), function (q) {
+      if (q.querySelector("button, .mg-ask")) return;
+      var m = q.querySelector(".muted"), t = m && askText(m); if (!t || !/[A-Za-z]/.test(t)) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "lg-say mg-say mg-ask"; b.setAttribute("data-ask", t); b.setAttribute("aria-label", "Listen to the question");
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+      q.insertBefore(b, m);
+    });
+  }
+  function sayAsk(t) {
+    if (!("speechSynthesis" in window)) return;
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.9; if (window.LopHocVoice) LopHocVoice.apply(u, 0); speechSynthesis.speak(u); } catch (e) {}
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-ask]"); if (b) { sayAsk(b.getAttribute("data-ask")); b.classList.add("heard"); } });
+  function syncAll() { decorate(); addAsk(); [].forEach.call(document.querySelectorAll(".mg-car"), sync); }
+  /* bấm tên trò to ở giữa: chơi lại với bộ câu mới (như bấm thẻ trò trên carousel) */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".mg-title"); if (!t) return;
+    var w = t.previousElementSibling, on = w && w.querySelector('.chip.gt[aria-pressed="true"]'); if (on) on.click();
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-mgc]"); if (!b) return;
     var car = b.parentNode.querySelector(".mg-car"); if (!car) return;

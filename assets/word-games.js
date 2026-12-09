@@ -79,17 +79,36 @@
     ".lg-bub{background:var(--gold-soft,#fff3cf);border-radius:14px;padding:6px 12px;font-weight:800;font-size:1.05rem;align-self:center}" +
     ".lg-card{display:inline-grid;place-items:center;width:120px;height:120px;border-radius:18px;background:var(--lg-bg);border:4px solid var(--lg-line);font-size:4rem}.lg-card img{height:1em;width:auto}" +
     ".lg-yn{display:flex;justify-content:center;gap:18px}.lg-yn .lg-opt{font-size:3rem;width:120px;padding:10px}" +
+    /* ◀ câu trước · Next ▶ câu sau (dưới mỗi trò) */
+    ".lg-nav{display:flex;justify-content:center;gap:12px;margin-top:16px}" +
+    ".lg-navb{font:inherit;font-weight:800;font-size:1.05rem;padding:10px 22px;border-radius:999px;border:3px solid var(--lg-line);background:var(--lg-bg);color:var(--lg-ink);cursor:pointer}" +
+    ".lg-navb.go{background:var(--lg-acc);border-color:var(--lg-acc);color:#fff}.lg-navb:disabled{opacity:.4;cursor:default}" +
     "@media (prefers-reduced-motion:reduce){.lg-fish,.lg-fish .fe{animation:none}.lg-car,.lg-train{transition:none}.lg-tile.wrong,.lg-opt.shake{animation:none}}";
   document.head.appendChild(css);
 
   /* ---------- dùng chung ---------- */
   var vi = function (c, t) { return c.viT ? c.viT(t) : ""; };
-  function top() { return '<div class="lg-top"><span>' + (S.i + 1) + " / " + S.n + "</span><span>" + (S.ok ? "⭐".repeat(S.ok) : "") + "</span></div>"; }
+  /* ◀ câu trước · Next ▶ câu sau (cô dặn 2026-12-09). Câu bỏ qua không tính sai: điểm tính theo các câu đã trả lời (S.ans). */
+  function navAdd() {
+    if (!S || S.over || !CTX || !CTX.box || CTX.box.querySelector(".lg-nav")) return;
+    CTX.box.insertAdjacentHTML("beforeend", '<div class="lg-nav"><button class="lg-navb" type="button" data-lg="prev"' + (S.i ? "" : " disabled") +
+      ' aria-label="Back">◀</button><button class="lg-navb go" type="button" data-lg="next">Next ▶</button></div>');
+  }
+  function mark() { S.ans[S.i] = S.tries === 0; S.ok = 0; for (var k in S.ans) if (S.ans[k]) S.ok++; }
+  function answered() { var r = []; for (var k = 0; k < S.n; k++) if (k in S.ans) r.push(S.ans[k]); return r; }
+  /* sang câu khác: S mới (chép S cũ) để các hẹn giờ của câu đang dở tự bỏ */
+  function jump(c, d) {
+    if (S.i + d < 0) return;
+    var o = {}, k; for (k in S) o[k] = S[k]; S = o; S.lock = false; S.i += d;
+    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+    QF[S.kind](c);
+  }
+  function top() { later(navAdd, 0); return '<div class="lg-top"><span>' + (S.i + 1) + " / " + S.n + "</span><span>" + (S.ok ? "⭐".repeat(S.ok) : "") + "</span></div>"; }
   function say(c, big) { return '<button class="lg-say' + (big ? "" : " sm") + '" type="button" data-lg="hear" aria-label="Listen">' + c.SPK + "</button>"; }
   function good(c) { if (c.chime) c.chime(true); }
   function bad(c) { if (c.chime) c.chime(false); }
   function finish(c, extra, extraVi) {
-    var sc = c.KID.score({ ok: S.ok, n: S.n, res: S.res });
+    var res = answered(), sc = c.KID.score({ ok: S.ok, n: res.length || S.n, res: res });
     S.over = true;
     c.box.innerHTML = '<div class="lg-done">' + (extra ? '<p style="margin:0;font-size:1.3rem;font-weight:800">' + c.esc(extra) + vi(c, extraVi) + "</p>" : "") + sc.html +
       '<button class="btn primary" type="button" data-lg="again">↺ Play again</button></div>';
@@ -150,7 +169,7 @@
     var q = S.qs[S.i];
     if (b.getAttribute("data-w") !== q[1]) { if (!b.classList.contains("wrong")) S.tries++; b.classList.add("wrong"); b.disabled = true; bad(c); return; }
     b.classList.add("right"); [].forEach.call(c.box.querySelectorAll(".lg-opt"), function (x) { x.disabled = true; });
-    S.res.push(S.tries === 0); if (S.tries === 0) S.ok++;
+    mark();
     S.me++; if (S.me >= S.n && S.won === null) S.won = true; carPos(); good(c);
     c.speak(q[1]); var mine = S; later(function () { if (S === mine) { S.i++; raceQ(c); } }, 1300);
   }
@@ -183,7 +202,7 @@
     var r = b.getBoundingClientRect(), p = b.parentNode.getBoundingClientRect();
     b.style.left = (r.left - p.left) + "px"; b.style.top = (r.top - p.top) + "px";
     b.classList.add("caught"); void b.offsetWidth; b.style.top = "-90px";
-    S.res.push(S.tries === 0); if (S.tries === 0) S.ok++;
+    mark();
     S.bag += b.getAttribute("data-fe"); good(c);
     c.speak("Yes! " + q[1]); var mine = S;
     later(function () { if (S === mine) { S.lock = false; S.i++; fishQ(c); } }, 1500);
@@ -229,7 +248,7 @@
     var slot = c.box.querySelectorAll(".lg-slot")[S.pos]; slot.textContent = S.words[S.pos]; slot.classList.add("on");
     S.pos++; station();
     if (S.pos >= S.words.length) {
-      S.res.push(S.tries === 0); if (S.tries === 0) S.ok++; good(c);
+      mark(); good(c);
       var mine = S, done = false, go = function () { if (!done && S === mine) { done = true; S.i++; metroQ(c); } };
       c.speak(S.qs[S.i], { onend: function () { later(go, 600); } }); later(go, 2500 + S.words.length * 500);
     }
@@ -258,7 +277,7 @@
     var car = c.box.querySelectorAll(".lg-car2")[S.pos]; car.innerHTML = c.icon(w[0]); car.classList.add("on");
     c.speak(w[1]); S.pos++;
     if (S.pos >= seq.length) {
-      S.res.push(S.tries === 0); if (S.tries === 0) S.ok++; good(c); S.lock = true;
+      mark(); good(c); S.lock = true;
       var mine = S; later(function () { if (S === mine) { S.lock = false; S.i++; trainQ(c); } }, 1600);
     }
   }
@@ -306,7 +325,7 @@
   }
   function passed(c, b, text) {
     b.classList.add("right"); [].forEach.call(c.box.querySelectorAll(".lg-opt"), function (x) { x.disabled = true; });
-    S.res.push(S.tries === 0); if (S.tries === 0) S.ok++; S.pass++; good(c);
+    mark(); S.pass++; good(c);
     var inn = c.box.querySelector(".lg-gate .in"); if (inn) inn.textContent = "🚶".repeat(S.pass);
     var mine = S, done = false, go = function () { if (!done && S === mine) { done = true; S.i++; guardQ(c); } };
     c.speak(text, { onend: function () { later(go, 400); } }); later(go, 3500);
@@ -324,13 +343,14 @@
 
   /* ---------- điều phối ---------- */
   var RUN = { race: race, fish: fish, metro: metro, train: train, guard: guard };
+  var QF = { race: raceQ, fish: fishQ, metro: metroQ, train: trainQ, guard: guardQ };
   function list(young, c) {
     return (young ? YOUNG : OLD).filter(function (g) { return g[0] !== "metro" || !c || sentences(c).length >= 2; });
   }
   function start(kind, box, c) {
     stop(); if (!box || !RUN[kind]) return;
     if (!c.words && c.u) { c.words = c.u.w; c.sentences = c.sentences || (c.u.p || []).map(function (p) { return p[0]; }); }
-    c.box = box; CTX = c; S = { kind: kind, i: 0, ok: 0, res: [], n: 0 };
+    c.box = box; CTX = c; S = { kind: kind, i: 0, ok: 0, res: [], ans: {}, n: 0 };
     RUN[kind](c);
   }
   document.addEventListener("click", function (e) {
@@ -338,6 +358,7 @@
     var a = b.getAttribute("data-lg"), c = CTX;
     if (a === "again") return start(S.kind, c.box, c);
     if (S.over) return;
+    if (a === "prev" || a === "next") return jump(c, a === "next" ? 1 : -1);
     if (a === "hear") {
       var q = S.qs[S.i]; if (!q) return;
       c.speak(typeof q === "string" ? q : q.say ? q.say[1] + "?" : Array.isArray(q[0]) ? seqText(q) : q[1]); return;
