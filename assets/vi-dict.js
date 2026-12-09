@@ -30,7 +30,7 @@ window.LOPHOC_VI = {
   "Start": "Bắt đầu", "Start again": "Làm lại từ đầu", "Print": "In", "Show": "Xem", "Hide": "Ẩn",
   "Great job!": "Giỏi lắm!", "Good try!": "Cố gắng tốt lắm!", "Great!": "Tuyệt!", "Well done!": "Làm tốt lắm!",
   "Try again!": "Thử lại nhé!", "Super!": "Siêu quá!", "Excellent!": "Xuất sắc!", "Wonderful! Great job!": "Tuyệt vời! Giỏi lắm!",
-  "Choose a game!": "Chọn một trò chơi!", "Find the pairs!": "Tìm các cặp giống nhau!", "Rocket": "Tên lửa", "Magic broom": "Chổi thần", "Mix-up": "Đổi chỗ", "Caterpillar": "Sâu con", "Word race": "Đua chữ", "Metro": "Tàu điện ngầm", "Royal guard": "Lính gác hoàng gia", "Previous game": "Trò trước", "Next game": "Trò sau",
+  "Choose a game!": "Chọn một trò chơi!", "Find the pairs!": "Tìm các cặp giống nhau!", "Rocket": "Tên lửa", "Magic broom": "Chổi thần", "Mix-up": "Đổi chỗ", "Caterpillar": "Sâu con", "Frog jump": "Ếch nhảy", "Puzzle": "Ghép câu", "Detective": "Thám tử", "Radio": "Nghe đài", "Sky pilot": "Phi công", "Crystal ball": "Quả cầu pha lê", "Stamp album": "Sưu tập tem", "Balloon pop": "Bóng bay chữ cái", "Word race": "Đua chữ", "Metro": "Tàu điện ngầm", "Royal guard": "Lính gác hoàng gia", "Previous game": "Trò trước", "Next game": "Trò sau",
   "Say the word!": "Con nói từ này đi!", "Say the word, then check!": "Con nói từ này rồi bấm kiểm tra!",
   "Say it": "Nói", "Say it!": "Nói nào!", "I said it!": "Con nói rồi!", "Listening": "Đang nghe",
   "Tap 🎤 and say it again!": "Bấm 🎤 rồi nói lại nhé!", "What is it?": "Đây là gì?",

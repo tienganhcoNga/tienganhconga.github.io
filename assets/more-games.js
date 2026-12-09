@@ -14,7 +14,10 @@
    Dùng ở: lop-1/giao-an-lop-1.html (assets/speaking.js, mã trò "mg-…"). */
 (function () {
   "use strict";
-  var LIST = [["rocket", "🚀", "Rocket"], ["broom", "🧹", "Magic broom"], ["mixup", "🐒", "Mix-up"], ["cater", "🐛", "Caterpillar"]];
+  var LIST = [["rocket", "🚀", "Rocket"], ["broom", "🧹", "Magic broom"], ["mixup", "🐒", "Mix-up"], ["cater", "🐛", "Caterpillar"],
+    ["frog", "🐸", "Frog jump"], ["puzzle", "🧩", "Puzzle"], ["detect", "🕵️", "Detective"], ["radio", "📻", "Radio"],
+    ["plane", "✈️", "Sky pilot"], ["ball", "🔮", "Crystal ball"], ["stamp", "📮", "Stamp album"], ["balloon", "🎈", "Balloon pop"]];
+  var WORDS = /^(plane|ball|stamp|balloon)$/; /* trò ôn từ (cần hình), các trò còn lại cần câu ngắn */
   var S = null, CTX = null, timers = [];
   function later(f, ms) { var t = setTimeout(f, ms); timers.push(t); return t; }
   function stop() { timers.forEach(function (t) { clearTimeout(t); }); timers = []; S = null; }
@@ -66,14 +69,62 @@
         ".mg-head{font-size:2.6rem;line-height:1;margin-right:4px}.mg-head.fly{animation:mgFly 1.4s ease-in-out infinite alternate}" +
     "@keyframes mgPop{from{transform:scale(.3)}to{transform:scale(1)}}@keyframes mgFly{from{transform:translateY(4px)}to{transform:translateY(-10px)}}" +
     ".mg-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:420px;margin:0 auto}" +
+    /* loa to */
+    ".lg-say.mg-say{width:84px;height:84px;border-width:4px;box-shadow:0 4px 0 var(--lg-line)}.lg-say.mg-say svg{width:42px;height:42px}" +
+    ".lg-say.mg-say:not(.heard){animation:mgCall 1.6s ease-in-out infinite}@keyframes mgCall{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}" +
+    /* 🐸 */
+    ".mg-pond{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:18px 12px;border-radius:18px;background:linear-gradient(#bfe8ff,#5fb3e6);margin:8px 0 14px}" +
+    ".mg-lily{background:#66bb6a;border:3px solid #2e7d32;color:#0d2b0f;border-radius:50%/60% 60% 40% 40%;padding:10px 14px;font-weight:800;font-size:1.15rem}" +
+    ".mg-lily.gap{background:rgba(255,255,255,.35);border-style:dashed;color:#fff;min-width:3em;text-align:center}.mg-lily.gap.on{background:#a5d6a7;border-style:solid;color:#0d2b0f}" +
+    ".mg-frog{font-size:2.2rem;line-height:1}.mg-frog.hop{animation:mgHop .24s ease-out}.mg-goal{font-size:2rem;line-height:1}@keyframes mgHop{50%{transform:translateY(-16px)}}" +
+    /* 🧩 */
+    ".mg-pz{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:10px auto}.mg-pz .col{display:flex;flex-direction:column;gap:12px}" +
+    ".mg-pc{font:inherit;font-size:1.15rem;font-weight:800;padding:12px 14px;border:3px solid var(--lg-line);background:var(--lg-bg);color:var(--lg-ink);cursor:pointer}" +
+    ".mg-pc.l{border-radius:14px 4px 4px 14px;text-align:right}.mg-pc.r{border-radius:4px 14px 14px 4px;text-align:left}.mg-pc:hover{border-color:var(--lg-acc)}" +
+    ".mg-pc.sel{border-color:var(--gold,#e0a800);background:var(--gold-soft,#fff3cf)}.mg-pc.wrong{border-color:var(--lg-bad);background:var(--lg-badb);animation:lgShake .35s}" +
+    ".mg-pc.done{background:var(--pc);border-color:var(--pc);color:#1d1d1d;cursor:default;opacity:1}" +
+    /* 🕵️ */
+    ".mg-case{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}" +
+    ".mg-note{background:#fffdf3;border:3px solid #e6d9a8;border-radius:12px;padding:16px 20px;font-size:1.4rem;font-weight:800;text-align:center;box-shadow:0 3px 0 #e6d9a8}" +
+    ".mg-note.bad{text-decoration:line-through;text-decoration-color:var(--lg-bad);opacity:.7}.mg-fix{text-align:center;font-size:1.3rem;font-weight:800;color:var(--lg-ok);min-height:1.8rem;margin:6px 0 10px}" +
+    /* 📻 */
+    ".mg-list{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}.mg-list .lg-opt{text-align:left}" +
+    /* ✈️ */
+    ".mg-sky{position:relative;height:260px;border-radius:18px;overflow:hidden;background:linear-gradient(#7cc4f5,#d6efff);margin:6px 0 4px}" +
+    ".mg-plane{position:absolute;left:3%;transform:translateY(-50%);transition:top .35s ease,left .6s ease-in;z-index:2;line-height:0}" +
+    ".mg-cloud{position:absolute;right:5%;transform:translateY(-50%);isolation:isolate;background:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-size:1.2rem;font-weight:800;color:#1d1d1d;cursor:pointer;min-width:120px;box-shadow:0 3px 0 rgba(0,0,0,.08);animation:mgBob 3s ease-in-out infinite alternate}" +
+    ".mg-cloud::before{content:'';position:absolute;z-index:-1;width:46%;height:80%;top:-34%;left:16%;background:#fff;border-radius:50%}" +
+    ".mg-cloud.wrong{opacity:.45;animation:none;background:#eceff1}.mg-cloud.wrong::before{background:#eceff1}.mg-cloud.pop{animation:mgOut .5s forwards}" +
+    "@keyframes mgBob{from{margin-top:-4px}to{margin-top:4px}}@keyframes mgOut{to{transform:translateY(-50%) scale(1.5);opacity:0}}" +
+    /* 🔮 */
+    ".mg-ballw{display:flex;flex-direction:column;align-items:center;margin:6px 0 14px}" +
+    ".mg-ball{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#e1bee7 22%,#9575cd 70%,#5e35b1);box-shadow:inset 0 -10px 30px rgba(0,0,0,.25)}" +
+    ".mg-stand{width:120px;height:26px;margin-top:-8px;border-radius:10px 10px 4px 4px;background:#8d6e63;border:3px solid #5d4037}" +
+    ".mg-blur{font-size:4.6rem;line-height:1;filter:blur(18px);transition:filter 9s linear}.mg-blur img{height:1em;width:auto}.mg-blur.clear{filter:blur(0)}.mg-blur.now{filter:none;transition:filter .3s}" +
+    /* 📮 */
+    ".mg-stw{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:8px 0 14px}" +
+    ".mg-spell{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.mg-sp{width:.8em}" +
+    ".mg-lt{min-width:1.3em;padding:2px 4px;border-bottom:3px solid var(--lg-line);font-size:1.8rem;font-weight:800;text-align:center}.mg-lt.gap{color:var(--gold,#e0a800)}.mg-lt.on{color:var(--lg-acc);border-color:var(--lg-acc)}" +
+    ".mg-stamp{display:inline-grid;place-items:center;width:64px;height:72px;background:#fff;border:4px dotted #c9b98a;font-size:2.2rem;box-shadow:0 2px 4px rgba(0,0,0,.12)}.mg-stamp img{height:1em;width:auto}" +
+    ".mg-stamp.big{width:110px;height:124px;font-size:4rem}.mg-stamp.thunk{animation:mgThunk .45s ease-out}" +
+    ".mg-album{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;padding:12px;background:#f3ead2;border-radius:14px}" +
+    ".mg-slot2{width:60px;height:68px;border:2px dashed #c9b98a;border-radius:6px;display:grid;place-items:center}.mg-slot2 .mg-stamp{width:52px;height:60px;font-size:1.8rem;border-width:3px}" +
+    "@keyframes mgThunk{from{transform:scale(1.8) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}" +
+    /* 🎈 */
+    ".mg-balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;padding:10px 0 26px}" +
+    ".mg-bal{position:relative;width:58px;height:70px;border-radius:50% 50% 48% 48%;border:0;background:hsl(var(--h),75%,60%);color:#fff;font:inherit;font-size:1.6rem;font-weight:800;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.35);animation:mgFloat 2.4s ease-in-out var(--d) infinite alternate}" +
+    ".mg-bal::after{content:'';position:absolute;left:50%;bottom:-18px;width:2px;height:18px;background:#9e9e9e}" +
+    ".mg-bal.wrong{animation:lgShake .35s}.mg-bal.pop{transform:scale(1.5);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none;animation:none}" +
+    "@keyframes mgFloat{from{transform:translateY(-5px)}to{transform:translateY(5px)}}" +
     "@media (max-width:560px){.mg-launch{flex-direction:row}.mg-pad{flex-basis:64px}.mg-star .w{font-size:.95rem;padding:2px 9px}}" +
-    "@media (prefers-reduced-motion:reduce){.mg-rk,.mg-rk.go,.mg-witch,.mg-mw{transition:none}.mg-star .s,.mg-head.fly,.mg-seg,.mg-star.wrong,.mg-mw.wrong{animation:none}.mg-car .chip.gt{transition:none}}";
+    "@media (prefers-reduced-motion:reduce){.mg-rk,.mg-rk.go,.mg-witch,.mg-mw{transition:none}.mg-star .s,.mg-head.fly,.mg-seg,.mg-star.wrong,.mg-mw.wrong{animation:none}.mg-car .chip.gt{transition:none}.lg-say.mg-say,.mg-cloud,.mg-bal,.mg-frog.hop{animation:none}.mg-blur{transition:none}}";
   document.head.appendChild(css);
 
   /* ---------- dùng chung ---------- */
   var vi = function (c, t) { return c.viT ? c.viT(t) : ""; };
   function top() { return '<div class="lg-top"><span>' + (S.i + 1) + " / " + S.n + "</span><span>" + (S.ok ? "⭐".repeat(S.ok) : "") + "</span></div>"; }
-  function say(c) { return '<button class="lg-say sm" type="button" data-mg="hear" aria-label="Listen">' + c.SPK + "</button>"; }
+  /* loa TO (cô dặn 2026-12-09: để bé thấy và bấm nghe), nhún nhẹ tới khi bé bấm lần đầu */
+  function say(c) { return '<button class="lg-say mg-say" type="button" data-mg="hear" aria-label="Listen">' + c.SPK + "</button>"; }
   function head(c, en, vn) { return '<div class="lg-head">' + say(c) + '<span class="muted">' + c.esc(en) + vi(c, vn) + "</span></div>"; }
   function good(c) { if (c.chime) c.chime(true); }
   function bad(c) { if (c.chime) c.chime(false); }
@@ -222,14 +273,280 @@
     caterShow(c, true); roundDone(c, caterQ, 300);
   }
 
+  /* ---------- dùng chung cho các trò sau ---------- */
+  function hit(c) { S.res.push(S.tries === 0); if (S.tries === 0) S.ok++; good(c); }
+  function nextQ(c, fn, ms) { S.lock = true; var mine = S; later(function () { if (S === mine) { S.lock = false; S.i++; fn(c); } }, ms); }
+  function words(c) {
+    var seen = {}, out = [];
+    (c.words || []).forEach(function (w) { if (w[1] && !seen[w[0]] && !seen["w:" + w[1]]) { seen[w[0]] = seen["w:" + w[1]] = 1; out.push(w); } });
+    return out;
+  }
+  function distract(c, ans, k) { return c.shuffle(words(c).filter(function (w) { return w[1] !== ans[1] && w[0] !== ans[0]; })).slice(0, k); }
+  var LOW = /^[a-z'-]+$/;
+  /* chữ thường đứng giữa câu (không viết hoa, không mang dấu câu) + từ đơn của Unit: dùng làm lựa chọn sai */
+  function mids(c) {
+    var out = [];
+    short(c).forEach(function (s) { s.split(/\s+/).slice(1, -1).forEach(function (x) { if (LOW.test(x) && out.indexOf(x) < 0) out.push(x); }); });
+    words(c).forEach(function (w) { if (LOW.test(w[1]) && out.indexOf(w[1]) < 0) out.push(w[1]); });
+    return out;
+  }
+  function headNo(c, en, vn) { return '<div class="lg-head"><span class="muted">' + c.esc(en) + vi(c, vn) + "</span></div>"; }
+  function optBtns(c, list, act, cls) {
+    return '<div class="' + (cls || "lg-opts") + '" data-no-vi>' + list.map(function (t) { return '<button class="lg-opt" type="button" data-mg="' + act + '" data-w="' + c.esc(t) + '">' + c.esc(t) + "</button>"; }).join("") + "</div>";
+  }
+  function wrongOpt(c, b) { if (!b.classList.contains("wrong")) S.tries++; b.classList.add("wrong"); b.disabled = true; bad(c); }
+  function rightOpt(c, b) { b.classList.add("right"); [].forEach.call(c.box.querySelectorAll(".lg-opt"), function (x) { x.disabled = true; }); }
+
+  /* ---------- 🐸 Frog jump: nghe câu, chọn chữ còn thiếu ---------- */
+  function frog(c) {
+    S.mids = mids(c);
+    S.qs = c.shuffle(short(c).filter(function (s) { return s.split(/\s+/).slice(1, -1).some(function (x) { return LOW.test(x); }); })).slice(0, 6);
+    S.n = S.qs.length; frogQ(c);
+  }
+  function frogQ(c) {
+    if (S.i >= S.n) return finish(c, "🐸 The frog crossed the pond!", "Ếch đã nhảy qua ao rồi!");
+    S.words = S.qs[S.i].split(/\s+/); S.tries = 0;
+    var can = []; S.words.forEach(function (x, k) { if (k > 0 && k < S.words.length - 1 && LOW.test(x)) can.push(k); });
+    S.gap = c.shuffle(can)[0];
+    var ans = S.words[S.gap], opts = c.shuffle([ans].concat(c.shuffle(S.mids.filter(function (x) { return x !== ans && S.words.indexOf(x) < 0; })).slice(0, 2)));
+    c.box.innerHTML = top() + head(c, "Listen. Which word is missing? Help the frog cross the pond!", "Nghe câu. Thiếu chữ nào? Giúp ếch nhảy qua ao!") +
+      '<div class="mg-pond" data-no-vi><span class="mg-frog" aria-hidden="true">🐸</span>' +
+      S.words.map(function (x, k) { return '<span class="mg-lily' + (k === S.gap ? " gap" : "") + '">' + (k === S.gap ? "?" : c.esc(x)) + "</span>"; }).join("") +
+      '<span class="mg-goal" aria-hidden="true">🌸</span></div>' + optBtns(c, opts, "frog");
+    later(function () { if (S && S.kind === "frog") c.speak(S.qs[S.i]); }, 300);
+  }
+  function frogPick(c, b) {
+    if (S.lock) return;
+    if (b.getAttribute("data-w") !== S.words[S.gap]) return wrongOpt(c, b);
+    rightOpt(c, b); hit(c); S.lock = true;
+    var pad = c.box.querySelector(".mg-lily.gap"); if (pad) { pad.textContent = S.words[S.gap]; pad.classList.add("on"); }
+    var fr = c.box.querySelector(".mg-frog"), mine = S, hop = function () {
+      if (S !== mine || !fr || !fr.nextElementSibling || fr.nextElementSibling.classList.contains("mg-goal")) return;
+      fr.parentNode.insertBefore(fr, fr.nextElementSibling.nextElementSibling);
+      fr.classList.remove("hop"); void fr.offsetWidth; fr.classList.add("hop"); later(hop, 260);
+    };
+    hop();
+    later(function () { if (S === mine) c.speak(S.qs[S.i]); }, 300);
+    nextQ(c, frogQ, 1200 + S.words.length * 500);
+  }
+
+  /* ---------- 🧩 Puzzle: ghép nửa đầu với nửa sau ---------- */
+  var PC = ["#c8e6c9", "#bbdefb", "#ffe0b2"];
+  function halves(s) { var w = s.split(/\s+/), k = Math.ceil(w.length / 2); return [w.slice(0, k).join(" "), w.slice(k).join(" ")]; }
+  function puzzle(c) {
+    var all = c.shuffle(short(c)), sets = [], cur = [], used = {};
+    all.forEach(function (s) {
+      if (sets.length >= 2) return;
+      var h = halves(s), f = s.split(/\s+/)[0].toLowerCase();
+      if (used["l:" + h[0]] || used["r:" + h[1]] || used["f:" + f]) return;
+      used["l:" + h[0]] = used["r:" + h[1]] = used["f:" + f] = 1; cur.push(s);
+      if (cur.length === 3) { sets.push(cur); cur = []; used = {}; }
+    });
+    if (!sets.length && cur.length >= 2) sets.push(cur);
+    S.sets = sets; S.set = 0; S.n = 0; sets.forEach(function (x) { S.n += x.length; });
+    if (!S.n) { c.box.innerHTML = '<p class="muted sk-gstart">No short sentences in this unit yet.' + vi(c, "Unit này chưa có câu ngắn để chơi") + "</p>"; return; }
+    puzzleQ(c);
+  }
+  function puzzleQ(c) {
+    if (S.set >= S.sets.length) return finish(c, "🧩 All the puzzles are done!", "Con đã ghép xong hết rồi!");
+    var set = S.sets[S.set]; S.pl = set.map(halves); S.left = c.shuffle(set.map(function (_, k) { return k; })); S.right = mixed(c, set.map(function (_, k) { return k; }));
+    S.selL = S.selR = -1; S.tries = 0; S.match = 0;
+    c.box.innerHTML = top() + headNo(c, "Match the two parts to make a sentence!", "Ghép hai nửa thành một câu!") +
+      '<div class="mg-pz" data-no-vi><div class="col">' + S.left.map(function (k) { return '<button class="mg-pc l" type="button" data-mg="pzl" data-k="' + k + '">' + c.esc(S.pl[k][0]) + "</button>"; }).join("") +
+      '</div><div class="col">' + S.right.map(function (k) { return '<button class="mg-pc r" type="button" data-mg="pzr" data-k="' + k + '">' + c.esc(S.pl[k][1]) + "</button>"; }).join("") + "</div></div>";
+  }
+  function pzPick(c, b, side) {
+    if (S.lock || b.classList.contains("done")) return;
+    var k = +b.getAttribute("data-k");
+    [].forEach.call(c.box.querySelectorAll(".mg-pc." + side), function (x) { x.classList.toggle("sel", x === b); });
+    if (side === "l") S.selL = k; else S.selR = k;
+    if (S.selL < 0 || S.selR < 0) return;
+    var L = c.box.querySelector('.mg-pc.l[data-k="' + S.selL + '"]'), R = c.box.querySelector('.mg-pc.r[data-k="' + S.selR + '"]');
+    if (S.selL !== S.selR) {
+      S.tries++; bad(c); [L, R].forEach(function (x) { x.classList.remove("sel"); shake(x); }); S.selL = S.selR = -1; return;
+    }
+    var col = PC[S.match % PC.length];
+    [L, R].forEach(function (x) { x.classList.remove("sel", "wrong"); x.classList.add("done"); x.style.setProperty("--pc", col); x.disabled = true; });
+    hit(c); S.tries = 0; S.match++; S.i++; S.selL = S.selR = -1;
+    var t = c.box.querySelector(".lg-top span"); if (t) t.textContent = Math.min(S.i + 1, S.n) + " / " + S.n;
+    var st = c.box.querySelector(".lg-top span:last-child"); if (st) st.textContent = S.ok ? "⭐".repeat(S.ok) : "";
+    var s = S.sets[S.set][S.selL < 0 ? +L.getAttribute("data-k") : S.selL], mine = S;
+    if (S.match < S.sets[S.set].length) { c.speak(s); return; }
+    S.lock = true;
+    c.speak(s, { onend: function () { later(go, 500); } });
+    var done = false, go = function () { if (!done && S === mine) { done = true; S.lock = false; S.set++; puzzleQ(c); } };
+    later(go, 4000);
+  }
+
+  /* ---------- 🕵️ Detective: câu đúng hay sai? (câu sai: tráo hai chữ cạnh nhau, không đọc to câu sai) ---------- */
+  function swapAt(s) {
+    var w = s.split(/\s+/), n = w.length, m = n >= 4 ? n - 1 : n, at = [];
+    for (var i = 1; i + 1 < m; i++) if (w[i] !== w[i + 1]) at.push(i);
+    return at;
+  }
+  function detect(c) {
+    S.qs = c.shuffle(short(c).filter(function (s) { return swapAt(s).length; })).slice(0, 8);
+    var yes = c.shuffle(S.qs.map(function (_, k) { return k < Math.ceil(S.qs.length / 2); }));
+    S.items = S.qs.map(function (s, k) {
+      if (yes[k]) return { s: s, show: s, ok: true };
+      var at = swapAt(s), i = at[Math.floor(Math.random() * at.length)], w = s.split(/\s+/), t = w[i];
+      w[i] = w[i + 1]; w[i + 1] = t; return { s: s, show: w.join(" "), ok: false };
+    });
+    S.n = S.qs.length; detQ(c);
+  }
+  function detQ(c) {
+    if (S.i >= S.n) return finish(c, "🕵️ Case closed! Great detective work!", "Xong vụ án! Thám tử giỏi lắm!");
+    var it = S.items[S.i]; S.tries = 0;
+    c.box.innerHTML = top() + headNo(c, "Is this sentence right or wrong?", "Câu này đúng hay sai?") +
+      '<div class="mg-case" data-no-vi><span aria-hidden="true" style="font-size:2.6rem">🕵️</span><span class="mg-note">' + c.esc(it.show) + '</span><span aria-hidden="true" style="font-size:2rem">🔍</span></div>' +
+      '<div class="mg-fix" data-no-vi></div>' +
+      '<div class="lg-yn"><button class="lg-opt" type="button" data-mg="det" data-v="1" aria-label="Right">👍</button><button class="lg-opt" type="button" data-mg="det" data-v="0" aria-label="Wrong">👎</button></div>';
+  }
+  function detPick(c, b) {
+    if (S.lock) return;
+    var it = S.items[S.i];
+    if ((b.getAttribute("data-v") === "1") !== it.ok) return wrongOpt(c, b);
+    rightOpt(c, b); hit(c);
+    if (!it.ok) {
+      var n = c.box.querySelector(".mg-note"), f = c.box.querySelector(".mg-fix");
+      if (n) n.classList.add("bad"); if (f) f.textContent = "✓ " + it.s;
+    }
+    c.speak((it.ok ? "Yes, it's right! " : "Yes, it's wrong! ") + it.s);
+    nextQ(c, detQ, 2600 + it.s.split(/\s+/).length * 450);
+  }
+
+  /* ---------- 📻 Radio: nghe câu, chọn đúng câu vừa nghe. Hai câu kia là câu THẬT khác của Unit (không bịa câu sai),
+     ưu tiên câu có nhiều chữ giống câu đúng để bé phải nghe kỹ ---------- */
+  function variants(c, s) {
+    var w = s.toLowerCase().split(/\s+/);
+    return c.shuffle(short(c).filter(function (o) { return o !== s; })).map(function (o) {
+      return { o: o, n: o.toLowerCase().split(/\s+/).filter(function (x) { return w.indexOf(x) >= 0; }).length };
+    }).sort(function (x, y) { return y.n - x.n; }).slice(0, 2).map(function (x) { return x.o; });
+  }
+  function radio(c) { S.qs = c.shuffle(short(c)).slice(0, 6); S.n = S.qs.length; radioQ(c); }
+  function radioQ(c) {
+    if (S.i >= S.n) return finish(c, "📻 You listened really well!", "Con nghe giỏi lắm!");
+    var q = S.qs[S.i]; S.tries = 0;
+    c.box.innerHTML = top() + '<div class="mg-tip" aria-hidden="true"><span style="font-size:3rem">📻</span></div>' +
+      head(c, "Listen. Which sentence did you hear?", "Nghe rồi chọn đúng câu con vừa nghe") + optBtns(c, c.shuffle([q].concat(variants(c, q))), "radio", "mg-list");
+    later(function () { if (S && S.kind === "radio") c.speak(q); }, 300);
+  }
+  function radioPick(c, b) {
+    if (S.lock) return;
+    if (b.getAttribute("data-w") !== S.qs[S.i]) { wrongOpt(c, b); c.speak(S.qs[S.i]); return; }
+    rightOpt(c, b); hit(c); nextQ(c, radioQ, 1300);
+  }
+
+  /* ---------- ✈️ Sky pilot: nhìn hình, lái máy bay vào đám mây có từ đúng ---------- */
+  var LANES = [18, 50, 82];
+  var PLANE = '<svg viewBox="0 0 64 40" width="72" height="45" aria-hidden="true"><path d="M8 16h40c8 0 12 3 12 5s-4 5-12 5H8z" fill="#e53935" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M8 16 4 4h8l8 12z" fill="#ffca28" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/><path d="M26 22h14l-10 14h-8z" fill="#ffca28" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="46" cy="20" r="2.5" fill="#bbdefb"/><circle cx="38" cy="20" r="2.5" fill="#bbdefb"/><circle cx="30" cy="20" r="2.5" fill="#bbdefb"/></svg>';
+  function plane(c) { S.qs = c.shuffle(words(c)).slice(0, 8); S.n = S.qs.length; planeQ(c); }
+  function planeQ(c) {
+    if (S.i >= S.n) return finish(c, "✈️ Great flying! We landed safely.", "Con lái giỏi lắm! Máy bay đã hạ cánh an toàn.");
+    var q = S.qs[S.i]; S.tries = 0;
+    var opts = c.shuffle([q].concat(distract(c, q, 2)));
+    c.box.innerHTML = top() + '<div class="lg-head"><span class="lg-pic" aria-hidden="true">' + c.icon(q[0]) + '</span><span class="muted">Fly into the cloud with the right word!' + vi(c, "Lái máy bay vào đám mây có từ đúng!") + "</span></div>" +
+      '<div class="mg-sky" data-no-vi><span class="mg-plane" style="top:50%">' + PLANE + "</span>" +
+      opts.map(function (w, k) { return '<button class="mg-cloud" type="button" data-mg="cloud" data-w="' + c.esc(w[1]) + '" style="top:' + LANES[k] + '%">' + c.esc(w[1]) + "</button>"; }).join("") + "</div>";
+  }
+  function cloudPick(c, b) {
+    if (S.lock || b.classList.contains("wrong")) return;
+    var q = S.qs[S.i], pl = c.box.querySelector(".mg-plane"), ok = b.getAttribute("data-w") === q[1], mine = S;
+    S.lock = true;
+    if (pl) pl.style.top = b.style.top;
+    later(function () { if (S === mine && pl) pl.style.left = Math.max(0, b.offsetLeft - 64) + "px"; }, 350);
+    later(function () {
+      if (S !== mine) return;
+      if (ok) { b.classList.add("pop"); hit(c); c.speak(q[1]); nextQ(c, planeQ, 1200); S.lock = true; return; }
+      S.tries++; b.classList.add("wrong"); bad(c); if (pl) pl.style.left = ""; S.lock = false;
+    }, 1000);
+  }
+
+  /* ---------- 🔮 Crystal ball: hình mờ rõ dần, đoán từ ---------- */
+  function ball(c) { S.qs = c.shuffle(words(c)).slice(0, 8); S.n = S.qs.length; ballQ(c); }
+  function ballQ(c) {
+    if (S.i >= S.n) return finish(c, "🔮 You can see everything!", "Con nhìn ra hết rồi!");
+    var q = S.qs[S.i]; S.tries = 0;
+    c.box.innerHTML = top() + headNo(c, "What's in the crystal ball? Guess the word!", "Trong quả cầu pha lê có gì? Con đoán xem!") +
+      '<div class="mg-ballw" aria-hidden="true"><div class="mg-ball"><span class="mg-blur">' + c.icon(q[0]) + '</span></div><div class="mg-stand"></div></div>' +
+      optBtns(c, c.shuffle([q].concat(distract(c, q, 2))).map(function (w) { return w[1]; }), "ball");
+    later(function () { var b = c.box.querySelector(".mg-blur"); if (b) b.classList.add("clear"); }, 80);
+  }
+  function ballPick(c, b) {
+    if (S.lock) return;
+    var q = S.qs[S.i];
+    if (b.getAttribute("data-w") !== q[1]) return wrongOpt(c, b);
+    rightOpt(c, b); hit(c); var bl = c.box.querySelector(".mg-blur"); if (bl) bl.classList.add("now");
+    c.speak(q[1]); nextQ(c, ballQ, 1500);
+  }
+
+  /* ---------- 📮 Stamp album: chọn chữ cái còn thiếu, nhận tem (album lưu trên máy: lophoc.stamps) ---------- */
+  var SKEY = "lophoc.stamps";
+  function album() { try { return JSON.parse(localStorage.getItem(SKEY) || "{}") || {}; } catch (e) { return {}; } }
+  function stamp(c) { S.qs = c.shuffle(words(c).filter(function (w) { return (w[1].match(/[a-z]/g) || []).length >= 3; })).slice(0, 8); S.n = S.qs.length; stampQ(c); }
+  function stampQ(c) {
+    if (S.i >= S.n) { var n = Object.keys(album()).length; return finish(c, "📮 Your album has " + n + (n === 1 ? " stamp!" : " stamps!"), "Album của con có " + n + " con tem!"); }
+    var q = S.qs[S.i], w = q[1], pos = [];
+    for (var k = 0; k < w.length; k++) if (/[a-z]/.test(w[k])) pos.push(k);
+    S.gap = c.shuffle(pos)[0]; S.tries = 0;
+    var L = w[S.gap], pool = /[aeiou]/.test(L) ? "aeiou" : "bcdfghklmnprstw", opts = [L];
+    while (opts.length < 3) { var x = pool[Math.floor(Math.random() * pool.length)]; if (opts.indexOf(x) < 0) opts.push(x); }
+    c.box.innerHTML = top() + head(c, "Which letter is missing? Get a stamp for your album!", "Thiếu chữ cái nào? Chọn đúng để nhận tem cho album!") +
+      '<div class="mg-stw"><span class="mg-stamp big" aria-hidden="true">' + c.icon(q[0]) + '</span><div class="mg-spell" data-no-vi>' +
+      w.split("").map(function (ch, k) { return k === S.gap ? '<span class="mg-lt gap">?</span>' : ch === " " ? '<span class="mg-sp"></span>' : '<span class="mg-lt">' + c.esc(ch) + "</span>"; }).join("") + "</div></div>" +
+      optBtns(c, c.shuffle(opts), "letter") +
+      '<div class="mg-album" aria-hidden="true">' + S.qs.map(function (x, k) { return '<span class="mg-slot2">' + (k < S.i ? '<span class="mg-stamp">' + c.icon(x[0]) + "</span>" : "") + "</span>"; }).join("") + "</div>";
+  }
+  function letterPick(c, b) {
+    if (S.lock) return;
+    var q = S.qs[S.i];
+    if (b.getAttribute("data-w") !== q[1][S.gap]) return wrongOpt(c, b);
+    rightOpt(c, b); hit(c);
+    var g = c.box.querySelector(".mg-lt.gap"); if (g) { g.textContent = q[1][S.gap]; g.className = "mg-lt on"; }
+    var sl = c.box.querySelectorAll(".mg-slot2")[S.i]; if (sl) sl.innerHTML = '<span class="mg-stamp thunk">' + c.icon(q[0]) + "</span>";
+    var a = album(); a[q[1]] = q[0]; try { localStorage.setItem(SKEY, JSON.stringify(a)); } catch (e) {}
+    c.speak(q[1]); nextQ(c, stampQ, 1500);
+  }
+
+  /* ---------- 🎈 Balloon pop: bấm vỡ bóng theo thứ tự chữ cái để đánh vần ---------- */
+  function balloon(c) {
+    S.qs = c.shuffle(words(c).filter(function (w) { var n = (w[1].match(/[a-z]/gi) || []).length; return n >= 3 && n <= 8; })).slice(0, 5);
+    S.n = S.qs.length; balloonQ(c);
+  }
+  function balloonQ(c) {
+    if (S.i >= S.n) return finish(c, "🎈 Pop, pop, pop! Great spelling!", "Bụp bụp bụp! Con đánh vần giỏi lắm!");
+    var q = S.qs[S.i], w = q[1]; S.tries = 0; S.pos = 0; S.need = [];
+    for (var k = 0; k < w.length; k++) if (/[a-z]/i.test(w[k])) S.need.push(k);
+    var ls = mixed(c, S.need.map(function (k) { return w[k].toLowerCase(); }));
+    c.box.innerHTML = top() + head(c, "Pop the balloons in order to spell the word!", "Bấm vỡ bóng bay theo đúng thứ tự để đánh vần từ") +
+      '<div class="mg-stw"><span class="lg-pic" aria-hidden="true">' + c.icon(q[0]) + '</span><div class="mg-spell" data-no-vi>' +
+      w.split("").map(function (ch) { return /[a-z]/i.test(ch) ? '<span class="mg-lt">&nbsp;</span>' : ch === " " ? '<span class="mg-sp"></span>' : '<span class="mg-lt on">' + c.esc(ch) + "</span>"; }).join("") + "</div></div>" +
+      '<div class="mg-balloons" data-no-vi>' + ls.map(function (L, k) {
+        return '<button class="mg-bal" type="button" data-mg="bal" data-w="' + c.esc(L) + '" style="--h:' + ((k * 67 + 10) % 360) + ";--d:" + (-Math.random() * 2).toFixed(1) + 's"><span>' + c.esc(L) + "</span></button>";
+      }).join("") + "</div>";
+  }
+  function balPick(c, b) {
+    if (S.lock || b.classList.contains("pop")) return;
+    var q = S.qs[S.i], at = S.need[S.pos];
+    if (b.getAttribute("data-w") !== q[1][at].toLowerCase()) { S.tries++; shake(b); bad(c); return; }
+    b.classList.remove("wrong"); b.classList.add("pop"); b.disabled = true;
+    var lt = c.box.querySelectorAll(".mg-spell .mg-lt, .mg-spell .mg-sp")[at]; if (lt) { lt.textContent = q[1][at]; lt.classList.add("on"); }
+    S.pos++;
+    if (S.pos < S.need.length) return;
+    hit(c); c.speak(q[1]); nextQ(c, balloonQ, 1500);
+  }
+
   /* ---------- điều phối ---------- */
-  var RUN = { rocket: rocket, broom: broom, mixup: mixup, cater: cater };
+  var RUN = { rocket: rocket, broom: broom, mixup: mixup, cater: cater, frog: frog, puzzle: puzzle, detect: detect, radio: radio, plane: plane, ball: ball, stamp: stamp, balloon: balloon };
   /* Mầm non (young) chưa đọc được chữ: không có trò nào */
-  function list(young, c) { return young ? [] : LIST.filter(function () { return !c || short(c).length >= 2; }); }
+  function enough(k, c) { return WORDS.test(k) ? words(c).length >= 3 : short(c).length >= (k === "puzzle" ? 3 : 2); }
+  function list(young, c) { return young ? [] : LIST.filter(function (g) { return !c || enough(g[0], c); }); }
   function start(kind, box, c) {
     stop(); if (!box || !RUN[kind]) return;
     c.box = box; CTX = c; S = { kind: kind, i: 0, ok: 0, res: [], n: 0 };
-    if (short(c).length < 2) { box.innerHTML = '<p class="muted sk-gstart">No short sentences in this unit yet.' + vi(c, "Unit này chưa có câu ngắn để chơi") + "</p>"; S = null; return; }
+    if (!enough(kind, c)) { box.innerHTML = '<p class="muted sk-gstart">Not enough words in this unit for this game.' + vi(c, "Unit này chưa đủ từ hay câu để chơi trò này") + "</p>"; S = null; return; }
     RUN[kind](c);
   }
   document.addEventListener("click", function (e) {
@@ -237,11 +554,20 @@
     var a = b.getAttribute("data-mg"), c = CTX;
     if (a === "again") return start(S.kind, c.box, c);
     if (S.over) return;
-    if (a === "hear") { if (S.qs[S.i]) c.speak(S.qs[S.i]); return; }
+    if (a === "hear") { var q = S.qs && S.qs[S.i]; if (q) c.speak(Array.isArray(q) ? q[1] : q); b.classList.add("heard"); return; }
     if (a === "rtile") return rocketPick(c, b);
     if (a === "star") return broomPick(c, b);
     if (a === "mw") return mixPick(c, b);
     if (a === "cat") return caterPick(c, b);
+    if (a === "frog") return frogPick(c, b);
+    if (a === "pzl") return pzPick(c, b, "l");
+    if (a === "pzr") return pzPick(c, b, "r");
+    if (a === "det") return detPick(c, b);
+    if (a === "radio") return radioPick(c, b);
+    if (a === "cloud") return cloudPick(c, b);
+    if (a === "ball") return ballPick(c, b);
+    if (a === "letter") return letterPick(c, b);
+    if (a === "bal") return balPick(c, b);
   });
 
   /* ---------- carousel chọn trò (thanh .sk-gtabs của bước 🎮 Play, không đụng thanh của Word bank) ----------
