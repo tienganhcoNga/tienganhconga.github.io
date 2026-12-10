@@ -663,11 +663,11 @@
     if (a === "bal") return balPick(c, b);
   });
 
-  /* ---------- carousel chọn trò (thanh .sk-gtabs của bước 🎮 Play, và .gtabs của Mầm non Giai đoạn 1–4 (preschool.js, cô dặn 2026-12-10); không đụng thanh của Word bank) ----------
+  /* ---------- carousel chọn trò (thanh .sk-gtabs của bước 🎮 Play, và .gtabs của Mầm non Giai đoạn 1–4 (preschool.js, cô dặn 2026-12-10); thanh của Word bank chỉ đổi ở Mầm non, ví dụ Ôn tập nói Mầm non, cô dặn 2026-12-10) ----------
      Vuốt ngang để xem các trò; ‹ › mở trò trước / sau; trò đang mở phóng to, đưa vào giữa, tên hiện to ở dòng dưới. */
   function chips(car) { return [].slice.call(car.querySelectorAll(".chip.gt")); }
   function decorate() {
-    [].forEach.call(document.querySelectorAll(".sk-gtabs:not(.wb-gtabs):not(.mg-car), .gtabs:not(.mg-car)"), function (car) {
+    [].forEach.call(document.querySelectorAll(".sk-gtabs:not(.wb-gtabs):not(.mg-car), .gtabs:not(.mg-car)" + (document.documentElement.getAttribute("data-grade") === "mau-giao" ? ", .wb-gtabs:not(.mg-car)" : "")), function (car) {
       var w = document.createElement("div"); w.className = "mg-carw";
       car.parentNode.insertBefore(w, car); w.appendChild(car); car.classList.add("mg-car");
       w.insertAdjacentHTML("afterbegin", '<button class="mg-arr l" type="button" data-mgc="-1" aria-label="Previous game">‹</button>');
