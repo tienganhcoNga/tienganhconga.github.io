@@ -11,6 +11,8 @@
      🎣 Go fishing  : nghe từ, câu con cá mang đúng hình.
      🚂 Choo-choo   : máy đọc 2–3 từ, bé bấm hình theo đúng thứ tự, mỗi hình đúng thành một toa tàu.
      💂 Royal guard : máy đọc một từ, bé xem hình bạn nhỏ cầm có đúng không: 👍 / 👎.
+   Mầm non và Lớp 1 (trò "hình bay lên" như thả cảm xúc khi gọi video; nghe từ, bấm đúng hình thì hình bay lên):
+     👏 Reactions · ☁️ Up and away · 📹 Video call
 
    Trang dùng:  WordGames.list(young) → [[mã, emoji, tên]]
                 WordGames.start(mã, hộp, ctx) · WordGames.stop()
@@ -175,7 +177,7 @@
   }
 
   /* ---------- 🎣 Go fishing ---------- */
-  var FISH = ["🐟", "🐠", "🐡", "🐟"];
+  var FISH = ["🐟", "🐡", "🐟", "🐡"];
   function fish(c) {
     S.qs = c.shuffle(words(c)).slice(0, 6); S.n = S.qs.length; S.bag = "";
     S.intro = c.young ? "Listen and catch the fish!" : null; fishQ(c);
@@ -341,11 +343,155 @@
     passed(c, b, same ? "Yes! " + q.w[1] + "!" : "No! " + q.w[1] + "!");
   }
 
+  /* ---------- Trò "biểu tượng bay lên" (giống thả cảm xúc khi gọi video, cô dặn 2026-12-10) ----------
+     Máy đọc một từ, bé bấm đúng hình thì hình đó bay lên thành chùm (lắc lư, mờ dần). Chỉ nghe và hình, không có chữ.
+     👏 Reactions   : thanh biểu tượng tròn ở dưới màn hình gọi video, bấm đúng thì hình bay lên.
+     ☁️ Up and away : hình trong bong bóng bay dần lên, bé bấm đúng bong bóng có hình vừa nghe.
+     📹 Video call  : 4 ô bạn trong cuộc gọi, mỗi bạn cầm một hình; bấm đúng thì ô sáng viền, bạn giơ tay, hình bay lên. */
+  var css2 = document.createElement("style");
+  css2.textContent =
+    ".lg-fly{position:fixed;z-index:9999;pointer-events:none;font-size:2.6rem;line-height:1;margin:-.5em 0 0 -.5em;opacity:0;animation:lgFly var(--t,2.6s) ease-out var(--dl,0s) forwards}" +
+    ".lg-fly>i{display:inline-block;font-style:normal;animation:lgSway .9s ease-in-out var(--dl,0s) infinite alternate}.lg-fly img{height:1em;width:auto}.lg-fly .ball{width:1em;height:1em}" +
+    "@keyframes lgFly{0%{opacity:0;transform:translate(0,0) scale(.5)}10%{opacity:1;transform:translate(0,-6vh) scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--up,-62vh)) scale(.9)}}" +
+    "@keyframes lgSway{from{transform:translateX(-12px) rotate(-8deg)}to{transform:translateX(12px) rotate(8deg)}}" +
+    /* 👏 Reactions */
+    ".lg-meet{position:relative;max-width:620px;margin:0 auto;border-radius:22px;background:#202124;padding:14px 14px 12px;color:#fff}" +
+    ".lg-scr{position:relative;height:200px;border-radius:16px;background:linear-gradient(160deg,#3c4043,#2a2c2f);display:grid;place-items:center;overflow:hidden}" +
+    ".lg-scr .me{font-size:5.5rem;line-height:1;animation:lgNod 2.4s ease-in-out infinite}" +
+    ".lg-scr .lg-say{position:absolute;right:12px;top:12px}" +
+    "@keyframes lgNod{50%{transform:translateY(-6px) rotate(-3deg)}}" +
+    ".lg-bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto 0;padding:8px 12px;border-radius:999px;background:#3c4043;width:max-content;max-width:100%}" +
+    ".lg-rx{width:68px;height:68px;border-radius:50%;border:0;background:#4a4e52;font-size:2.3rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,background .15s}" +
+    ".lg-rx:hover,.lg-rx:focus-visible{background:#5f6368;transform:translateY(-4px) scale(1.08)}.lg-rx img{height:1em;width:auto}.lg-rx .ball{width:1em;height:1em}" +
+    ".lg-rx.right{background:#1e8e3e}.lg-rx.wrong{background:#a50e0e;opacity:.55}" +
+    /* ☁️ Up and away */
+    ".lg-sky{position:relative;height:340px;border-radius:18px;overflow:hidden;background:linear-gradient(#8fd3ff,#d9f2ff 70%,#fff6dc);margin:8px 0 12px}" +
+    ".lg-bub2{position:absolute;bottom:-100px;width:92px;height:92px;margin-left:-46px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.35) 30%,rgba(160,215,255,.35) 70%,rgba(255,255,255,.6));box-shadow:0 4px 12px rgba(0,60,120,.18);font-size:2.6rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;animation:lgRise var(--t,7s) linear forwards}" +
+    ".lg-bub2>i{font-style:normal;display:inline-block;animation:lgSway 1.3s ease-in-out infinite alternate}.lg-bub2 img{height:1em;width:auto}.lg-bub2 .ball{width:1em;height:1em}" +
+    ".lg-bub2.wrong{animation-play-state:paused;border-color:var(--lg-bad)}" +
+    "@keyframes lgRise{to{transform:translateY(calc(-340px - 200px))}}@keyframes lgPop{to{transform:scale(1.6);opacity:0}}" +
+    /* 📹 Video call */
+    ".lg-call{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:560px;margin:0 auto;padding:10px;border-radius:22px;background:#202124}" +
+    ".lg-tile2{position:relative;aspect-ratio:4/3;border-radius:14px;border:4px solid transparent;cursor:pointer;padding:0;display:grid;place-items:center;font-size:3.6rem;line-height:1;transition:border-color .2s,transform .15s}" +
+    ".lg-tile2:hover,.lg-tile2:focus-visible{transform:scale(1.03)}.lg-tile2 img{height:1em;width:auto}.lg-tile2 .ball{width:1em;height:1em}" +
+    ".lg-tile2 .fr{position:absolute;left:8px;bottom:6px;font-size:1.6rem;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 6px}" +
+    ".lg-tile2 .mic{position:absolute;right:8px;top:6px;font-size:1.1rem;background:rgba(0,0,0,.35);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}" +
+    ".lg-tile2 .hand{position:absolute;left:8px;top:6px;font-size:1.8rem;animation:lgWave .5s ease-in-out infinite alternate}" +
+    ".lg-tile2.talk{border-color:#8ab4f8;box-shadow:0 0 0 4px rgba(138,180,248,.45)}.lg-tile2.wrong{animation:lgShake .35s;filter:grayscale(.6)}" +
+    "@keyframes lgWave{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}" +
+    "@media (max-width:560px){.lg-rx{width:56px;height:56px;font-size:1.9rem}.lg-scr{height:150px}.lg-sky{height:300px}.lg-bub2{width:80px;height:80px;margin-left:-40px;font-size:2.2rem}}" +
+    "@media (prefers-reduced-motion:reduce){.lg-fly{animation:lgFade 1.2s ease-out var(--dl,0s) forwards}.lg-fly>i,.lg-bub2>i,.lg-scr .me,.lg-tile2 .hand{animation:none}.lg-bub2{animation-duration:14s}@keyframes lgFade{0%,60%{opacity:1}100%{opacity:0}}}";
+  document.head.appendChild(css2);
+  /* chùm hình bay lên từ phần tử el (như thả cảm xúc) */
+  function flyUp(c, el, ic, n) {
+    var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3;
+    for (var k = 0; k < (n || 7); k++) {
+      var s = document.createElement("span"); s.className = "lg-fly"; s.setAttribute("aria-hidden", "true");
+      s.innerHTML = "<i>" + c.icon(ic) + "</i>";
+      s.style.left = (x + (Math.random() - 0.5) * r.width * 0.5) + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.round((Math.random() - 0.5) * 160) + "px");
+      s.style.setProperty("--up", -(45 + Math.random() * 25) + "vh");
+      s.style.setProperty("--dl", (k * 0.13).toFixed(2) + "s");
+      s.style.setProperty("--t", (2.2 + Math.random() * 0.8).toFixed(2) + "s");
+      if (k % 3 === 2) s.style.fontSize = "1.9rem";
+      document.body.appendChild(s);
+      (function (s) { setTimeout(function () { s.remove(); }, 4200); })(s);
+    }
+  }
+  /* bấm đúng: bay lên, khen, sang câu sau */
+  function flyRight(c, b, q, ms) {
+    mark(); good(c); S.lock = true; flyUp(c, b, q[0]);
+    c.speak("Yes! " + q[1] + "!");
+    var mine = S; later(function () { if (S === mine) { S.lock = false; S.i++; QF[S.kind](c); } }, ms || 1900);
+  }
+  function flyWrong(c, b, q) {
+    if (!b.classList.contains("wrong")) S.tries++;
+    b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); bad(c); c.speak(q[1]);
+    if (S.kind === "rise") later(function () { b.classList.remove("wrong"); }, 700); /* bong bóng sai đứng lại một chút rồi bay tiếp */
+  }
+  function flyEnd(c, emo) { return finish(c, emo + " Yay!", "Giỏi quá!"); }
+
+  /* 👏 Reactions */
+  function react(c) { S.qs = c.shuffle(words(c)).slice(0, 8); S.n = S.qs.length; S.intro = "Listen and tap the picture. Watch it fly!"; reactQ(c); }
+  function reactQ(c) {
+    if (S.i >= S.n) return flyEnd(c, "👏");
+    var q = S.qs[S.i]; S.tries = 0;
+    var opts = c.shuffle([q].concat(distract(c, q, 4)));
+    c.box.innerHTML = top() + '<div class="lg-meet"><div class="lg-scr"><span class="me" aria-hidden="true">🧒</span>' + say(c, true) + "</div>" +
+      '<div class="lg-bar">' + opts.map(function (w, k) { return '<button class="lg-rx" type="button" data-lg="fly" data-w="' + c.esc(w[1]) + '" aria-label="picture ' + (k + 1) + '">' + pic(c, w) + "</button>"; }).join("") + "</div></div>";
+    sayQ(c, q[1]);
+  }
+
+  /* ☁️ Up and away: bong bóng bay lên, bé bấm đúng bong bóng có hình vừa nghe */
+  function rise(c) { S.qs = c.shuffle(words(c)).slice(0, 6); S.n = S.qs.length; S.intro = "Listen. Tap the right bubble!"; riseQ(c); }
+  function riseQ(c) {
+    if (S.i >= S.n) return flyEnd(c, "☁️");
+    var q = S.qs[S.i], mine = S; S.tries = 0;
+    var pool = [q].concat(distract(c, q, 3)), lane = 0, cnt = 0, LANES = [14, 38, 62, 86];
+    c.box.innerHTML = top() + '<div class="lg-head">' + say(c, true) + '</div><div class="lg-sky" aria-label="sky"></div>';
+    var sky = c.box.querySelector(".lg-sky");
+    function spawn() {
+      if (S !== mine || S.lock || !document.contains(sky)) return false;
+      if (!sky.offsetParent) return true; /* bước chơi đang ẩn: chờ */
+      /* hình đúng ra ít nhất một lần trong mỗi 3 bong bóng */
+      var others = pool.slice(1), w = cnt % 3 === 1 || !others.length ? q : others[Math.floor(Math.random() * others.length)]; cnt++;
+      lane = (lane + 1 + Math.floor(Math.random() * 3)) % 4;
+      var b = document.createElement("button"); b.type = "button"; b.className = "lg-bub2";
+      b.setAttribute("data-lg", "fly"); b.setAttribute("data-w", w[1]); b.setAttribute("aria-label", "bubble " + cnt);
+      b.style.left = LANES[lane] + "%"; b.style.setProperty("--t", (c.young ? 7.5 : 6) + Math.random() * 1.5 + "s");
+      b.innerHTML = "<i>" + pic(c, w) + "</i>";
+      b.addEventListener("animationend", function (e) { if (e.animationName === "lgRise") b.remove(); });
+      sky.appendChild(b); return true;
+    }
+    later(function () {
+      if (!spawn()) return;
+      var iv = setInterval(function () { if (!spawn()) clearInterval(iv); }, c.young ? 1500 : 1200); timers.push(iv);
+    }, S.intro ? 1500 : 500);
+    sayQ(c, q[1]);
+  }
+  function risePick(c, b, q) {
+    var sky = b.parentNode, r = b.getBoundingClientRect(), p = sky.getBoundingClientRect();
+    /* giữ bong bóng đứng lại tại chỗ rồi nổ */
+    b.style.animation = "none"; b.style.bottom = (p.bottom - r.bottom) + "px"; void b.offsetWidth; b.style.animation = "lgPop .35s ease-out forwards";
+    flyRight(c, b, q, 2000);
+    later(function () { [].forEach.call(sky.querySelectorAll(".lg-bub2"), function (x) { x.style.animationPlayState = "paused"; x.style.opacity = ".35"; }); }, 0);
+  }
+
+  /* 📹 Video call: 4 bạn, mỗi bạn cầm một hình */
+  var FRIENDS = ["🐶", "🐱", "🐰", "🐻", "🐼", "🦊"], TILE_BG = ["#5b8def", "#e8710a", "#12a4af", "#d93a8f", "#7c4dff", "#188038"];
+  function call(c) { S.qs = c.shuffle(words(c)).slice(0, 8); S.n = S.qs.length; S.intro = "Listen. Who has it? Tap your friend!"; S.fr = c.shuffle(FRIENDS.slice()).slice(0, 4); callQ(c); }
+  function callQ(c) {
+    if (S.i >= S.n) return flyEnd(c, "📹");
+    var q = S.qs[S.i]; S.tries = 0;
+    var opts = c.shuffle([q].concat(distract(c, q, 3))), bg = c.shuffle(TILE_BG.slice());
+    c.box.innerHTML = top() + '<div class="lg-head">' + say(c, true) + "</div>" +
+      '<div class="lg-call">' + opts.map(function (w, k) {
+        return '<button class="lg-tile2" type="button" data-lg="fly" data-w="' + c.esc(w[1]) + '" aria-label="friend ' + (k + 1) + '" style="background:' + bg[k] + '">' + pic(c, w) +
+          '<span class="fr" aria-hidden="true">' + S.fr[k % S.fr.length] + '</span><span class="mic" aria-hidden="true">🔇</span></button>';
+      }).join("") + "</div>";
+    sayQ(c, q[1]);
+  }
+  function callPick(c, b, q) {
+    b.classList.add("talk"); b.insertAdjacentHTML("beforeend", '<span class="hand" aria-hidden="true">✋</span>');
+    var m = b.querySelector(".mic"); if (m) m.textContent = "🎤";
+    flyRight(c, b, q);
+  }
+  function flyPick(c, b) {
+    var q = S.qs[S.i]; if (!q || S.lock) return;
+    if (b.getAttribute("data-w") !== q[1]) return flyWrong(c, b, q);
+    if (S.kind === "rise") return risePick(c, b, q);
+    if (S.kind === "call") return callPick(c, b, q);
+    b.classList.add("right"); flyRight(c, b, q);
+  }
+
   /* ---------- điều phối ---------- */
-  var RUN = { race: race, fish: fish, metro: metro, train: train, guard: guard };
-  var QF = { race: raceQ, fish: fishQ, metro: metroQ, train: trainQ, guard: guardQ };
+  var RUN = { race: race, fish: fish, metro: metro, train: train, guard: guard, react: react, rise: rise, call: call };
+  var QF = { race: raceQ, fish: fishQ, metro: metroQ, train: trainQ, guard: guardQ, react: reactQ, rise: riseQ, call: callQ };
+  /* Trò bay lên: Mầm non và Lớp 1 (Lớp 4 đã lớn, không thêm) */
+  var FLY = [["react", "👏", "Reactions"], ["rise", "☁️", "Up and away"], ["call", "📹", "Video call"]];
   function list(young, c) {
-    return (young ? YOUNG : OLD).filter(function (g) { return g[0] !== "metro" || !c || sentences(c).length >= 2; });
+    var g = document.documentElement.getAttribute("data-grade");
+    return (young ? YOUNG : OLD).concat(young || g === "lop-1" ? FLY : []).filter(function (g) { return g[0] !== "metro" || !c || sentences(c).length >= 2; });
   }
   function start(kind, box, c) {
     stop(); if (!box || !RUN[kind]) return;
@@ -369,6 +515,7 @@
     if (a === "car") return carPick(c, b);
     if (a === "pass") return passPick(c, b);
     if (a === "yn") return ynPick(c, b);
+    if (a === "fly") return flyPick(c, b);
   });
   window.addEventListener("resize", function () { if (S && S.kind === "metro") station(); });
   window.WordGames = { list: list, has: function (k) { return !!RUN[k]; }, start: start, stop: stop };
