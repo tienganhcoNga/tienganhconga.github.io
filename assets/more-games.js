@@ -26,9 +26,9 @@
   css.textContent =
     /* carousel chọn trò */
     ".mg-carw{position:relative;margin:0 0 4px}" +
-    ".sk-gtabs.mg-car{position:relative;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 48px;margin:0;gap:10px;scroll-padding-inline:48px;" +
+    ".mg-car{position:relative;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 48px;margin:0;gap:10px;scroll-padding-inline:48px;" +
     "-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}" +
-    ".sk-gtabs.mg-car::-webkit-scrollbar{display:none}" +
+    ".mg-car::-webkit-scrollbar{display:none}" +
     ".mg-car .chip.gt{flex:0 0 auto;scroll-snap-align:center;min-width:100px;min-height:84px;transition:transform .25s,opacity .25s,box-shadow .25s}" +
     ".mg-car.on .chip.gt{opacity:.55}" +
     ".mg-car.on .chip.gt[aria-pressed=\"true\"]{opacity:1;transform:scale(1.15);box-shadow:0 6px 16px rgba(0,0,0,.18)}" +
@@ -663,11 +663,11 @@
     if (a === "bal") return balPick(c, b);
   });
 
-  /* ---------- carousel chọn trò (thanh .sk-gtabs của bước 🎮 Play, không đụng thanh của Word bank) ----------
+  /* ---------- carousel chọn trò (thanh .sk-gtabs của bước 🎮 Play, và .gtabs của Mầm non Giai đoạn 1–4 (preschool.js, cô dặn 2026-12-10); không đụng thanh của Word bank) ----------
      Vuốt ngang để xem các trò; ‹ › mở trò trước / sau; trò đang mở phóng to, đưa vào giữa, tên hiện to ở dòng dưới. */
   function chips(car) { return [].slice.call(car.querySelectorAll(".chip.gt")); }
   function decorate() {
-    [].forEach.call(document.querySelectorAll(".sk-gtabs:not(.wb-gtabs):not(.mg-car)"), function (car) {
+    [].forEach.call(document.querySelectorAll(".sk-gtabs:not(.wb-gtabs):not(.mg-car), .gtabs:not(.mg-car)"), function (car) {
       var w = document.createElement("div"); w.className = "mg-carw";
       car.parentNode.insertBefore(w, car); w.appendChild(car); car.classList.add("mg-car");
       w.insertAdjacentHTML("afterbegin", '<button class="mg-arr l" type="button" data-mgc="-1" aria-label="Previous game">‹</button>');
