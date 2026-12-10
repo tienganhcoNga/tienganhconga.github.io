@@ -371,6 +371,156 @@ var EXAMS=[
    inst:"Talk about your summer holiday. Say 4–5 sentences.",
    qs:["Where were you last summer?","Were you at the beach or in the countryside?","What did you do?","Did you like it?"],
    model:"Last summer, I was in the countryside with my family. My grandparents live there. The village is quiet and nice. I can ride a bike and fly a kite there. I had a great holiday!"}
+]},
+
+/* ===================== ĐỀ 4 ===================== */
+{id:"de4",n:"Đề 4",tasks:[
+  /* --- PART 1: LISTENING --- */
+  {part:1,type:"mc",listen:true,title:"Listen and tick ✓",
+   inst:"Listen. Choose the correct answer.",
+   items:[
+    {audio:"My friend Ploy is from Thailand.",q:"Where is Ploy from?",opts:["Malaysia","Singapore","Thailand"],a:2},
+    {audio:"I have breakfast at six thirty every morning.",q:"What time does she have breakfast?",opts:["6:00","6:30","7:00"],a:1},
+    {audio:"It's Tuesday. We have maths and science today.",q:"What day is it?",opts:["Monday","Tuesday","Thursday"],a:1},
+    {audio:"He can play the guitar, but he can't play the piano.",q:"What can he do?",opts:["play the piano","sing","play the guitar"],a:2},
+    {audio:"I want some chips and grapes, please.",q:"What does he want?",opts:["chips and grapes","lemonade and jam","juice and water"],a:0}
+   ]},
+  {part:1,type:"mc",listen:true,title:"Listen and choose",
+   inst:"Listen to the conversation. Choose the correct answer.",
+   items:[
+    {audio:"Where are you from, Akiko? I'm from Japan. I live in a big city called Tokyo.",q:"Akiko lives in ___.",opts:["London","Sydney","Tokyo"],a:2},
+    {audio:"What do you do on Saturdays, Lan? I visit my grandparents. They live in the countryside.",q:"Lan visits her grandparents on ___.",opts:["Fridays","Saturdays","Sundays"],a:1},
+    {audio:"Is there a gym at your school? Yes, there is. There's also a big library.",q:"The school has a gym and a ___.",opts:["garden","playground","library"],a:2},
+    {audio:"When's the sports day? It's in September. I want to play table tennis.",q:"She wants to ___.",opts:["run a race","play volleyball","play table tennis"],a:2},
+    {audio:"Where were you last weekend, Tom? I was in London with my parents. We visited Big Ben.",q:"Tom was in ___ last weekend.",opts:["Tokyo","London","Sydney"],a:1}
+   ]},
+  {part:1,type:"match",listen:true,title:"Listen and draw lines",
+   inst:"Listen and match.",
+   left:["Ploy","Jack","Lan","Minh","Mary"],
+   right:["🎸 guitar","🏖️ beach","🇹🇭 Thailand","⏰ 7:30","📅 April"],
+   audios:["Ploy is from Thailand.","Jack can play the guitar.","Lan was at the beach last summer.","Minh goes to school at seven thirty.","Mary's birthday is in April."],
+   answers:[2,0,1,3,4]},
+  {part:1,type:"fill",listen:true,title:"Listen and complete",
+   inst:"Listen and write the missing words.",
+   audio:"My name is Minh. I'm from Viet Nam. I live in a house in a small village. I go to school at seven o'clock. I have English and maths on Mondays. My favourite subject is IT because I like computers. Last weekend, I was in the countryside with my grandparents.",
+   text:"My name is Minh. I'm from Viet Nam. I live in a {1} in a small village. I go to school at {2} o'clock. I have English and maths on {3}. My favourite subject is {4} because I like computers. Last weekend, I was in the {5} with my grandparents.",
+   answers:["house","seven","Mondays","IT","countryside"]},
+
+  /* --- PART 2: READING AND WRITING --- */
+  {part:2,type:"match",title:"Look and match",
+   inst:"Match the pictures with the correct words.",
+   left:["🎹","⛺","🏃","🌳","💻"],
+   right:["computer room","campsite","run a race","play the piano","garden"],
+   answers:[3,1,2,4,0]},
+  {part:2,type:"fill",title:"Read and complete",
+   inst:"Choose a word from the box to complete each sentence.",
+   bank:["Saturday","guitar","village","January","playground"],
+   text:"1. On {1}, I don't go to school. I do housework.\n2. He can play the {2} very well. He wants to be a singer.\n3. My school is in a small {3} near the mountains.\n4. Her birthday is in {4}. It's very cold.\n5. The children are running in the {5}.",
+   answers:["Saturday","guitar","village","January","playground"]},
+  {part:2,type:"reorder",title:"Put the words in the correct order",
+   inst:"Rearrange the words to make a sentence.",
+   items:[
+    {words:["Where","are","you","from","?"],answer:"Where are you from?"},
+    {words:["I","have","breakfast","at","seven o'clock","."],answer:"I have breakfast at seven o'clock."},
+    {words:["Can","you","play","the piano","?"],answer:"Can you play the piano?"},
+    {words:["There","are","two","gardens","at my school","."],answer:"There are two gardens at my school."},
+    {words:["She","was","in","Tokyo","last summer","."],answer:"She was in Tokyo last summer."}
+   ]},
+  {part:2,type:"qa",title:"Read and answer",
+   inst:"Read the passage. Then answer the questions.",
+   passage:"Hello! My name is Lan. I live in a flat in Le Loi Street. The street is busy. My school is in the city. There are four buildings and a big gym. I can play badminton and swim. My favourite subject is English because I like talking to my friends. My birthday is in January. Last summer, I was at a campsite near the mountains. It was quiet and nice.",
+   items:[
+    {q:"Where does Lan live?",a:"She lives in Le Loi Street."},
+    {q:"How many buildings are there at her school?",a:"There are four buildings."},
+    {q:"What can she do?",a:"She can play badminton and swim."},
+    {q:"When is her birthday?",a:"It's in January."},
+    {q:"Where was she last summer?",a:"She was at a campsite."}
+   ]},
+
+  /* --- PART 3: SPEAKING --- */
+  {part:3,type:"speaking",title:"Getting to know you",
+   inst:"Answer the questions about yourself.",
+   qs:["Where are you from?","What time do you go to school?","What day do you have English?","What can you do?","Where were you last weekend?"],
+   model:"I'm from Viet Nam. I go to school at seven o'clock. I have English on ___ and ___. I can ___ and ___. Last weekend, I was ___."},
+  {part:3,type:"speaking",title:"Talk about your best friend",
+   inst:"Tell about your best friend. Say 4–5 sentences.",
+   qs:["What's your friend's name?","Where is he or she from?","What can he or she do?","What is his or her favourite subject?"],
+   model:"My best friend is ___. She's from Viet Nam. She can sing and dance. Her favourite subject is music because she wants to be a singer. We play together at the weekend."}
+]},
+
+/* ===================== ĐỀ 5 ===================== */
+{id:"de5",n:"Đề 5",tasks:[
+  /* --- PART 1: LISTENING --- */
+  {part:1,type:"mc",listen:true,title:"Listen and tick ✓",
+   inst:"Listen. Choose the correct answer.",
+   items:[
+    {audio:"He lives in a house in the countryside. It's very quiet.",q:"Where does he live?",opts:["in the city","in the countryside","in the town"],a:1},
+    {audio:"I go home at four forty-five every afternoon.",q:"What time does she go home?",opts:["4:15","4:30","4:45"],a:2},
+    {audio:"Today is Thursday. I have history and geography.",q:"What day is it today?",opts:["Wednesday","Thursday","Friday"],a:1},
+    {audio:"She can dance and fly a kite, but she can't swim.",q:"What can't she do?",opts:["dance","fly a kite","swim"],a:2},
+    {audio:"Our sports day is in December. I want to run a race.",q:"When is the sports day?",opts:["November","December","October"],a:1}
+   ]},
+  {part:1,type:"mc",listen:true,title:"Listen and choose",
+   inst:"Listen to the conversation. Choose the correct answer.",
+   items:[
+    {audio:"Where is your school? It's in the town. How many buildings are there? There are two buildings and a big garden.",q:"There are ___ buildings at the school.",opts:["two","three","four"],a:0},
+    {audio:"When's your birthday, Nam? It's in July. What do you want? I want some juice, please.",q:"Nam's birthday is in ___.",opts:["June","July","August"],a:1},
+    {audio:"What's your favourite subject? It's Vietnamese. Why? Because I like reading stories.",q:"His favourite subject is ___.",opts:["English","maths","Vietnamese"],a:2},
+    {audio:"Can your brother cook? No, he can't, but he can ride a horse.",q:"His brother can ___.",opts:["cook","ride a horse","ride a bike"],a:1},
+    {audio:"Were you in Bangkok last summer? Yes, I was. It was hot but fun!",q:"She was in ___ last summer.",opts:["London","Bangkok","Sydney"],a:1}
+   ]},
+  {part:1,type:"match",listen:true,title:"Listen and draw lines",
+   inst:"Listen and match.",
+   left:["Nam","Hoa","Tom","Akiko","Lan"],
+   right:["🏐 volleyball","⏰ 6:30","🇯🇵 Japan","📚 library","🎂 July"],
+   audios:["Nam wants to play volleyball on sports day.","Hoa gets up at six thirty.","Tom's favourite place at school is the library.","Akiko is from Japan.","Lan's birthday is in July."],
+   answers:[0,1,3,2,4]},
+  {part:1,type:"fill",listen:true,title:"Listen and complete",
+   inst:"Listen and write the missing words.",
+   audio:"My name is Tom. I'm from Australia. I live in Sydney. My school is big. There are five buildings and a swimming pool. I go to school at eight o'clock. My favourite subject is science. I can swim and play volleyball. Last summer, I was in Bangkok with my family.",
+   text:"My name is Tom. I'm from {1}. I live in Sydney. My school is big. There are five buildings and a swimming {2}. I go to school at {3} o'clock. My favourite subject is {4}. I can swim and play volleyball. Last summer, I was in {5} with my family.",
+   answers:["Australia","pool","eight","science","Bangkok"]},
+
+  /* --- PART 2: READING AND WRITING --- */
+  {part:2,type:"match",title:"Look and match",
+   inst:"Match the pictures with the correct words.",
+   left:["🏊","🎵","🏢","🪁","🍋"],
+   right:["lemonade","building","swim","music","fly a kite"],
+   answers:[2,3,1,4,0]},
+  {part:2,type:"fill",title:"Read and complete",
+   inst:"Choose a word from the box to complete each sentence.",
+   bank:["December","horse","flat","badminton","maths"],
+   text:"1. I live in a {1} in Nguyen Hue Street. It's on the third floor.\n2. Our sports day is in {2}. I want to play volleyball.\n3. She can ride a {3} very well. It's amazing!\n4. I like playing {4} with my friends in the playground.\n5. His favourite subject is {5} because he likes numbers.",
+   answers:["flat","December","horse","badminton","maths"]},
+  {part:2,type:"reorder",title:"Put the words in the correct order",
+   inst:"Rearrange the words to make a sentence.",
+   items:[
+    {words:["I","get up","at","six thirty","."],answer:"I get up at six thirty."},
+    {words:["Do","you","have","science","today","?"],answer:"Do you have science today?"},
+    {words:["Her","birthday","is","in","July","."],answer:"Her birthday is in July."},
+    {words:["She","can","dance","and","fly a kite","."],answer:"She can dance and fly a kite."},
+    {words:["Were","you","at the beach","last weekend","?"],answer:"Were you at the beach last weekend?"}
+   ]},
+  {part:2,type:"qa",title:"Read and answer",
+   inst:"Read the passage. Then answer the questions.",
+   passage:"Hello! My name is Tom. I'm from Australia. I live in a big house in Sydney. The city is noisy but fun. My school has three buildings, a library and a swimming pool. I go to school at eight o'clock. My favourite subjects are science and PE. I want to be a footballer. I can swim and play volleyball. Last summer, I was in Bangkok with my family. It was hot and exciting!",
+   items:[
+    {q:"Where is Tom from?",a:"He's from Australia."},
+    {q:"What is there at his school?",a:"There are three buildings, a library and a swimming pool."},
+    {q:"What time does he go to school?",a:"He goes to school at eight o'clock."},
+    {q:"What does he want to be?",a:"He wants to be a footballer."},
+    {q:"Where was he last summer?",a:"He was in Bangkok."}
+   ]},
+
+  /* --- PART 3: SPEAKING --- */
+  {part:3,type:"speaking",title:"Getting to know you",
+   inst:"Answer the questions about yourself.",
+   qs:["Where do you live? What is your street like?","What subjects do you have on Tuesdays?","When is your birthday?","What do you want to be? Why?","Where were you last summer?"],
+   model:"I live in ___ Street. It's ___. On Tuesdays, I have ___ and ___. My birthday is in ___. I want to be a ___ because ___. Last summer, I was ___."},
+  {part:3,type:"speaking",title:"Talk about your sports day",
+   inst:"Tell about your school's sports day. Say 4–5 sentences.",
+   qs:["When is your sports day?","What do you want to do?","Can you do it?","Do you like sports day?"],
+   model:"Our sports day is in November. I want to play volleyball. Yes, I can play it. My friends want to run a race. We cheer for our team. I love sports day!"}
 ]}
 ];
 
