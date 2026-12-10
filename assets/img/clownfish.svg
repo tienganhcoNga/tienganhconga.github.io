@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="clownfish">
+<!-- Cá hề nhìn nghiêng quay sang trái: thân cam tròn, 3 vằn trắng viền đen, đuôi quạt, mắt to. Thay cho 🐠 (Windows 10 vẽ 🐠 bị cụt đuôi). Dùng: i:clownfish.svg -->
+<g stroke="#1d1d1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M98 64 l22 -22 q4 22 0 44 z" fill="#f57c00"/>
+<path d="M60 30 q10 -14 26 -6 l-6 12 z" fill="#f57c00"/>
+<path d="M58 98 q10 14 24 6 l-6 -10 z" fill="#f57c00"/>
+<ellipse cx="60" cy="64" rx="48" ry="34" fill="#ff8a1f"/>
+<path d="M38 34 q-8 30 0 60 l12 2 q-8 -32 0 -64 z" fill="#fff"/>
+<path d="M68 30 q-6 34 0 68 l12 -2 q-6 -32 0 -64 z" fill="#fff"/>
+<path d="M96 46 q4 18 0 36 l7 -6 q3 -12 0 -24 z" fill="#fff"/>
+</g>
+<circle cx="25" cy="56" r="7" fill="#fff" stroke="#1d1d1d" stroke-width="3"/>
+<circle cx="24" cy="56" r="3.5" fill="#1d1d1d"/>
+<path d="M14 72 q5 4 10 2" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="blue paw prints">
+<!-- Hai dấu chân mèo màu xanh dương (mèo giẫm sơn xanh): mỗi dấu một nệm lớn và 4 ngón tròn. Dùng: i:blue-paws.svg -->
+<g fill="#1e88e5" stroke="#0d3c74" stroke-width="3">
+<g transform="translate(36 78) rotate(-14)"><ellipse cx="0" cy="8" rx="17" ry="14"/><circle cx="-17" cy="-12" r="7"/><circle cx="-6" cy="-22" r="7"/><circle cx="7" cy="-22" r="7"/><circle cx="18" cy="-12" r="7"/></g>
+<g transform="translate(90 44) rotate(14)"><ellipse cx="0" cy="8" rx="17" ry="14"/><circle cx="-17" cy="-12" r="7"/><circle cx="-6" cy="-22" r="7"/><circle cx="7" cy="-22" r="7"/><circle cx="18" cy="-12" r="7"/></g>
+</g>
+</svg>

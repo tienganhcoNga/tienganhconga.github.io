@@ -46,7 +46,7 @@ LopHocVocab.add("mau-giao", {
     ["🐢","turtle","con rùa"],
     ["⭐","starfish","sao biển"],
     ["🐬","dolphin","cá heo"],
-    ["🐠","clownfish","cá hề"],
+    ["i:clownfish.svg","clownfish","cá hề"],
     ["i:seahorse.svg","seahorse","cá ngựa"],
     ["🐡","pufferfish","cá nóc"]
   ]},
@@ -296,7 +296,7 @@ LopHocVocab.add("mau-giao", {
     ["i:wings.svg","wings","đôi cánh","","Animal bodies"],
     ["🐥","beak","cái mỏ","","Animal bodies"],
     ["🐻","fur","bộ lông thú","","Animal bodies"],
-    ["🐠","fins","vây cá","","Animal bodies"],
+    ["🐟","fins","vây cá","","Animal bodies"],
     ["🐂","horns","sừng","","Animal bodies"]
   ]},
   c5: { n:"Stage 3 · Unit 5", en:"Pretty, Clean and New", vi:"Đẹp và xấu, sạch và bẩn, mới và cũ", ic:"🌸", w:[
@@ -406,7 +406,7 @@ LopHocVocab.add("mau-giao", {
   d4: { n:"Stage 4 · Unit 4", en:"Pets, Wild Animals and Bugs", vi:"Vật nuôi, động vật hoang dã, côn trùng", ic:"🐞", w:[
     ["🐶","dog","con chó","","Pets"],
     ["🐰","rabbit","con thỏ","","Pets"],
-    ["🐠","goldfish","cá vàng","","Pets"],
+    ["i:goldfish.svg","goldfish","cá vàng","","Pets"],
     ["🐯","tiger","con hổ","","Wild animals"],
     ["🐒","monkey","con khỉ","","Wild animals"],
     ["🐻","bear","con gấu","","Wild animals"],

@@ -15,13 +15,13 @@ window.WORDBANK = { sections: [
   { ic: "🐄", en: "Farm animals", vi: "Vật nuôi ở trang trại", w:
     "🐄 cow=con bò; 🐖 pig=con lợn; 🦆 duck=con vịt; 🐔 chicken=con gà; 🐔 hen=gà mái; 🐓 rooster=gà trống; 🐤 chick=gà con; 🐑 sheep=con cừu; 🐐 goat=con dê; 🐴 horse=con ngựa; 🐃 buffalo=con trâu; 🐂 ox=con bò đực; 🦃 turkey=gà tây; 🐰 rabbit=con thỏ; 🐴 donkey=con lừa^2; 🦙 llama=lạc đà không bướu^2; 🧑‍🌾 farm=nông trại" },
   { ic: "🐶", en: "Pets", vi: "Thú cưng", w:
-    "🐾 pet=thú cưng; 🐶 dog=con chó; 🐕 puppy=chó con; 🐱 cat=con mèo; 🐈 kitten=mèo con; 🐹 hamster=chuột hamster; 🐠 goldfish=cá vàng; 🦜 parrot=con vẹt; 🐰 bunny=thỏ con; 🐢 turtle=con rùa" },
+    "🐾 pet=thú cưng; 🐶 dog=con chó; 🐕 puppy=chó con; 🐱 cat=con mèo; 🐈 kitten=mèo con; 🐹 hamster=chuột hamster; i:goldfish.svg goldfish=cá vàng; 🦜 parrot=con vẹt; 🐰 bunny=thỏ con; 🐢 turtle=con rùa" },
   { ic: "🦁", en: "Wild animals", vi: "Động vật hoang dã", w:
     "🦁 lion=sư tử; 🐯 tiger=con hổ; 🐘 elephant=con voi; 🦒 giraffe=hươu cao cổ; 🐒 monkey=con khỉ; 🦓 zebra=ngựa vằn; 🐻 bear=con gấu; 🐼 panda=gấu trúc; 🦊 fox=con cáo; 🐺 wolf=chó sói; 🦌 deer=con hươu; 🦘 kangaroo=chuột túi; 🦛 hippo=hà mã; 🦏 rhino=tê giác; 🦍 gorilla=khỉ đột; 🐪 camel=lạc đà; 🐨 koala=gấu túi; 🐿️ squirrel=con sóc; 🦔 hedgehog=con nhím; 🦇 bat=con dơi; 🐭 mouse=con chuột; 🐆 leopard=con báo; 🦝 raccoon=gấu mèo^2; 🦥 sloth=con lười^2; 🦦 otter=rái cá^2; 🐻 polar bear=gấu Bắc Cực; 🏞️ zoo=sở thú; 🌳 jungle=rừng rậm^2" },
   { ic: "🐦", en: "Birds", vi: "Các loài chim", w:
     "🐦 bird=con chim; 🦉 owl=con cú; 🦅 eagle=đại bàng; 🐧 penguin=chim cánh cụt; 🦚 peacock=con công; 🦢 swan=thiên nga; 🦩 flamingo=hồng hạc; 🕊️ dove=chim bồ câu; 🦜 parrot=con vẹt; 🐥 baby bird=chim non; 🐣 nest=tổ chim; 🥚 egg=quả trứng; 🦚 feather=lông vũ; 🦆 duck=con vịt; 🐓 rooster=gà trống" },
   { ic: "🐟", en: "Fish and sea animals", vi: "Cá và sinh vật biển", w:
-    "🐟 fish=con cá; 🐠 tropical fish=cá nhiệt đới; 🐡 pufferfish=cá nóc; 🦈 shark=cá mập; 🐳 whale=cá voi; 🐬 dolphin=cá heo; 🐙 octopus=bạch tuộc; 🦑 squid=con mực; ⭐ starfish=sao biển; 🐢 sea turtle=rùa biển; 🐚 shell=vỏ sò, vỏ ốc; 🌊 sea=biển; 🌊 ocean=đại dương^2" },
+    "🐟 fish=con cá; i:clownfish.svg tropical fish=cá nhiệt đới; 🐡 pufferfish=cá nóc; 🦈 shark=cá mập; 🐳 whale=cá voi; 🐬 dolphin=cá heo; 🐙 octopus=bạch tuộc; 🦑 squid=con mực; ⭐ starfish=sao biển; 🐢 sea turtle=rùa biển; 🐚 shell=vỏ sò, vỏ ốc; 🌊 sea=biển; 🌊 ocean=đại dương^2" },
   { ic: "🦀", en: "Crabs, shrimps and lobsters", vi: "Giáp xác (cua, tôm, tôm hùm)", w:
     "🦀 crab=con cua; 🦐 shrimp=con tôm; 🦞 lobster=tôm hùm; 🐚 hermit crab=ốc mượn hồn; 🦞 crayfish=tôm càng^2; 🦐 prawn=tôm he^3; 🦀 claws=cái càng; 🛡️ hard shell=lớp vỏ cứng^2; 🦵 ten legs=mười cái chân^2; 🦐 crustacean=loài giáp xác^3" },
   { ic: "🐍", en: "Reptiles", vi: "Bò sát", w:
@@ -33,7 +33,7 @@ window.WORDBANK = { sections: [
   { ic: "🕷️", en: "Small creatures", vi: "Các con vật nhỏ khác", w:
     "🕷️ spider=con nhện; 🕸️ web=mạng nhện; 🐌 snail=con ốc sên; 🐛 worm=con giun, con sâu; 🦂 scorpion=bọ cạp^2; 🕷️ eight legs=tám cái chân" },
   { ic: "🐒", en: "Animal bodies", vi: "Bộ phận của con vật", w:
-    "🐒 tail=cái đuôi; 🦅 wings=đôi cánh; 🐾 paws=bàn chân (con vật); 🐥 beak=cái mỏ; 🐻 fur=bộ lông thú; 🐠 fins=vây cá; 🐂 horns=sừng; 🦀 claws=cái càng, móng vuốt; 🦚 feather=lông vũ; 🦒 neck=cái cổ; 🐘 trunk=vòi voi; 🦁 mane=cái bờm^2; 🐱 whiskers=ria mép^2; 🦓 stripes=sọc vằn^2; 🐆 spots=đốm^2; 🐍 scales=vảy^2; 🦒 long neck=cổ dài; 🐰 long ears=tai dài; 🐘 long nose=mũi dài; 🐒 long tail=đuôi dài; 🐦 two wings=hai cánh" },
+    "🐒 tail=cái đuôi; 🦅 wings=đôi cánh; 🐾 paws=bàn chân (con vật); 🐥 beak=cái mỏ; 🐻 fur=bộ lông thú; 🐟 fins=vây cá; 🐂 horns=sừng; 🦀 claws=cái càng, móng vuốt; 🦚 feather=lông vũ; 🦒 neck=cái cổ; 🐘 trunk=vòi voi; 🦁 mane=cái bờm^2; 🐱 whiskers=ria mép^2; 🦓 stripes=sọc vằn^2; 🐆 spots=đốm^2; 🐍 scales=vảy^2; 🦒 long neck=cổ dài; 🐰 long ears=tai dài; 🐘 long nose=mũi dài; 🐒 long tail=đuôi dài; 🐦 two wings=hai cánh" },
   { ic: "🔊", en: "Animal sounds", vi: "Tiếng kêu của con vật", w:
     "🐄 moo=ò ò (bò); 🐖 oink=ủn ỉn (lợn); 🦆 quack=cạc cạc (vịt); 🐔 cluck=cục tác (gà); 🐶 woof=gâu gâu (chó); 🐶 bark=sủa; 🐱 meow=meo meo (mèo); 🐑 baa=be be (cừu); 🐴 neigh=hí hí (ngựa); 🦁 roar=gầm; 🐦 tweet=chiếp chiếp (chim); 🐝 buzz=vo ve (ong); 🐍 hiss=xì xì (rắn); 🐸 ribbit=ộp ộp (ếch); 🐭 squeak=chít chít (chuột); 🦉 hoot=hú hú (cú)^2" }
 ]},

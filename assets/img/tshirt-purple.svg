@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="purple T-shirt with white stars">
+<!-- Áo phông màu tím có ba ngôi sao trắng (bài My Favorite T-Shirt). Dùng: i:tshirt-purple.svg -->
+<path d="M44 16 q20 14 40 0 l30 14 l-10 26 l-12 -6 v62 h-56 v-62 l-12 6 l-10 -26 z" fill="#8e44ad" stroke="#3b1450" stroke-width="4" stroke-linejoin="round"/>
+<path d="M48 18 q16 12 32 0" fill="none" stroke="#3b1450" stroke-width="4" stroke-linecap="round"/>
+<g fill="#fff" stroke="#3b1450" stroke-width="2.5" stroke-linejoin="round">
+<path d="M64 46 l5 10 l11 1 l-8 7 l3 11 l-11 -6 l-11 6 l3 -11 l-8 -7 l11 -1 z"/>
+<path d="M44 86 l3 6 l7 1 l-5 4 l2 7 l-7 -4 l-7 4 l2 -7 l-5 -4 l7 -1 z"/>
+<path d="M84 88 l3 6 l7 1 l-5 4 l2 7 l-7 -4 l-7 4 l2 -7 l-5 -4 l7 -1 z"/>
+</g>
+</svg>

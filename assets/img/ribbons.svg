@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="a long red ribbon and a short blue ribbon">
+<!-- Hai sợi ruy băng: đỏ dài ở trên, xanh dương ngắn ở dưới, đầu cắt hình đuôi cá (bài Two Ribbons). Dùng: i:ribbons.svg -->
+<g stroke="#1d1d1d" stroke-width="3.5" stroke-linejoin="round">
+<path d="M8 34 h112 l-8 9 l8 9 h-112 l8 -9 z" fill="#e53935"/>
+<path d="M8 80 h56 l-8 9 l8 9 h-56 l8 -9 z" fill="#1e88e5"/>
+</g>
+</svg>

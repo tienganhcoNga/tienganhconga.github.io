@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="yellow rubber duck">
+<!-- Vịt cao su màu vàng (đồ chơi lúc tắm) quay sang trái, mỏ cam, nổi trên gợn nước xanh. Dùng: i:rubber-duck.svg -->
+<g stroke="#5a3d00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 74 q-4 34 40 34 q46 0 46 -30 q0 -14 -10 -16 q-6 12 -22 10 q-10 -2 -10 -12 q14 -8 12 -26 q-2 -20 -24 -20 q-22 0 -24 22 q-1 14 8 22 q-12 -2 -16 16 z" fill="#ffd600"/>
+<path d="M28 44 q-18 -2 -16 8 q2 6 18 2 z" fill="#ff8f00"/>
+<path d="M60 80 q14 14 34 0" fill="none"/>
+</g>
+<circle cx="38" cy="38" r="5" fill="#1d1d1d"/>
+<path d="M6 116 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#29b6f6" stroke-width="4" stroke-linecap="round"/>
+</svg>

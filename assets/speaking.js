@@ -365,7 +365,7 @@
     GP = shownWords(cur.r, t).map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, ex: "", exVi: "", st: x.st }; });
     box.hidden = false;
     box.innerHTML = '<div class="wb-gh"><span class="e" aria-hidden="true">' + t.ic + "</span><h4>🎮 " + esc(t.en) + vi(t.vi, true) + '</h4><button class="btn" type="button" data-wb="gclose">✕</button></div>' +
-      '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill" && g[0].indexOf("wg-") !== 0 && g[0].indexOf("mg-") !== 0; }).map(function (g) {
+      '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill" && (g[0].indexOf("wg-") !== 0 || (WG_YOUNG && g[0] !== "wg-metro")) && g[0].indexOf("mg-") !== 0; }).map(function (g) {
         return '<button class="chip gt" type="button" data-g="start" data-wbp="1" data-gt="' + g[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + g[1] + "</span><small>" + g[2] + "</small></button>";
       }).join("") + '</div><div class="sk-gbox" id="wbGameBox"></div>';
     var tc = $("#wb-" + id); if (tc) tc.insertAdjacentElement("afterend", box);
@@ -1046,6 +1046,8 @@
   if (window.WordGames) WordGames.list(WG_YOUNG).forEach(function (g) { GAMES.push(["wg-" + g[0], g[1], g[2]]); });
   /* 🚀 🧹 🐒 🐛 xếp câu ngắn + thanh chọn trò dạng carousel (assets/more-games.js): chỉ trang nào nạp more-games.js mới có (Giáo án Lớp 1) */
   if (window.MoreGames) MoreGames.list(WG_YOUNG).forEach(function (g) { GAMES.push(["mg-" + g[0], g[1], g[2]]); });
+  /* 🌑 🦊 🏠 🐹 (assets/kid-games.js): chỉ Mầm non (trang nào nạp kid-games.js); đã có 🎴 Memory nên bỏ Picture pairs */
+  if (window.KidGames && WG_YOUNG) KidGames.list(["pairs"]).forEach(function (g) { GAMES.push(["kg-" + g[0], g[1], g[2]]); });
   var G = null, GP = null; /* GP: từ của chủ đề đang chơi trong Word bank */
   function gbox() { return $(G && G.wb ? "#wbGameBox" : "#gameBox"); }
   /* game của Word bank: hỏi từ đã học trước, rồi mới đến từ mở rộng */
@@ -1076,7 +1078,8 @@
     if (window.MysteryBox) MysteryBox.stop();
     if (window.WordGames) WordGames.stop();
     if (window.MoreGames) MoreGames.stop();
-    var WG = type.indexOf("wg-") === 0 ? window.WordGames : type.indexOf("mg-") === 0 ? window.MoreGames : null;
+    if (window.KidGames) KidGames.stop();
+    var WG = type.indexOf("wg-") === 0 ? window.WordGames : type.indexOf("mg-") === 0 ? window.MoreGames : type.indexOf("kg-") === 0 ? window.KidGames : null;
     if (WG) return WG.start(type.slice(3), gbox(), { words: pool.map(function (x) { return [x.ic, x.w]; }),
       sentences: pool.filter(function (x) { return x.ex; }).map(function (x) { return plain(fill(x.ex)); }), young: WG_YOUNG,
       maxWords: D.shortSent && D.shortSent.test(r.id) ? 5 : 0, /* SPEAK.shortSent: các bài chỉ xếp câu ngắn (Metro) */
