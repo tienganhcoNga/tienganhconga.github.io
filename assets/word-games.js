@@ -177,7 +177,7 @@
   }
 
   /* ---------- 🎣 Go fishing ---------- */
-  var FISH = ["🐟", "🐡", "🐟", "🐡"];
+  var FISH = ["🐟", "🐠", "🐡", "🐟"];
   function fish(c) {
     S.qs = c.shuffle(words(c)).slice(0, 6); S.n = S.qs.length; S.bag = "";
     S.intro = c.young ? "Listen and catch the fish!" : null; fishQ(c);
