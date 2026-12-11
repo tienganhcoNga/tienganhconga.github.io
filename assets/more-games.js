@@ -62,6 +62,7 @@
     ".mg-mix{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px auto;max-width:620px}" +
     ".mg-mw{font:inherit;font-size:1.3rem;font-weight:800;padding:12px 16px;border-radius:14px;border:3px solid var(--lg-line);background:var(--lg-bg);color:var(--lg-ink);cursor:pointer;transition:transform .2s}" +
     ".mg-mw:hover{border-color:var(--lg-acc)}.mg-mw.sel{border-color:var(--gold,#e0a800);background:var(--gold-soft,#fff3cf);transform:translateY(-6px)}" +
+    ".mg-mw.hint{border-color:var(--gold,#e0a800);animation:mgHint 1s ease-in-out infinite alternate}@keyframes mgHint{from{box-shadow:0 0 0 0 rgba(224,168,0,.5)}to{box-shadow:0 0 0 7px rgba(224,168,0,0)}}" +
     ".mg-mw.wrong{border-color:var(--lg-bad);background:var(--lg-badb);animation:lgShake .35s}" +
     /* 🐛 Caterpillar */
     ".mg-cat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;min-height:70px;margin:10px 0 16px}" +
@@ -324,7 +325,7 @@
   }
   function mixQ(c) {
     if (S.i >= S.n) return finish(c, "🐒 Thank you! All the sentences are right now.", "Cảm ơn con! Giờ các câu đều đúng rồi.");
-    S.words = S.qs[S.i].split(/\s+/); S.tries = 0; S.sel = -1; S.pos = 0;
+    S.words = S.qs[S.i].split(/\s+/); S.tries = 0; S.sel = -1; S.pos = 0; S.hint = -1;
     /* câu từ 4 chữ: không tráo chữ cuối (chữ mang dấu . ! ?), để câu bị tráo vẫn trông như một câu */
     var i, j, n = S.words.length, m = n >= 4 && S.words.slice(0, n - 1).some(function (x) { return x !== S.words[0]; }) ? n - 1 : n;
     do { i = Math.floor(Math.random() * m); j = Math.floor(Math.random() * m); } while (i === j || S.words[i] === S.words[j]);
@@ -336,7 +337,7 @@
   }
   function mixRow(c, okAll) {
     var row = c.box.querySelector(".mg-mix"); if (!row) return;
-    row.innerHTML = S.cur.map(function (t, k) { return '<button class="mg-mw' + (okAll ? " mg-ok" : k === S.sel ? " sel" : "") + '" type="button" data-mg="mw" data-k="' + k + '">' + c.esc(t) + "</button>"; }).join("");
+    row.innerHTML = S.cur.map(function (t, k) { return '<button class="mg-mw' + (okAll ? " mg-ok" : k === S.sel ? " sel" : k === S.hint ? " hint" : "") + '" type="button" data-mg="mw" data-k="' + k + '">' + c.esc(t) + "</button>"; }).join("");
   }
   function mixPick(c, b) {
     if (S.lock) return;
@@ -347,10 +348,14 @@
     if (S.cur.join(" ") === S.words.join(" ")) { mixRow(c, true); S.pos = S.words.length; return roundDone(c, mixQ, 200); }
     /* đổi chưa đúng: hoàn về ngay, rung hai nút */
     t = S.cur[a]; S.cur[a] = S.cur[k]; S.cur[k] = t;
-    S.tries++; bad(c); mixRow(c); S.lock = true;
+    /* gợi ý: chữ đầu tiên đang sai chỗ nhấp nháy vàng, để bé không bị kẹt (cô báo 2026-12-11: "lỗi hoài") */
+    S.tries++; bad(c);
+    for (var h = 0; h < S.cur.length; h++) if (S.cur[h] !== S.words[h]) { S.hint = h; break; }
+    mixRow(c);
     var bs = c.box.querySelectorAll(".mg-mw"); [a, k].forEach(function (x) { if (bs[x]) shake(bs[x]); });
     var mine = S;
-    later(function () { if (S !== mine) return; S.lock = false; }, 600);
+    /* rung xong thì bỏ màu đỏ, không để hai nút đỏ mãi */
+    later(function () { if (S !== mine) return; [].forEach.call(c.box.querySelectorAll(".mg-mw.wrong"), function (x) { x.classList.remove("wrong"); }); }, 700);
   }
 
   /* ---------- 🐛 Caterpillar: chọn 1 trong 2 chữ đi tiếp theo ---------- */
