@@ -4,7 +4,7 @@
 
      🚀 Rocket       : bấm các chữ theo thứ tự, mỗi chữ đúng tên lửa bay lên một nấc, đủ câu thì bay tới Mặt Trăng.
      🧹 Magic broom  : các chữ là ngôi sao rải trên trời đêm, bấm theo thứ tự, phù thủy cưỡi chổi bay tới từng sao.
-     🐒 Mix-up       : khỉ tráo chỗ hai chữ trong câu, bé bấm hai chữ đó để đổi lại cho đúng.
+     🐒 Swap it! (cũ: Mix-up): khỉ tráo chỗ hai chữ trong câu, bé bấm hai chữ đó để đổi lại cho đúng.
      🐛 Caterpillar  : mỗi lượt chọn 1 trong 2 chữ đi tiếp theo, sâu con dài thêm một đốt, đủ câu thì hóa bướm.
 
    Câu lấy từ câu ví dụ của Unit, tách thành từng câu (. ! ?), chỉ giữ câu 3–5 chữ.
@@ -14,7 +14,7 @@
    Dùng ở: lop-1/giao-an-lop-1.html (assets/speaking.js, mã trò "mg-…"). */
 (function () {
   "use strict";
-  var LIST = [["rocket", "🚀", "Rocket"], ["broom", "🧹", "Magic broom"], ["mixup", "🐒", "Mix-up"], ["cater", "🐛", "Caterpillar"],
+  var LIST = [["rocket", "🚀", "Rocket"], ["broom", "🧹", "Magic broom"], ["mixup", "🐒", "Swap it!"], ["cater", "🐛", "Caterpillar"],
     ["frog", "🐸", "Frog jump"], ["puzzle", "🧩", "Puzzle"], ["detect", "🕵️", "Detective"], ["radio", "📻", "Radio"],
     ["plane", "✈️", "Sky pilot"], ["ball", "🔮", "Crystal ball"], ["stamp", "📮", "Stamp album"], ["balloon", "🎈", "Balloon pop"]];
   var WORDS = /^(plane|ball|stamp|balloon)$/; /* trò ôn từ (cần hình), các trò còn lại cần câu ngắn */
@@ -62,6 +62,9 @@
     ".mg-mix{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px auto;max-width:620px}" +
     ".mg-mw{font:inherit;font-size:1.3rem;font-weight:800;padding:12px 16px;border-radius:14px;border:3px solid var(--lg-line);background:var(--lg-bg);color:var(--lg-ink);cursor:pointer;transition:transform .2s}" +
     ".mg-mw:hover{border-color:var(--lg-acc)}.mg-mw.sel{border-color:var(--gold,#e0a800);background:var(--gold-soft,#fff3cf);transform:translateY(-6px)}" +
+    ".mg-demo .mg-mw{position:relative;cursor:default;transition:all .3s}.mg-hand{position:absolute;left:50%;top:70%;font-size:2rem;line-height:1;pointer-events:none;animation:mgTap .7s ease-in-out infinite alternate}" +
+    "@keyframes mgTap{from{transform:translate(-30%,10px)}to{transform:translate(-30%,-4px)}}" +
+    ".mg-show{font:inherit;font-weight:700;font-size:1rem;padding:6px 14px;border-radius:999px;border:2px solid var(--lg-line);background:var(--lg-bg);color:var(--lg-ink);cursor:pointer;margin-top:4px}" +
     ".mg-mw.hint{border-color:var(--gold,#e0a800);animation:mgHint 1s ease-in-out infinite alternate}@keyframes mgHint{from{box-shadow:0 0 0 0 rgba(224,168,0,.5)}to{box-shadow:0 0 0 7px rgba(224,168,0,0)}}" +
     ".mg-mw.wrong{border-color:var(--lg-bad);background:var(--lg-badb);animation:lgShake .35s}" +
     /* 🐛 Caterpillar */
@@ -321,7 +324,39 @@
   function mixup(c) {
     /* câu phải có ít nhất hai chữ khác nhau thì mới tráo được */
     S.qs = c.shuffle(short(c)).filter(function (s) { var w = s.split(/\s+/); return w.some(function (x) { return x !== w[0]; }); }).slice(0, 5);
-    S.n = S.qs.length; mixQ(c);
+    S.n = S.qs.length; mixDemo(c);
+  }
+  /* 👀 câu mẫu (cô dặn 2026-12-11: "làm 1 câu mẫu, không ai hiểu cách chơi"): khỉ đọc câu đúng → tráo hai chữ →
+     tay 👆 bấm chữ thứ nhất, rồi chữ thứ hai → đổi lại, câu xanh → "Now you try!". Dùng câu ngoài 5 câu hỏi nếu có. */
+  function mixDemo(c) {
+    var s = short(c).filter(function (x) { return S.qs.indexOf(x) < 0 && x.split(/\s+/).length >= 4; })[0] || S.qs[0];
+    var w = s.split(/\s+/), n = w.length, m = n >= 4 ? n - 1 : n, i = 0, j = -1, k;
+    for (k = m - 1; k > 0; k--) if (w[k] !== w[0]) { j = k; break; }
+    if (j < 0) return mixQ(c);
+    var mix = w.slice(); mix[i] = w[j]; mix[j] = w[i];
+    S.demo = true; var mine = S;
+    c.box.innerHTML =
+      '<div class="mg-tip"><span class="mg-sway" aria-hidden="true">🐒</span><span class="lg-bub mg-dbub"></span></div>' +
+      '<div class="mg-mix mg-demo" data-no-vi aria-hidden="true"></div>' +
+      '<div class="lg-nav"><button class="lg-navb go" type="button" data-mg="mxgo">Let\'s play! ▶' + vi(c, "Chơi thôi!") + "</button></div>";
+    function row(ws, sel, ok, hand) {
+      var r = c.box.querySelector(".mg-demo"); if (!r) return;
+      r.innerHTML = ws.map(function (t, x) {
+        return '<span class="mg-mw' + (ok ? " mg-ok" : x === sel ? " sel" : "") + '">' + c.esc(t) + (x === hand ? '<span class="mg-hand">👆</span>' : "") + "</span>";
+      }).join("");
+    }
+    function bub(en, vn) { var b = c.box.querySelector(".mg-dbub"); if (b) b.innerHTML = c.esc(en) + vi(c, vn); }
+    function at(ms, f) { later(function () { if (S === mine && S.demo) f(); }, ms); }
+    bub("Watch me first!", "Xem tớ làm mẫu trước nhé!"); row(w, -1, true, -1); c.speak("Watch me first! " + s);
+    at(3200, function () { bub("Oops! Two words are in the wrong place.", "Ối! Hai chữ bị đổi chỗ rồi."); row(mix, -1, false, -1); c.speak("Oops!"); });
+    at(5200, function () { bub("Tap this word…", "Bấm chữ này…"); row(mix, i, false, i); });
+    at(6800, function () { bub("…and this word. Swap!", "…rồi bấm chữ này. Đổi chỗ!"); row(mix, i, false, j); });
+    at(8400, function () { bub("Yay! Now it's right. Now you try!", "Đúng rồi! Giờ đến lượt con!"); row(w, -1, true, -1); good(c); c.speak(s + ". Now you try!"); });
+  }
+  function mixGo(c) {
+    var back = S.demoBack, t = S.tries; S.demo = false; S.demoBack = false;
+    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+    mixQ(c); if (back) S.tries = t;
   }
   function mixQ(c) {
     if (S.i >= S.n) return finish(c, "🐒 Thank you! All the sentences are right now.", "Cảm ơn con! Giờ các câu đều đúng rồi.");
@@ -331,8 +366,9 @@
     do { i = Math.floor(Math.random() * m); j = Math.floor(Math.random() * m); } while (i === j || S.words[i] === S.words[j]);
     S.cur = S.words.slice(); S.cur[i] = S.words[j]; S.cur[j] = S.words[i];
     c.box.innerHTML = top() +
-      '<div class="mg-tip" aria-hidden="true"><span class="mg-sway">🐒</span><span class="lg-bub">Oops! I mixed up two words.' + vi(c, "Ối! Tớ tráo nhầm hai chữ rồi.") + '</span></div>' +
-      head(c, "Tap two words to swap them back.", "Bấm hai chữ để đổi chỗ lại cho đúng") + '<div class="mg-mix" data-no-vi></div>';
+      '<div class="mg-tip" aria-hidden="true"><span class="mg-sway">🐒</span><span class="lg-bub">Oops! Two words are in the wrong place.' + vi(c, "Ối! Hai chữ bị đổi chỗ rồi.") + '</span></div>' +
+      head(c, "Tap two words to swap them back.", "Bấm hai chữ để đổi chỗ lại cho đúng") + '<div class="mg-mix" data-no-vi></div>' +
+      '<div style="text-align:center"><button class="mg-show" type="button" data-mg="mxdemo">👀 Show me' + vi(c, "Xem mẫu") + "</button></div>";
     mixRow(c);
   }
   function mixRow(c, okAll) {
@@ -657,6 +693,8 @@
     if (a === "rtile") return rocketPick(c, b);
     if (a === "star") return broomPick(c, b);
     if (a === "mw") return mixPick(c, b);
+    if (a === "mxgo") return mixGo(c);
+    if (a === "mxdemo") { var tr = S.tries; S.demoBack = true; mixDemo(c); S.tries = tr; return; }
     if (a === "cat") return caterPick(c, b);
     if (a === "frog") return frogPick(c, b);
     if (a === "pz") return pzPick(c, b);
