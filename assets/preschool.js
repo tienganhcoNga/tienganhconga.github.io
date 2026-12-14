@@ -820,7 +820,7 @@
   /* Bài hội thoại (Say) là một bài trong hàng chọn bài nói của bước Speak, không đứng riêng (cô dặn 2026-12-15) */
   function speechBlock(u) {
     if (!u.speech) return "";
-    var S = segs(u), L = spList(u), s = spCur(u), hasTalk = u.talk && u.talk.length, say = hasTalk && SP.say;
+    var S = segs(u), L = spList(u), s = spCur(u), hasTalk = (u.talk && u.talk.length) || !!picTalk(u), say = hasTalk && SP.say;
     var pick = (L.length > 1 || hasTalk) ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' +
       (hasTalk ? '<button class="chip" type="button" data-sp="say" aria-pressed="' + !!say + '"><span class="sp-thumb" aria-hidden="true">🗣️</span><small>Say: ' + esc(u.en) + '</small></button>' : "") +
       L.map(function (x, k) {
