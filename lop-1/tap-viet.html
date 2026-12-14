@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tập viết chữ Việt: tô và viết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Playwrite+VN:wght@300;400&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261209nx">
+<script src="../assets/cta.js?v=20261202cta" defer></script>
+<style>
+body{font-family:"Be Vietnam Pro",sans-serif}
+.tv{max-width:980px;margin:0 auto;padding:10px 12px 40px}
+.tv h1{font-family:"Baloo 2",sans-serif;margin:.2em 0;font-size:1.7rem}
+.sets,.modes,.picks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sets button,.modes button,.picks button,.act button{font:700 1.05rem "Be Vietnam Pro",sans-serif;border:2px solid #c9b9e8;background:#fff;border-radius:14px;padding:8px 14px;cursor:pointer}
+.sets button[aria-pressed=true],.modes button[aria-pressed=true]{background:#ede4ff;border-color:#6b4fbf;transform:scale(1.05)}
+.picks button{font:400 1.6rem "Playwrite VN",cursive;min-width:58px;padding:2px 10px 10px}
+.picks button.cur{border-color:#6b4fbf;border-width:3px;background:#f6f1ff}
+.picks button.ok{background:#e3f7e6;border-color:#3aa35a}
+.board{position:relative;background:#fffef8;border:3px solid #6b4fbf;border-radius:18px;overflow:hidden;touch-action:none}
+.board canvas{display:block;width:100%;height:auto}
+.model{position:absolute;left:10px;top:8px;font:400 1.5rem "Playwrite VN",cursive;background:#fff;border:2px dashed #c9b9e8;border-radius:10px;padding:0 10px 6px;display:none}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.act .go{background:#6b4fbf;color:#fff;border-color:#6b4fbf}
+.msg{font-weight:800;font-size:1.25rem;min-height:1.6em}
+.res{text-align:center;padding:14px;background:#fff7d6;border-radius:16px;margin-top:10px;display:none}
+@media (max-width:600px){.picks button{font-size:1.25rem;min-width:46px}}
+</style>
+</head>
+<body>
+<main class="tv">
+<h1>✍️ Tập viết chữ Việt</h1>
+<p style="margin:0;color:#666">Tô theo chữ mờ, rồi tự viết. Chữ theo mẫu chữ viết tay tiểu học, kẻ ô ly.</p>
+<div class="sets" id="sets"></div>
+<div class="modes" id="modes">
+ <button data-m="trace" aria-pressed="true">✏️ Tô chữ</button>
+ <button data-m="write" aria-pressed="false">✍️ Tự viết</button>
+</div>
+<div class="picks" id="picks"></div>
+<div class="board" id="board"><canvas id="cv" width="960" height="420"></canvas><div class="model" id="model"></div></div>
+<div class="act">
+ <button id="demo">▶ Xem mẫu</button>
+ <button id="clear">🧽 Xóa</button>
+ <button id="check" class="go">✅ Xong</button>
+ <span class="msg" id="msg"></span>
+</div>
+<div class="res" id="res"></div>
+</main>
+<script src="../assets/steps.js?v=20261202cheer"></script>
+<script>
+(function(){
+var SETS=[
+ {id:'thuong1',n:'a b c',l:['a','ă','â','b','c','d','đ','e','ê','g']},
+ {id:'thuong2',n:'h i k',l:['h','i','k','l','m','n','o','ô','ơ','p']},
+ {id:'thuong3',n:'q r s',l:['q','r','s','t','u','ư','v','x','y']},
+ {id:'ghep',n:'Chữ ghép',l:['ch','gh','gi','kh','ng','ngh','nh','ph','qu','th','tr']},
+ {id:'dau',n:'Dấu thanh',l:['à','á','ả','ã','ạ','bé','bè','bẻ','bẽ','bẹ']},
+ {id:'tu',n:'Từ ngắn',l:['ba','mẹ','bé','bà','cô','nhà','quả','ghế','nghé','trăng']},
+ {id:'hoa',n:'Chữ hoa',l:['A','Ă','Â','B','C','D','Đ','E','Ê','G','H','I','K','L','M','N','O','Ô','Ơ','P','Q','R','S','T','U','Ư','V','X','Y']}
+];
+var FONT='"Playwrite VN", cursive';
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var W=cv.width,H=cv.height,U=H/14;           /* 1 ô ly = U; chữ thường cao 2 ô ly */
+var BASE=U*9;                                 /* dòng kẻ chân chữ */
+var set=SETS[0],idx=0,mode='trace',ink=[],strokes=[],drawing=false,res=[],tried=false,FS=80;
+var $=function(i){return document.getElementById(i)};
+
+function sayVi(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function fitFont(){ /* cỡ chữ sao cho chữ x cao đúng 2 ô ly */
+  cx.font='400 100px '+FONT;var m=cx.measureText('x');var xh=m.actualBoundingBoxAscent||50;FS=100*(2*U)/xh;
+}
+function letterFont(t){cx.font='400 '+FS+'px '+FONT;var w=cx.measureText(t).width;var fs=FS;if(w>W*.8){fs=FS*W*.8/w}return '400 '+fs+'px '+FONT}
+function grid(){
+  cx.fillStyle='#fffef8';cx.fillRect(0,0,W,H);
+  for(var y=U;y<H;y+=U){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);var big=Math.round(y/U)%4===1;cx.strokeStyle=big?'#b79be0':'#e4d8f5';cx.lineWidth=big?2:1;cx.stroke()}
+  for(var x=U;x<W;x+=U*2){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.strokeStyle='#efe7fa';cx.lineWidth=1;cx.stroke()}
+}
+function txtX(t,f){cx.font=f;return (W-cx.measureText(t).width)/2}
+function render(){
+  grid();var t=set.l[idx],f=letterFont(t);
+  if(mode==='trace'){cx.font=f;cx.fillStyle='rgba(107,79,191,.18)';cx.fillText(t,txtX(t,f),BASE);
+    cx.setLineDash([3,6]);cx.strokeStyle='rgba(107,79,191,.55)';cx.lineWidth=1.5;cx.strokeText(t,txtX(t,f),BASE);cx.setLineDash([])}
+  cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#1f4fd1';cx.lineWidth=U*.55;
+  strokes.concat(ink.length?[ink]:[]).forEach(function(s){cx.beginPath();s.forEach(function(p,i){i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});if(s.length===1)cx.lineTo(s[0][0]+.1,s[0][1]);cx.stroke()});
+  var md=$('model');md.textContent=t;md.style.display=mode==='write'?'block':'none';
+}
+function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+cv.addEventListener('pointerdown',function(e){drawing=true;cv.setPointerCapture(e.pointerId);ink=[pos(e)];render()});
+cv.addEventListener('pointermove',function(e){if(!drawing)return;ink.push(pos(e));render()});
+function up(){if(!drawing)return;drawing=false;strokes.push(ink);ink=[];render()}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+/* chấm: so nét bé viết với chữ mẫu (mặt nạ) */
+function mask(t,widen){var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');var f=letterFont(t);g.font=f;g.fillStyle=g.strokeStyle='#000';
+  g.fillText(t,txtX(t,f),BASE);if(widen){g.lineWidth=widen;g.lineJoin='round';g.strokeText(t,txtX(t,f),BASE)}return g.getImageData(0,0,W,H).data}
+function inkMask(wid){var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.lineCap=g.lineJoin='round';g.lineWidth=wid;g.strokeStyle='#000';
+  strokes.forEach(function(s){g.beginPath();s.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});if(s.length===1)g.lineTo(s[0][0]+.1,s[0][1]);g.stroke()});return g.getImageData(0,0,W,H).data}
+function grade(){
+  var t=set.l[idx],core=mask(t,0),loose=mask(t,U*1.6),wide=inkMask(U*1.5),thin=inkMask(U*.55);
+  var cN=0,cHit=0,iN=0,iIn=0;
+  for(var i=3;i<core.length;i+=16){if(core[i]>100){cN++;if(wide[i]>100)cHit++}if(thin[i]>100){iN++;if(loose[i]>100)iIn++}}
+  return {cov:cN?cHit/cN:0,prec:iN?iIn/iN:0};
+}
+function check(){
+  if(!strokes.length){$('msg').textContent='Con viết vào ô ly nhé!';return}
+  var g=grade(),ok=g.cov>=.72&&g.prec>=.72;
+  if(!tried){res[idx]=ok;tried=true}
+  if(ok){$('msg').textContent='🎉 Giỏi quá!';sayVi('Giỏi quá');var b=$('picks').children[idx];b&&b.classList.add('ok');setTimeout(next,900)}
+  else{$('msg').textContent=g.cov<.72?'Con viết thiếu nét, thử lại nhé!':'Nét ra ngoài chữ, viết gọn hơn nhé!';sayVi('Thử lại nhé')}
+}
+function next(){
+  if(idx<set.l.length-1){go(idx+1);return}
+  var ok=0,n=set.l.length;for(var i=0;i<n;i++)if(res[i])ok++;
+  var r=$('res');r.style.display='block';
+  if(window.KID&&KID.score){var s=KID.score({ok:ok,n:n,res:set.l.map(function(_,i){return !!res[i]})});r.innerHTML=s.html}
+  else r.textContent='✅ '+ok+' / '+n;
+  r.innerHTML+='<p><button onclick="TV.again()" style="font:700 1.1rem inherit;padding:8px 16px;border-radius:14px;border:2px solid #6b4fbf;background:#fff">🔁 Viết lại</button></p>';
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function demo(){ /* chữ hiện dần từ trái sang phải như đang viết */
+  var t=set.l[idx],f=letterFont(t),x0=txtX(t,f);cx.font=f;var w=cx.measureText(t).width,s=performance.now(),D=1400+w*4;
+  (function step(now){var k=Math.min(1,(now-s)/D);render();cx.save();cx.beginPath();cx.rect(0,0,x0+w*k+4,H);cx.clip();cx.font=f;cx.fillStyle='#d23c6b';cx.fillText(t,x0,BASE);cx.restore();
+    if(k<1)requestAnimationFrame(step);else setTimeout(render,700)})(s);
+  sayVi(t);
+}
+function go(i){idx=i;strokes=[];ink=[];tried=false;$('msg').textContent='';
+  Array.prototype.forEach.call($('picks').children,function(b,j){b.classList.toggle('cur',j===i)});render()}
+function pickSet(s){set=s;res=[];$('res').style.display='none';
+  Array.prototype.forEach.call($('sets').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.id===s.id))});
+  $('picks').innerHTML=s.l.map(function(t,i){return '<button data-i="'+i+'">'+t+'</button>'}).join('');go(0);
+  if(location.hash!=='#'+s.id)history.replaceState(null,'','#'+s.id)}
+$('sets').innerHTML=SETS.map(function(s){return '<button data-id="'+s.id+'" aria-pressed="false">'+s.n+'</button>'}).join('');
+$('sets').onclick=function(e){var b=e.target.closest('button');if(b)pickSet(SETS.filter(function(s){return s.id===b.dataset.id})[0])};
+$('picks').onclick=function(e){var b=e.target.closest('button');if(b){go(+b.dataset.i);sayVi(set.l[idx])}};
+$('modes').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  Array.prototype.forEach.call(this.children,function(x){x.setAttribute('aria-pressed',String(x===b))});pickSet(set)};
+$('clear').onclick=function(){strokes=[];render()};$('check').onclick=check;$('demo').onclick=demo;
+window.TV={again:function(){pickSet(set)}};
+function start(){fitFont();var h=location.hash.slice(1);pickSet(SETS.filter(function(s){return s.id===h})[0]||SETS[0])}
+window.addEventListener('hashchange',function(){var s=SETS.filter(function(x){return x.id===location.hash.slice(1)})[0];if(s&&s!==set)pickSet(s)});
+(document.fonts&&document.fonts.load?document.fonts.load('400 80px "Playwrite VN"','aăâđêôơư'):Promise.resolve()).then(start,start);
+})();
+</script>
+</body>
+</html>
