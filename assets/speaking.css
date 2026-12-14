@@ -451,3 +451,20 @@ html.bi .sp-mode b .vi-t{display:block;margin:0;font-size:.75em}
 @keyframes skChoo{40%{transform:translateX(14px)}70%{transform:translateX(-6px)}}
 .sk-gbox[data-th] .sk-opt.bad{opacity:.5}
 @media (prefers-reduced-motion:reduce){.sk-gdeco b,.sk-opt.win,.sk-gbox.won .sk-gdeco b{animation:none}}
+
+/* Bảng bài nói dễ đọc hơn (cô dặn 2026-12-15: chữ to hơn, bố cục thoáng): thẻ rộng, chữ to, số thứ tự để bé đọc theo,
+   khung chào / kết to và nổi, hình to. */
+.sk-board{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;padding:18px;counter-reset:skc}
+.sk-card{gap:14px;padding:16px 18px;border-radius:18px;border:2px solid transparent;position:relative;counter-increment:skc;min-height:96px}
+.sk-card:not(.wide)::before{content:counter(skc);position:absolute;top:8px;right:10px;font-family:var(--f-display);font-weight:800;font-size:.8rem;color:var(--muted);opacity:.7}
+.sk-card .sk-art{font-size:3.2rem}
+.sk-card .sk-txt{font-size:clamp(1.2rem,1.5vw,1.45rem);line-height:1.35;text-wrap:pretty}
+.sk-card.wide{padding:18px 22px;counter-increment:none}
+.sk-card.wide .sk-txt{font-size:clamp(1.3rem,1.8vw,1.65rem)}
+.sk-card:hover{transform:translateY(-2px);border-color:var(--jade,#2b7a5f)}
+.sk-card.on{border-color:var(--pink)!important}
+.sk-tab b{font-size:1.05rem}
+.sk-tab small{font-size:.88rem}
+.sk-tab[aria-selected="true"] b{font-size:1.1rem}
+img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}
+@media (max-width:560px){ .sk-board{padding:10px;gap:10px} .sk-card{padding:12px} .sk-card .sk-art{font-size:2.5rem} }
