@@ -777,6 +777,7 @@
         /* thẻ chọn bài nói: loại bài (Talk together…) và ngay dưới là tên bài (tóm tắt đề bài) */
         return '<button class="sk-tab" type="button" role="tab" data-ti="' + k + '" data-type="' + t.type + '" aria-selected="' + sameGroup(r, k, cur.ti) + '"><span class="sk-thumb" aria-hidden="true">' + icon(t.ic || T.ic) + '</span><span class="sk-tab-body"><b>' + esc(T.en) + "</b>" + vi(T.vi) + "<small>" + (t.badge ? esc(t.badge) + " · " : "") + fill(t.title) + "</small></span></button>";
       }).join("") + "</div>" +
+      (D.picTalk ? picTalk(r) : "") + /* 🎨 Picture talk trong bước Speak (D.picTalk: Giáo án lớp 1…, cô dặn 2026-12-15) */
       '<div id="taskBox">' + taskView(r, cur.ti) + "</div>" } : null) +
       KID.panel("home", parts.home) + KID.panel("hwk", parts.hwk) + KID.panel("rev", parts.rev) +
       '<div class="u-nav">' + (pr ? '<a class="btn" href="#' + pr.id + '">← ' + esc(pr.n) + "</a>" : '<a class="btn" href="#lo-trinh">← 🗺️</a>') +

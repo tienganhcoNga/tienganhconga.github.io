@@ -30,7 +30,9 @@
     ".pt-scn{display:flex;align-items:flex-end;gap:2px;flex:none;padding:6px 10px 4px;border-radius:20px;background:linear-gradient(#e3f4ff,#fdf6e3)}" +
     ".pt-kid{font-size:3.2em;line-height:1;animation:ptKid 1.8s ease-in-out infinite}.pt-kid img,.pt-cue img{height:1em!important;width:1em!important}" +
     ".pt-cue{font-size:1.9em;line-height:1;align-self:flex-start;background:#fff;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15);animation:ptPop 1.8s ease-in-out infinite}" +
-    ".pt-big.neg{position:relative}.pt-big.neg::after{content:'';position:absolute;inset:12%;border:6px solid #E53935;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#E53935 46%,#E53935 54%,transparent 54%)}" +
+    ".pt-place{font-size:3.4em;line-height:1;position:relative;align-self:center;animation:ptPop 2.2s ease-in-out infinite}.pt-place img{height:1em!important;width:1em!important}" +
+    ".pt-place.neg::after{content:'';position:absolute;inset:-6%;border:6px solid #E53935;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#E53935 46%,#E53935 54%,transparent 54%)}" +
+        ".pt-big.neg{position:relative}.pt-big.neg::after{content:'';position:absolute;inset:12%;border:6px solid #E53935;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#E53935 46%,#E53935 54%,transparent 54%)}" +
     ".pt-art{flex:none;width:min(220px,38vw);aspect-ratio:1;border-radius:20px;overflow:hidden;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);animation:ptIn .45s ease}.pt-art img{width:100%;height:100%;object-fit:cover;display:block}" +
     "@keyframes ptIn{from{transform:scale(.85);opacity:0}}" +
         "@keyframes ptKid{50%{transform:translateY(-4px)}}@keyframes ptPop{50%{transform:scale(1.15)}}" +
@@ -65,9 +67,15 @@
     [/\b(play|let's)\b/, "🎉"], [/\b(says|say)\b/, "💬"], [/\b(have|has|got)\b/, "🤲"], [/\b(want|please)\b/, "🙏"], [/\b(sleep|nap|tired)\b/, "💤"], [/\b(wash|brush|clean)\b/, "💧"]];
   /* Tranh vẽ riêng cho câu (fill.img, ví dụ "pt/a4-eyes.webp" trong assets/img/) thay cho tranh ghép */
   var ART = (function () { var sc = document.querySelector('script[src*="pictalk.js"]'); return sc ? sc.getAttribute("src").replace(/pictalk\.js.*$/, "img/") : "../assets/img/"; })();
+  var PLACE = [[/\b(home|house)\b/, "🏠"], [/\bschool\b/, "🏫"], [/\bpark\b/, "🌳"], [/\bzoo\b/, "🦁"], [/\bmarket\b/, "🛒"], [/\b(beach|sea)\b/, "🏖️"],
+    [/\bfarm\b/, "🚜"], [/\bgarden\b/, "🌷"], [/\bkitchen\b/, "🍳"], [/\bbathroom\b/, "🛁"], [/\bbedroom\b/, "🛏️"], [/\bhospital\b/, "🏥"], [/\b(shop|store)\b/, "🏪"], [/\blibrary\b/, "📚"]];
   function scene(b, text, pic) {
     var t = text.toLowerCase(), cue = "✨", neg = /n't\b|\bnot\b|\bno\b/.test(t), q = /\?\s*$/.test(text);
+    var place = null;
+    for (var j = 0; j < PLACE.length; j++) if (PLACE[j][0].test(t)) { place = PLACE[j][1]; break; }
     for (var i = 0; i < CUE.length; i++) if (CUE[i][0].test(t)) { cue = CUE[i][1]; break; }
+    /* câu có chỗ chốn ("Grandpa isn't home."): hiện chỗ đó, phủ định thì gạch chỗ đó chứ không gạch người */
+    if (place) { var I0 = b.opt.icon; return '<span class="pt-scn" aria-hidden="true"><span class="pt-big">' + pic + '</span><span class="pt-place' + (neg ? " neg" : "") + '">' + I0(place) + '</span>' + (q ? '<span class="pt-cue">' + I0("❓") + "</span>" : "") + "</span>"; }
     var I = b.opt.icon;
     return '<span class="pt-scn" aria-hidden="true"><span class="pt-kid">' + I("🧒") + '</span><span class="pt-cue">' + I(q ? "❓" : cue) + '</span>' +
       '<span class="pt-big' + (neg ? " neg" : "") + '">' + pic + "</span></span>";
