@@ -1121,9 +1121,21 @@
   function learnedFirst(p) { return shuffle(p.filter(function (x) { return x.st !== "m"; })).concat(shuffle(p.filter(function (x) { return x.st === "m"; }))); }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* SPEAK.gamePick = n (Giáo án lớp 1, cô dặn 2026-12-15 "game đơn điệu"): mỗi bài chỉ bày n trò, bài sau một bộ khác.
+     Luôn có 👂 Listen and choose mở đầu; các trò còn lại trộn xen kẽ ba nhóm (trò cơ bản · word-games · more-games)
+     rồi cắt n-1 trò bắt đầu từ vị trí theo số thứ tự bài → mỗi bộ đủ kiểu, cả năm vẫn chơi hết mọi trò. */
+  function pickGames(r, list) {
+    var n = D.gamePick; if (!n || list.length <= n) return list;
+    var first = list.filter(function (g) { return g[0] === "listen"; }), rest = list.filter(function (g) { return g[0] !== "listen"; });
+    var B = [rest.filter(function (g) { return !/^(wg|mg)-/.test(g[0]); }), rest.filter(function (g) { return /^wg-/.test(g[0]); }), rest.filter(function (g) { return /^mg-/.test(g[0]); })], mix = [];
+    for (var i = 0; mix.length < rest.length; i++) B.forEach(function (b) { if (b[i]) mix.push(b[i]); });
+    var k = D.reviews.filter(function (x) { return !x.teach; }).indexOf(r), m = n - first.length, out = [];
+    for (var j = 0; j < m; j++) out.push(mix[((k < 0 ? 0 : k) * m + j) % mix.length]);
+    return first.concat(out);
+  }
   function gamesBlock(r) {
     var P = poolOf(r), ex = P.some(function (x) { return x.ex; });
-    return { cls: "sk-games", id: "games", body: '<div class="sk-gtabs">' + GAMES.filter(function (g) { return (g[0] !== "fill" && g[0] !== "wg-metro" && g[0].indexOf("mg-") !== 0) || ex; }).map(function (g) {
+    return { cls: "sk-games", id: "games", body: '<div class="sk-gtabs">' + pickGames(r, GAMES.filter(function (g) { return (g[0] !== "fill" && g[0] !== "wg-metro" && g[0].indexOf("mg-") !== 0) || ex; })).map(function (g) {
         return '<button class="chip gt" type="button" data-g="start" data-gt="' + g[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + g[1] + "</span><small>" + g[2] + "</small></button>";
       }).join("") + '</div><div class="sk-gbox" id="gameBox"><p class="muted sk-gstart">Choose a game! 👆</p></div>' };
   }
