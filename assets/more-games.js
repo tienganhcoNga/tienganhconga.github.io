@@ -785,7 +785,13 @@
     ".g-guide{gap:8px!important;padding:6px 10px!important;margin:0 0 8px!important}" +
     ".g-guide .gg-say{min-width:40px!important;min-height:40px!important;font-size:20px!important}" +
     ".g-guide .gg-steps{font-size:22px!important;letter-spacing:2px!important}" +
-    ".g-guide .gg-txt{font-size:16px!important}";
+    ".g-guide .gg-txt{font-size:16px!important}" +
+    /* Hình trong ô chọn to hơn (cô dặn 2026-12-15: tăng thêm 3 cỡ) — ô giữ nguyên, hình chiếm gần hết ô */
+    ".opt .ic{font-size:min(6.5rem,13vw)!important}.opt .ball{width:min(130px,24vw)!important;height:min(130px,24vw)!important}" +
+    ".floor .opt .ic{font-size:min(4.5rem,11vw)!important}" +
+    ".lg-tile2{font-size:min(6rem,13vw)!important}" +
+    ".sg-opts.pics .sg-o,.lg-opts.pics .lg-opt,.sk-opts.pics .sk-opt{font-size:min(5rem,12vw)!important}" +
+    ".sg-pic{font-size:min(6.5rem,16vw)!important}";
   document.head.appendChild(st);
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".mg-car .chip"); if (!b) return;
