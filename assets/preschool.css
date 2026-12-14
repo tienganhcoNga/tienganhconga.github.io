@@ -373,3 +373,5 @@ img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}
 .g-guide .gg-txt{font-size:18px;flex:1;min-width:180px}
 @keyframes ggPulse{50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.g-guide .gg-steps{animation:none}}
+/* Mầm non: hướng dẫn đã nằm ở dải How to play (.g-guide) → ẩn dòng chữ hướng dẫn trong khung trò (word-games.js .lg-head .muted) */
+#game .lg-head .muted{display:none}

@@ -575,7 +575,7 @@
   /* simon: cô bấm, máy đọc lệnh, bé làm theo */
   function simon(box, cfg) {
     G.order = shuffle(cfg.cmds.map(function (_, j) { return j; })); G.i = -1;
-    box.innerHTML = '<p class="muted">Stand up! Listen and do it!</p>' +
+    box.innerHTML = ''+
       '<div class="simon"><div class="cmd" id="cmd"><span class="big" aria-hidden="true">👂</span><span class="ct">Are you ready?</span></div>' +
       '<div class="row"><button class="btn primary big" type="button" data-act="cmd">🎲 Next</button><button class="btn" type="button" data-act="cmd-again">🔊 Again</button>' +
       '<label class="ss"><input type="checkbox" id="simonSays"> ' + esc(cfg.says || "Simon says") + '</label></div></div>';
@@ -608,7 +608,7 @@
   function match(box, cfg) {
     G.pairs = cfg.pairs; G.sel = null; G.done = 0; G.ok = 0; G.miss = false;
     var L = shuffle(cfg.pairs.map(function (_, j) { return j; })), R = shuffle(L);
-    box.innerHTML = '<p class="muted">Tap an animal. Then tap what it can do!</p><div class="match"><div class="col">' +
+    box.innerHTML = '<div class="match"><div class="col">' +
       L.map(function (j) { var p = cfg.pairs[j]; return '<button class="mi" type="button" data-l="' + j + '"><span class="ic" aria-hidden="true">' + p[0] + "</span>" + esc(p[1]) + "</button>"; }).join("") +
       '</div><div class="col">' + R.map(function (j) { var p = cfg.pairs[j]; return '<button class="mi" type="button" data-r="' + j + '"><span class="ic" aria-hidden="true">' + p[2] + "</span>" + esc(p[3]) + "</button>"; }).join("") + "</div></div>";
   }
@@ -621,7 +621,7 @@
       /* bậc nghe: chỉ có loa và các hình; máy tự đọc câu hỏi kèm câu trả lời */
       G.say = (it.say || it.en || "") + " " + it.o[it.a][1];
       box.innerHTML = top() + '<div class="situ lis"><button class="btn primary big-ear" type="button" data-act="hear" aria-label="Listen again">🔊</button><span class="sv">' + esc(it.say || it.en || "") + "</span></div>" +
-        '<p class="muted center">Listen and tap the picture.</p><div class="phr lis">' + opts.map(function (j) { return '<button class="opt ph lis" type="button" data-p="' + j + '" aria-label="' + esc(it.o[j][1]) + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span></button>"; }).join("") + "</div>" + navRow();
+        '<div class="phr lis">' + opts.map(function (j) { return '<button class="opt ph lis" type="button" data-p="' + j + '" aria-label="' + esc(it.o[j][1]) + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span></button>"; }).join("") + "</div>" + navRow();
       if (G.heard) speak(G.say); G.heard = true;
       return;
     }
