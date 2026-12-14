@@ -282,18 +282,16 @@
       (next ? '<a class="btn primary" href="#' + next.id + '">' + esc(next.n) + ": " + esc(next.en) + " →</a>" : (P.next ? '<a class="btn primary" target="_top" href="' + P.next.href + '">' + esc(P.next.label) + " →</a>" : "")) + "</div>";
     return h;
   }
-  /* 🌟 Review: Unit nào là chỗ ôn (sau Unit 3, 5, 7…) ghi rev:['r1','🐮','Hello, Animals!'] → bước cuối mở đúng bài Ôn tập nói (mau-giao/on-tap-noi.html#r1),
-     để phụ huynh học xong Unit là có bài ôn nói ngay, không phải tự tìm trong menu. */
+  /* 🌟 Review: Unit nào là chỗ ôn (sau Unit 3, 5, 7…) ghi rev:['r1','🐮','Hello, Animals!'] → bước cuối chứa luôn bài Ôn tập nói đó
+     (mau-giao/on-tap-noi.html?embed#r1 trong khung, tự giãn theo chiều cao), phụ huynh học hết trong Unit, không phải sang trang khác. */
   function revBlock(u) {
     if (!u.rev) return "";
-    var r = u.rev, href = "../index.html#mau-giao/on-noi/" + r[0];
-    return KID.panel("rev", { body: '<div class="rev-go" style="text-align:center;padding:12px 6px">' +
-      '<div aria-hidden="true" style="font-size:4.5em;line-height:1.1">' + r[1] + '</div>' +
-      '<h3 style="margin:.3em 0">' + esc(r[2]) + vi("Bài ôn nói: " + (r[3] || r[2])) + '</h3>' +
-      '<p>Let\'s talk about everything we know!' + vi("Cùng nói lại mọi thứ con đã học!") + '</p>' +
-      '<a class="btn primary" target="_top" href="' + href + '" style="font-size:1.25em">🎤 Let\'s talk!' + vi("Mở bài ôn nói") + '</a>' +
-      '</div>' });
+    return KID.panel("rev", { body: '<iframe class="rev-frame" src="on-tap-noi.html?embed#' + u.rev[0] + '" loading="lazy" allow="microphone; autoplay" title="' + esc(u.rev[2]) + '" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>' });
   }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || !d.rvH) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".rev-frame"), function (f) { if (f.contentWindow === e.source) f.style.height = Math.max(400, d.rvH + 10) + "px"; });
+  });
   /* 🎨 Picture talk (assets/pictalk.js): một mẫu câu, bé bấm hình của Unit để thay từ. Unit nào có mẫu câu trong mau-giao-pat.js thì hiện. */
   function picTalk(u) {
     if (!window.PicTalk || !window.PICTALK) return "";
