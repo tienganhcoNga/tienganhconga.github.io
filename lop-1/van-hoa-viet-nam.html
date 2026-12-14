@@ -143,7 +143,7 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
 <script src="../assets/pin.js?v=20261127e"></script>
 <script src="../assets/bilingual.js?v=20261202nat"></script>
 <script src="../assets/voice.js?v=20261127stop"></script>
-<script src="van-hoa-bai-noi.js?v=20261214"></script>
+<script src="van-hoa-bai-noi.js?v=20261214b"></script>
 <script>
 (function(){
 "use strict";
@@ -581,9 +581,9 @@ function startSpeak(p,k){
   const lines=[["👋","Hello, everyone!","Xin chào cả lớp!"]].concat(sp.lines,[["🙏","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]]);
   $("#unit").innerHTML=
     `<div class="p-head"><span class="p-ic" aria-hidden="true">${ico(p.ic)}</span><div><div class="u-n">Part ${n+1}${vi("Phần "+(n+1),1)}</div><h2>${esc(p.en)}${vi(p.vi)}</h2></div></div>`+
-    `<div class="sp-list">`+p.sp.map((x,j)=>`<button type="button" class="sp-pick" data-sp="${j}" aria-pressed="${j===k}"><span aria-hidden="true">${ico(x.ic)}</span> ${esc(x.title)}</button>`).join("")+`</div>`+
-    `<div class="sp-box"><div class="sp-top"><h3 class="sub">${ico(sp.ic)} ${esc(sp.title)}${sp.vi?vi(sp.vi,1):""}</h3><button type="button" class="btn primary" data-act="spall">▶ Read all</button></div><ol class="sp-lines">`+
-    lines.map((l,j)=>`<li data-line="${j}"><span class="sp-i" aria-hidden="true">${ico(l[0])}</span><p>${l[1]}${vi(l[2])}</p><button type="button" class="say" data-say="${esc(l[1].replace(/<[^>]+>/g,""))}" aria-label="Listen">${SAY}</button></li>`).join("")+
+    `<div class="sp-list">`+p.sp.map((x,j)=>`<button type="button" class="sp-pick" data-sp="${j}" aria-pressed="${j===k}"><span aria-hidden="true">${ico(x.ic)}</span> ${esc(x.title)}${x.vi?vi(x.vi,1):""}</button>`).join("")+`</div>`+
+    `<div class="sp-box"><div class="sp-top"><h3 class="sub">${ico(sp.ic)} ${esc(sp.title)}${sp.vi?vi(sp.vi,1):""}</h3><button type="button" class="btn primary" data-act="spall">▶ Read all${vi("Đọc cả bài",1)}</button></div><ol class="sp-lines">`+
+    lines.map((l,j)=>`<li data-line="${j}"><span class="sp-i" aria-hidden="true">${ico(l[0])}</span><p>${l[1]}${vi(String(l[2]).replace(/<[^>]+>/g,""))}</p><button type="button" class="say" data-say="${esc(l[1].replace(/<[^>]+>/g,""))}" aria-label="Listen">${SAY}</button></li>`).join("")+
     `</ol></div>`;
 }
 function readAll(){
