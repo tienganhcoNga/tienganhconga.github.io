@@ -628,7 +628,7 @@
     /* dãy hình dài (quy luật, phép cộng trừ) thu nhỏ để nằm trên một dòng */
     var n = /<svg/.test(it.pic) ? 1 : Array.from(String(it.pic).replace(/<img[^>]*>/g, "x").replace(/[\s️‍]/g, "")).length; /* tranh cảnh vị trí (POS.scene) là một hình */
     box.innerHTML = top() + '<div class="situ"><span class="big' + (n > 8 ? " xl" : n > 3 ? " lg" : "") + '" aria-hidden="true">' + it.pic + '</span><span class="sv">' + esc(it.en || "") + "</span>" + (it.say ? '<span class="sv said">“' + esc(it.say) + "”</span>" : "") + '<button class="btn primary" type="button" data-act="hear">🔊 Listen</button></div>' +
-      '<p class="muted center">What do you say? Tap to listen.</p><div class="phr">' + opts.map(function (j) { return '<button class="opt ph" type="button" data-p="' + j + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span>" + esc(it.o[j][1]) + "</button>"; }).join("") + "</div>" + navRow();
+      '<div class="phr">' + opts.map(function (j) { return '<button class="opt ph" type="button" data-p="' + j + '"><span class="ic" aria-hidden="true">' + it.o[j][0] + "</span>" + esc(it.o[j][1]) + "</button>"; }).join("") + "</div>" + navRow();
   }
 
   document.addEventListener("click", function (e) {
