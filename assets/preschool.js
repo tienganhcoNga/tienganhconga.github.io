@@ -516,12 +516,21 @@
   }
   /* count: đếm hình, chọn số */
   var NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  /* Trò đếm: hỏi đủ câu "How many seeds?" (cô dặn 2026-12-15: đừng hỏi ngắn "How many?"), trả lời "Four seeds!".
+     Tên số nhiều theo hình; trang có thể ghi items:[['🌰','seeds'], …] để tự đặt tên. */
+  var PLURAL = { "🌰": "seeds", "🌱": "sprouts", "🍃": "leaves", "🌻": "sunflowers", "💧": "drops of water", "🐞": "ladybugs", "🍎": "apples", "🍌": "bananas", "🍪": "cookies",
+    "🎈": "balloons", "🐟": "fish", "🍬": "candies", "🕷️": "spiders", "⭐": "stars", "🍭": "lollipops", "🍰": "cakes", "⚽": "balls", "🎲": "dice", "🧸": "teddy bears", "🧩": "puzzle pieces",
+    "❤️": "hearts", "🔺": "triangles", "🔷": "diamonds", "🟢": "circles", "👶": "babies", "👧": "girls", "👦": "boys", "👵": "grandmas", "🕸️": "webs", "🎭": "masks", "⚡": "lightning bolts",
+    "🦸": "superheroes", "🖍️": "crayons", "📖": "books", "🎒": "backpacks", "✏️": "pencils", "🧒": "kids", "🦷": "teeth", "🥚": "eggs", "🛁": "bathtubs", "⏰": "clocks", "🧦": "socks",
+    "👟": "shoes", "👒": "hats", "☂️": "umbrellas", "👕": "T-shirts" };
+  function cntItem(x) { return Array.isArray(x) ? { ic: x[0], pl: x[1] } : { ic: x, pl: PLURAL[x] || "" }; }
   function count(box) {
     if (G.i >= G.order.length) return done(box);
-    var n = G.order[G.i], item = G.cfg.items[G.i % G.cfg.items.length];
+    var n = G.order[G.i], ci = cntItem(G.cfg.items[G.i % G.cfg.items.length]), item = ci.ic, q = "How many" + (ci.pl ? " " + ci.pl : "") + "?";
+    G.pl = ci.pl;
     var others = pickN([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(function (x) { return x !== n && x <= (G.cfg.max || 10) && Math.abs(x - n) <= 3; }), 2);
-    var opts = shuffle([n].concat(others)); G.ans = n; G.miss = false; G.say = "How many?";
-    box.innerHTML = top() + '<div class="g-ask"><button class="btn primary big" type="button" data-act="hear">🔊 How many?</button></div>' +
+    var opts = shuffle([n].concat(others)); G.ans = n; G.miss = false; G.say = q;
+    box.innerHTML = top() + '<div class="g-ask"><button class="btn primary big" type="button" data-act="hear">🔊 ' + q + '</button></div>' +
       '<div class="tray-items" aria-label="' + n + '">' + new Array(n + 1).join('<span aria-hidden="true">' + item + "</span>") + "</div>" +
       '<div class="g-opts n3">' + opts.map(function (x) { return '<button class="opt num" type="button" data-n="' + x + '">' + x + "<small>" + NUM[x] + "</small></button>"; }).join("") + "</div>" + navRow();
   }
@@ -615,7 +624,7 @@
     var opt = t.closest(".opt");
     if (opt && !opt.disabled && type === "pick") return answerPick(opt);
     if (opt && type === "count") {
-      if (+opt.getAttribute("data-n") === G.ans) { if (!G.miss) G.ok++; mark(true); opt.classList.add("right"); burst(opt); $$(".opt").forEach(function (b) { b.disabled = true; }); praise(NUM[G.ans] + "!"); fb(true, G.ans + " – " + NUM[G.ans] + "!"); setTimeout(function () { G.i++; count($("#game")); }, 1900); }
+      if (+opt.getAttribute("data-n") === G.ans) { if (!G.miss) G.ok++; mark(true); opt.classList.add("right"); burst(opt); $$(".opt").forEach(function (b) { b.disabled = true; }); var an = NUM[G.ans].charAt(0).toUpperCase() + NUM[G.ans].slice(1) + (G.pl ? " " + (G.ans === 1 ? "" : G.pl) : ""); praise(G.pl && G.ans !== 1 ? an + "!" : NUM[G.ans] + "!"); fb(true, G.ans + " – " + (G.pl && G.ans !== 1 ? an : NUM[G.ans]) + "!"); setTimeout(function () { G.i++; count($("#game")); }, 1900); }
       else { G.miss = true; mark(false); fb(false); oops(opt); }
       return;
     }
