@@ -242,6 +242,7 @@
     if (u.song) s.push({ k: "song", ic: "🎵", t: "Sing", say: "Let's sing and dance!", vi: "Cùng hát và múa" });
     s.push({ k: "games", ic: "🎮", t: "Play", say: "Let's play a game!", vi: "Cùng chơi" });
     if (u.speech) s.push({ k: "speech", ic: "🎤", t: "Speak", say: "Let's make a speech!", vi: "Tập thuyết trình" });
+    if (u.rev) s.push({ k: "rev", ic: "🌟", t: "Review", say: "Great job! Let's review and talk!", vi: "Ôn tập nói" });
     return s;
   }
   /* thanh các bước, khung mỗi bước, nút ▶ và ⭐ dùng chung: assets/steps.js (KID) */
@@ -276,9 +277,22 @@
     h += KID.panel("games", { body: '<div class="gtabs">' + gs.map(function (g, k) { var m = /^(\S+)\s+(.*)$/.exec(g.name) || [0, "🎮", g.name]; return '<button class="chip gt" type="button" data-g="' + k + '" aria-pressed="' + (k === 0) + '"><span class="e" aria-hidden="true">' + m[1] + "</span><small>" + esc(m[2]) + "</small></button>"; }).join("") + "</div>" +
       '<div class="gq"><div class="game" id="game" aria-live="polite"></div><aside class="gside" id="gside" hidden></aside></div>' });
     h += speechBlock(u);
+    h += revBlock(u);
     h += '<div class="u-nav">' + (prev ? '<a class="btn" href="#' + prev.id + '">← ' + esc(prev.n) + "</a>" : '<a class="btn" href="#lo-trinh">← Start</a>') +
       (next ? '<a class="btn primary" href="#' + next.id + '">' + esc(next.n) + ": " + esc(next.en) + " →</a>" : (P.next ? '<a class="btn primary" target="_top" href="' + P.next.href + '">' + esc(P.next.label) + " →</a>" : "")) + "</div>";
     return h;
+  }
+  /* 🌟 Review: Unit nào là chỗ ôn (sau Unit 3, 5, 7…) ghi rev:['r1','🐮','Hello, Animals!'] → bước cuối mở đúng bài Ôn tập nói (mau-giao/on-tap-noi.html#r1),
+     để phụ huynh học xong Unit là có bài ôn nói ngay, không phải tự tìm trong menu. */
+  function revBlock(u) {
+    if (!u.rev) return "";
+    var r = u.rev, href = "../index.html#mau-giao/on-noi/" + r[0];
+    return KID.panel("rev", { body: '<div class="rev-go" style="text-align:center;padding:12px 6px">' +
+      '<div aria-hidden="true" style="font-size:4.5em;line-height:1.1">' + r[1] + '</div>' +
+      '<h3 style="margin:.3em 0">' + esc(r[2]) + vi("Bài ôn nói: " + (r[3] || r[2])) + '</h3>' +
+      '<p>Let\'s talk about everything we know!' + vi("Cùng nói lại mọi thứ con đã học!") + '</p>' +
+      '<a class="btn primary" target="_top" href="' + href + '" style="font-size:1.25em">🎤 Let\'s talk!' + vi("Mở bài ôn nói") + '</a>' +
+      '</div>' });
   }
   /* 🎨 Picture talk (assets/pictalk.js): một mẫu câu, bé bấm hình của Unit để thay từ. Unit nào có mẫu câu trong mau-giao-pat.js thì hiện. */
   function picTalk(u) {
