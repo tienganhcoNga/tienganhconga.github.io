@@ -810,8 +810,10 @@
     if (n + t > 3) b.classList.add("many");
   }
   var cueTag = function (c) { return c ? '<span class="sp-cue">' + esc(c) + "</span>" : ""; };
-  function talkExtra() { return '<button class="btn all" type="button" data-act="all-talk" aria-label="Listen to all">🔊 All</button>' + speedBar(); }
+  function talkExtra() { return speedBar(); }
   function talkBody(u) {
+    /* Bỏ hội thoại dưới Picture talk ở mọi Unit (cô dặn 2026-12-15), chỉ giữ Picture talk */
+    return picTalk(u);
     return picTalk(u) + '<div class="talk">' + u.talk.map(function (t, k) {
       var who = P.chars[t[2] || 0];
       return '<div class="bub ' + ((t[2] || 0) === 2 ? "r" : "") + '" data-t="' + k + '"><span class="who" aria-hidden="true">' + who + '</span><button class="bb" type="button" data-t="' + k + '"><span class="en">' + esc(t[0]) + "</span>" + vi(t[1]) + "</button></div>";
@@ -820,7 +822,7 @@
   /* Bài hội thoại (Say) là một bài trong hàng chọn bài nói của bước Speak, không đứng riêng (cô dặn 2026-12-15) */
   function speechBlock(u) {
     if (!u.speech) return "";
-    var S = segs(u), L = spList(u), s = spCur(u), hasTalk = (u.talk && u.talk.length) || !!picTalk(u), say = hasTalk && SP.say;
+    var S = segs(u), L = spList(u), s = spCur(u), hasTalk = !!picTalk(u), say = hasTalk && SP.say;
     var pick = (L.length > 1 || hasTalk) ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' +
       (hasTalk ? '<button class="chip" type="button" data-sp="say" aria-pressed="' + !!say + '"><span class="sp-thumb" aria-hidden="true">🗣️</span><small>Say: ' + esc(u.en) + '</small></button>' : "") +
       L.map(function (x, k) {
