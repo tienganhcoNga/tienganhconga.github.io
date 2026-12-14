@@ -447,8 +447,8 @@
     spider: ["👂 👆 🕷️", "Listen and tap the picture. Help the spider climb!", "Nghe rồi bấm hình đúng để nhện leo lên."],
     monster: ["👂 👆 👾", "Listen and feed the monster the right picture!", "Nghe rồi cho quái vật ăn đúng hình."],
     castle: ["👂 👆 🏰", "Listen and tap the picture. Build the castle!", "Nghe rồi bấm hình đúng để xây lâu đài."],
-    witch: ["👀 👆 🧪", "Look at the picture. Tap its word!", "Nhìn hình rồi bấm vào chữ của nó."],
-    wand: ["👀 👆 ✨", "Look at the picture. Tap its word!", "Nhìn hình rồi bấm vào chữ của nó."]
+    witch: ["👂 👆 🧪", "Listen and tap the picture. Drop it in the pot!", "Nghe rồi bấm hình đúng để thả vào nồi."],
+    wand: ["👂 👆 ✨", "Listen and tap the picture. Abracadabra!", "Nghe rồi bấm hình đúng, phép thuật hiện ra."]
   };
   function howOf(cfg) { return HOW[cfg.kind] || HOW[cfg.listen ? "listen" : cfg.type] || null; }
   function guide(cfg) {
