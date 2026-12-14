@@ -1022,17 +1022,20 @@
       '<button class="sp-btn go" type="button" data-sk="st-next">' + (ST.i === ST.L.length - 1 ? "Finish! 🎉" : "Next ▶") + "</button>";
     chime(true);
   }
+  /* TA chuyên ngành, TA Mỹ thuật (học trò người lớn): On stage không có hiệu ứng chúc mừng (cô dặn 2026-12-14) */
+  var STAGE_QUIET = /\/(chuyen-nganh|my-thuat)\//.test(location.pathname);
   function stageEnd() {
     recStop(); $("#skRecOn").hidden = true;
     $("#skDots").innerHTML = ST.L.map(function () { return '<i class="ok"></i>'; }).join("");
     var c = $("#skCard"); c.className = "sk-scard c3 enter";
-    c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">Wonderful!</p><p class="sk-ssub">Everyone, clap your hands! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
+    c.innerHTML = STAGE_QUIET ? '<p class="sk-sline">Done</p>' : '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">Wonderful!</p><p class="sk-ssub">Everyone, clap your hands! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
     $("#skCtl").innerHTML = (ST.rec ? '<button class="sp-btn go" type="button" data-sk="st-play" id="skPlay" hidden>▶ Hear my voice</button>' :
       /* đã tick ghi âm mà micro không mở được: báo rõ, kèm lý do */
       ST.recFail ? '<button class="sp-btn" type="button" disabled>🎙️ No recording<span class="vi-t" lang="vi">Chưa ghi âm được</span><small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(REC.err || "?") + "</small></button>" : "") +
       /* Còn bài nói sau trong mục (nextTi) thì có nút ▶ Next: bấm là mở thẳng sân khấu bài đó, giống trang Unit Mầm non (cô dặn 2026-12-14) */
       (cur && nextTi(cur.r, cur.ti) >= 0 ? '<button class="sp-btn go" type="button" data-sk="st-nexttask">▶ Next: ' + esc(cur.r.tasks[nextTi(cur.r, cur.ti)].title.replace(/\{name\}/g, nameOf())) + "</button>" : "") +
       '<button class="sp-btn" type="button" data-sk="st-again">↺ Again</button><button class="sp-btn" type="button" data-sk="st-close">✕ Close</button>';
+    if (STAGE_QUIET) { markStep("talk"); return; }
     applause(3.5); confetti(110); markStep("talk"); setTimeout(function () { if (ST && !REC.audio) speak("Wonderful! Great job!"); }, 900);
   }
   function closeStage() {
@@ -1304,7 +1307,7 @@
     if (a === "st-nexttask" && cur && nextTi(cur.r, cur.ti) >= 0) { closeStage(); showTask(nextTi(cur.r, cur.ti)); stageOpen(); }
     if (a === "st-play" && REC.url) playRec(b);
     if (!ST || ST.i < 0) return;
-    if (a === "st-next") { if (ST.i >= ST.L.length - 1) stageEnd(); else { applause(1); confetti(24); ST.i++; stageShow(); } }
+    if (a === "st-next") { if (ST.i >= ST.L.length - 1) stageEnd(); else { if (!STAGE_QUIET) { applause(1); confetti(24); } ST.i++; stageShow(); } }
     if (a === "st-prev" && ST.i > 0) { ST.i--; stageShow(); }
     if (a === "st-hint") { var g = ST.L[ST.i], v = VOICE[g.who] || VOICE.N; speak(g.say, { rate: (D.rate || 0.85) - 0.1, voice: v.voice, pitch: v.pitch }); }
     if (a === "st-text") { ST.text = !ST.text; stageShow(); }
