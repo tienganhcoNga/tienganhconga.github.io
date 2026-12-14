@@ -95,7 +95,7 @@
   }
   /* Hình động cho Lớp 1 (cô dặn 2026-12-15, giống Mầm non): emoji đơn dùng bản động Noto Animated Emoji;
      emoji chưa có bản động (ảnh lỗi) thì tự quay về emoji tĩnh. */
-  var ANI = /^(lop-1|mau-giao)$/.test(document.documentElement.getAttribute("data-grade") || ""); /* + Ôn tập nói Mầm non */
+  var ANI = true; /* mọi khối (cô dặn 2026-12-15: các lớp khác cũng làm tương tự) */
   if (ANI) { var aniCss = document.createElement("style"); aniCss.textContent = "img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}"; document.head.appendChild(aniCss); }
   function ani(ic) {
     var t = String(ic || "");
