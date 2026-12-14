@@ -160,7 +160,7 @@ LopHocVocab.add("mau-giao", {
     ["💧","water","nước","","Đồ ăn, đồ uống"],
     ["🧃","juice","nước ép","","Đồ ăn, đồ uống"],
     ["🥤","drink","uống","","I eat"],
-    ["🍎","bite","cắn","","I eat"],
+    ["i:bite.svg","bite","cắn","","I eat"],
     ["😋","chew","nhai","","I eat"],
     ["🌬️","blow","thổi","","I eat"],
     ["🍦","lick","liếm","","I eat"],

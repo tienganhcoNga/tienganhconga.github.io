@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- quả táo bị cắn dở (từ "bite", Mầm non): vết cắn lõm bên phải, mép gợn hình răng, lộ thịt táo màu kem -->
+  <defs>
+    <mask id="gone">
+      <rect width="100" height="100" fill="#fff"/>
+      <circle cx="93" cy="40" r="9" fill="#000"/><circle cx="91" cy="54" r="9" fill="#000"/><circle cx="93" cy="68" r="9" fill="#000"/>
+    </mask>
+    <clipPath id="near">
+      <circle cx="93" cy="40" r="13"/><circle cx="91" cy="54" r="13"/><circle cx="93" cy="68" r="13"/>
+    </clipPath>
+  </defs>
+  <path d="M50 22c-3-10 2-16 8-18" fill="none" stroke="#6b3e1f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M54 16c6-9 18-10 24-6c-5 8-15 11-24 6z" fill="#4caf50" stroke="#2e7d32" stroke-width="2"/>
+  <g mask="url(#gone)">
+    <path d="M50 26c-8-6-30-8-38 10c-8 18 0 44 14 52c8 5 16 3 24 0c8 3 16 5 24 0c14-8 22-34 14-52c-8-18-30-16-38-10z" fill="#e53935" stroke="#9b1c1c" stroke-width="3"/>
+    <path d="M24 40c2-6 8-9 13-9" fill="none" stroke="#ff8a80" stroke-width="5" stroke-linecap="round"/>
+    <g clip-path="url(#near)">
+      <path d="M50 26c-8-6-30-8-38 10c-8 18 0 44 14 52c8 5 16 3 24 0c8 3 16 5 24 0c14-8 22-34 14-52c-8-18-30-16-38-10z" fill="#fff3cf"/>
+    </g>
+  </g>
+  <ellipse cx="81.5" cy="48" rx="1.4" ry="2.4" fill="#6b3e1f"/>
+  <ellipse cx="81.5" cy="60" rx="1.4" ry="2.4" fill="#6b3e1f"/>
+</svg>
