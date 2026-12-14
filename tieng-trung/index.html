@@ -106,9 +106,11 @@ button{font:inherit;color:inherit}
 .sec-h.here .n{background:var(--c-soft);color:var(--c)}
 .topics,.grp{list-style:none;margin:2px 0 8px 17px;padding:0 0 0 8px;border-left:2px solid var(--c-soft)}
 .grp{margin:0 0 6px 10px}
-.grp-h{width:100%;display:flex;align-items:center;gap:6px;text-align:left;border:0;background:transparent;border-radius:8px;padding:6px 8px;margin-top:2px;font-weight:800;font-size:.8rem;letter-spacing:.02em;color:var(--muted);cursor:pointer}
-.grp-h:hover{background:var(--c-soft);color:var(--ink)}
-.grp-h .chev{font-size:.7rem}
+/* tiêu đề nhóm: nổi hơn các bài con, bé dễ thấy dễ bấm (cô dặn 2026-12-14) */
+.grp-h{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:2px solid var(--c);background:var(--c-soft);border-radius:12px;padding:9px 10px;margin:6px 0 4px;font:inherit;font-weight:800;font-size:1rem;line-height:1.25;color:var(--ink);cursor:pointer;min-height:44px}
+.grp-h:hover{filter:brightness(.97)}
+.grp-h .chev{font-size:.85rem;color:var(--c)}
+.grp-h .n{background:var(--surface)}
 .grp-h .nm{flex:1;min-width:0}
 .grp-h.here{color:var(--c)}
 .child{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;border-radius:8px;padding:6px 8px;cursor:pointer;font-weight:500;line-height:1.3;color:inherit;text-decoration:none;font-size:.95rem}
