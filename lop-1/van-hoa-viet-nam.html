@@ -93,6 +93,19 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
 .fest dt{font-size:1.1rem;line-height:1.4}
 .fest dd{margin:0;min-width:0}
 .sub{margin:6px 0 12px;font-size:1.3rem;color:var(--accent)}
+.sp-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sp-pick{font:inherit;font-size:1rem;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.sp-pick svg{width:26px;height:auto}
+.sp-pick[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700;transform:scale(1.04)}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sp-top .sub svg{width:34px;height:auto;vertical-align:middle}
+.sp-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sp-lines li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:1.2rem;line-height:1.45}
+.sp-lines li.now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sp-lines p{flex:1;margin:0;min-width:0}
+.sp-lines b{color:var(--accent)}
+.sp-i{font-size:2rem;flex:none;width:2.4rem;text-align:center}
+.sp-i svg{width:40px;height:auto}
 
 /* phần Đáp án (tiếng Việt, khóa PIN) */
 .ans-part{margin-bottom:16px}
@@ -130,6 +143,7 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
 <script src="../assets/pin.js?v=20261127e"></script>
 <script src="../assets/bilingual.js?v=20261202nat"></script>
 <script src="../assets/voice.js?v=20261127stop"></script>
+<script src="van-hoa-bai-noi.js?v=20261214"></script>
 <script>
 (function(){
 "use strict";
@@ -456,6 +470,8 @@ const FESTS=[
  ['🐳','Đờn ca tài tử and Nghinh Ông Festivals','Lễ hội Đờn ca tài tử & Lễ hội Nghinh Ông','Southern provinces · Cần Giờ sea (Ho Chi Minh City)','Các tỉnh Nam Bộ / Vùng biển Cần Giờ (TP.HCM)','Đờn ca tài tử music and Whale worship','Nghệ thuật Đờn ca tài tử Nam Bộ & Tín ngưỡng thờ Cá Ông','Sing and play music on the river; carry the Whale God on the sea and pray for good weather.','Hát đờn ca trên sông nước, rước kiệu Cá Ông trên biển cầu mưa thuận gió hòa.'],
  ['🛶','Perfume Pagoda Festival','Lễ hội Chùa Hương','6th day of the 1st lunar month to the 3rd month · Hà Nội','Mùng 6 tháng Giêng đến tháng 3 Âm lịch (Hà Nội)','Hương Sơn scenic area','Quần thể danh thắng Hương Sơn (Danh lam thắng cảnh & Di tích)','Row a boat along Yến Stream, see the mountains and climb to Hương Tích Cave.','Đi thuyền chèo tay qua suối Yến ngắm núi non và leo núi thăm động Hương Tích.']
 ];
+/* 🎤 Bài nói dài về Việt Nam (20+ câu): dữ liệu ở van-hoa-bai-noi.js (window.VN_SPEECHES) */
+const SPK={id:"speak",ic:"🎤",en:"Speeches",vi:"Bài nói về Việt Nam",sp:window.VN_SPEECHES||[]};
 const BIG={id:'big',ic:'⭐',en:'Big quiz',vi:'Đố vui tổng hợp',n:10};
 
 const $=s=>document.querySelector(s);
@@ -532,16 +548,16 @@ function ico(s){
 const canSpeak='speechSynthesis' in window;
 if(!canSpeak)document.documentElement.classList.add('no-speech');
 function plain(t){return String(t).replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[“”]/g,'').replace(/…/g,'...');}
-function speak(t){
-  if(!canSpeak)return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-US';u.rate=.9;
+function speak(t,onend,queue){
+  if(!canSpeak){if(onend)setTimeout(onend,300);return;}
+  if(!queue){speechSynthesis.cancel();RUN++;}
+  const u=new SpeechSynthesisUtterance(plain(t).replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=.9;if(onend){u.onend=onend;u.onerror=onend;}
   if(window.LopHocVoice)LopHocVoice.apply(u,0);
   speechSynthesis.speak(u);
 }
 
 /* ===== Chọn phần theo địa chỉ (#country, #nature…, #big, #answers) ===== */
-const ALL=PARTS.concat([BIG]);
+const ALL=PARTS.concat(SPK.sp.length?[SPK,BIG]:[BIG]);
 const nav=$('#units');
 ALL.forEach(p=>{const a=document.createElement('a');a.href='#'+p.id;a.innerHTML=`<span aria-hidden="true">${p.ic}</span> ${esc(p.en)}`;nav.appendChild(a);});
 {const a=document.createElement('a');a.href='#answers';a.textContent='🔒 Đáp án';nav.appendChild(a);}
@@ -550,7 +566,7 @@ let S=null; /* bài đang làm: {p, qs, i, first:[], tried:[]} */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function route(){
   const id=location.hash.slice(1)||PARTS[0].id;
-  if(canSpeak)speechSynthesis.cancel();
+  RUN++;if(canSpeak)speechSynthesis.cancel();
   nav.querySelectorAll('a:not(.home)').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   const ans=id==='answers';
   $('#answers').hidden=!ans;$('#unit').hidden=ans;
@@ -558,7 +574,25 @@ function route(){
   const p=ALL.find(x=>x.id===id)||PARTS[0];
   start(p);
 }
+let RUN=0;
+/* 🎤 Bài nói: chọn bài ở hàng trên, đọc từng câu hoặc ▶ đọc cả bài */
+function startSpeak(p,k){
+  k=Math.min(k||0,p.sp.length-1);S={p,qs:[],i:0,sk:k};const sp=p.sp[k],n=ALL.indexOf(p);
+  const lines=[["👋","Hello, everyone!","Xin chào cả lớp!"]].concat(sp.lines,[["🙏","Thank you for listening!","Cảm ơn mọi người đã lắng nghe!"]]);
+  $("#unit").innerHTML=
+    `<div class="p-head"><span class="p-ic" aria-hidden="true">${ico(p.ic)}</span><div><div class="u-n">Part ${n+1}${vi("Phần "+(n+1),1)}</div><h2>${esc(p.en)}${vi(p.vi)}</h2></div></div>`+
+    `<div class="sp-list">`+p.sp.map((x,j)=>`<button type="button" class="sp-pick" data-sp="${j}" aria-pressed="${j===k}"><span aria-hidden="true">${ico(x.ic)}</span> ${esc(x.title)}</button>`).join("")+`</div>`+
+    `<div class="sp-box"><div class="sp-top"><h3 class="sub">${ico(sp.ic)} ${esc(sp.title)}${sp.vi?vi(sp.vi,1):""}</h3><button type="button" class="btn primary" data-act="spall">▶ Read all</button></div><ol class="sp-lines">`+
+    lines.map((l,j)=>`<li data-line="${j}"><span class="sp-i" aria-hidden="true">${ico(l[0])}</span><p>${l[1]}${vi(l[2])}</p><button type="button" class="say" data-say="${esc(l[1].replace(/<[^>]+>/g,""))}" aria-label="Listen">${SAY}</button></li>`).join("")+
+    `</ol></div>`;
+}
+function readAll(){
+  const li=[...document.querySelectorAll(".sp-lines li")];let j=0;speak("",null);const me=RUN;
+  const nx=()=>{li.forEach(x=>x.classList.remove("now"));if(me!==RUN||j>=li.length)return;const x=li[j++];x.classList.add("now");x.scrollIntoView({block:"nearest",behavior:"smooth"});speak(x.querySelector(".say").getAttribute("data-say"),nx,1);};
+  nx();
+}
 function start(p){
+  if(p===SPK){startSpeak(p,0);return;}
   const qs=p===BIG?shuffle(PARTS.flatMap(x=>x.qs)).slice(0,p.n):p.qs;
   S={p,qs,i:0,first:[],tried:[]};
   const n=ALL.indexOf(p);
@@ -641,9 +675,11 @@ function done(box){
 }
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-say]');if(s){speak(s.getAttribute('data-say'));return;}
+  const sp=e.target.closest('[data-sp]');if(sp){startSpeak(SPK,+sp.dataset.sp);return;}
   const o=e.target.closest('#qArea .opt');if(o){pick(+o.getAttribute('data-k'));return;}
   const a=e.target.closest('[data-act]');if(!a)return;
   /* bé lớp 1 chưa đọc trôi: sang câu mới máy tự đọc câu hỏi và các đáp án */
+  if(a.dataset.act==='spall'){readAll();return;}
   if(a.dataset.act==='next'){S.i++;show();const t=$('#qArea');t&&t.scrollIntoView({block:'nearest',behavior:'smooth'});if(S.i<S.qs.length)speak(readQ(S.qs[S.i]));}
   else if(a.dataset.act==='again'){start(S.p);if(S.qs&&S.qs.length)speak(readQ(S.qs[0]));}
 });
