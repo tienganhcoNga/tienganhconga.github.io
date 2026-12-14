@@ -381,3 +381,11 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .z-m-x{position:relative;opacity:.45}
 .z-m-x::after{content:"";position:absolute;left:-5%;right:-5%;top:48%;border-top:3px solid #d81b60;transform:rotate(-30deg)}
 .z-m-op{font-size:1.4em;margin:0 .1em}
+
+/* chữ trong trò chơi to hơn: đáp án dạng dòng chữ, nối chữ, lời khen (cô dặn 2026-12-14) */
+.z-game .z-opts.txt .z-opt{font-size:1.3rem;padding:14px 18px;min-height:72px}
+.z-game .z-opts.txt .hz{font-size:2rem}
+.z-game .z-oic{font-size:2.5rem}
+.z-game .z-match .z-opt.z-mi{font-size:1.3rem;min-height:76px}
+.z-game .z-match .z-opt.z-mi .hz{font-size:1.8rem}
+.z-game .z-fb{font-size:1.25rem}.z-game .z-fb .hz{font-size:2rem}
