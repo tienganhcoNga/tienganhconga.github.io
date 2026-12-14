@@ -561,7 +561,10 @@
   /* games: thay hẳn trò tự sinh; moreGames: trò viết tay, đứng trước các trò tự sinh */
   function gamesOf(u) { return u.games || (u._g = u._g || (u.moreGames || []).concat(autoGames(u))); }
   function stepPlay(u) {
-    return '<div class="z-gtabs" role="tablist">' + gamesOf(u).map(function (g, i) { return '<button type="button" class="z-tg" data-g="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(g.name) + "</button>"; }).join("") +
+    return '<div class="z-gtabs z-gcards" role="tablist">' + gamesOf(u).map(function (g, i) {
+      /* thẻ trò to như Homework của web tiếng Anh: emoji đầu tên làm hình to, phần còn lại làm tên (cô dặn 2026-12-14) */
+      var m = /^(\S+)\s+([\s\S]*)$/.exec(String(g.name || "")), e = m && !/[A-Za-zÀ-ỹ0-9\u4e00-\u9fff]/.test(m[1]) ? m[1] : "", nm = e ? m[2] : g.name;
+      return '<button type="button" class="z-tg" data-g="' + i + '" aria-pressed="' + (i === 0) + '">' + (e ? '<span class="e" aria-hidden="true">' + esc(e) + "</span>" : "") + "<small>" + esc(nm) + "</small></button>"; }).join("") +
       '</div><div class="z-game" data-gamebox></div>';
   }
   function bindPlay(box, u) {

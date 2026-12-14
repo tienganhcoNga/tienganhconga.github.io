@@ -63,6 +63,14 @@ body.no-vi .vi{display:none}
 /* 🎮 trò chơi */
 .z-gtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .z-game{border-top:1px dashed var(--line);padding-top:14px}
+/* thẻ chọn trò to như Homework tiếng Anh; chữ trong bài to hơn (cô dặn 2026-12-14) */
+.z-gcards{justify-content:center}
+.z-gcards .z-tg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;padding:8px 12px;min-width:104px;max-width:150px;min-height:88px;text-align:center}
+.z-gcards .z-tg .e{font-size:2.3rem;line-height:1.1}
+.z-gcards .z-tg small{font-size:.95rem;font-weight:800;line-height:1.2}
+.z-gcards .z-tg[aria-pressed="true"]{box-shadow:0 4px 0 var(--accent)}
+.z-game .z-prog{font-size:1.1rem}.z-game .z-pic{font-size:4.6rem}.z-game .z-bighz{font-size:5rem}.z-game .z-q .py{font-size:1.6rem}
+.z-game .z-ctx{font-size:1.25rem}.z-game .z-qline .hz{font-size:1.9rem}.z-game .z-opt{font-size:3.6rem;min-height:110px}
 .z-prog{text-align:right;color:var(--muted);font-weight:700;font-size:.9rem}
 .z-q{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .z-pic{font-size:3.6rem;line-height:1.1}
