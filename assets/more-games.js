@@ -791,7 +791,12 @@
     ".floor .opt .ic{font-size:min(4.5rem,11vw)!important}" +
     ".lg-tile2{font-size:min(6rem,13vw)!important}" +
     ".sg-opts.pics .sg-o,.lg-opts.pics .lg-opt,.sk-opts.pics .sk-opt{font-size:min(5rem,12vw)!important}" +
-    ".sg-pic{font-size:min(6.5rem,16vw)!important}";
+    ".sg-pic{font-size:min(6.5rem,16vw)!important}" +
+    /* 🌑 Shadows, Foxy, Hop home · 👏 Reactions · 🎣 Go fishing: hình to hơn */
+    ".kg-opt{width:min(180px,28vw)!important;height:min(180px,28vw)!important;font-size:min(7rem,17vw)!important}" +
+    ".lg-scr{height:240px!important}.lg-scr .me{font-size:7.5rem!important}" +
+    ".lg-rx{width:min(96px,17vw)!important;height:min(96px,17vw)!important;font-size:min(3.8rem,10vw)!important}" +
+    ".lg-fish{width:200px!important}.lg-fish .fe{font-size:3.8rem!important}.lg-fish .fw{font-size:1.35rem!important}.lg-fish.pic .fw{font-size:3.2rem!important;padding:8px!important}";
   document.head.appendChild(st);
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".mg-car .chip"); if (!b) return;

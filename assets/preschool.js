@@ -353,7 +353,7 @@
     if (!s || /[<&a-z0-9]/i.test(s) || s.length > 16) return s;
     var cp = Array.from(s).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (x) { return x !== "fe0f"; });
     if (!cp.length || parseInt(cp[0], 16) < 0x2000) return s;
-    return '<img class="ani" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + cp.join("_") + '/512.webp" alt="' + s + '" loading="lazy" decoding="async" onerror="this.outerHTML=this.alt">';
+    return '<img class="ani" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + cp.join("_") + '/512.webp" alt="' + s + '" decoding="async" onerror="this.outerHTML=this.alt">';
   }
 
   /* ---------- games ---------- */
