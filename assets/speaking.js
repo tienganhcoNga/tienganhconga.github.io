@@ -1026,15 +1026,17 @@
      Từ trong kho: [hình, từ, nghĩa, câu ví dụ (có <b>), nghĩa câu]. Bấm thẻ: đọc từ rồi đọc câu. */
   function poolOf(r) {
     var ids = r.fresh && r.fresh.length ? r.fresh : r.units, seen = {}, out = [];
-    ids.forEach(function (id) { (D.units[id] ? D.units[id].w : []).forEach(function (w) { if (!seen[w[1]]) { seen[w[1]] = 1; out.push({ ic: w[0], w: w[1], vi: w[2] || "", ex: w[3] || "", exVi: w[4] || "" }); } }); });
+    ids.forEach(function (id) { (D.units[id] ? D.units[id].w : []).forEach(function (w) { if (!seen[w[1]]) { seen[w[1]] = 1; out.push({ ic: w[0], w: w[1], vi: w[2] || "", ex: w[3] || "", exVi: w[4] || "", g: id }); } }); });
     return out;
   }
   function hasEx(r) { return poolOf(r).some(function (x) { return x.ex; }); }
   function cardsBlock(r) {
     var P = poolOf(r);
     return { cls: "sk-words", id: "words", extra: '<button class="btn all" type="button" data-g="allwords" aria-label="Listen to all">🔊 All</button>', body: '<div class="sk-wcards">' +
+      /* r.groupCards: bài gồm nhiều nhóm từ (vd. Starter của Tiếng Anh dạy Mỹ thuật): thêm tiêu đề nhóm (hình + tên Unit) trước mỗi nhóm */
       P.map(function (x, k) {
-        return '<button class="sk-wc" type="button" data-card="' + k + '"><span class="sk-wic" aria-hidden="true">' + icon(x.ic) + '</span><span class="sk-ww">' + esc(x.w) + "</span>" + vi(x.vi) +
+        var u = r.groupCards && (k === 0 || P[k - 1].g !== x.g) && D.units[x.g];
+        return (u ? '<h3 class="sk-wgrp" style="grid-column:1/-1;margin:' + (k ? "14px" : "0") + ' 0 0;font-size:1.05rem;display:flex;align-items:center;gap:8px"><span aria-hidden="true">' + icon(u.ic) + "</span>" + esc(u.en) + vi(u.vi) + "</h3>" : "") + '<button class="sk-wc" type="button" data-card="' + k + '"><span class="sk-wic" aria-hidden="true">' + icon(x.ic) + '</span><span class="sk-ww">' + esc(x.w) + "</span>" + vi(x.vi) +
           (x.ex ? '<span class="sk-wex">' + fill(x.ex) + "</span>" + vi(x.exVi) : "") + "</button>";
       }).join("") + "</div>" };
   }

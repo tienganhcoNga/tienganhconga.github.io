@@ -1,40 +1,183 @@
 /* Tiếng Anh dạy Mỹ thuật (người lớn 20–40 tuổi dạy lớp vẽ cho trẻ em). SỬA TỪ Ở ĐÂY, không sửa trong từng trang.
-   m00: Starter (ôn từ cơ bản). m0–m7: Giai đoạn 1 · Giao tiếp nền tảng. m8–m15: Giai đoạn 2 · Đứng lớp. m16–m19: Giai đoạn 3 (my-thuat/giao-an.html). t1–t12: 12 bài 💬 Giao tiếp hằng ngày (my-thuat/giao-tiep.html).
+   s1–s12: Starter (ôn từ cơ bản, 12 nhóm). m0–m7: Giai đoạn 1 · Giao tiếp nền tảng. m8–m15: Giai đoạn 2 · Đứng lớp. m16–m19: Giai đoạn 3 (my-thuat/giao-an.html). t1–t12: 12 bài 💬 Giao tiếp hằng ngày (my-thuat/giao-tiep.html).
    Ngữ cảnh: người học ở chung cư, dạy vẽ ở một căn biệt thự chung khu với các trung tâm Tiếng Anh, Toán, Lý, Hoá;
    gặp hàng xóm nước ngoài, giáo viên nước ngoài bên trung tâm và phụ huynh.
    Mỗi từ: [hình, từ tiếng Anh, nghĩa, câu ví dụ (từ chính trong <b>…</b>, viết đúng như từ, kể cả dấu câu), nghĩa câu ví dụ]
      hình: emoji (bản 12 trở xuống), "c:#hex" ô màu, "s:circle:#hex" hình khối, "n:12" ô số, "i:<file>.svg" hình trong assets/img/.
    Câu ví dụ mỗi Unit có cả câu khẳng định, phủ định và câu hỏi. Cách dùng chung: xem đầu file assets/vocab.js. */
 LopHocVocab.add("my-thuat", {
-  /* Starter (trước Unit 0): ôn từ cơ bản hằng ngày, chọn từ các chủ đề Mầm non và Lớp 1 (gia đình, đồ ăn, nhà, quần áo,
-     thời tiết, giờ, ngày, đi lại, cảm xúc), câu ví dụ theo đời sống người lớn. Trang chỉ có phần từ vựng và phần nói. */
-  m00: { n:"Starter", en:"Everyday words", vi:"Ôn từ vựng cơ bản hằng ngày", ic:"🌻", w:[
+  /* Starter (trước Unit 0): ôn từ cơ bản hằng ngày, chọn từ các chủ đề Mầm non và Lớp 1, câu ví dụ theo đời sống người lớn.
+     12 nhóm s1–s12, cùng nằm trong MỘT bài "Starter" (review m00 của my-thuat/giao-an.html, groupCards: thẻ từ có tiêu đề nhóm).
+     Trang chỉ có phần từ vựng và phần nói (không trò chơi, không bài tập về nhà). */
+  s1: { n:"Starter 1", en:"Feelings", vi:"Cảm xúc", ic:"😊", w:[
+    ["😊","happy","vui","I'm so <b>happy</b> to see you!","Gặp bạn mình vui quá!"],
+    ["😢","sad","buồn","Why are you <b>sad</b>?","Sao bạn buồn thế?"],
+    ["😠","angry","tức giận","I'm not <b>angry</b>. I'm just tired.","Mình không giận đâu. Mình chỉ mệt thôi."],
+    ["😴","tired","mệt","I'm a bit <b>tired</b> today.","Hôm nay mình hơi mệt."],
+    ["🥱","sleepy","buồn ngủ","I always feel <b>sleepy</b> after lunch.","Ăn trưa xong mình lúc nào cũng buồn ngủ."],
+    ["😋","hungry","đói","Are you <b>hungry</b>? Let's eat.","Bạn đói chưa? Mình đi ăn nhé."],
+    ["🥤","thirsty","khát","I'm really <b>thirsty</b>. Is there any water?","Mình khát quá. Có nước không?"],
+    ["😨","scared","sợ","I'm <b>scared</b> of big dogs.","Mình sợ chó to."],
+    ["😲","surprised","ngạc nhiên","I was so <b>surprised</b> to see you here!","Gặp bạn ở đây mình ngạc nhiên quá!"],
+    ["🤩","excited","háo hức","I'm so <b>excited</b> about the weekend!","Mình háo hức đến cuối tuần quá!"],
+    ["😟","worried","lo lắng","Don't be <b>worried</b>. It's okay.","Đừng lo. Không sao đâu."],
+    ["😐","bored","chán","I don't get <b>bored</b> at work.","Mình không thấy chán khi đi làm."]
+  ]},
+  s2: { n:"Starter 2", en:"Family and people", vi:"Gia đình và mọi người", ic:"👨‍👩‍👧", w:[
     ["👨‍👩‍👧","family","gia đình","I live with my <b>family</b>.","Mình sống cùng gia đình."],
     ["👩","mom","mẹ","My <b>mom</b> is a great cook.","Mẹ mình nấu ăn rất ngon."],
     ["👨","dad","bố","Does your <b>dad</b> live in Hue, too?","Bố bạn cũng sống ở Huế à?"],
+    ["👦","brother","anh, em trai","I have one <b>brother</b>.","Mình có một anh trai."],
+    ["👧","sister","chị, em gái","My <b>sister</b> doesn't live here.","Chị gái mình không sống ở đây."],
+    ["👵","grandma","bà","My <b>grandma</b> is eighty years old.","Bà mình tám mươi tuổi rồi."],
+    ["👴","grandpa","ông","Is your <b>grandpa</b> still working?","Ông bạn vẫn còn đi làm à?"],
+    ["👶","baby","em bé","Their <b>baby</b> is so cute!","Em bé nhà họ dễ thương quá!"],
+    ["🤵","husband","chồng","My <b>husband</b> works in an office.","Chồng mình làm văn phòng."],
+    ["👰","wife","vợ","His <b>wife</b> is a nurse.","Vợ anh ấy là y tá."],
+    ["👭","friend","bạn bè","She's my best <b>friend</b>.","Cô ấy là bạn thân nhất của mình."],
+    ["👪","children","con cái, trẻ em","Do you have <b>children</b>?","Bạn có con chưa?"]
+  ]},
+  s3: { n:"Starter 3", en:"Food and drinks", vi:"Đồ ăn và thức uống", ic:"🍚", w:[
     ["🍚","rice","cơm, gạo","We have <b>rice</b> for dinner every day.","Ngày nào nhà mình cũng ăn cơm tối."],
     ["🍜","noodles","mì, phở, bún","I don't eat <b>noodles</b> for breakfast.","Mình không ăn mì vào bữa sáng."],
     ["🍞","bread","bánh mì","Do you want some <b>bread</b>?","Bạn ăn chút bánh mì không?"],
+    ["🍗","chicken","thịt gà","I'll have the <b>chicken</b>, please.","Cho mình món gà nhé."],
+    ["🐟","fish","cá","My mom cooks <b>fish</b> every Sunday.","Chủ nhật nào mẹ mình cũng nấu cá."],
+    ["🥩","meat","thịt","I don't eat much <b>meat</b>.","Mình không ăn nhiều thịt."],
+    ["🥦","vegetables","rau","Do you eat a lot of <b>vegetables</b>?","Bạn có ăn nhiều rau không?"],
+    ["🥚","egg","quả trứng","I have an <b>egg</b> for breakfast.","Bữa sáng mình ăn một quả trứng."],
     ["🍌","banana","quả chuối","I always have a <b>banana</b> after lunch.","Ăn trưa xong mình luôn ăn một quả chuối."],
+    ["🥭","mango","quả xoài","<b>Mango</b> is my favorite fruit.","Xoài là loại quả mình thích nhất."],
+    ["🍎","fruit","hoa quả","Is this <b>fruit</b> from Da Lat?","Hoa quả này từ Đà Lạt à?"],
     ["💧","water","nước","Can I have some <b>water</b>, please?","Cho mình xin ít nước được không?"],
+    ["🥛","milk","sữa","I don't drink <b>milk</b>.","Mình không uống sữa."],
+    ["🧃","juice","nước ép","Orange <b>juice</b>, please.","Cho mình nước cam nhé."],
+    ["🍵","tea","trà","Would you like some <b>tea</b>?","Bạn uống chút trà không?"],
+    ["🍰","cake","bánh ngọt","This <b>cake</b> is homemade.","Bánh này tự làm ở nhà đấy."]
+  ]},
+  s4: { n:"Starter 4", en:"Tastes", vi:"Vị", ic:"🌶️", w:[
+    ["🤤","delicious","ngon","This soup is <b>delicious</b>!","Món canh này ngon quá!"],
+    ["🍬","sweet","ngọt","Is it too <b>sweet</b>?","Có ngọt quá không?"],
+    ["🍋","sour","chua","Green mangoes are really <b>sour</b>.","Xoài xanh chua lắm."],
+    ["🧂","salty","mặn","The soup isn't <b>salty</b> enough.","Canh chưa đủ mặn."],
+    ["🌶️","spicy","cay","I can't eat <b>spicy</b> food.","Mình không ăn cay được."],
+    ["🥒","bitter","đắng","Bitter melon is a little <b>bitter</b>.","Mướp đắng hơi đắng."],
+    ["🔥","hot","nóng","Be careful, it's <b>hot</b>!","Cẩn thận, nóng đấy!"],
+    ["🧊","cold","lạnh","Do you want a <b>cold</b> drink?","Bạn muốn uống gì lạnh không?"]
+  ]},
+  s5: { n:"Starter 5", en:"At home", vi:"Trong nhà", ic:"🏠", w:[
     ["🏠","home","nhà","I get <b>home</b> at six.","Sáu giờ mình về đến nhà."],
+    ["🛋️","living room","phòng khách","We watch TV in the <b>living room</b>.","Cả nhà xem TV ở phòng khách."],
     ["🍳","kitchen","nhà bếp","My <b>kitchen</b> is small, but it's cozy.","Bếp nhà mình nhỏ nhưng ấm cúng."],
     ["🛏️","bedroom","phòng ngủ","My <b>bedroom</b> doesn't have a window.","Phòng ngủ của mình không có cửa sổ."],
+    ["🛁","bathroom","phòng tắm","Where's the <b>bathroom</b>?","Phòng tắm ở đâu?"],
+    ["🔲","window","cửa sổ","Can you open the <b>window</b>?","Bạn mở cửa sổ giúp mình được không?"],
+    ["🚪","door","cửa ra vào","Don't forget to lock the <b>door</b>.","Đừng quên khóa cửa nhé."],
+    ["💺","chair","cái ghế","Is this <b>chair</b> free?","Ghế này có ai ngồi chưa?"],
+    ["🍽️","table","cái bàn","Dinner is on the <b>table</b>!","Cơm dọn lên bàn rồi!"],
+    ["💡","lamp","cái đèn","Please turn off the <b>lamp</b>.","Tắt đèn giúp mình nhé."],
+    ["📺","TV","ti vi","We don't have a <b>TV</b>.","Nhà mình không có ti vi."],
+    ["🌀","fan","cái quạt","Can I turn on the <b>fan</b>?","Mình bật quạt được không?"]
+  ]},
+  s6: { n:"Starter 6", en:"Clothes", vi:"Quần áo", ic:"👕", w:[
     ["👕","T-shirt","áo phông","I usually wear a <b>T-shirt</b> to work.","Mình hay mặc áo phông đi làm."],
+    ["👔","shirt","áo sơ mi","Is that a new <b>shirt</b>?","Áo sơ mi mới à?"],
+    ["👖","pants","quần dài","These <b>pants</b> are too long.","Cái quần này dài quá."],
+    ["👗","dress","váy","I love your <b>dress</b>!","Váy của bạn đẹp quá!"],
+    ["🧥","jacket","áo khoác","Take a <b>jacket</b>. It's cold outside.","Mang áo khoác đi. Ngoài trời lạnh đấy."],
     ["👟","shoes","giày","Where are my <b>shoes</b>?","Giày của mình đâu rồi?"],
+    ["🧦","socks","tất","I can't find my <b>socks</b>.","Mình không tìm thấy tất."],
+    ["🧢","hat","mũ","Don't forget your <b>hat</b>. It's sunny.","Đừng quên mũ nhé. Trời nắng đấy."],
+    ["☂️","umbrella","cái ô","Do you have an <b>umbrella</b>?","Bạn có ô không?"],
+    ["👜","bag","túi xách","Is this your <b>bag</b>?","Đây có phải túi của bạn không?"]
+  ]},
+  s7: { n:"Starter 7", en:"Weather", vi:"Thời tiết", ic:"🌦️", w:[
     ["☀️","sunny","nắng","It's <b>sunny</b> today. Let's go out!","Hôm nay trời nắng. Mình ra ngoài đi!"],
     ["🌧️","rainy","mưa","It isn't <b>rainy</b> this morning.","Sáng nay trời không mưa."],
+    ["☁️","cloudy","nhiều mây","It's <b>cloudy</b>, but it's not raining.","Trời nhiều mây nhưng không mưa."],
+    ["💨","windy","có gió","Is it <b>windy</b> at the beach?","Ở biển có gió không?"],
+    ["🥵","hot","nóng (thời tiết)","It's so <b>hot</b> in Saigon in April.","Tháng Tư ở Sài Gòn nóng lắm."],
+    ["🥶","cold","lạnh (thời tiết)","It's never <b>cold</b> here.","Ở đây không bao giờ lạnh."],
+    ["🌤️","warm","ấm","The weather is <b>warm</b> and nice today.","Hôm nay trời ấm và dễ chịu."],
+    ["🍃","cool","mát","Da Lat is <b>cool</b> all year.","Đà Lạt mát quanh năm."],
+    ["⛈️","rainy season","mùa mưa","When does the <b>rainy season</b> start?","Khi nào bắt đầu mùa mưa?"]
+  ]},
+  s8: { n:"Starter 8", en:"Time and days", vi:"Giờ và ngày", ic:"🕗", w:[
     ["🕗","o'clock","giờ đúng","My class starts at nine <b>o'clock</b>.","Lớp của mình bắt đầu lúc chín giờ."],
+    ["🌅","morning","buổi sáng","I drink coffee every <b>morning</b>.","Sáng nào mình cũng uống cà phê."],
+    ["🌇","afternoon","buổi chiều","Are you free this <b>afternoon</b>?","Chiều nay bạn rảnh không?"],
+    ["🌃","night","buổi tối, ban đêm","I don't go out at <b>night</b>.","Buổi tối mình không ra ngoài."],
+    ["📍","today","hôm nay","<b>Today</b> is my day off.","Hôm nay mình được nghỉ."],
+    ["⏭️","tomorrow","ngày mai","See you <b>tomorrow</b>!","Hẹn gặp bạn ngày mai!"],
+    ["⏮️","yesterday","hôm qua","I didn't see you <b>yesterday</b>.","Hôm qua mình không gặp bạn."],
     ["📅","Monday","thứ Hai","Are you free on <b>Monday</b>?","Thứ Hai bạn rảnh không?"],
+    ["n:3","Tuesday","thứ Ba","I have English class on <b>Tuesday</b>.","Thứ Ba mình có lớp tiếng Anh."],
+    ["n:4","Wednesday","thứ Tư","<b>Wednesday</b> is my busiest day.","Thứ Tư là ngày mình bận nhất."],
+    ["n:5","Thursday","thứ Năm","See you on <b>Thursday</b>!","Hẹn gặp bạn thứ Năm!"],
+    ["n:6","Friday","thứ Sáu","Is the meeting on <b>Friday</b>?","Cuộc họp vào thứ Sáu à?"],
+    ["n:7","Saturday","thứ Bảy","I teach on <b>Saturday</b> mornings.","Sáng thứ Bảy mình dạy."],
     ["🌞","Sunday","Chủ nhật","I don't work on <b>Sunday</b>.","Chủ nhật mình không đi làm."],
+    ["🎉","weekend","cuối tuần","Have a nice <b>weekend</b>!","Chúc bạn cuối tuần vui vẻ!"]
+  ]},
+  s9: { n:"Starter 9", en:"Body and health", vi:"Cơ thể và sức khỏe", ic:"🤒", w:[
+    ["🙆","head","đầu","My <b>head</b> hurts.","Mình đau đầu."],
+    ["👀","eyes","đôi mắt","She has beautiful <b>eyes</b>.","Cô ấy có đôi mắt đẹp."],
+    ["👂","ears","tai","Do your <b>ears</b> hurt?","Tai bạn có đau không?"],
+    ["👃","nose","mũi","My <b>nose</b> is runny.","Mình bị sổ mũi."],
+    ["👄","mouth","miệng","Cover your <b>mouth</b> when you cough.","Ho thì che miệng nhé."],
+    ["🦷","teeth","răng","I brush my <b>teeth</b> twice a day.","Mình đánh răng hai lần một ngày."],
+    ["✋","hand","bàn tay","My <b>hand</b> is covered in paint!","Tay mình dính đầy màu vẽ!"],
+    ["🦵","leg","chân","I hurt my <b>leg</b> yesterday.","Hôm qua mình bị đau chân."],
+    ["🤒","sick","ốm","Are you <b>sick</b>? You look tired.","Bạn ốm à? Trông bạn mệt quá."],
+    ["🤕","headache","đau đầu","I have a <b>headache</b>.","Mình bị đau đầu."],
+    ["🤧","cold","cảm lạnh","I don't have a fever. It's just a <b>cold</b>.","Mình không sốt. Chỉ bị cảm thôi."],
+    ["💊","medicine","thuốc","Did you take your <b>medicine</b>?","Bạn uống thuốc chưa?"]
+  ]},
+  s10: { n:"Starter 10", en:"My day", vi:"Một ngày của tôi", ic:"⏰", w:[
+    ["⏰","wake up","thức dậy","I <b>wake up</b> at six.","Mình dậy lúc sáu giờ."],
+    ["😁","brush my teeth","đánh răng","I <b>brush my teeth</b> after breakfast.","Mình đánh răng sau bữa sáng."],
+    ["🚿","take a shower","tắm","I <b>take a shower</b> in the evening.","Mình tắm vào buổi tối."],
+    ["🥐","have breakfast","ăn sáng","I don't always <b>have breakfast</b>.","Không phải lúc nào mình cũng ăn sáng."],
+    ["💼","go to work","đi làm","What time do you <b>go to work</b>?","Mấy giờ bạn đi làm?"],
+    ["🍲","cook","nấu ăn","I <b>cook</b> dinner for my family.","Mình nấu bữa tối cho cả nhà."],
+    ["🧽","wash the dishes","rửa bát","Can you <b>wash the dishes</b> tonight?","Tối nay bạn rửa bát được không?"],
+    ["🧹","clean the house","dọn nhà","We <b>clean the house</b> on Sunday.","Chủ nhật cả nhà dọn nhà."],
+    ["📺","watch TV","xem ti vi","I don't <b>watch TV</b> much.","Mình không xem ti vi nhiều."],
+    ["🎧","listen to music","nghe nhạc","I <b>listen to music</b> on the bus.","Mình nghe nhạc trên xe buýt."],
+    ["📖","read a book","đọc sách","Do you <b>read a book</b> before bed?","Trước khi ngủ bạn có đọc sách không?"],
+    ["💤","go to bed","đi ngủ","I <b>go to bed</b> at eleven.","Mười một giờ mình đi ngủ."]
+  ]},
+  s11: { n:"Starter 11", en:"Places and getting around", vi:"Nơi chốn và đi lại", ic:"🚌", w:[
     ["🚌","bus","xe buýt","I take the <b>bus</b> to work.","Mình đi làm bằng xe buýt."],
     ["🛵","motorbike","xe máy","Do you have a <b>motorbike</b>?","Bạn có xe máy không?"],
+    ["🚗","car","ô tô","We don't have a <b>car</b>.","Nhà mình không có ô tô."],
+    ["🚕","taxi","taxi","Let's take a <b>taxi</b>. It's raining.","Mình đi taxi đi. Trời đang mưa."],
+    ["🚶","walk","đi bộ","I <b>walk</b> to the supermarket.","Mình đi bộ ra siêu thị."],
     ["🛒","supermarket","siêu thị","There's a <b>supermarket</b> near my building.","Gần tòa nhà mình có một siêu thị."],
-    ["🍽️","eat","ăn","What do you usually <b>eat</b> for lunch?","Bữa trưa bạn hay ăn gì?"],
-    ["💤","sleep","ngủ","I can't <b>sleep</b> when it's too hot.","Trời nóng quá là mình không ngủ được."],
-    ["😊","happy","vui","I'm so <b>happy</b> to see you!","Gặp bạn mình vui quá!"],
-    ["😴","tired","mệt","I'm a bit <b>tired</b> today.","Hôm nay mình hơi mệt."],
-    ["🤒","sick","ốm","Are you <b>sick</b>? You look tired.","Bạn ốm à? Trông bạn mệt quá."]
+    ["🧺","market","chợ","My mom goes to the <b>market</b> every morning.","Sáng nào mẹ mình cũng đi chợ."],
+    ["☕","coffee shop","quán cà phê","Is there a <b>coffee shop</b> near here?","Gần đây có quán cà phê nào không?"],
+    ["🏥","hospital","bệnh viện","The <b>hospital</b> is on Le Loi Street.","Bệnh viện ở đường Lê Lợi."],
+    ["🏦","bank","ngân hàng","The <b>bank</b> isn't open on Sunday.","Chủ nhật ngân hàng không mở cửa."],
+    ["🌳","park","công viên","Let's go to the <b>park</b> this weekend.","Cuối tuần này mình đi công viên nhé."],
+    ["📌","near","gần","My office is <b>near</b> my home.","Chỗ làm của mình gần nhà."],
+    ["🗺️","far","xa","Is it <b>far</b> from here?","Chỗ đó có xa đây không?"]
+  ]},
+  s12: { n:"Starter 12", en:"Describing things", vi:"Tính từ trái nghĩa", ic:"↔️", w:[
+    ["🐘","big","to","Our apartment isn't very <b>big</b>.","Căn hộ của mình không to lắm."],
+    ["🐭","small","nhỏ","It's a <b>small</b> room, but it's bright.","Phòng nhỏ nhưng sáng sủa."],
+    ["🦒","tall","cao","Your brother is so <b>tall</b>!","Anh trai bạn cao quá!"],
+    ["🐧","short","thấp, ngắn","I'm <b>short</b>, like my mom.","Mình thấp, giống mẹ."],
+    ["🐍","long","dài","It's a <b>long</b> way from here.","Từ đây đi xa lắm."],
+    ["✨","new","mới","Is that a <b>new</b> phone?","Điện thoại mới à?"],
+    ["🏚️","old","cũ, già","This building is very <b>old</b>.","Tòa nhà này rất cũ."],
+    ["🧼","clean","sạch","The kitchen is <b>clean</b> now.","Giờ bếp sạch rồi."],
+    ["🦠","dirty","bẩn","My shoes are <b>dirty</b>.","Giày của mình bẩn rồi."],
+    ["🐇","fast","nhanh","The bus is <b>fast</b> in the morning.","Buổi sáng xe buýt chạy nhanh."],
+    ["🐢","slow","chậm","The internet is so <b>slow</b> today.","Hôm nay mạng chậm quá."],
+    ["📢","noisy","ồn ào","Is your street <b>noisy</b>?","Đường nhà bạn có ồn không?"],
+    ["🤫","quiet","yên tĩnh","I like this café. It's <b>quiet</b>.","Mình thích quán này. Yên tĩnh."],
+    ["💰","expensive","đắt","It's nice, but it's too <b>expensive</b>.","Đẹp nhưng đắt quá."],
+    ["🏷️","cheap","rẻ","Food here is really <b>cheap</b>.","Đồ ăn ở đây rẻ lắm."]
   ]},
   m0: { n:"Unit 0", en:"Hello, neighbors!", vi:"Chào hỏi, giới thiệu bản thân", ic:"👋", w:[
     ["👋","hello","xin chào","<b>Hello</b>! I'm Lan. I live on the fifteenth floor.","Xin chào! Mình là Lan. Mình ở tầng 15."],
