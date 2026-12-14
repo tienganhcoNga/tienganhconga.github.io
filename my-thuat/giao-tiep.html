@@ -47,8 +47,8 @@ window.SPEAK={ bankLevel:4,
   tableTitle:'Lịch học (mỗi tuần một bài)', tableHead:['Bài','Khi nào','Chủ đề','Bài nói'],
   units:LopHocVocab.units("my-thuat", { only:/^t[0-9]+$/ }) /* câu chính: assets/vocab/my-thuat.js */,
   guide:"<h3>Vì sao có phần này</h3>"+
-"<p>Gặp người nước ngoài mà “như bị câm” thường không phải vì thiếu từ, mà vì đầu còn bận dịch từ tiếng Việt và muốn nói cả câu dài cho đúng. 12 bài này là những câu ngắn dùng được ngay ở chung cư, căn biệt thự và lớp vẽ, tập đến khi thành phản xạ.</p>"+
-"<h3>Cách học</h3><ul><li>Mỗi tuần một bài, học trong <b>10 phút phản xạ của buổi B</b> (xem lịch bên dưới). Phần này đi cùng Giai đoạn 1 của mục Từ vựng theo Unit.</li><li><b>Ở nhà:</b> học thuộc 6 câu chính ở 👂 Listen, chơi 🎮 Play, rồi tập các hội thoại ở cả hai vai (Be A / Be B).</li><li><b>Trên lớp:</b> cô nói tình huống bằng tiếng Việt (“thang máy, chị Sarah xách hai túi nặng”), bạn đáp ngay trong 3 giây.</li><li><b>Bài 2 · Holidays</b> học ngay trước Giáng sinh; ôn lại phần Tết trước Tết.</li><li><b>Bài 9 · When you forget a word</b> là bài quan trọng nhất để hết “câm”: quên từ thì nói vòng (<i>It's a thing for… / It's like a…</i>), đừng im lặng.</li><li>Bài tự nói (bước 🎤) đổi sang chuyện thật của bạn: hàng xóm thật, món ăn thật, cuối tuần thật.</li></ul>"+
+"<p>Gặp người nước ngoài mà chưa mở lời được thường không phải vì thiếu từ, mà vì đầu còn bận dịch từ tiếng Việt và muốn nói cả câu dài cho đúng. 12 bài này là những câu ngắn dùng được ngay ở chung cư, căn biệt thự và lớp vẽ, tập đến khi thành phản xạ.</p>"+
+"<h3>Cách học</h3><ul><li>Mỗi tuần một bài, học trong <b>10 phút phản xạ của buổi B</b> (xem lịch bên dưới). Phần này đi cùng Giai đoạn 1 của mục Từ vựng theo Unit.</li><li><b>Ở nhà:</b> học thuộc 6 câu chính ở 👂 Listen, chơi 🎮 Play, rồi tập các hội thoại ở cả hai vai (Be A / Be B).</li><li><b>Trên lớp:</b> cô nói tình huống bằng tiếng Việt (“thang máy, chị Sarah xách hai túi nặng”), bạn đáp ngay trong 3 giây.</li><li><b>Bài 2 · Holidays</b> học ngay trước Giáng sinh; ôn lại phần Tết trước Tết.</li><li><b>Bài 9 · When you forget a word</b> là bài quan trọng nhất để nói không bị khựng: quên từ thì nói vòng (<i>It's a thing for… / It's like a…</i>), đừng im lặng.</li><li>Bài tự nói (bước 🎤) đổi sang chuyện thật của bạn: hàng xóm thật, món ăn thật, cuối tuần thật.</li></ul>"+
 "<h3>Nhân vật</h3><p>Sarah (hàng xóm người Úc), bác David (hàng xóm lớn tuổi, có chó Mochi), Mark (hàng xóm mới), Tom (giáo viên người Ca-na-đa bên trung tâm Tiếng Anh), Anna (phụ huynh người Mỹ) và bé Mia (8 tuổi, học lớp vẽ).</p>",
   reviews:[
   {id:"t1",n:"Talk 1",ic:"🙂",title:"How's it going?",span:"How's it going? · Gặp lại người quen",when:"Tuần 1",units:["t1"],fresh:["t1"],auto:0,tasks:[
@@ -264,7 +264,7 @@ window.SPEAK={ bankLevel:4,
       ["😊","Then I say, \"It was nice talking to you!\"","Rồi mình nói: “Nói chuyện với bạn vui lắm!”"],
       ["👋","Finally, I smile and say, \"See you around!\"","Cuối cùng, mình cười và nói: “Hẹn gặp lại nhé!”"]]}]},
 
-  {id:"t9",n:"Talk 9",ic:"🧩",title:"When you forget a word",span:"When you forget a word · Quên từ mà không bị câm",when:"Tuần 9",units:["t9"],fresh:["t9"],auto:0,tasks:[
+  {id:"t9",n:"Talk 9",ic:"🧩",title:"When you forget a word",span:"When you forget a word · Quên từ vẫn nói tiếp được",when:"Tuần 9",units:["t9"],fresh:["t9"],auto:0,tasks:[
     {type:"talk",title:"A Thing for Holding Paint",ic:"🎨",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
      tip:"Quên từ “palette”. Đừng im lặng: tả công dụng (It's a thing for…) để người kia đoán giúp. Rồi chỉ vào đồ vật hỏi tên tiếng Anh.",
      lines:[["B","Tom, I need a… um… <b>it's a thing for</b> holding paint.","Anh Tom, em cần một cái… ừm… cái để đựng màu."],
@@ -336,7 +336,7 @@ window.SPEAK={ bankLevel:4,
       ["A","No problem. Come after your class!","Không sao. Học xong em qua nhé!"],
       ["B","<b>Sounds good!</b> See you on Sunday.","Được đó! Hẹn chị Chủ nhật."]]},
     {type:"talk",title:"Art for English",ic:"🤝",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
-     tip:"Đổi giờ với giáo viên nước ngoài: bạn dạy vẽ một buổi, đổi lại mỗi tuần nói chuyện tiếng Anh 15 phút. Cách nhanh nhất để hết “câm”.",
+     tip:"Đổi giờ với giáo viên nước ngoài: bạn dạy vẽ một buổi, đổi lại mỗi tuần nói chuyện tiếng Anh 15 phút. Cách nhanh nhất để quen miệng.",
      lines:[["B","Tom, can I ask you something?","Anh Tom, em hỏi anh chuyện này được không?"],
       ["A","Of course!","Tất nhiên!"],
       ["B","I want to practice my English. Could we chat for fifteen minutes every week?","Em muốn luyện tiếng Anh. Mỗi tuần mình nói chuyện mười lăm phút được không anh?"],
