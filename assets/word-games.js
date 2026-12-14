@@ -520,3 +520,15 @@
   window.addEventListener("resize", function () { if (S && S.kind === "metro") station(); });
   window.WordGames = { list: list, has: function (k) { return !!RUN[k]; }, start: start, stop: stop };
 })();
+/* Hình to hơn trong trò chơi (cô dặn 2026-12-15, mọi khối — cả trang Lớp 4 không nạp more-games.js) */
+(function () {
+  var st = document.createElement("style");
+  st.textContent =
+    ".lg-tile2{font-size:min(6rem,13vw)!important}" +
+    ".lg-opts.pics .lg-opt{font-size:min(5rem,12vw)!important}" +
+    ".lg-scr{height:240px!important}.lg-scr .me{font-size:7.5rem!important}" +
+    ".lg-rx{width:min(96px,17vw)!important;height:min(96px,17vw)!important;font-size:min(3.8rem,10vw)!important}" +
+    ".lg-fish{width:200px!important}.lg-fish .fe{font-size:3.8rem!important}.lg-fish .fw{font-size:1.35rem!important}.lg-fish.pic .fw{font-size:3.2rem!important;padding:8px!important}" +
+    ".lg-bub2{font-size:3.4rem!important}";
+  document.head.appendChild(st);
+})();
