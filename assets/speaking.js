@@ -1003,6 +1003,8 @@
     $("#skCtl").innerHTML = (ST.rec ? '<button class="sp-btn go" type="button" data-sk="st-play" id="skPlay" hidden>▶ Hear my voice</button>' :
       /* đã tick ghi âm mà micro không mở được: báo rõ, kèm lý do */
       ST.recFail ? '<button class="sp-btn" type="button" disabled>🎙️ No recording<span class="vi-t" lang="vi">Chưa ghi âm được</span><small style="display:block;font-size:.7rem;font-weight:500;opacity:.8">' + esc(REC.err || "?") + "</small></button>" : "") +
+      /* Còn bài nói sau trong mục (nextTi) thì có nút ▶ Next: bấm là mở thẳng sân khấu bài đó, giống trang Unit Mầm non (cô dặn 2026-12-14) */
+      (cur && nextTi(cur.r, cur.ti) >= 0 ? '<button class="sp-btn go" type="button" data-sk="st-nexttask">▶ Next: ' + esc(cur.r.tasks[nextTi(cur.r, cur.ti)].title.replace(/\{name\}/g, nameOf())) + "</button>" : "") +
       '<button class="sp-btn" type="button" data-sk="st-again">↺ Again</button><button class="sp-btn" type="button" data-sk="st-close">✕ Close</button>';
     applause(3.5); confetti(110); markStep("talk"); setTimeout(function () { if (ST && !REC.audio) speak("Wonderful! Great job!"); }, 900);
   }
@@ -1256,6 +1258,7 @@
     if (a === "st-close") closeStage();
     if (a === "st-start") stageStart();
     if (a === "st-again") stageOpen();
+    if (a === "st-nexttask" && cur && nextTi(cur.r, cur.ti) >= 0) { closeStage(); showTask(nextTi(cur.r, cur.ti)); stageOpen(); }
     if (a === "st-play" && REC.url) playRec(b);
     if (!ST || ST.i < 0) return;
     if (a === "st-next") { if (ST.i >= ST.L.length - 1) stageEnd(); else { applause(1); confetti(24); ST.i++; stageShow(); } }
