@@ -51,13 +51,22 @@
       ".hw-ut .e{font-size:1.6rem}.hw-ut small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}" +
       ".hw-ut[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft)}" +
       ".hw-pg{font-size:.78rem;font-weight:800;color:var(--accent);margin-top:2px;display:block}" +
-      ".hw-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}" +
-      ".hw-tile{font:inherit;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;line-height:1.2;min-height:112px;justify-content:center}" +
-      ".hw-tile .e{font-size:2rem;line-height:1}.hw-tile b{font-size:.95rem}.hw-tile .st{font-size:.85rem;letter-spacing:1px;color:var(--muted)}" +
-      ".hw-tile.x{border-style:dashed}.hw-tile.pr{background:var(--accent-soft)}" +
-      ".hw-tile:hover{border-color:var(--accent)}.hw-tile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}" +
-      ".hw-tile.done{border-color:var(--ok)}" +
-      ".hw-tile .vi-t{font-size:.75rem;color:var(--muted)}" +
+      ".hw-tabs{justify-content:center}.hw .chip.gt{min-width:104px;min-height:88px}.hw .chip.gt .e{font-size:2.3rem}" +
+      ".hw .chip.gt small{font-size:.92rem;color:var(--ink)}.hw .chip.gt .st{display:block;font-size:.72rem;letter-spacing:1px;color:var(--muted);margin-top:2px}" +
+      ".hw .chip.gt.x{border-style:dashed}.hw .chip.gt.done{border-color:var(--ok)}" +
+      ".hw .chip.gt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 4px 0 var(--accent)}" +
+      ".hw-prt{text-align:center;margin:4px 0 0}" +
+      /* chữ trong khung bài to hơn (cô dặn 2026-12-14) */
+      "#hwBox .hw-gh h4{font-size:1.5rem}#hwBox .hw-how{font-size:1.2rem;color:var(--ink)}#hwBox .sk-gtop{font-size:1.15rem}" +
+      "#hwBox .sk-opt{font-size:1.6rem;padding:14px}#hwBox .sk-opts.words{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#hwBox .sk-gsent{font-size:clamp(1.6rem,4.6vw,2.2rem)}" +
+      "#hwBox .sk-gpic{font-size:5.5rem}#hwBox .sk-gword{font-size:2.6rem}#hwBox .sk-mem{font-size:1.3rem}" +
+      "#hwBox .hw-word{font-size:clamp(2.3rem,7.5vw,3.3rem)}#hwBox .hw-q{font-size:1.5rem}#hwBox .hw-hint{font-size:1.2rem}" +
+      "#hwBox .hw-slots span{width:54px;height:64px;font-size:2rem}#hwBox .hw-tl button{min-width:62px;min-height:62px;font-size:1.8rem}#hwBox .hw-tl.wd button{font-size:1.45rem}" +
+      "#hwBox .hw-sent{font-size:1.8rem;min-height:70px}#hwBox .hw-yn .sk-opt{min-width:150px;font-size:1.8rem}" +
+      "#hwBox .hw-mt{max-width:600px}#hwBox .hw-mt button{font-size:1.5rem;min-height:76px}#hwBox .hw-mt .p{font-size:3rem}" +
+      "#hwBox .hw-wr input{font-size:2.3rem}#hwBox .hw-wr.wide input{font-size:1.7rem}" +
+      "#hwBox .hw-seq{font-size:2.6rem}#hwBox .hw-pic{font-size:3.2rem}#hwBox .hw-txt{font-size:3.8rem}" +
+      "#hwBox .hw-tc h5{font-size:1.25rem}#hwBox .hw-ln .t{font-size:1.4rem}#hwBox .hw-ln .who{font-size:2rem}#hwBox .hw-sp{width:48px;height:48px;font-size:1.3rem}#hwBox .hw-tc .note{font-size:1.1rem}" +
       ".hw-box{margin-top:14px;scroll-margin-top:70px}" +
       ".hw-gh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hw-gh h4{margin:0;font-family:var(--f-display);font-size:1.2rem;flex:1}" +
       ".hw-gh .btn{padding:4px 12px}" +
@@ -109,7 +118,7 @@
       ".hw-hub .hw-pg{margin-top:auto}" +
       ".hw-guide{font-size:.95rem}" +
       "#hwPrint{display:none}" +
-      "@media (max-width:560px){.hw-tiles{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.hw-tile{min-height:100px}.hw-slots span{width:36px;height:46px;font-size:1.3rem}.hw-tl button{min-width:44px;min-height:46px}.hw-mt .p{font-size:2rem}}" +
+      "@media (max-width:560px){.hw-slots span{width:36px;height:46px;font-size:1.3rem}.hw-tl button{min-width:44px;min-height:46px}.hw-mt .p{font-size:2rem}}" +
       "@media print{html.hw-printing body>*:not(#hwPrint){display:none!important}html.hw-printing #hwPrint{display:block!important}}" +
       "#hwPrint{font-family:var(--f-body,system-ui);color:#000;background:#fff;font-size:13pt;line-height:1.5}" +
       "#hwPrint h1{font-family:var(--f-display,inherit);font-size:22pt;margin:0 0 4px}" +
@@ -229,13 +238,13 @@
         }).join("") + '</div><div id="hwUnit">' + unitView(g) + "</div>" };
     }
     function unitView(g) {
-      return '<div class="hw-tiles">' + typesFor(g).map(function (t) { return tile(g, t); }).join("") +
-        '<button class="hw-tile pr" type="button" data-hw="print" data-u="' + g + '"><span class="e" aria-hidden="true">🖨️</span><b>Worksheet</b>' + vi("In phiếu bài tập") + '<span class="st">Print</span></button></div>' +
+      return '<div class="sk-gtabs hw-tabs">' + typesFor(g).map(function (t) { return tile(g, t); }).join("") + "</div>" +
+        '<p class="hw-prt"><button class="btn" type="button" data-hw="print" data-u="' + g + '">🖨️ Worksheet' + vi("In phiếu bài tập", true) + "</button></p>" +
         '<div class="hw-box sk-gbox" id="hwBox" hidden></div>';
     }
     function tile(g, t) {
       var p = (prog()[g] || {})[t.id];
-      return '<button class="hw-tile' + (t.extra ? " x" : "") + (p ? " done" : "") + '" type="button" data-hw="open" data-u="' + g + '" data-t="' + t.id + '" aria-pressed="false"><span class="e" aria-hidden="true">' + t.ic + "</span><b>" + esc(t.t) + "</b>" + vi(t.vi) + '<span class="st" data-st="' + t.id + '">' + starsOf(g, t.id) + "</span></button>";
+      return '<button class="chip gt hw-tile' + (t.extra ? " x" : "") + (p ? " done" : "") + '" type="button" data-hw="open" data-u="' + g + '" data-t="' + t.id + '" aria-pressed="false"><span class="e" aria-hidden="true">' + t.ic + "</span><small>" + esc(t.t) + '<span class="st" data-st="' + t.id + '">' + starsOf(g, t.id) + "</span></small></button>";
     }
     function refreshTiles() {
       if (!G) return;
@@ -302,7 +311,7 @@
       else if (t.id === "memory") G.list = pickN(uniqPics(P), 6);
       else if (t.id === "talk") G.list = [1];
       if (t.id === "yesno") G.list = shuffle(G.list);
-      $$(".hw-tile").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-t") === tid)); });
+      $$(".hw-tile").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-t") === tid && b.getAttribute("data-u") === g)); });
       var box = $("#hwBox"); box.hidden = false;
       if (t.id === "memory") memStart(); else show();
       box.scrollIntoView({ behavior: "smooth", block: "start" });
