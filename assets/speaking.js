@@ -1032,13 +1032,27 @@
   function hasEx(r) { return poolOf(r).some(function (x) { return x.ex; }); }
   function cardsBlock(r) {
     var P = poolOf(r);
-    return { cls: "sk-words", id: "words", extra: '<button class="btn all" type="button" data-g="allwords" aria-label="Listen to all">🔊 All</button>', body: '<div class="sk-wcards">' +
-      /* r.groupCards: bài gồm nhiều nhóm từ (vd. Starter của Tiếng Anh dạy Mỹ thuật): thêm tiêu đề nhóm (hình + tên Unit) trước mỗi nhóm */
-      P.map(function (x, k) {
-        var u = r.groupCards && (k === 0 || P[k - 1].g !== x.g) && D.units[x.g];
-        return (u ? '<h3 class="sk-wgrp" style="grid-column:1/-1;margin:' + (k ? "14px" : "0") + ' 0 0;font-size:1.05rem;display:flex;align-items:center;gap:8px"><span aria-hidden="true">' + icon(u.ic) + "</span>" + esc(u.en) + vi(u.vi) + "</h3>" : "") + '<button class="sk-wc" type="button" data-card="' + k + '"><span class="sk-wic" aria-hidden="true">' + icon(x.ic) + '</span><span class="sk-ww">' + esc(x.w) + "</span>" + vi(x.vi) +
-          (x.ex ? '<span class="sk-wex">' + fill(x.ex) + "</span>" + vi(x.exVi) : "") + "</button>";
-      }).join("") + "</div>" };
+    function card(x, k) {
+      return '<button class="sk-wc" type="button" data-card="' + k + '"><span class="sk-wic" aria-hidden="true">' + icon(x.ic) + '</span><span class="sk-ww">' + esc(x.w) + "</span>" + vi(x.vi) +
+        (x.ex ? '<span class="sk-wex">' + fill(x.ex) + "</span>" + vi(x.exVi) : "") + "</button>";
+    }
+    var all = '<button class="btn all" type="button" data-g="allwords" aria-label="Listen to all">🔊 All</button>';
+    if (!r.groupCards) return { cls: "sk-words", id: "words", extra: all, body: '<div class="sk-wcards">' + P.map(card).join("") + "</div>" };
+    /* r.groupCards: bài gồm nhiều nhóm từ (vd. Starter của Tiếng Anh dạy Mỹ thuật). Mỗi nhóm một khung thu gọn được
+       (bấm tiêu đề để mở / gọn, mũi tên ▾). Mặc định chỉ mở nhóm đầu; máy nhớ nhóm đang mở trong localStorage "lophoc.wgrp.<bài>". */
+    var openSet = null; try { openSet = JSON.parse(localStorage.getItem("lophoc.wgrp." + r.id) || "null"); } catch (e) {}
+    var groups = [];
+    P.forEach(function (x, k) { if (!groups.length || groups[groups.length - 1].g !== x.g) groups.push({ g: x.g, items: [] }); groups[groups.length - 1].items.push(card(x, k)); });
+    return { cls: "sk-words", id: "words", extra: all, body: '<style>.sk-wgrp{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:var(--surface)}' +
+      ".sk-wgrp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 14px;font-family:var(--f-display);font-weight:800;font-size:1.05rem}" +
+      ".sk-wgrp>summary::-webkit-details-marker{display:none}" +
+      ".sk-wgrp>summary::after{content:'▾';margin-left:auto;color:var(--accent);font-size:1.5rem;line-height:1;transition:transform .2s}.sk-wgrp:not([open])>summary::after{transform:rotate(-90deg)}" +
+      ".sk-wgrp>.sk-wcards{padding:0 12px 12px}</style>" +
+      groups.map(function (G, i) {
+        var u = D.units[G.g] || { ic: "", en: G.g }, open = openSet ? openSet.indexOf(G.g) >= 0 : i === 0;
+        return '<details class="sk-wgrp" data-wg="' + esc(G.g) + '"' + (open ? " open" : "") + '><summary><span aria-hidden="true">' + icon(u.ic) + "</span><span>" + esc(u.en) + vi(u.vi) + '</span></summary>' +
+          '<div class="sk-wcards">' + G.items.join("") + "</div></details>";
+      }).join("") };
   }
   function sayCard(x, el, then) {
     if (el) { $$(".sk-wc").forEach(function (c) { c.classList.remove("on"); }); el.classList.add("on"); }
@@ -1227,7 +1241,7 @@
     var a = b.getAttribute("data-g");
     if (a === "allwords" && cur.r) {
       var P = poolOf(cur.r), els = $$(".sk-wc"), k = 0, id = ++AW;
-      (function nx() { if (k >= P.length || id !== AW) return; var x = P[k], el = els[k]; k++; if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); sayCard(x, el, function () { setTimeout(nx, 400); }); })();
+      (function nx() { if (k >= P.length || id !== AW) return; var x = P[k], el = els[k]; k++; if (el) { var dg = el.closest("details"); if (dg && !dg.open) dg.open = true; el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } sayCard(x, el, function () { setTimeout(nx, 400); }); })();
       return;
     }
     if (a === "start") { gameStart(b.getAttribute("data-gt"), b.hasAttribute("data-wbp")); return; }
@@ -1288,6 +1302,12 @@
     /* cập nhật tên trong bài mà không vẽ lại ô nhập */
     var n = nameOf(); $$(".sk-nm").forEach(function (s) { s.textContent = n; });
   });
+  /* nhóm từ thu gọn (groupCards): nhớ các nhóm đang mở của bài */
+  document.addEventListener("toggle", function (e) {
+    if (!e.target.classList || !e.target.classList.contains("sk-wgrp") || !cur.r) return;
+    var open = $$(".sk-wgrp[open]").map(function (d) { return d.getAttribute("data-wg"); });
+    try { localStorage.setItem("lophoc.wgrp." + cur.r.id, JSON.stringify(open)); } catch (err) {}
+  }, true);
   document.addEventListener("change", function (e) { if (e.target.id === "skAge") setKidAge(e.target.value); if ((e.target.id === "skName" || e.target.id === "skAge") && cur.r) showTask(cur.ti); });
 
   /* Bài tập về nhà theo Unit (assets/homework.js, nạp trước file này; chỉ bật khi trang có SPEAK.homework) */
