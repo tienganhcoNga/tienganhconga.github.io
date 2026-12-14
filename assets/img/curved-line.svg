@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="a curved line">
+  <!-- Nét cong: chấm xanh lá là chỗ bắt đầu (dưới trái), nét xanh dương cong lên như vòm cửa rồi xuống, mũi tên ở cuối. Dùng cho "a curved line" (i:curved-line.svg) -->
+  <path d="M22 100 Q22 26 64 26 Q100 26 104 80" fill="none" stroke="#1E88E5" stroke-width="11" stroke-linecap="round"/>
+  <polygon points="106,108 90,80 118,78" fill="#1E88E5"/>
+  <circle cx="22" cy="100" r="10" fill="#43A047" stroke="#1B5E20" stroke-width="3"/>
+</svg>

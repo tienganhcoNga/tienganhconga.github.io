@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi" data-grade="my-thuat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art Teaching English · Giao tiếp hằng ngày</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261207ck">
+<script src="../assets/cta.js?v=20261207ck" defer></script>
+<link rel="stylesheet" href="../assets/speaking.css?v=20261207ck">
+<style>
+:root{--plum:#7B4FA0;--plum-soft:#EFE6F6;--accent:var(--plum);--accent-soft:var(--plum-soft)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--plum:#C9A2E6;--plum-soft:#2C2136}}
+:root[data-theme="dark"]{--plum:#C9A2E6;--plum-soft:#2C2136}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Art Teaching English · Everyday talk</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+  </header>
+</div>
+<nav class="nav" aria-label="Các bài"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer><a href="../index.html">← Về trang chủ</a></footer></div>
+
+<script src="../assets/vocab.js?v=20261207ck"></script>
+<script src="../assets/vocab/my-thuat.js?v=20261214mt"></script>
+<script>
+/* 💬 Giao tiếp hằng ngày (đi cùng my-thuat/giao-an.html): 12 bài, xếp theo tuần học, mỗi bài 6 câu chính (t1–t12 trong assets/vocab/my-thuat.js)
+   + 2 hội thoại + 1 bài tự nói (bài 9 và 11: 3 hội thoại). Mỗi tuần học một bài trong 10 phút phản xạ của buổi B.
+   Nhân vật: Sarah (hàng xóm người Úc, căn 1205), bác David (hàng xóm lớn tuổi), Mark (hàng xóm mới, căn 1504), Tom (giáo viên người Ca-na-đa
+   bên trung tâm Tiếng Anh), Anna (phụ huynh người Mỹ) và bé Mia. Người học: căn 1502, tầng 15, dạy vẽ ở căn biệt thự chung với các trung tâm.
+   Bài học chỉ có tiếng Anh. Tiếng Việt chỉ nằm ở 🗺️ Cách học, lời dạy (tip), nút 🇻🇳 Song ngữ và Cẩm nang (khóa PIN). */
+window.SPEAK={ bankLevel:4,
+  pageName:'Art Teaching English everyday talk',
+  title:'Everyday <span>Talk</span>',
+  lead:'Short, natural lines for real moments: in the elevator, at the gate, with your neighbors, foreign teachers and parents. One talk a week.',
+  kid:'Minh', rate:0.82, waitWord:700, guideName:'Cách học',
+  hello:'Hello, everyone. My name is {name}. I teach art.',
+  guideTitle:'💬 Giao tiếp hằng ngày · 12 bài',
+  guideSub:'', guideTypes:false, cards:true, games:true,
+  tableTitle:'Lịch học (mỗi tuần một bài)', tableHead:['Bài','Khi nào','Chủ đề','Bài nói'],
+  units:LopHocVocab.units("my-thuat", { only:/^t[0-9]+$/ }) /* câu chính: assets/vocab/my-thuat.js */,
+  guide:"<h3>Vì sao có phần này</h3>"+
+"<p>Gặp người nước ngoài mà “như bị câm” thường không phải vì thiếu từ, mà vì đầu còn bận dịch từ tiếng Việt và muốn nói cả câu dài cho đúng. 12 bài này là những câu ngắn dùng được ngay ở chung cư, căn biệt thự và lớp vẽ, tập đến khi thành phản xạ.</p>"+
+"<h3>Cách học</h3><ul><li>Mỗi tuần một bài, học trong <b>10 phút phản xạ của buổi B</b> (xem lịch bên dưới). Phần này đi cùng Giai đoạn 1 của mục Từ vựng theo Unit.</li><li><b>Ở nhà:</b> học thuộc 6 câu chính ở 👂 Listen, chơi 🎮 Play, rồi tập các hội thoại ở cả hai vai (Be A / Be B).</li><li><b>Trên lớp:</b> cô nói tình huống bằng tiếng Việt (“thang máy, chị Sarah xách hai túi nặng”), bạn đáp ngay trong 3 giây.</li><li><b>Bài 2 · Holidays</b> học ngay trước Giáng sinh; ôn lại phần Tết trước Tết.</li><li><b>Bài 9 · When you forget a word</b> là bài quan trọng nhất để hết “câm”: quên từ thì nói vòng (<i>It's a thing for… / It's like a…</i>), đừng im lặng.</li><li>Bài tự nói (bước 🎤) đổi sang chuyện thật của bạn: hàng xóm thật, món ăn thật, cuối tuần thật.</li></ul>"+
+"<h3>Nhân vật</h3><p>Sarah (hàng xóm người Úc), bác David (hàng xóm lớn tuổi, có chó Mochi), Mark (hàng xóm mới), Tom (giáo viên người Ca-na-đa bên trung tâm Tiếng Anh), Anna (phụ huynh người Mỹ) và bé Mia (8 tuổi, học lớp vẽ).</p>",
+  reviews:[
+  {id:"t1",n:"Talk 1",ic:"🙂",title:"How's it going?",span:"How's it going? · Gặp lại người quen",when:"Tuần 1",units:["t1"],fresh:["t1"],auto:0,tasks:[
+    {type:"talk",title:"Hey, Tom!",ic:"🙂",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Gặp Tom ở cổng biệt thự lần thứ mười trong tuần. Không cần giới thiệu nữa: hỏi thăm nhanh rồi chúc một câu.",
+     lines:[["B","Hey, Tom! <b>How's it going?</b>","Chào anh Tom! Dạo này sao rồi anh?"],
+      ["A","<b>Not bad</b>, thanks. You?","Cũng ổn, cảm ơn em. Còn em?"],
+      ["B","Pretty good. <b>Busy day</b> today?","Em ổn. Hôm nay anh bận không?"],
+      ["A","Yeah, I've got five classes.","Ừ, anh có năm lớp."],
+      ["B","Wow! <b>Good luck</b>!","Ồ! Chúc anh may mắn!"],
+      ["A","Thanks. <b>See you later</b>!","Cảm ơn em. Gặp lại sau nhé!"]]},
+    {type:"talk",title:"Same as Always",ic:"🔄",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah trả lời “không ổn lắm”. Đừng chỉ nói Oh. Hỏi thêm một câu (Is everything okay?) và chúc một câu.",
+     lines:[["A","Morning, {name}! How's it going?","Chào {name}! Dạo này thế nào em?"],
+      ["B","<b>Same as always</b>! How about you?","Vẫn như mọi khi ạ! Còn chị?"],
+      ["A","Not great, actually. I didn't sleep well.","Thật ra không ổn lắm. Tối qua chị ngủ không ngon."],
+      ["B","Oh no! Is everything okay?","Ôi! Mọi chuyện ổn chứ chị?"],
+      ["A","Yes, it was just a noisy night. The neighbors had a party.","Ổn, chỉ là đêm qua ồn quá. Hàng xóm có tiệc."],
+      ["B","I hope you can rest tonight.","Mong tối nay chị nghỉ ngơi được."],
+      ["A","Thanks, {name}. See you later!","Cảm ơn em. Gặp lại sau nhé!"]]},
+    {type:"me",title:"My Morning Hellos",ic:"🌅",
+     tip:"Kể lại những lời chào mỗi sáng của bạn. Thay tên người và nơi gặp bằng người thật.",
+     lines:[["🏢","Every morning, I take the elevator with my neighbors.","Sáng nào mình cũng đi thang máy cùng hàng xóm."],
+      ["🙂","I say, \"Morning! How's it going?\"","Mình nói: “Chào buổi sáng! Dạo này sao rồi?”"],
+      ["🏡","At the villa, I see Tom at the gate.","Ở biệt thự, mình gặp Tom ở cổng."],
+      ["👍","He always says, \"Not bad, thanks!\"","Anh ấy lúc nào cũng nói: “Cũng ổn, cảm ơn!”"],
+      ["🍀","On busy days, I say, \"Good luck!\"","Hôm nào bận, mình nói: “Chúc may mắn!”"],
+      ["😊","Small hellos make my day better.","Những lời chào nhỏ làm ngày của mình vui hơn."]]}]},
+
+  {id:"t2",n:"Talk 2",ic:"🎄",title:"Holidays",span:"Holidays · Giáng sinh, Năm mới, Tết",when:"Tuần 2 (trước Giáng sinh), ôn lại trước Tết",units:["t2"],fresh:["t2"],auto:0,tasks:[
+    {type:"talk",title:"Merry Christmas!",ic:"🎄",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Chúc Giáng sinh rồi hỏi người kia làm gì. Kể một chuyện nhỏ của lớp vẽ cho câu chuyện có màu sắc.",
+     lines:[["B","<b>Merry Christmas</b>, Tom! Are you doing anything special?","Giáng sinh vui vẻ, anh Tom! Anh có làm gì đặc biệt không?"],
+      ["A","Just dinner with friends. How about you?","Chỉ ăn tối với bạn bè thôi. Còn em?"],
+      ["B","I'm working, but we're having a little party for the kids.","Em đi làm, nhưng lớp có tổ chức tiệc nhỏ cho các bé."],
+      ["A","That sounds lovely! Are the kids painting Christmas trees?","Nghe hay quá! Các bé vẽ cây thông Noel à?"],
+      ["B","Yes! And snowmen, too.","Vâng! Vẽ cả người tuyết nữa."],
+      ["A","Ha! Snow in Vietnam! Merry Christmas, {name}!","Ha! Tuyết ở Việt Nam! Giáng sinh vui vẻ nhé, {name}!"]]},
+    {type:"talk",title:"What Do People Do for Tết?",ic:"🧧",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah hỏi về Tết. Giải thích ngắn bằng câu đơn giản: Tết là gì, làm gì, ăn gì; rồi hỏi lại chị có ở lại không.",
+     lines:[["A","{name}, what do people do for <b>Tết</b>?","{name}, người Việt làm gì vào dịp Tết?"],
+      ["B","We <b>visit our families</b> and eat bánh chưng.","Tụi em về thăm gia đình và ăn bánh chưng."],
+      ["A","What's bánh chưng?","Bánh chưng là gì vậy?"],
+      ["B","It's a <b>sticky rice cake</b> with pork and beans inside.","Là bánh nếp, bên trong có thịt và đậu."],
+      ["A","Sounds yummy! Is it a bit like Christmas?","Nghe ngon quá! Có giống Giáng sinh không?"],
+      ["B","Yes, a bit! <b>Are you staying here for Tết?</b>","Hơi giống ạ! Tết chị có ở lại đây không?"],
+      ["A","No, I'm not. I'm going home to Australia.","Không. Chị về Úc."],
+      ["B","Have a safe trip! <b>Happy New Year!</b>","Chị đi đường bình an! Chúc mừng năm mới!"]]},
+    {type:"me",title:"Tết in My Family",ic:"🧧",
+     tip:"Kể về Tết của nhà bạn. Thay quê và việc nhà bạn hay làm vào dịp Tết.",
+     lines:[["🧧","Tết is the Vietnamese New Year.","Tết là năm mới của người Việt."],
+      ["🏡","Every year, I go back to my hometown.","Năm nào mình cũng về quê."],
+      ["👨‍👩‍👧","I visit my family and my grandparents.","Mình về thăm gia đình và ông bà."],
+      ["i:banh-chung.svg","We eat bánh chưng, a <b>sticky rice cake</b>.","Nhà mình ăn bánh chưng, một loại bánh nếp."],
+      ["🌸","We put flowers all around the house.","Nhà mình cắm hoa khắp nhà."],
+      ["😊","Tết is my favorite time of the year.","Tết là dịp mình thích nhất trong năm."]]}]},
+
+  {id:"t3",n:"Talk 3",ic:"🤲",title:"Can I help?",span:"Can I help? · Nhờ giúp và giúp người khác",when:"Tuần 3",units:["t3"],fresh:["t3"],auto:0,tasks:[
+    {type:"talk",title:"Do You Need a Hand?",ic:"🤲",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah xách hai túi nặng ở sảnh. Bạn hỏi giúp, bấm thang máy, giữ cửa. Mấy câu ngắn này dùng được mỗi ngày.",
+     lines:[["B","<b>Do you need a hand?</b> Those bags look heavy.","Chị cần em giúp không? Mấy cái túi trông nặng quá."],
+      ["A","Oh, yes, please! Thank you.","Ồ, có, giúp chị với! Cảm ơn em."],
+      ["B","No problem. Which floor?","Không có gì ạ. Chị lên tầng mấy?"],
+      ["A","Twelve. <b>That's very kind of you.</b>","Tầng mười hai. Em tốt quá."],
+      ["B","<b>My pleasure!</b> <b>Let me get the door.</b>","Không có gì ạ! Để em giữ cửa."],
+      ["A","Thanks so much, {name}!","Cảm ơn em nhiều!"]]},
+    {type:"talk",title:"Could You Help Me with This?",ic:"📦",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Lần này bạn là người nhờ. Nhờ lịch sự bằng Could you…?, nói lý do, rồi cảm ơn cho đúng mức.",
+     lines:[["B","Tom, <b>could you help me with this?</b> It's too heavy for me.","Anh Tom, giúp em cái này được không? Nặng quá em bê không nổi."],
+      ["A","Sure! What is it?","Được chứ! Cái gì vậy?"],
+      ["B","It's a box of paints for my class.","Một thùng màu cho lớp của em ạ."],
+      ["A","Wow, it is heavy! Where does it go?","Ồ, nặng thật! Để ở đâu em?"],
+      ["B","Upstairs, in the art room. Is that okay?","Trên tầng, trong phòng vẽ ạ. Có được không anh?"],
+      ["A","No problem at all.","Không sao cả."],
+      ["B","Thanks so much. <b>That's very kind of you.</b>","Cảm ơn anh nhiều. Anh tốt quá."],
+      ["A","<b>My pleasure!</b>","Không có gì!"]]},
+    {type:"me",title:"Small Ways to Help",ic:"🚪",
+     tip:"Kể những việc nhỏ bạn giúp hàng xóm và câu bạn nói lúc đó.",
+     lines:[["🚪","When I see a neighbor, I hold the door.","Khi gặp hàng xóm, mình giữ cửa."],
+      ["✋","When someone runs to the elevator, I hold it.","Khi có người chạy tới thang máy, mình giữ thang."],
+      ["🛍️","When their bags look heavy, I say, \"Do you need a hand?\"","Khi thấy túi nặng, mình hỏi: “Bạn cần giúp không?”"],
+      ["💗","People say, \"That's very kind of you.\"","Mọi người nói: “Bạn tốt quá.”"],
+      ["😊","I smile and say, \"My pleasure!\"","Mình cười và nói: “Không có gì!”"]]}]},
+
+  {id:"t4",n:"Talk 4",ic:"🌦️",title:"Weather talk",span:"Weather talk · Nói chuyện thời tiết",when:"Tuần 4",units:["t4"],fresh:["t4"],auto:0,tasks:[
+    {type:"talk",title:"It's Freezing Today!",ic:"🥶",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Thời tiết là câu mở lời an toàn nhất. Nói một câu về trời hôm nay, rồi hỏi về nước của người kia.",
+     lines:[["B","Morning! It's <b>freezing</b> today!","Chào anh! Hôm nay lạnh cóng!"],
+      ["A","I know! I wasn't ready for this.","Đúng vậy! Anh không ngờ lạnh thế."],
+      ["B","Is it cold in Canada?","Ở Ca-na-đa có lạnh không anh?"],
+      ["A","Very cold. We get lots of <b>snow</b> in winter.","Lạnh lắm. Mùa đông tuyết rơi nhiều."],
+      ["B","Wow, I've never seen snow!","Ồ, em chưa bao giờ thấy tuyết!"],
+      ["A","You should come and visit!","Em nên sang chơi!"],
+      ["B","Haha, one day! <b>Stay warm</b>!","Haha, một ngày nào đó! Anh giữ ấm nhé!"]]},
+    {type:"talk",title:"It Looks Like Rain",ic:"☂️",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Từ chuyện thời tiết sang một việc tốt nhỏ: cho mượn ô. Luyện câu phủ định I don't have…",
+     lines:[["A","It's <b>so hot</b>, isn't it?","Nóng quá nhỉ?"],
+      ["B","Yes! But look at the sky. It <b>looks like rain</b>.","Vâng! Nhưng chị nhìn trời kìa. Trông như sắp mưa."],
+      ["A","Oh no. I don't have an <b>umbrella</b>.","Ôi. Chị không mang ô."],
+      ["B","Do you want to borrow mine? I have two.","Chị có muốn mượn ô của em không? Em có hai cái."],
+      ["A","Really? That's so kind of you!","Thật à? Em tốt quá!"],
+      ["B","No problem. You can give it back tomorrow.","Không có gì ạ. Mai chị trả em cũng được."],
+      ["A","Thanks, {name}!","Cảm ơn em!"]]},
+    {type:"me",title:"Today's Weather",ic:"🌧️",
+     tip:"Kể thời tiết hôm nay và bạn làm gì vì thời tiết đó. Đổi theo trời thật ngày bạn học.",
+     lines:[["🌅","I look out of the window every morning.","Sáng nào mình cũng nhìn ra cửa sổ."],
+      ["🥶","Today it's <b>freezing</b>, so I'm wearing a scarf.","Hôm nay lạnh cóng nên mình quàng khăn."],
+      ["☂️","I put an <b>umbrella</b> in my bag, too.","Mình bỏ thêm một cái ô vào túi."],
+      ["🌧️","In the afternoon, it <b>looks like rain</b>.","Buổi chiều trời trông như sắp mưa."],
+      ["🧣","I tell my neighbor, \"Stay warm!\"","Mình dặn hàng xóm: “Giữ ấm nhé!”"],
+      ["😊","Weather talk is an easy way to start a chat.","Nói chuyện thời tiết là cách dễ để bắt đầu trò chuyện."]]}]},
+
+  {id:"t5",n:"Talk 5",ic:"🙏",title:"Sorry! Thank you!",span:"Sorry! Thank you! · Xin lỗi và cảm ơn",when:"Tuần 5",units:["t5"],fresh:["t5"],auto:0,tasks:[
+    {type:"talk",title:"Oops, Sorry!",ic:"😬",roles:{A:["👴","David"],B:["🎨","{name}"]},
+     tip:"Lỡ va vào bác David ở cửa thang máy. Xin lỗi ngay, hỏi bác có sao không, rồi chúc một câu.",
+     lines:[["B","<b>Oops, sorry!</b> I didn't see you.","Ối, cháu xin lỗi! Cháu không thấy bác."],
+      ["A","<b>No worries!</b> Are you okay?","Không sao đâu! Cháu có sao không?"],
+      ["B","I'm fine, thanks. Are you okay?","Cháu không sao, cảm ơn bác. Bác có sao không ạ?"],
+      ["A","Yes, I'm fine. It happens!","Bác không sao. Chuyện thường mà!"],
+      ["B","Sorry again. Have a nice day!","Cháu xin lỗi lần nữa. Chúc bác một ngày vui!"]]},
+    {type:"talk",title:"Sorry I'm Late",ic:"⌚",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Bạn đến muộn buổi cà phê với Tom. Xin lỗi kèm lý do, rồi cảm ơn chuyện hôm qua bằng câu mạnh hơn: I really appreciate it.",
+     lines:[["B","<b>Sorry I'm late.</b> The traffic was terrible.","Xin lỗi em đến muộn. Kẹt xe kinh khủng."],
+      ["A","No problem. I just got here, too.","Không sao. Anh cũng vừa tới."],
+      ["B","Thanks for waiting. And thanks for your help yesterday.","Cảm ơn anh đã đợi. Và cảm ơn anh hôm qua đã giúp em."],
+      ["A","Oh, the box of paints? That was nothing.","À, thùng màu ấy hả? Có gì đâu."],
+      ["B","No, really. <b>I really appreciate it.</b>","Thật đấy ạ. Em thật sự rất cảm kích."],
+      ["A","<b>Anytime!</b>","Lúc nào cần cứ nói nhé!"]]},
+    {type:"me",title:"Sorry and Thank You",ic:"💝",
+     tip:"Tóm lại khi nào nói câu nào. Đọc to từng câu như đang dạy lại cho người khác.",
+     lines:[["😬","When I bump into someone, I say, \"Oops, sorry!\"","Khi lỡ va vào ai, mình nói: “Ối, xin lỗi!”"],
+      ["⌚","When I'm late, I say, \"Sorry I'm late.\"","Khi đến muộn, mình nói: “Xin lỗi mình đến muộn.”"],
+      ["🙏","When someone helps me, I say, \"Thanks so much!\"","Khi có người giúp, mình nói: “Cảm ơn nhiều!”"],
+      ["💝","For a big favor, I say, \"I really appreciate it.\"","Khi được giúp việc lớn, mình nói: “Mình thật sự rất cảm kích.”"],
+      ["😌","When someone says sorry to me, I say, \"No worries!\"","Khi ai đó xin lỗi mình, mình nói: “Không sao đâu!”"]]}]},
+
+  {id:"t6",n:"Talk 6",ic:"🏢",title:"Good neighbors",span:"Good neighbors · Hàng xóm ở chung cư",when:"Tuần 6",units:["t6"],fresh:["t6"],auto:0,tasks:[
+    {type:"talk",title:"This Package Is Yours",ic:"📦",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Gói hàng của Sarah bị giao nhầm trước cửa nhà bạn. Đọc số căn hộ theo cặp: 1205 = twelve-oh-five.",
+     lines:[["B","Hi, Sarah! I think this <b>package</b> is yours. It was outside my door.","Chào chị Sarah! Hình như gói hàng này của chị. Nó nằm trước cửa nhà em."],
+      ["A","Oh, thank you so much!","Ồ, cảm ơn em nhiều!"],
+      ["B","No problem. You're in twelve-oh-five, right?","Không có gì ạ. Chị ở căn 1205 đúng không?"],
+      ["A","Yes, that's me.","Đúng rồi, chị đó."],
+      ["B","<b>Let me know if you need anything.</b>","Cần gì chị cứ báo em nhé."],
+      ["A","You too, {name}. Thanks again!","Em cũng vậy nhé. Cảm ơn em lần nữa!"]]},
+    {type:"talk",title:"Welcome to the Building!",ic:"🎉",roles:{A:["🧔","Mark"],B:["🎨","{name}"]},
+     tip:"Mark mới chuyển đến căn bên cạnh. Bạn chào mừng, giới thiệu mình ở đâu. Mark xin lỗi vì ồn, bạn đáp cho người ta yên tâm.",
+     lines:[["B","Hi! Have you <b>just moved in</b>?","Chào anh! Anh mới chuyển đến à?"],
+      ["A","Yes, last week. I'm Mark.","Ừ, tuần trước. Anh là Mark."],
+      ["B","<b>Welcome to the building!</b> I'm {name}. I'm on the fifteenth floor.","Chào mừng anh đến tòa nhà! Em là {name}. Em ở tầng 15."],
+      ["A","Nice to meet you. <b>Which apartment are you in?</b>","Rất vui được gặp em. Em ở căn nào?"],
+      ["B","Fifteen-oh-two. And you?","Căn 1502. Còn anh?"],
+      ["A","Fifteen-oh-four. We're neighbors! <b>Sorry about the noise.</b> We were moving boxes last night.","Căn 1504. Mình là hàng xóm rồi! Xin lỗi vì ồn nhé. Tối qua nhà anh chuyển đồ."],
+      ["B","Don't worry. I didn't hear anything.","Anh đừng lo. Em không nghe thấy gì đâu."],
+      ["A","That's good to hear!","Vậy thì tốt quá!"]]},
+    {type:"me",title:"My Neighbors",ic:"🏢",
+     tip:"Kể về hàng xóm của bạn. Thay tên, quê và số căn hộ bằng hàng xóm thật.",
+     lines:[["🏢","I live in a big apartment building.","Mình sống ở một tòa chung cư lớn."],
+      ["🌏","My neighbors come from many countries.","Hàng xóm của mình đến từ nhiều nước."],
+      ["👩","Sarah is from Australia. She's in twelve-oh-five.","Sarah đến từ Úc. Chị ấy ở căn 1205."],
+      ["🧔","Mark <b>just moved in</b> next door.","Mark vừa chuyển đến căn bên cạnh."],
+      ["📦","Sometimes I keep <b>packages</b> for them.","Thỉnh thoảng mình nhận giữ gói hàng giúp họ."],
+      ["😊","Good neighbors make a building feel like home.","Hàng xóm tốt khiến tòa nhà ấm áp như nhà mình."]]}]},
+
+  {id:"t7",n:"Talk 7",ic:"💼",title:"What do you do?",span:"What do you do? · Nói về công việc",when:"Tuần 7",units:["t7"],fresh:["t7"],auto:0,tasks:[
+    {type:"talk",title:"So, What Do You Do?",ic:"💼",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Tom hỏi bạn làm nghề gì. Trả lời đủ ba ý: nghề, dạy ai, dạy bao lâu; rồi hỏi lại về công việc của Tom.",
+     lines:[["A","So, <b>what do you do</b>, {name}?","Vậy em làm nghề gì, {name}?"],
+      ["B","<b>I'm an art teacher.</b> I teach <b>kids aged five to twelve</b>.","Em là giáo viên mỹ thuật. Em dạy trẻ từ năm đến mười hai tuổi."],
+      ["A","That sounds fun! <b>How long have you been teaching?</b>","Nghe vui quá! Em dạy được bao lâu rồi?"],
+      ["B","About three years. What about you? Do you teach kids, too?","Khoảng ba năm ạ. Còn anh? Anh cũng dạy trẻ em à?"],
+      ["A","Mostly kids, and some adults in the evening.","Chủ yếu là trẻ em, buổi tối có dạy thêm người lớn."],
+      ["B","<b>Do you enjoy it?</b>","Anh có thích công việc đó không?"],
+      ["A","I love it. Kids are the best!","Anh rất thích. Trẻ con là nhất!"],
+      ["B","I agree!","Em đồng ý!"]]},
+    {type:"talk",title:"Not a Math Teacher!",ic:"➗",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah tưởng bạn dạy toán vì căn biệt thự có trung tâm Toán. Luyện câu phủ định: I'm not a math teacher.",
+     lines:[["A","{name}, you work at the villa, right? Do you teach math?","{name}, em làm ở biệt thự đúng không? Em dạy toán à?"],
+      ["B","No, I don't! I'm not a math teacher. I teach art.","Không ạ! Em không phải giáo viên toán. Em dạy vẽ."],
+      ["A","Oh, sorry! There's a math center there, isn't there?","Ôi, xin lỗi! Ở đó có trung tâm toán phải không?"],
+      ["B","Yes, and an <b>English center</b>, too. We all share the villa.","Vâng, còn có cả trung tâm Tiếng Anh nữa. Mọi người dùng chung căn biệt thự."],
+      ["A","Art sounds much more fun than math!","Học vẽ nghe vui hơn học toán nhiều!"],
+      ["B","Haha, I think so, too!","Haha, em cũng nghĩ vậy!"]]},
+    {type:"me",title:"My Job",ic:"👩‍🎨",
+     tip:"Bài nói về công việc của bạn. Thay tuổi học sinh, số năm đi dạy bằng thông tin thật.",
+     lines:[["👩‍🎨","<b>I'm an art teacher.</b>","Mình là giáo viên mỹ thuật."],
+      ["🧒","I teach <b>kids aged five to twelve</b>.","Mình dạy trẻ từ năm đến mười hai tuổi."],
+      ["🏡","I work in a villa with an English center and a math and science center.","Mình làm việc ở một căn biệt thự có trung tâm Tiếng Anh và trung tâm Toán, Khoa học."],
+      ["⏳","I've been teaching for three years.","Mình đã đi dạy được ba năm."],
+      ["🎨","Every class is different and fun.","Buổi học nào cũng khác và vui."],
+      ["😊","I really enjoy my job.","Mình rất thích công việc của mình."]]}]},
+
+  {id:"t8",n:"Talk 8",ic:"🚶",title:"Ending a chat",span:"Ending a chat · Kết thúc lịch sự",when:"Tuần 8",units:["t8"],fresh:["t8"],auto:0,tasks:[
+    {type:"talk",title:"I'd Better Get Going",ic:"🚶",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Nhiều người im lặng vì không biết cách dừng câu chuyện. Bốn câu này là đủ: phải đi, vì sao, vui khi nói chuyện, hẹn gặp lại.",
+     lines:[["B","Oh, it's almost two. <b>I'd better get going.</b> <b>I have a class.</b>","Ôi, gần hai giờ rồi. Em phải đi thôi. Em có lớp."],
+      ["A","No problem! <b>It was nice talking to you!</b>","Không sao! Nói chuyện với em vui lắm!"],
+      ["B","You too! <b>See you around!</b>","Em cũng vậy! Hẹn gặp lại chị nhé!"],
+      ["A","<b>Have a good one!</b>","Chúc em một ngày vui!"]]},
+    {type:"talk",title:"Catch You Later!",ic:"✌️",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Tom kể chuyện mãi không dừng mà bạn sắp vào lớp. Ngắt lời thật lịch sự: khen một câu, nói lý do, hẹn nghe tiếp sau.",
+     lines:[["A","…and then we went to Da Nang, and the beach was amazing, and…","…rồi tụi anh đi Đà Nẵng, biển đẹp tuyệt, rồi…"],
+      ["B","That sounds wonderful! Sorry, Tom, I don't want to be late. My class starts in five minutes.","Nghe tuyệt quá! Xin lỗi anh Tom, em không muốn đến muộn. Năm phút nữa lớp em bắt đầu."],
+      ["A","Oh, of course! Go, go!","Ồ, tất nhiên rồi! Em đi đi!"],
+      ["B","Tell me more about Da Nang later!","Lát nữa kể em nghe tiếp chuyện Đà Nẵng nhé!"],
+      ["A","Sure. <b>Catch you later!</b>","Được. Gặp sau nhé!"],
+      ["B","Bye, Tom!","Tạm biệt anh Tom!"]]},
+    {type:"me",title:"How I End a Chat",ic:"⏰",
+     tip:"Các bước kết thúc một cuộc nói chuyện. Nói theo thứ tự, tập đến khi không cần nghĩ.",
+     lines:[["⏰","First, I look at the time.","Đầu tiên, mình nhìn đồng hồ."],
+      ["🚶","I say, \"I'd better get going.\"","Mình nói: “Mình phải đi rồi.”"],
+      ["🏫","I give a reason: \"I have a class.\"","Mình nói lý do: “Mình có lớp.”"],
+      ["😊","Then I say, \"It was nice talking to you!\"","Rồi mình nói: “Nói chuyện với bạn vui lắm!”"],
+      ["👋","Finally, I smile and say, \"See you around!\"","Cuối cùng, mình cười và nói: “Hẹn gặp lại nhé!”"]]}]},
+
+  {id:"t9",n:"Talk 9",ic:"🧩",title:"When you forget a word",span:"When you forget a word · Quên từ mà không bị câm",when:"Tuần 9",units:["t9"],fresh:["t9"],auto:0,tasks:[
+    {type:"talk",title:"A Thing for Holding Paint",ic:"🎨",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Quên từ “palette”. Đừng im lặng: tả công dụng (It's a thing for…) để người kia đoán giúp. Rồi chỉ vào đồ vật hỏi tên tiếng Anh.",
+     lines:[["B","Tom, I need a… um… <b>it's a thing for</b> holding paint.","Anh Tom, em cần một cái… ừm… cái để đựng màu."],
+      ["A","A palette?","Bảng pha màu à?"],
+      ["B","Yes! A palette. Thank you!","Đúng rồi! Bảng pha màu. Cảm ơn anh!"],
+      ["A","No problem. Here you go.","Không có gì. Đây em."],
+      ["B","And <b>what's this called in English?</b>","Còn cái này tiếng Anh gọi là gì ạ?"],
+      ["A","That's an apron. You wear it when you paint.","Đó là cái tạp dề. Em mặc khi vẽ."],
+      ["B","An apron. Got it!","Tạp dề. Em nhớ rồi!"]]},
+    {type:"talk",title:"What Does That Mean?",ic:"❔",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Anna dùng một cụm từ khó. Hỏi lại ngay What does that mean? Hỏi không có gì xấu; gật đầu cho qua mới là nguy hiểm.",
+     lines:[["A","Is the class good for a kid with a short attention span?","Lớp có hợp với bé hay mất tập trung không em?"],
+      ["B","Sorry, <b>what does that mean</b>? “Attention span”?","Xin lỗi, nghĩa là gì ạ? “Attention span” là gì?"],
+      ["A","It means she can't focus for very long.","Nghĩa là bé không tập trung được lâu."],
+      ["B","Oh, I see! Yes, it's fine. The kids move around and paint in short steps.","À, em hiểu rồi! Dạ được ạ. Các bé được đi lại và vẽ từng bước ngắn."],
+      ["A","That's perfect for her.","Vậy rất hợp với bé."],
+      ["B","Great! She'll have fun.","Tuyệt ạ! Bé sẽ học vui lắm."]]},
+    {type:"talk",title:"I Mean…",ic:"💬",roles:{A:["👧","Mia"],B:["🎨","{name}"]},
+     tip:"Trong lớp, bạn lỡ nói nhầm màu thì sửa ngay bằng I mean…; gặp câu hỏi khó thì Let me think. rồi tả bằng It's like a…",
+     lines:[["A","Teacher, can I have the blue crayon?","Cô ơi, cho con cây sáp xanh dương được không ạ?"],
+      ["B","Here you go… oh, sorry, that's green. <b>I mean</b>, here's the blue one.","Đây con… ôi, xin lỗi, cây này màu xanh lá. Ý cô là, cây xanh dương đây."],
+      ["A","Thank you! What's this?","Con cảm ơn cô! Cái này là gì ạ?"],
+      ["B","Hmm. <b>Let me think.</b> <b>It's like a</b> pencil, but it's soft. It's charcoal.","Ừm. Để cô nghĩ đã. Nó giống bút chì, nhưng mềm. Đó là than vẽ."],
+      ["A","Charcoal! Can I try it?","Than vẽ! Con thử được không ạ?"],
+      ["B","Sure. Don't touch your face. It's messy!","Được con. Đừng chạm tay lên mặt nhé. Dễ lem lắm!"]]}]},
+
+  {id:"t10",n:"Talk 10",ic:"🍜",title:"Have you tried…?",span:"Have you tried…? · Món Việt, rủ đi ăn",when:"Tuần 10",units:["t10"],fresh:["t10"],auto:0,tasks:[
+    {type:"talk",title:"Have You Tried Bún Chả?",ic:"🍜",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Giới thiệu một món Việt bằng câu đơn giản: món gì, làm từ gì, vị thế nào; rồi rủ đi ăn.",
+     lines:[["B","<b>Have you tried bún chả?</b>","Anh ăn bún chả chưa?"],
+      ["A","Not yet. What is it?","Chưa. Món đó là gì vậy?"],
+      ["B","It's grilled pork with noodles. It's so good!","Là thịt nướng ăn với bún. Ngon lắm!"],
+      ["A","Sounds delicious! Is it <b>spicy</b>?","Nghe ngon quá! Có cay không?"],
+      ["B","Not really. The sauce is a bit <b>sweet and sour</b>. <b>I know a good place near here.</b>","Không cay lắm. Nước chấm hơi chua ngọt. Em biết một quán ngon gần đây."],
+      ["A","Great, <b>let's go sometime!</b>","Tuyệt, hôm nào đi nhé!"]]},
+    {type:"talk",title:"Not a Fan of Spicy Food",ic:"🌶️",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah không ăn cay được. Bạn gợi ý một món không cay và chỉ chỗ ăn. Luyện câu phủ định It isn't spicy at all.",
+     lines:[["A","{name}, what should I have for lunch?","{name}, trưa nay chị nên ăn gì nhỉ?"],
+      ["B","Do you like spicy food?","Chị có ăn cay được không?"],
+      ["A","No, I don't. I'm not a big fan of chili.","Không. Chị không mê ớt lắm."],
+      ["B","Then try cơm tấm. It's broken rice with grilled pork. It isn't spicy at all.","Vậy chị thử cơm tấm đi. Cơm tấm ăn với sườn nướng. Không cay chút nào."],
+      ["A","Broken rice? That sounds interesting!","Cơm tấm à? Nghe thú vị quá!"],
+      ["B","<b>You should try it!</b> There's a good place next to the bakery.","Chị nên thử! Có một quán ngon cạnh tiệm bánh."],
+      ["A","Thanks! I'll go today.","Cảm ơn em! Hôm nay chị đi luôn."]]},
+    {type:"me",title:"My Favorite Vietnamese Food",ic:"🥢",
+     tip:"Kể về món Việt bạn thích nhất. Thay bằng món thật và quán thật gần chỗ bạn.",
+     lines:[["🍜","My favorite Vietnamese food is bún chả.","Món Việt mình thích nhất là bún chả."],
+      ["🥢","It's grilled pork with noodles and fresh herbs.","Đó là thịt nướng ăn với bún và rau thơm."],
+      ["🍋","The sauce is a bit <b>sweet and sour</b>.","Nước chấm hơi chua ngọt."],
+      ["🌶️","I add a little chili, too.","Mình cho thêm một chút ớt."],
+      ["📍","I know a good place near my studio.","Mình biết một quán ngon gần lớp vẽ."],
+      ["😋","Everyone should try it!","Ai cũng nên thử món này!"]]}]},
+
+  {id:"t11",n:"Talk 11",ic:"☕",title:"Coffee sometime?",span:"Coffee sometime? · Mời và hẹn gặp",when:"Tuần 11",units:["t11"],fresh:["t11"],auto:0,tasks:[
+    {type:"talk",title:"Do You Want to Grab a Coffee?",ic:"☕",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Rủ Tom đi cà phê và chốt ngày giờ. Ba câu: rủ, hỏi ngày, đề nghị giờ.",
+     lines:[["B","Do you want to <b>grab a coffee</b> sometime?","Hôm nào anh đi uống cà phê không?"],
+      ["A","Sure, I'd love to!","Được chứ, anh rất muốn!"],
+      ["B","<b>Are you free on Saturday</b> afternoon?","Chiều thứ Bảy anh rảnh không?"],
+      ["A","Saturday works. What time?","Thứ Bảy được. Mấy giờ?"],
+      ["B","<b>How about three?</b>","Ba giờ được không anh?"],
+      ["A","Perfect. See you then!","Được đó. Hẹn gặp em nhé!"]]},
+    {type:"talk",title:"I Can't Make It",ic:"🍵",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah mời bạn sang uống trà nhưng giờ đó bạn có lớp. Từ chối khéo: cảm ơn, nói lý do, rồi nhận lời giờ khác.",
+     lines:[["A","{name}, would you like to come over for tea on Sunday? I'm having a few friends over.","{name}, Chủ nhật em qua nhà chị uống trà không? Chị mời vài người bạn đến."],
+      ["B","Oh, thank you! What time?","Ồ, cảm ơn chị! Mấy giờ ạ?"],
+      ["A","Around four.","Khoảng bốn giờ."],
+      ["B","Sorry, <b>I can't make it</b> at four. I have a class until five.","Xin lỗi chị, bốn giờ em không đến được. Em có lớp tới năm giờ."],
+      ["A","No problem. Come after your class!","Không sao. Học xong em qua nhé!"],
+      ["B","<b>Sounds good!</b> See you on Sunday.","Được đó! Hẹn chị Chủ nhật."]]},
+    {type:"talk",title:"Art for English",ic:"🤝",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Đổi giờ với giáo viên nước ngoài: bạn dạy vẽ một buổi, đổi lại mỗi tuần nói chuyện tiếng Anh 15 phút. Cách nhanh nhất để hết “câm”.",
+     lines:[["B","Tom, can I ask you something?","Anh Tom, em hỏi anh chuyện này được không?"],
+      ["A","Of course!","Tất nhiên!"],
+      ["B","I want to practice my English. Could we chat for fifteen minutes every week?","Em muốn luyện tiếng Anh. Mỗi tuần mình nói chuyện mười lăm phút được không anh?"],
+      ["A","Sure, I'd be happy to.","Được chứ, anh rất sẵn lòng."],
+      ["B","Thank you! In return, I can give you a free drawing class.","Cảm ơn anh! Đổi lại, em dạy anh một buổi vẽ miễn phí."],
+      ["A","Really? But I can't draw at all!","Thật à? Nhưng anh không biết vẽ gì cả!"],
+      ["B","Don't worry. Beginners are welcome!","Anh đừng lo. Lớp nhận cả người mới bắt đầu!"],
+      ["A","Deal! <b>Are you free on Saturday?</b>","Chốt nhé! Thứ Bảy em rảnh không?"],
+      ["B","Saturday afternoon <b>sounds good!</b>","Chiều thứ Bảy được ạ!"]]}]},
+
+  {id:"t12",n:"Talk 12",ic:"🗓️",title:"How was your weekend?",span:"How was your weekend? · Kể chuyện cuối tuần",when:"Tuần 12",units:["t12"],fresh:["t12"],auto:0,tasks:[
+    {type:"talk",title:"How Was Your Weekend?",ic:"🗓️",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Sáng thứ Hai, hỏi Tom về cuối tuần rồi kể của mình. Chỉ cần 4 động từ quá khứ: went, had, stayed, was.",
+     lines:[["B","Hi, Tom! <b>How was your weekend?</b>","Chào anh Tom! Cuối tuần của anh thế nào?"],
+      ["A","<b>It was great!</b> <b>I went to</b> Ha Long Bay.","Vui lắm! Anh đi vịnh Hạ Long."],
+      ["B","Wow, lucky you! How was it?","Ồ, sướng nhé! Ở đó thế nào anh?"],
+      ["A","Beautiful! <b>What did you do?</b>","Đẹp lắm! Còn em làm gì?"],
+      ["B","<b>I had</b> classes on Saturday, then <b>I stayed home</b> and painted.","Thứ Bảy em có lớp, rồi em ở nhà vẽ tranh."],
+      ["A","Sounds nice and relaxing.","Nghe thư giãn quá."]]},
+    {type:"talk",title:"It Wasn't Great",ic:"🤧",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Cuối tuần không vui cũng kể được. Luyện câu phủ định ở quá khứ: It wasn't great.",
+     lines:[["A","Morning, {name}! How was your weekend?","Chào {name}! Cuối tuần em thế nào?"],
+      ["B","It wasn't great, actually. I had a cold.","Thật ra không vui lắm ạ. Em bị cảm."],
+      ["A","Oh no! Are you feeling better now?","Ôi! Giờ em đỡ chưa?"],
+      ["B","Yes, much better, thanks. <b>I stayed home</b> and watched movies.","Đỡ nhiều rồi ạ, cảm ơn chị. Em ở nhà xem phim."],
+      ["A","That's the best thing to do. Did you watch anything good?","Thế là đúng rồi. Em có xem phim gì hay không?"],
+      ["B","Yes! I watched a Korean drama. I couldn't stop watching!","Có ạ! Em xem phim Hàn. Em xem không dứt ra được!"],
+      ["A","Ha! I know that feeling.","Ha! Chị hiểu cảm giác đó."]]},
+    {type:"me",title:"My Weekend",ic:"🎨",
+     tip:"Kể cuối tuần vừa rồi của bạn. Thay bằng chuyện thật; nhớ dùng went, had, stayed, was.",
+     lines:[["🗓️","Last weekend <b>was</b> busy.","Cuối tuần vừa rồi mình bận."],
+      ["🎨","On Saturday, <b>I had</b> two classes.","Thứ Bảy mình có hai lớp."],
+      ["🖌️","The kids painted a house in the rain.","Các bé vẽ một ngôi nhà dưới mưa."],
+      ["🏠","On Sunday, <b>I stayed home</b> and cleaned.","Chủ nhật mình ở nhà dọn dẹp."],
+      ["☕","In the afternoon, <b>I went to</b> a café and drew.","Buổi chiều mình ra quán cà phê ngồi vẽ."],
+      ["😊","It was a good weekend.","Đó là một cuối tuần vui."]]}]}
+  ]
+};
+</script>
+<script src="../assets/pin.js?v=20261207ck"></script>
+<script src="../assets/bilingual.js?v=20261207ck"></script>
+<script src="../assets/voice.js?v=20261207ck"></script>
+<script src="../assets/wordbank.js?v=20261210img"></script>
+<script src="../assets/steps.js?v=20261207ck"></script>
+<script src="../assets/mystery.js?v=20261207ck"></script>
+<script src="../assets/speaking.js?v=20261214next"></script>
+<script src="../assets/kidnav.js?v=20261207ck"></script>
+<script src="../assets/flags.js?v=20261207ck"></script>
+</body>
+</html>

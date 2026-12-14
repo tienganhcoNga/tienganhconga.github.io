@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="vi" data-grade="my-thuat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art Teaching English · Giáo án</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261207ck">
+<script src="../assets/cta.js?v=20261207ck" defer></script>
+<link rel="stylesheet" href="../assets/speaking.css?v=20261207ck">
+<style>
+:root{--plum:#7B4FA0;--plum-soft:#EFE6F6;--accent:var(--plum);--accent-soft:var(--plum-soft)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--plum:#C9A2E6;--plum-soft:#2C2136}}
+:root[data-theme="dark"]{--plum:#C9A2E6;--plum-soft:#2C2136}
+.sk-guide table{border-collapse:collapse;width:100%;margin:6px 0 4px;font-size:.95rem}
+.sk-guide th,.sk-guide td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.sk-guide th{background:var(--plum-soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Art Teaching English · Plan</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+  </header>
+</div>
+<nav class="nav" aria-label="Các bài"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer><a href="../index.html">← Về trang chủ</a></footer></div>
+
+<script src="../assets/vocab.js?v=20261207ck"></script>
+<script src="../assets/vocab/my-thuat.js?v=20261214mt"></script>
+<script>
+/* Tiếng Anh dạy Mỹ thuật · Giai đoạn 1 (Unit 0–7): người lớn lấy gốc, dạy lớp vẽ cho trẻ em (từ vựng ở assets/vocab/my-thuat.js).
+   Ngữ cảnh thật của người học: chung cư (thang máy, hàng xóm nước ngoài), căn biệt thự chung khu với các trung tâm Tiếng Anh, Toán, Lý, Hoá
+   (giáo viên nước ngoài, phụ huynh), và lớp vẽ. Nhân vật: Sarah (hàng xóm người Úc, căn 1205), bác David (hàng xóm, tầng 8, chó Mochi),
+   Tom (giáo viên người Ca-na-đa bên trung tâm Tiếng Anh), Anna (phụ huynh người Mỹ, con gái Mia 8 tuổi).
+   Mỗi Unit: hội thoại viết tay (có câu khẳng định, phủ định, câu hỏi) + một bài tự nói chỉ có câu khẳng định; auto:0 (không ghép bài tự động).
+   Bài tập về nhà (🏠) tự sinh từ kho từ, nằm cuối mỗi Unit (assets/homework.js).
+   Bài học chỉ có tiếng Anh. Tiếng Việt chỉ nằm ở 🗺️ Lộ trình, lời dạy (tip), nút 🇻🇳 Song ngữ và Cẩm nang (khóa PIN). */
+window.SPEAK={ bankLevel:4,
+  pageName:'Art Teaching English plan',
+  title:'Art Teaching <span>English</span>',
+  lead:'Everyday English for art teachers: say hello to your neighbors, chat with foreign teachers, talk to parents and teach a drawing class. Stage 1: Unit 0 to Unit 7.',
+  kid:'Minh', rate:0.82, waitWord:700, guideName:'Lộ trình',
+  hello:'Hello, everyone. My name is {name}. I teach art.',
+  guideTitle:'Tiếng Anh dạy Mỹ thuật · Giai đoạn 1',
+  guideSub:'', guideTypes:false, cards:true, games:true,
+  tableTitle:'Lịch học Giai đoạn 1 (mỗi Unit 1 tuần, 2 buổi)', tableHead:['Unit','Khi nào','Nội dung','Bài nói'],
+  units:LopHocVocab.units("my-thuat", { only:/^m[0-9]+$/ }) /* từ vựng: assets/vocab/my-thuat.js */,
+  /* 🏠 Bài tập về nhà theo Unit (assets/homework.js): khối cuối mỗi Unit; #hw = bảng 8 Unit, #hw-m3 = Unit 3. */
+  homework:{key:'lophoc.hw.mt',maxWords:10,
+   note:'Làm sau buổi học của Unit đó. Mỗi ngày 2–3 bài, khoảng 15 phút; sai cứ chọn lại, mỗi bài có sao. Bấm 🖨️ Worksheet để in phiếu có đáp án.'},
+  guide:"<h3>Cho ai, học để làm gì</h3>"+
+"<p>Cho người lớn đã học tiếng Anh phổ thông nhưng mất gốc (khoảng 5/10), đang dạy vẽ cho trẻ em. Vấn đề lớn nhất: gặp người nước ngoài là “như bị câm”. Mọi bài lấy ngữ cảnh từ đời thật: <b>chung cư</b> (thang máy, hàng xóm nước ngoài), <b>căn biệt thự</b> chung khu với các trung tâm Tiếng Anh, Toán, Lý, Hoá (giáo viên nước ngoài, phụ huynh đưa con đi học) và <b>lớp vẽ</b>.</p>"+
+"<h3>Mục tiêu sau 2 tháng</h3><ul><li>Mở lời được trong 3 giây khi gặp người nước ngoài ở thang máy, sảnh, cổng biệt thự.</li><li>Nói chuyện 3 phút: quê ở đâu, thích gì, khen, xin chụp ảnh, xin số điện thoại, mời đến lớp vẽ, chỉ đường.</li><li>Nhắn tin tư vấn phụ huynh bằng mẫu có sẵn và đọc hiểu tin phụ huynh trả lời.</li></ul>"+
+"<h3>3 giai đoạn</h3><ul><li><b>Giai đoạn 1 · Unit 0–7</b> (tháng 1–2, A1): giao tiếp nền tảng. Có trên trang này.</li><li><b>Giai đoạn 2 · Unit 8–15</b> (tháng 3–4, A1–A2): đứng lớp Mỹ thuật: mở đầu buổi học, họa cụ, nét và hình, vị trí, pha màu, khen và sửa, giữ trật tự lớp, nói chuyện lúc phụ huynh đón con. Sẽ thêm sau.</li><li><b>Giai đoạn 3 · Unit 16–19</b> (từ tháng 5, A2–B1): phong cách tranh, từ chuyên môn, đăng tranh lên mạng, triển lãm tranh của các bé. Sẽ thêm sau.</li></ul>"+
+"<p>Đi kèm: <b>💬 Giao tiếp hằng ngày</b> (12 bài ngắn, mỗi tuần một bài, học trong 10 phút phản xạ của buổi B).</p>"+
+"<h3>Nhịp học: buổi 60 phút, học thật 45 phút</h3>"+
+"<table><tr><th>Buổi A · học mới</th><th>Buổi B · luyện nói</th></tr>"+
+"<tr><td>5′ phản xạ 3 giây với câu tuần trước<br>15′ từ mới (đã xem trước ở nhà), lồng 1 âm khó<br>10′ 2–3 mẫu câu<br>12′ bài nói mới: nghe → đọc theo → đọc đuổi<br>3′ giao bài về nhà</td>"+
+"<td>10′ nói bài nói không nhìn chữ, cô hỏi về nội dung<br>10′ phản xạ 3 giây (bài 💬 Giao tiếp hằng ngày của tuần)<br>20′ đóng vai, rồi đổi vai<br>5′ sửa 1–2 lỗi chính, giao thử thách tuần</td></tr></table>"+
+"<ul><li><b>Học trước ở nhà</b> (lớp học đảo ngược): xem từ mới của Unit ở 👂 Listen và 🎮 Play trước buổi A, để giờ trên lớp dành cho nói.</li><li><b>Mỗi ngày 15 phút ở nhà:</b> đọc đuổi bài nói, ghi âm gửi cô qua Zalo, làm 🏠 Bài tập về nhà.</li><li><b>15 phút ngoài giờ học:</b> nói tiếng Anh lúc đến và lúc về (<i>Hi! How was your week? / See you Thursday!</i>).</li><li>16 buổi × 45 phút chỉ được 12 giờ học; phần ở nhà là phần quyết định.</li></ul>"+
+"<h3>Dạy người lớn, không dạy như trẻ con</h3><ul><li>Đầu buổi nói một câu: học xong hôm nay làm được gì (“Hôm nay học xong, bạn chào được thầy Tom bên trung tâm”).</li><li>Mọi bài nói thay bằng thông tin thật của từng bạn: quê, tầng, số căn hộ, học phí, lịch học.</li><li>Không ngắt lời khi đang nói. Cô ghi lỗi, cuối buổi sửa chung 1–2 lỗi, không nêu tên ai sai.</li><li>Khen cụ thể (“Câu <i>Have you just moved in?</i> nói tự nhiên lắm”), không khen kiểu trẻ con, không phát sao, sticker.</li><li>Ngữ pháp chỉ giải thích 1–2 phút bằng tiếng Việt khi cần.</li><li>Bài Mầm non: giữ từ, hình, mẫu câu, phát âm; không hát, không vỗ tay. Nói rõ với hai bạn: <i>What color is it? / Draw a circle. / Good job!</i> chính là tiếng Anh các bạn dùng để dạy trẻ ở lớp vẽ.</li><li>Tin nhắn cho phụ huynh được dùng mẫu (chép, điền chỗ trống); còn bài nói thì tập đến khi nói được không nhìn chữ.</li></ul>"+
+"<h3>Thử thách ngoài đời mỗi tuần</h3><table><tr><th>Unit</th><th>Thử thách</th><th>Ở đâu</th></tr>"+
+"<tr><td>0</td><td>Chào <i>Good morning!</i> giáo viên nước ngoài mỗi sáng đi làm</td><td>Biệt thự</td></tr>"+
+"<tr><td>1</td><td><i>Which floor?</i> hoặc <i>After you.</i> trong thang máy</td><td>Chung cư</td></tr>"+
+"<tr><td>2</td><td>Khen một người hàng xóm (cái túi, con chó…), rồi <i>Have a nice day!</i></td><td>Chung cư</td></tr>"+
+"<tr><td>3</td><td>Hỏi một giáo viên: <i>Where are you from? / How long have you been in Vietnam?</i></td><td>Biệt thự</td></tr>"+
+"<tr><td>4</td><td>Thứ Sáu hỏi: <i>Any plans for the weekend?</i></td><td>Cả hai nơi</td></tr>"+
+"<tr><td>5</td><td>Xin WhatsApp hoặc Zalo của một người quen mặt</td><td>Cả hai nơi</td></tr>"+
+"<tr><td>6</td><td>Kể với một người: <i>I teach a drawing class.</i></td><td>Biệt thự</td></tr>"+
+"<tr><td>7</td><td>Giới thiệu lớp vẽ với một phụ huynh (báo trước với các trung tâm trước khi phát tờ rơi)</td><td>Biệt thự</td></tr></table>"+
+"<p>Làm xong thì nhắn cô một dòng kể lại. Làm được là tính, nói sai cũng không sao.</p>"+
+"<h3>Kiểm tra</h3><ul><li><b>Buổi 1:</b> kiểm tra đầu vào 10 phút (chữ cái, số, 5 câu hỏi, đọc một đoạn ngắn), quay video “trước”.</li><li><b>Hết Unit 4:</b> kiểm tra giữa khoá: nói 1 phút về bản thân, trả lời 5 câu cô hỏi.</li><li><b>Hết Unit 7 · 🎤 Ôn tập nói 1:</b> nói chuyện 3 phút với một giáo viên nước ngoài của trung tâm (nếu trung tâm đồng ý), quay video “sau” để so với buổi 1.</li></ul>"+
+"<h3>Bài Mầm non dùng lại</h3><table><tr><th>Unit</th><th>Bài Mầm non</th></tr>"+
+"<tr><td>0 · Hello, neighbors!</td><td>GĐ1 Unit 1 (Hello! How Are You?), GĐ4 Unit 1 (All About Me)</td></tr>"+
+"<tr><td>1 · In the elevator</td><td>GĐ4 Unit 5 (Count to Twenty), phần chữ cái GĐ4</td></tr>"+
+"<tr><td>2 · Nice compliments</td><td>GĐ1 Unit 5 (Colors), GĐ3 Unit 5 (Pretty, Clean and New)</td></tr>"+
+"<tr><td>3 · Where are you from?</td><td>GĐ3 Unit 8 (Weather)</td></tr>"+
+"<tr><td>4 · What do you like?</td><td>GĐ3 Unit 6 (Yummy or Yucky? I Like It!)</td></tr>"+
+"<tr><td>5 · Let's keep in touch</td><td>GĐ3 Unit 1 (Where Is It?), Unit 2 (Directions)</td></tr>"+
+"<tr><td>6 · Our art studio</td><td>GĐ2 Unit 5 (Shapes)</td></tr>"+
+"<tr><td>7 · Talking to parents</td><td>(không có, toàn bộ là tình huống thật)</td></tr></table>",
+  reviews:[
+  {id:"m0",n:"Unit 0",ic:"👋",title:"Hello, neighbors!",span:"Hello, neighbors! · A1",when:"Tuần 1 · Buổi 1–2",units:["m0"],fresh:["m0"],auto:0,tasks:[
+    {type:"talk",title:"Meeting a New Neighbor",ic:"🏘️",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah vừa chuyển đến chung cư. Bạn gặp chị ở sảnh và chào trước. Thay tầng và nghề bằng thông tin thật của bạn.",
+     lines:[["B","<b>Hello</b>! Are you new here?","Xin chào! Chị mới chuyển đến à?"],
+      ["A","Yes, I just moved in. I'm Sarah.","Ừ, chị vừa chuyển đến. Chị là Sarah."],
+      ["B","<b>Nice to meet you</b>, Sarah! I'm {name}.","Rất vui được gặp chị, Sarah! Em là {name}."],
+      ["A","Nice to meet you too. Do you <b>live</b> on this floor?","Chị cũng rất vui được gặp em. Em ở tầng này à?"],
+      ["B","No, I don't. I live on the fifteenth floor.","Không ạ. Em ở tầng 15."],
+      ["A","And what do you do, {name}?","Còn em làm nghề gì?"],
+      ["B","I'm an <b>art teacher</b>. I teach kids.","Em là giáo viên mỹ thuật. Em dạy trẻ em."],
+      ["A","How lovely! Well, <b>see you</b> around!","Hay quá! Thôi, hẹn gặp lại em nhé!"],
+      ["B","<b>See you</b>, Sarah!","Hẹn gặp lại chị, Sarah!"]]},
+    {type:"talk",title:"Sorry? Say That Again",ic:"🔁",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Tom là giáo viên bên trung tâm Tiếng Anh, nói hơi nhanh. Không hiểu thì đừng im lặng: dùng ngay Sorry? / Can you say that again? / Could you speak more slowly?",
+     lines:[["A","Hi there! Are you working in the villa, too?","Chào em! Em cũng làm việc trong căn biệt thự này à?"],
+      ["B","<b>Sorry?</b> Can you <b>say that again</b>, please?","Xin lỗi, anh nói gì ạ? Anh nói lại được không?"],
+      ["A","Sure. Do you work here?","Được chứ. Em làm việc ở đây à?"],
+      ["B","Yes, I do. I teach art here.","Vâng. Em dạy vẽ ở đây."],
+      ["A","Oh, cool! I'm Tom. I teach at the English center, and I just started this week.","Ồ, hay quá! Anh là Tom. Anh dạy ở trung tâm Tiếng Anh, anh mới bắt đầu tuần này."],
+      ["B","Sorry, I don't <b>understand</b>. Could you speak more <b>slowly</b>, please?","Xin lỗi, em không hiểu. Anh nói chậm hơn được không ạ?"],
+      ["A","No problem. I'm Tom. I teach English. I'm new here.","Không sao. Anh là Tom. Anh dạy tiếng Anh. Anh mới đến."],
+      ["B","Ah, I see! <b>Nice to meet you</b>, Tom. I'm {name}.","À, em hiểu rồi! Rất vui được gặp anh, Tom. Em là {name}."],
+      ["A","Nice to meet you too, {name}!","Anh cũng rất vui được gặp em, {name}!"]]},
+    {type:"talk",title:"Good Morning at the Gate",ic:"🌅",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Ngày nào bạn cũng gặp Tom ở cổng biệt thự. Đây là đoạn chào ngắn nhất: tập đến khi nói được trong 3 giây.",
+     lines:[["A","<b>Good morning</b>, {name}!","Chào buổi sáng, {name}!"],
+      ["B","<b>Good morning</b>, Tom! How are you?","Chào buổi sáng, anh Tom! Anh khỏe không?"],
+      ["A","I'm good, thanks. And you?","Anh khỏe, cảm ơn em. Còn em?"],
+      ["B","I'm great, thanks. Have a nice day!","Em khỏe lắm, cảm ơn anh. Chúc anh một ngày vui!"],
+      ["A","You too! <b>See you</b> later.","Em cũng vậy nhé! Gặp lại sau."]]},
+    {type:"me",title:"All About Me",ic:"🙋",
+     tip:"Bài nói giới thiệu bản thân. Đọc theo trước, rồi tự nói không nhìn chữ. Thay quê, nơi ở và sở thích bằng thông tin thật của bạn.",
+     lines:[["👋","<b>Hello</b>, I'm {name}.","Xin chào, mình là {name}."],
+      ["🧭","I'm from Hue, in central Vietnam.","Mình đến từ Huế, ở miền Trung Việt Nam."],
+      ["🏢","I <b>live</b> in an apartment building in the city.","Mình sống ở một tòa chung cư trong thành phố."],
+      ["👩‍🎨","I'm an <b>art teacher</b>.","Mình là giáo viên mỹ thuật."],
+      ["🖌️","I teach kids to draw and paint.","Mình dạy trẻ em vẽ và tô màu."],
+      ["☕","I love drawing and coffee.","Mình thích vẽ và cà phê."],
+      ["🤝","<b>Nice to meet you</b>!","Rất vui được gặp mọi người!"]]}]},
+
+  {id:"m1",n:"Unit 1",ic:"🏢",title:"In the elevator",span:"In the elevator · A1",when:"Tuần 2 · Buổi 3–4",units:["m1"],fresh:["m1"],auto:0,tasks:[
+    {type:"talk",title:"Is It Going Up?",ic:"⬆️",roles:{A:["👴","David"],B:["🎨","{name}"]},
+     tip:"Bác David là hàng xóm lớn tuổi. Hai người đợi thang máy ở sảnh. Bạn mời bác vào trước (After you), hỏi Which floor? rồi bấm giúp.",
+     lines:[["A","Excuse me, is this elevator <b>going up</b>?","Xin lỗi, thang này đi lên phải không cháu?"],
+      ["B","No, it isn't. It's <b>going down</b>.","Không ạ. Thang đang đi xuống."],
+      ["A","Oh, okay. I'll wait.","À, vậy bác đợi."],
+      ["B","Here it is. Please, <b>after you</b>!","Thang tới rồi. Mời bác vào trước ạ!"],
+      ["A","Thank you!","Cảm ơn cháu!"],
+      ["B","Which <b>floor</b>?","Bác lên tầng mấy ạ?"],
+      ["A","Eight, please.","Tầng tám nhé."],
+      ["B","<b>There you go</b>.","Cháu bấm rồi ạ."],
+      ["A","Thanks. Have a good day!","Cảm ơn cháu. Chúc cháu một ngày vui!"]]},
+    {type:"talk",title:"Numbers, Please!",ic:"📱",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Sarah xin số điện thoại của ban quản lý tòa nhà. Đọc số theo từng cụm, chậm và rõ; hai số giống nhau đọc là double (55 = double five). Bạn hỏi lại cách đánh vần tên chị.",
+     lines:[["A","Hi, {name}! Do you have the number for the building office?","Chào {name}! Em có số của ban quản lý tòa nhà không?"],
+      ["B","Yes, I do. It's <b>zero</b> nine one, <b>double</b> five, three eight, two seven.","Có ạ. Là không chín một, năm năm, ba tám, hai bảy."],
+      ["A","Sorry, can you say that again, slowly?","Xin lỗi, em nói lại chậm được không?"],
+      ["B","Sure. Zero nine one… double five… three eight… two seven.","Dạ được. Không chín một… năm năm… ba tám… hai bảy."],
+      ["A","Got it, thanks! Can I have your <b>phone number</b>, too?","Chị ghi được rồi, cảm ơn em! Cho chị xin số điện thoại của em luôn nhé?"],
+      ["B","Of course. It's zero nine eight, four two, double six, one zero.","Dạ được. Là không chín tám, bốn hai, sáu sáu, một không."],
+      ["A","Great. I'll text you now.","Tuyệt. Chị nhắn cho em ngay đây."],
+      ["B","Thanks! How do you <b>spell</b> your name?","Cảm ơn chị! Tên chị đánh vần thế nào ạ?"],
+      ["A","S, A, R, A, H. Sarah.","S, A, R, A, H. Sarah."]]},
+    {type:"talk",title:"Hold the Elevator!",ic:"✋",roles:{A:["👴","David"],B:["🎨","{name}"]},
+     tip:"Bác David chạy tới thang máy. Bạn giữ cửa giúp, nhưng thang lại đang đi xuống. Luyện câu phủ định: This one isn't going up.",
+     lines:[["A","Wait! Could you hold the <b>elevator</b>, please?","Đợi với! Giữ thang giúp bác được không?"],
+      ["B","Sure!","Dạ được ạ!"],
+      ["A","Thanks so much. Eight, please.","Cảm ơn cháu nhiều. Tầng tám nhé."],
+      ["B","Oh, sorry. This one isn't going up. It's <b>going down</b>.","Ôi, cháu xin lỗi. Thang này không đi lên. Nó đang đi xuống ạ."],
+      ["A","Oh no! Never mind. I'll take the next one.","Ôi trời! Thôi không sao. Bác đi chuyến sau."],
+      ["B","Sorry about that!","Cháu xin lỗi bác nhé!"],
+      ["A","No worries. Have a good one!","Không sao đâu. Chúc cháu một ngày vui!"]]},
+    {type:"me",title:"Numbers in My Day",ic:"🔢",
+     tip:"Bài nói về những con số quanh bạn: tầng, số căn hộ, giờ làm, số điện thoại. Thay bằng số thật của bạn và đọc to, rõ. Số căn hộ 1502 đọc là fifteen-oh-two.",
+     lines:[["🏢","I live on the fifteenth <b>floor</b>.","Mình ở tầng 15."],
+      ["🔢","My <b>apartment number</b> is fifteen-oh-two.","Số căn hộ của mình là 1502."],
+      ["i:elevator.svg","I take the <b>elevator</b> every morning.","Sáng nào mình cũng đi thang máy."],
+      ["🕗","I start work at eight.","Mình bắt đầu làm việc lúc tám giờ."],
+      ["📱","My <b>phone number</b> starts with <b>zero</b> nine.","Số điện thoại của mình bắt đầu bằng không chín."],
+      ["🖌️","On Saturdays, I teach twelve kids.","Thứ Bảy mình dạy mười hai bé."],
+      ["😊","Numbers are easy now!","Giờ đọc số dễ rồi!"]]}]},
+
+  {id:"m2",n:"Unit 2",ic:"😍",title:"Nice compliments",span:"Nice compliments · A1",when:"Tuần 3 · Buổi 5–6",units:["m2"],fresh:["m2"],auto:0,tasks:[
+    {type:"talk",title:"I Love Your Scarf!",ic:"🧣",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Gặp Sarah trong thang máy. Bạn khen một món đồ chị đang mang, rồi đáp lại khi chị khen lại. Thay món đồ và màu bằng cái bạn thấy thật.",
+     lines:[["B","Morning, Sarah! I love your <b>red</b> scarf!","Chào chị Sarah! Khăn đỏ của chị đẹp quá!"],
+      ["A","Oh, thank you! It's not new, actually. I got it in Bangkok last year.","Ồ, cảm ơn em! Thật ra nó không mới đâu. Chị mua ở Bangkok năm ngoái."],
+      ["B","The color is so <b>lovely</b>.","Màu dễ thương quá."],
+      ["A","That's so <b>kind</b> of you. I like your <b>bag</b>, too. Is it handmade?","Em khéo khen quá. Chị cũng thích túi của em. Túi làm tay à?"],
+      ["B","Yes, it is! I painted the flowers on it.","Vâng ạ! Em tự vẽ hoa lên đó."],
+      ["A","Wow, that's <b>amazing</b>!","Ồ, tuyệt vời quá!"],
+      ["B","Thank you! Have a nice day!","Cảm ơn chị! Chúc chị một ngày vui!"],
+      ["A","You too!","Em cũng vậy nhé!"]]},
+    {type:"talk",title:"Your Dog Is So Cute!",ic:"🐶",roles:{A:["👴","David"],B:["🎨","{name}"]},
+     tip:"Bác David dắt chó đi dạo ở sân chung cư. Khen con vật là cách mở lời dễ nhất. Bạn hỏi tên, hỏi tính nết, rồi kết thúc vui vẻ.",
+     lines:[["B","Oh, your dog is so <b>cute</b>! What's her name?","Ôi, chó của bác dễ thương quá! Bé tên gì ạ?"],
+      ["A","Her name is Mochi.","Bé tên là Mochi."],
+      ["B","Hi, Mochi! Is she friendly?","Chào Mochi! Bé có hiền không bác?"],
+      ["A","Yes, she loves people. You can say hi.","Có, bé rất thích người. Cháu chào bé đi."],
+      ["B","She's so soft! I don't have a dog, but I love dogs.","Bé mềm quá! Cháu không nuôi chó, nhưng cháu rất thích chó."],
+      ["A","Come and play with her anytime!","Lúc nào rảnh cứ sang chơi với bé nhé!"],
+      ["B","Thank you! See you, Mochi!","Cảm ơn bác! Tạm biệt Mochi!"]]},
+    {type:"talk",title:"Did You Paint This?",ic:"🖼️",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Tom thấy tranh của bạn ở biệt thự. Luyện cách nhận lời khen: cảm ơn rồi nói thêm một câu, đừng chối kiểu “No, no, it's not good”.",
+     lines:[["A","Wow, did you paint this?","Ồ, em vẽ bức này à?"],
+      ["B","Yes, I did.","Vâng, em vẽ ạ."],
+      ["A","It's <b>amazing</b>! I love the colors.","Tuyệt vời quá! Anh thích màu sắc lắm."],
+      ["B","Thank you, that's so <b>kind</b> of you.","Cảm ơn anh, anh tốt quá."],
+      ["A","Is it for your class?","Tranh này cho lớp của em à?"],
+      ["B","No, it isn't. It's for me. I paint on weekends.","Không ạ. Tranh em vẽ cho mình. Em vẽ vào cuối tuần."],
+      ["A","The <b>blue</b> sky is so <b>beautiful</b>.","Bầu trời xanh đẹp quá."],
+      ["B","Thanks, Tom! Blue is my favorite color.","Cảm ơn anh Tom! Xanh dương là màu em thích nhất."]]},
+    {type:"me",title:"My Favorite Colors",ic:"💙",
+     tip:"Bài nói về màu bạn thích. Là giáo viên mỹ thuật, đây là bài bạn sẽ dùng nhiều. Đổi màu và lý do bằng của bạn.",
+     lines:[["🎨","I'm an art teacher, so I love colors.","Mình là giáo viên mỹ thuật nên mình rất mê màu sắc."],
+      ["💙","My favorite color is <b>blue</b>.","Màu mình thích nhất là xanh dương."],
+      ["🌊","It's the color of the sea and the sky.","Đó là màu của biển và bầu trời."],
+      ["💛","I like <b>yellow</b>, too.","Mình cũng thích màu vàng."],
+      ["☀️","Yellow makes me happy.","Màu vàng làm mình thấy vui."],
+      ["💗","In class, the kids love <b>pink</b> and <b>red</b>.","Trong lớp, các bé mê màu hồng và màu đỏ."],
+      ["🖌️","Every picture they make is <b>beautiful</b>.","Bức tranh nào các bé vẽ cũng đẹp."]]}]},
+
+  {id:"m3",n:"Unit 3",ic:"🌏",title:"Where are you from?",span:"Where are you from? · A1",when:"Tuần 4 · Buổi 7–8",units:["m3"],fresh:["m3"],auto:0,tasks:[
+    {type:"talk",title:"Where Are You From?",ic:"🌏",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Giờ nghỉ ở biệt thự, bạn hỏi quê Tom. Hỏi thêm một câu (How long…? Do you like it here?) rồi kể về quê bạn. Thay Huế bằng quê thật.",
+     lines:[["B","Tom, where are you from?","Anh Tom, anh quê ở đâu ạ?"],
+      ["A","I'm from <b>Canada</b>.","Anh đến từ Ca-na-đa."],
+      ["B","Oh, nice! <b>How long</b> have you been in Vietnam?","Ồ, hay quá! Anh ở Việt Nam bao lâu rồi?"],
+      ["A","About two years.","Khoảng hai năm."],
+      ["B","Wow! Do you like it here?","Ồ! Anh có thích ở đây không?"],
+      ["A","I love it. The food is amazing. Where are you from, {name}?","Anh rất thích. Đồ ăn ngon tuyệt. Còn em quê ở đâu?"],
+      ["B","I'm from Hue, in <b>central Vietnam</b>.","Em ở Huế, miền Trung Việt Nam."],
+      ["A","I've never been to Hue. Is it nice?","Anh chưa đến Huế bao giờ. Ở đó đẹp không?"],
+      ["B","Yes! It's a small <b>city</b>, but it's very beautiful. You should visit!","Đẹp lắm! Huế là thành phố nhỏ nhưng rất đẹp. Anh nên đến thử!"]]},
+    {type:"talk",title:"Is It Hot in Australia?",ic:"🦘",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Bạn và Sarah so sánh thời tiết quê nhau. Luyện hot / cold và câu phủ định isn't very hot.",
+     lines:[["B","Sarah, is it always <b>hot</b> in <b>Australia</b>?","Chị Sarah, ở Úc lúc nào cũng nóng à?"],
+      ["A","Not always! My city, Melbourne, isn't very hot.","Không phải lúc nào cũng vậy! Thành phố của chị là Melbourne, không nóng lắm."],
+      ["B","Really? I didn't know that.","Thật ạ? Em không biết đấy."],
+      ["A","It gets <b>cold</b> in winter, too. What about your <b>hometown</b>?","Mùa đông ở đó cũng lạnh. Còn quê em thì sao?"],
+      ["B","Hue is really hot in summer, and it rains a lot in the fall.","Huế mùa hè rất nóng, mùa thu thì mưa nhiều."],
+      ["A","Is it near the <b>beach</b>?","Huế có gần biển không?"],
+      ["B","Yes, it is. The beach is about twenty minutes away.","Có ạ. Biển cách khoảng hai mươi phút."],
+      ["A","That sounds lovely!","Nghe thích quá!"]]},
+    {type:"talk",title:"Are You Visiting?",ic:"🗽",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Anna là phụ huynh người Mỹ ghé biệt thự. Bạn tưởng chị là khách du lịch, hóa ra chị sống ở đây. Luyện cách hỏi tiếp khi người kia trả lời No.",
+     lines:[["A","Hi! Is this the art studio?","Chào em! Đây là lớp vẽ phải không?"],
+      ["B","Yes, it is. Welcome! Are you visiting Vietnam?","Dạ đúng rồi. Chào mừng chị! Chị đến Việt Nam du lịch ạ?"],
+      ["A","No, I'm not. I live here now. We moved from <b>the US</b> last year.","Không, chị sống ở đây rồi. Nhà chị chuyển từ Mỹ sang năm ngoái."],
+      ["B","Oh, how do you like it here?","Ồ, chị thấy ở đây thế nào?"],
+      ["A","We love it. My daughter loves drawing, too.","Nhà chị rất thích. Con gái chị cũng mê vẽ."],
+      ["B","That's great! Where in the US are you from?","Hay quá! Chị ở bang nào bên Mỹ ạ?"],
+      ["A","California.","California."],
+      ["B","I've heard it's beautiful!","Em nghe nói ở đó đẹp lắm!"]]},
+    {type:"me",title:"My Hometown",ic:"🏡",
+     tip:"Bài nói về quê. Thay Huế và các chi tiết bằng quê thật của bạn; giữ thứ tự: ở đâu, thế nào, thời tiết, món ăn, cảm xúc.",
+     lines:[["🏡","My <b>hometown</b> is Hue.","Quê mình ở Huế."],
+      ["🧭","It's in <b>central Vietnam</b>.","Huế ở miền Trung Việt Nam."],
+      ["🏙️","It's a small, quiet <b>city</b>.","Đó là một thành phố nhỏ và yên bình."],
+      ["🌊","There's a beautiful river in the middle of the city.","Có một dòng sông rất đẹp chảy giữa thành phố."],
+      ["🥵","It's very <b>hot</b> in summer.","Mùa hè trời rất nóng."],
+      ["🌧️","It rains a lot in the fall.","Mùa thu mưa nhiều."],
+      ["🍜","The food is delicious and a little spicy.","Đồ ăn rất ngon và hơi cay."],
+      ["💖","I really miss my hometown.","Mình rất nhớ quê."]]}]},
+
+  {id:"m4",n:"Unit 4",ic:"❤️",title:"What do you like?",span:"What do you like? · A1",when:"Tuần 5 · Buổi 9–10",units:["m4"],fresh:["m4"],auto:0,tasks:[
+    {type:"talk",title:"What Do You Like Doing?",ic:"❤️",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Giờ nghỉ, Tom hỏi bạn thích làm gì. Trả lời rồi hỏi lại (What about you?). Luyện Me too / Me neither.",
+     lines:[["A","So, {name}, what do you like doing in your free time?","Vậy {name}, lúc rảnh em thích làm gì?"],
+      ["B","I <b>love</b> <b>painting</b>. And I really <b>like</b> coffee!","Em rất mê vẽ. Và em rất thích cà phê!"],
+      ["A","Ha! <b>Me too</b>. What's your <b>favorite</b> coffee?","Ha! Anh cũng vậy. Em thích loại cà phê nào nhất?"],
+      ["B","Vietnamese iced coffee with milk. Do you like it?","Cà phê sữa đá. Anh có thích không?"],
+      ["A","I love it, but it's really strong!","Anh thích lắm, nhưng nó đậm quá!"],
+      ["B","What about you? What do you like doing?","Còn anh? Anh thích làm gì?"],
+      ["A","I like <b>swimming</b> and <b>reading</b>.","Anh thích bơi và đọc sách."],
+      ["B","Do you like <b>movies</b>?","Anh có thích xem phim không?"],
+      ["A","Yes, but I'm <b>not a big fan of</b> horror movies.","Có, nhưng anh không mê phim kinh dị lắm."],
+      ["B","<b>Me neither</b>!","Em cũng không!"]]},
+    {type:"talk",title:"Any Plans for the Weekend?",ic:"📅",roles:{A:["👩","Sarah"],B:["🎨","{name}"]},
+     tip:"Chiều thứ Sáu, gặp Sarah trong thang máy. Hỏi kế hoạch cuối tuần là câu tán gẫu quen thuộc nhất của người bản xứ.",
+     lines:[["B","Happy Friday, Sarah! Any plans for the <b>weekend</b>?","Thứ Sáu vui vẻ, chị Sarah! Cuối tuần chị có kế hoạch gì không?"],
+      ["A","I'm going to the beach with friends. How about you?","Chị đi biển với bạn bè. Còn em?"],
+      ["B","I have classes on Saturday. Then I want to watch a movie.","Thứ Bảy em có lớp. Xong em muốn đi xem phim."],
+      ["A","Sounds nice. Do you work on Sundays, too?","Nghe hay đấy. Chủ nhật em cũng làm à?"],
+      ["B","No, I don't. Sunday is my day off.","Không ạ. Chủ nhật em nghỉ."],
+      ["A","Lucky you! Have a great weekend!","Sướng nhé! Chúc em cuối tuần vui!"],
+      ["B","You too!","Chị cũng vậy nhé!"]]},
+    {type:"talk",title:"Do You Like Vietnamese Food?",ic:"🍜",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Anna đang đợi con tan học. Bạn bắt chuyện về món ăn và giới thiệu một món của quê bạn.",
+     lines:[["B","Do you like Vietnamese food, Anna?","Chị có thích đồ ăn Việt không, chị Anna?"],
+      ["A","Yes! I love phở.","Có chứ! Chị mê phở."],
+      ["B","<b>Me too</b>. Have you tried bún bò Huế? It's from my hometown.","Em cũng vậy. Chị ăn bún bò Huế chưa? Món này ở quê em."],
+      ["A","Not yet. Is it spicy?","Chưa. Có cay không em?"],
+      ["B","A little. But you can ask for no chili.","Hơi cay. Nhưng chị có thể dặn không bỏ ớt."],
+      ["A","Great, I'll try it! What's your <b>favorite</b> food?","Tuyệt, chị sẽ thử! Còn em thích món gì nhất?"],
+      ["B","Bún bò, of course!","Tất nhiên là bún bò rồi!"]]},
+    {type:"me",title:"Things I Like",ic:"🖼️",
+     tip:"Bài nói về những điều bạn thích. Thay bằng sở thích thật; mỗi câu một điều, nói chậm và rõ.",
+     lines:[["🖼️","I really <b>like</b> <b>painting</b>.","Mình rất thích vẽ."],
+      ["💙","My <b>favorite</b> color is blue.","Màu mình thích nhất là xanh dương."],
+      ["🌊","I <b>love</b> the sea, too.","Mình cũng rất thích biển."],
+      ["☕","On weekends, I go to a café and draw.","Cuối tuần mình ra quán cà phê ngồi vẽ."],
+      ["🎬","On Sunday nights, I watch <b>movies</b>.","Tối Chủ nhật mình xem phim."],
+      ["🍜","My <b>favorite</b> food is bún bò Huế.","Món mình thích nhất là bún bò Huế."],
+      ["🙂","These little things make me happy.","Những điều nhỏ này làm mình vui."]]}]},
+
+  {id:"m5",n:"Unit 5",ic:"📲",title:"Let's keep in touch",span:"Let's keep in touch · A1",when:"Tuần 6 · Buổi 11–12",units:["m5"],fresh:["m5"],auto:0,tasks:[
+    {type:"talk",title:"Can I Take a Photo?",ic:"📸",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Tom sang xem tranh của các bé. Bạn xin chụp ảnh để đăng lên trang của lớp, rồi xin WhatsApp để gửi ảnh.",
+     lines:[["A","Wow, the kids' paintings are amazing!","Ồ, tranh của các bé đẹp quá!"],
+      ["B","Thank you! Can I <b>take a photo</b> of you with the paintings? It's for our studio page.","Cảm ơn anh! Em chụp anh với mấy bức tranh được không? Để đăng lên trang của lớp."],
+      ["A","Sure, no problem!","Được chứ, không sao!"],
+      ["B","Great. Say cheese! … One more?","Tuyệt. Cười lên nào! … Thêm một tấm nữa nhé?"],
+      ["A","Okay!","Được!"],
+      ["B","Perfect, thanks! Are you on <b>WhatsApp</b>? I'll send you the photos.","Đẹp rồi, cảm ơn anh! Anh có dùng WhatsApp không? Em gửi ảnh cho anh."],
+      ["A","Yes, I am. Here's my number.","Có. Số của anh đây."],
+      ["B","Thanks! Let's <b>keep in touch</b>.","Cảm ơn anh! Mình giữ liên lạc nhé."]]},
+    {type:"talk",title:"Where's the Art Studio?",ic:"📍",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Anna hỏi đường lên lớp vẽ và xin lịch học. Chị không dùng Zalo nên bạn chuyển sang WhatsApp. Thay tầng và hướng đi bằng đường thật trong biệt thự.",
+     lines:[["A","Excuse me, where's the art studio?","Xin lỗi, lớp vẽ ở đâu vậy em?"],
+      ["B","It's <b>upstairs</b>, on the second floor.","Ở tầng trên, tầng hai ạ."],
+      ["A","Is it <b>next to</b> the English center?","Có ở cạnh trung tâm Tiếng Anh không?"],
+      ["B","Yes, it is. Go up the stairs and <b>turn left</b>.","Đúng rồi ạ. Chị lên cầu thang rồi rẽ trái."],
+      ["A","Thanks! Can I come and see a class?","Cảm ơn em! Chị đến xem một buổi học được không?"],
+      ["B","Of course! Are you on <b>Zalo</b>? I'll <b>message</b> you our schedule.","Tất nhiên ạ! Chị có Zalo không? Em nhắn lịch học cho chị."],
+      ["A","I'm not on Zalo, but I have WhatsApp.","Chị không dùng Zalo, nhưng chị có WhatsApp."],
+      ["B","No problem. What's your number?","Không sao ạ. Số của chị là gì?"],
+      ["A","It's zero nine three, four five six, seven eight nine.","Là không chín ba, bốn năm sáu, bảy tám chín."]]},
+    {type:"talk",title:"Is There a Pharmacy Near Here?",ic:"💊",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Tom hỏi đường tới hiệu thuốc gần biệt thự. Chỉ đường theo thứ tự: ra cổng, rẽ, đi thẳng, ở cạnh đâu, đi mất bao lâu.",
+     lines:[["A","{name}, is there a pharmacy near here?","{name}, gần đây có hiệu thuốc không em?"],
+      ["B","Yes, there is. Go out of the gate and <b>turn right</b>.","Có ạ. Anh ra cổng rồi rẽ phải."],
+      ["A","Turn right. Okay.","Rẽ phải. Được."],
+      ["B","Then <b>go straight</b> for about two minutes. It's <b>next to</b> a bakery.","Sau đó đi thẳng khoảng hai phút. Nó ở cạnh một tiệm bánh."],
+      ["A","Is it far?","Có xa không?"],
+      ["B","No, it isn't. It's only a five-minute walk.","Không xa đâu ạ. Đi bộ chỉ năm phút."],
+      ["A","Great, thanks a lot!","Tuyệt, cảm ơn em nhiều!"],
+      ["B","No problem! I hope you feel better.","Không có gì ạ! Mong anh mau khỏe."]]},
+    {type:"me",title:"Where I Live and Work",ic:"🏡",
+     tip:"Bài nói về nơi bạn ở và nơi bạn làm việc. Thay tầng, số căn hộ và đường đi bằng thông tin thật.",
+     lines:[["🏢","I live in an apartment building.","Mình sống ở một tòa chung cư."],
+      ["🔢","My apartment is on the fifteenth floor.","Căn hộ của mình ở tầng 15."],
+      ["👩‍🎨","I teach art in a <b>villa</b>.","Mình dạy vẽ ở một căn biệt thự."],
+      ["🏫","We share the villa with an English center.","Tụi mình dùng chung căn biệt thự với một trung tâm Tiếng Anh."],
+      ["🧪","There's a math and science center there, too.","Ở đó còn có trung tâm Toán và Khoa học."],
+      ["⤴️","Our art room is <b>upstairs</b>.","Phòng vẽ của mình ở tầng trên."],
+      ["🚶","It's a ten-minute walk from my home.","Từ nhà mình đi bộ mất mười phút."],
+      ["🙋","Come by anytime!","Lúc nào ghé chơi cũng được nhé!"]]}]},
+
+  {id:"m6",n:"Unit 6",ic:"🎨",title:"Our art studio",span:"Our art studio · A1",when:"Tuần 7 · Buổi 13–14",units:["m6"],fresh:["m6"],auto:0,tasks:[
+    {type:"talk",title:"My Son Loves Drawing",ic:"🎨",roles:{A:["👨","Tom"],B:["🎨","{name}"]},
+     tip:"Tom hỏi về lớp vẽ cho con trai 6 tuổi. Bạn giới thiệu lớp: dạy gì, phong cách, tuổi học sinh, họa cụ, lịch học, rồi mời học thử.",
+     lines:[["A","So, what do you teach in your art class?","Lớp vẽ của em dạy những gì?"],
+      ["B","We teach kids to draw and paint. Our style is dreamy and a little vintage.","Lớp dạy các bé vẽ và tô màu. Phong cách của lớp thơ mộng, hơi cổ điển."],
+      ["A","That sounds lovely! My son is six, and he loves drawing.","Nghe hay quá! Con trai anh sáu tuổi, cháu rất mê vẽ."],
+      ["B","That's a great age! Our students are five to twelve.","Tuổi đó rất hợp ạ! Học sinh của lớp từ năm đến mười hai tuổi."],
+      ["A","Does he need to bring anything?","Cháu có cần mang gì không?"],
+      ["B","No, he doesn't. We have everything: pencils, brushes, <b>paper</b> and <b>watercolor</b>.","Không cần ạ. Lớp có đủ: bút chì, cọ, giấy và màu nước."],
+      ["A","When are the classes?","Lớp học vào lúc nào?"],
+      ["B","On Saturday mornings and afternoons. Would he like to try a <b>trial class</b>?","Sáng và chiều thứ Bảy ạ. Cháu có muốn học thử một buổi không?"],
+      ["A","I'm sure he would!","Chắc chắn là có rồi!"]]},
+    {type:"talk",title:"Teacher Talk: Let's Draw a House!",ic:"🏠",roles:{A:["👧","Mia"],B:["🎨","{name}"]},
+     tip:"Bạn là giáo viên, Mia là học sinh. Nói từng bước ngắn, chậm, vừa nói vừa chỉ tay. Bé làm đúng thì khen ngay; chưa đúng thì Not quite. Try again.",
+     lines:[["B","Okay, Mia, let's draw a house! Are you ready?","Nào Mia, mình cùng vẽ ngôi nhà nhé! Con sẵn sàng chưa?"],
+      ["A","Yes!","Rồi ạ!"],
+      ["B","First, draw <b>a line going up</b>, then <b>a line going down</b>. That's the roof!","Đầu tiên, vẽ một đường đi lên, rồi một đường đi xuống. Đó là mái nhà!"],
+      ["A","Like this? It looks like a <b>triangle</b>!","Thế này ạ? Trông giống hình tam giác!"],
+      ["B","Yes, great job! Now draw <b>a line across</b> under the roof.","Đúng rồi, giỏi quá! Giờ vẽ một đường ngang dưới mái nhà."],
+      ["A","Is it straight?","Thẳng chưa cô?"],
+      ["B","Not quite. Try again, slowly.","Chưa thẳng lắm. Con vẽ lại, từ từ thôi."],
+      ["A","Better?","Giờ được chưa cô?"],
+      ["B","Perfect! Now draw two lines going down for the walls.","Hoàn hảo! Giờ vẽ hai đường đi xuống làm tường nhà."],
+      ["A","Done! What about the door?","Xong rồi! Còn cái cửa thì sao cô?"],
+      ["B","For the door, draw <b>a curved line</b> at the top.","Vẽ cửa thì phía trên là một nét cong."],
+      ["A","I did it! I drew a house!","Con làm được rồi! Con vẽ xong ngôi nhà rồi!"]]},
+    {type:"talk",title:"How Much Is It?",ic:"💰",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Anna hỏi học phí và giờ học. Số tiền và giờ trong bài chỉ là ví dụ: thay bằng học phí và lịch thật của lớp. 800.000 đồng đọc là eight hundred thousand dong.",
+     lines:[["A","How much is the class?","Học phí bao nhiêu vậy em?"],
+      ["B","It's eight hundred thousand dong a month, for four classes.","Tám trăm nghìn một tháng, bốn buổi ạ."],
+      ["A","Does the <b>fee</b> include materials?","Học phí có gồm họa cụ không?"],
+      ["B","Yes, it does. Kids don't need to bring anything.","Có ạ. Các bé không cần mang gì cả."],
+      ["A","And what time are the classes?","Còn lớp học lúc mấy giờ?"],
+      ["B","Nine to ten thirty in the morning, or two to three thirty in the afternoon.","Chín giờ đến mười rưỡi sáng, hoặc hai giờ đến ba rưỡi chiều."],
+      ["A","Can my daughter try a <b>class</b> first?","Con gái chị học thử trước được không?"],
+      ["B","Of course! Would you like to book a <b>trial class</b> this Saturday?","Tất nhiên ạ! Chị có muốn đăng ký học thử thứ Bảy này không?"],
+      ["A","Yes, please. Saturday morning works for us.","Có, đăng ký giúp chị nhé. Sáng thứ Bảy nhà chị đi được."]]},
+    {type:"me",title:"Our Drawing Class",ic:"👩‍🎨",
+     tip:"Bài nói giới thiệu lớp vẽ, dùng khi có người hỏi bạn làm gì. Thay tuổi học sinh và lịch học bằng thông tin thật.",
+     lines:[["👩‍🎨","I teach a drawing class for kids.","Mình dạy một lớp vẽ cho trẻ em."],
+      ["🏡","It's in a villa, upstairs.","Lớp ở trong một căn biệt thự, trên tầng."],
+      ["🧒","Our students are five to twelve years old.","Học sinh của lớp từ năm đến mười hai tuổi."],
+      ["✏️","We draw with pencils and paint with <b>watercolor</b>.","Các bé vẽ bằng bút chì và tô bằng màu nước."],
+      ["✨","Our style is dreamy and a little vintage.","Phong cách của lớp thơ mộng và hơi cổ điển."],
+      ["🕘","Classes are on Saturday mornings and afternoons.","Lớp học vào sáng và chiều thứ Bảy."],
+      ["🎟️","Anyone can come for a <b>trial class</b>!","Ai cũng có thể đến học thử!"]]},
+    {type:"me",title:"Let's Draw a House!",ic:"🏠",own:true,
+     tip:"Bạn đứng lớp hướng dẫn cả lớp vẽ ngôi nhà. Nói từng bước, dừng lại cho các bé vẽ, vừa nói vừa vẽ mẫu trên bảng.",
+     lines:[["🏠","Let's draw a house!","Cả lớp mình cùng vẽ ngôi nhà nhé!"],
+      ["i:line-up.svg","First, draw <b>a line going up</b>…","Đầu tiên, vẽ một đường đi lên…"],
+      ["i:line-down.svg","…and <b>a line going down</b>. That's the roof!","…và một đường đi xuống. Đó là mái nhà!"],
+      ["i:line-across.svg","Draw <b>a line across</b> under the roof.","Vẽ một đường ngang dưới mái nhà."],
+      ["🧱","Now draw two lines going down for the walls.","Giờ vẽ hai đường đi xuống làm tường."],
+      ["➖","Draw a line across at the bottom.","Vẽ một đường ngang ở dưới cùng."],
+      ["i:curved-line.svg","For the door, draw <b>a curved line</b> at the top.","Vẽ cửa thì phía trên là một nét cong."],
+      ["☁️","Add some clouds in the sky.","Thêm vài đám mây trên trời."],
+      ["⭐","Great job, everyone! You drew a house!","Cả lớp giỏi quá! Các con vẽ xong ngôi nhà rồi!"]]}]},
+
+  {id:"m7",n:"Unit 7",ic:"👪",title:"Talking to parents",span:"Talking to parents · A1",when:"Tuần 8 · Buổi 15–16",units:["m7"],fresh:["m7"],auto:0,tasks:[
+    {type:"talk",title:"Is Your Child Studying Here?",ic:"👪",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Anna đang đợi con học ở trung tâm Tiếng Anh. Bạn chào, đưa tờ rơi và mời học thử. Nói ngắn, không ép. Nhớ báo trước với các trung tâm trước khi phát tờ rơi.",
+     lines:[["B","Hi! Is your child studying here?","Chào chị! Bé nhà chị học ở đây ạ?"],
+      ["A","Yes, my daughter is in the English class.","Ừ, con gái chị học lớp tiếng Anh."],
+      ["B","We teach art here, too, upstairs. Here's our flyer, in case she'd like to try a class.","Bên em có lớp vẽ ngay trên tầng. Chị cầm tờ rơi nhé, nếu bé muốn học thử."],
+      ["A","Oh, thanks! She's never taken an art class. Is that okay?","Ồ, cảm ơn em! Bé chưa học vẽ bao giờ. Vậy có sao không?"],
+      ["B","Of course! <b>Beginners</b> are welcome.","Không sao ạ! Lớp nhận cả bé mới bắt đầu."],
+      ["A","Great. Is there a trial class?","Tuyệt. Có buổi học thử không?"],
+      ["B","Yes, on Saturday morning. Feel free to message us!","Có ạ, vào sáng thứ Bảy. Chị cứ nhắn cho bên em nhé!"],
+      ["A","I will. Thank you!","Chị sẽ nhắn. Cảm ơn em!"]]},
+    {type:"talk",title:"Messaging a Parent",ic:"💬",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Đây là tin nhắn: được dùng mẫu, chép rồi thay học phí, giờ học thật trước khi gửi. Việc quan trọng là đọc hiểu tin phụ huynh gửi tới.",
+     lines:[["A","Hi! This is Anna. We met at the villa. Could you tell me more about the art class?","Chào em! Chị là Anna, mình gặp nhau ở biệt thự. Em cho chị biết thêm về lớp vẽ nhé?"],
+      ["B","Hi, Anna! Thanks so much for reaching out. <b>How old</b> is your daughter?","Chào chị Anna! Cảm ơn chị đã nhắn cho em. Bé nhà mình mấy tuổi rồi ạ?"],
+      ["A","She's eight.","Bé tám tuổi."],
+      ["B","That's a great age to start! Our classes have a dreamy, vintage style. Kids learn to draw beautiful pictures, just like in fairy tales.","Tuổi này bắt đầu học là rất đẹp ạ! Lớp mình theo phong cách thơ mộng, cổ điển. Các bé học vẽ những bức tranh đẹp như trong truyện cổ tích."],
+      ["A","How much is it, and when are the classes?","Học phí bao nhiêu và lịch học thế nào em?"],
+      ["B","Here are the <b>details</b>. The fee is eight hundred thousand dong a month, for four classes. All <b>materials</b> are included, so she doesn't need to bring anything.","Thông tin đây ạ. Học phí tám trăm nghìn một tháng, bốn buổi. Đã gồm toàn bộ họa cụ nên bé không cần mang gì."],
+      ["B","Classes are on Saturday mornings or Saturday afternoons. Would you like to <b>book</b> a trial class this weekend?","Lớp học vào sáng hoặc chiều thứ Bảy. Chị có muốn đăng ký cho bé học thử cuối tuần này không?"],
+      ["A","Saturday morning works for us. See you then!","Sáng thứ Bảy nhà chị đi được. Hẹn gặp em nhé!"],
+      ["B","Perfect! I've saved a <b>spot</b> for her this Saturday at nine. Here's our location on Google Maps. See you and your little artist soon!","Tuyệt quá! Em đã giữ chỗ cho bé lúc chín giờ thứ Bảy này. Đây là vị trí của lớp trên Google Maps. Hẹn sớm gặp chị và họa sĩ nhí nhé!"]]},
+    {type:"me",title:"After the Trial Class",ic:"⭐",own:true,
+     tip:"Tin nhắn gửi phụ huynh sau buổi học thử, kèm ảnh bé và tranh. Thay tên bé, tên phụ huynh; bé trai thì đổi she thành he, her thành him.",
+     lines:[["👋","Hi, Anna! It was lovely meeting Mia today!","Chào chị Anna! Hôm nay gặp Mia vui lắm ạ!"],
+      ["⭐","She did a <b>great job</b> in the trial class.","Bé học thử rất giỏi."],
+      ["🎨","I love the colors she chose. Her picture looks so dreamy!","Em rất thích màu bé chọn. Bức tranh trông thơ mộng quá!"],
+      ["📷","Here are some photos of Mia and her painting.","Em gửi chị vài tấm ảnh của Mia và bức tranh."],
+      ["📝","If she enjoyed it, you can <b>sign up</b> for the full course.","Nếu bé thích, chị có thể đăng ký cả khóa."],
+      ["🕘","Would you like to keep the Saturday morning spot?","Chị có muốn giữ ca sáng thứ Bảy cho bé không?"],
+      ["😊","I'd love to see her again next week!","Em rất mong được gặp lại bé tuần sau!"]]},
+    {type:"talk",title:"Can We Reschedule?",ic:"🔄",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Anna nhắn là Mia bị ốm. Bạn hỏi thăm, đề nghị học bù và giữ chỗ. Luyện câu phủ định: she can't come, we don't have classes on Sunday.",
+     lines:[["A","Hi, {name}. Mia is sick today, so she can't come to class.","Chào em. Hôm nay Mia bị ốm nên không đi học được."],
+      ["B","Oh no! I hope she feels better soon.","Ôi! Mong bé mau khỏe ạ."],
+      ["A","Thanks. Can she have a <b>make-up class</b>?","Cảm ơn em. Bé có được học bù không?"],
+      ["B","Of course. Would next Saturday afternoon work?","Dạ được ạ. Chiều thứ Bảy tuần sau có được không chị?"],
+      ["A","Hmm, can we <b>reschedule</b> to Sunday?","Ừm, mình đổi sang Chủ nhật được không?"],
+      ["B","Sorry, we don't have classes on Sunday. But there are two spots left on Saturday afternoon.","Xin lỗi chị, Chủ nhật bên em không có lớp. Nhưng chiều thứ Bảy còn hai chỗ."],
+      ["A","Okay, Saturday afternoon is fine.","Được, chiều thứ Bảy cũng được."],
+      ["B","Great, I'll save a <b>spot</b> for her. Get well soon, Mia!","Tuyệt, em giữ chỗ cho bé nhé. Mia mau khỏe nha!"]]},
+    {type:"talk",title:"Can I Post Her Painting?",ic:"📤",roles:{A:["👱‍♀️","Anna"],B:["🎨","{name}"]},
+     tip:"Xin phép phụ huynh trước khi đăng ảnh hay tranh của bé lên mạng. Phụ huynh không muốn lộ mặt bé thì chỉ đăng tranh.",
+     lines:[["B","Hi, Anna! Mia did a <b>great job</b> today.","Chào chị Anna! Hôm nay Mia học giỏi lắm ạ."],
+      ["A","Really? That's wonderful!","Thật à? Tuyệt quá!"],
+      ["B","Is it okay if I <b>post</b> her painting on our page?","Em đăng tranh của bé lên trang của lớp được không ạ?"],
+      ["A","Sure! But please don't show her face.","Được chứ! Nhưng đừng đăng mặt bé nhé."],
+      ["B","Of course. I'll only post the painting.","Dạ vâng. Em chỉ đăng bức tranh thôi ạ."],
+      ["A","Thank you. She'll be so happy!","Cảm ơn em. Bé sẽ vui lắm!"]]}]}
+  ]
+};
+</script>
+<script src="../assets/pin.js?v=20261207ck"></script>
+<script src="../assets/bilingual.js?v=20261207ck"></script>
+<script src="../assets/voice.js?v=20261207ck"></script>
+<script src="../assets/homework.js?v=20261207ck"></script>
+<script src="../assets/wordbank.js?v=20261210img"></script>
+<script src="../assets/steps.js?v=20261207ck"></script>
+<script src="../assets/mystery.js?v=20261207ck"></script>
+<script src="../assets/speaking.js?v=20261214next"></script>
+<script src="../assets/kidnav.js?v=20261207ck"></script>
+<script src="../assets/flags.js?v=20261207ck"></script>
+</body>
+</html>

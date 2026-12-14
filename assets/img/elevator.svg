@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="elevator">
+  <!-- Thang máy: khung xám, hai cánh cửa khép, bảng mũi tên lên (xanh) và xuống (cam) phía trên. Dùng cho từ "elevator" (i:elevator.svg) -->
+  <rect x="20" y="8" width="88" height="112" rx="8" fill="#90A4AE" stroke="#37474F" stroke-width="4"/>
+  <!-- bảng mũi tên -->
+  <rect x="42" y="15" width="44" height="20" rx="5" fill="#263238"/>
+  <polygon points="53,19 60,31 46,31" fill="#66BB6A"/>
+  <polygon points="75,31 68,19 82,19" fill="#FFA726"/>
+  <!-- hai cánh cửa -->
+  <rect x="30" y="42" width="68" height="72" rx="3" fill="#CFD8DC" stroke="#37474F" stroke-width="3"/>
+  <line x1="64" y1="42" x2="64" y2="114" stroke="#37474F" stroke-width="3"/>
+  <line x1="40" y1="52" x2="40" y2="104" stroke="#ECEFF1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="74" y1="52" x2="74" y2="104" stroke="#ECEFF1" stroke-width="4" stroke-linecap="round"/>
+</svg>

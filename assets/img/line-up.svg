@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="a line going up">
+  <!-- Đường đi lên: chấm xanh lá là chỗ bắt đầu (dưới trái), nét xanh dương đi chéo lên, mũi tên ở cuối (trên phải). Dùng cho "a line going up" (i:line-up.svg) -->
+  <line x1="26" y1="102" x2="88" y2="40" stroke="#1E88E5" stroke-width="11" stroke-linecap="round"/>
+  <polygon points="104,24 98,58 70,30" fill="#1E88E5"/>
+  <circle cx="26" cy="102" r="10" fill="#43A047" stroke="#1B5E20" stroke-width="3"/>
+</svg>
