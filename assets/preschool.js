@@ -275,22 +275,13 @@
       if (g !== lastG) { head = (lastG !== null ? "</div>" : "") + (lastG !== null ? '<div class="grp-gap"></div>' : "") + '<div class="cards">'; lastG = g; }
       return head + '<button class="card" type="button" data-w="' + k + '">' + vis(o, true) + '<span class="en">' + esc(o.en) + "</span>" + vi(o.vi) + '<i class="heard" aria-hidden="true">⭐</i></button>';
     }).join("") + "</div>" });
-    var talkExtra = '<button class="btn all" type="button" data-act="all-talk" aria-label="Listen to all">🔊 All</button>' + speedBar(),
-      talkBody = picTalk(u) + '<div class="talk">' +
-      u.talk.map(function (t, k) {
-        var who = P.chars[t[2] || 0];
-        return '<div class="bub ' + ((t[2] || 0) === 2 ? "r" : "") + '" data-t="' + k + '"><span class="who" aria-hidden="true">' + who + '</span><button class="bb" type="button" data-t="' + k + '"><span class="en">' + esc(t[0]) + "</span>" + vi(t[1]) + "</button></div>";
-      }).join("") + "</div>";
-    /* có bài thuyết trình: hội thoại là khối đầu của bước Speak (cùng data-step="speech", hiện/ẩn theo bước) */
-    var sayIn = u.speech ? '<div class="block kstep say-in-speak' + (KID.cur() === "speech" ? " on" : "") + '" data-step="speech"><div class="say-head">🗣️ <b>Say</b> ' + talkExtra + "</div>" + talkBody + "</div>"
-      : "";
-    if (!u.speech) h += KID.panel("talk", { extra: talkExtra, body: talkBody });
+    if (!u.speech) h += KID.panel("talk", { extra: talkExtra(), body: talkBody(u) });
     h += songBlock(u);
     var gs = gamesOf(u);
     h += KID.panel("games", { body: '<div class="gtabs">' + gs.map(function (g, k) { var m = /^(\S+)\s+(.*)$/.exec(g.name) || [0, "🎮", g.name]; return '<button class="chip gt" type="button" data-g="' + k + '" aria-pressed="' + (k === 0) + '"><span class="e" aria-hidden="true">' + m[1] + "</span><small>" + esc(m[2]) + "</small></button>"; }).join("") + "</div>" +
       '<div class="g-guide" id="gguide" hidden></div>' +
       '<div class="gq"><div class="game" id="game" aria-live="polite"></div><aside class="gside" id="gside" hidden></aside></div>' });
-    h += sayIn + speechBlock(u);
+    h += speechBlock(u);
     h += hwBlock(u);
     h += revBlock(u);
     h += '<div class="u-nav">' + (prev ? '<a class="btn" href="#' + prev.id + '">← ' + esc(prev.n) + "</a>" : '<a class="btn" href="#lo-trinh">← Start</a>') +
@@ -819,14 +810,27 @@
     if (n + t > 3) b.classList.add("many");
   }
   var cueTag = function (c) { return c ? '<span class="sp-cue">' + esc(c) + "</span>" : ""; };
+  function talkExtra() { return '<button class="btn all" type="button" data-act="all-talk" aria-label="Listen to all">🔊 All</button>' + speedBar(); }
+  function talkBody(u) {
+    return picTalk(u) + '<div class="talk">' + u.talk.map(function (t, k) {
+      var who = P.chars[t[2] || 0];
+      return '<div class="bub ' + ((t[2] || 0) === 2 ? "r" : "") + '" data-t="' + k + '"><span class="who" aria-hidden="true">' + who + '</span><button class="bb" type="button" data-t="' + k + '"><span class="en">' + esc(t[0]) + "</span>" + vi(t[1]) + "</button></div>";
+    }).join("") + "</div>";
+  }
+  /* Bài hội thoại (Say) là một bài trong hàng chọn bài nói của bước Speak, không đứng riêng (cô dặn 2026-12-15) */
   function speechBlock(u) {
     if (!u.speech) return "";
-    var S = segs(u), L = spList(u), s = spCur(u);
+    var S = segs(u), L = spList(u), s = spCur(u), hasTalk = u.talk && u.talk.length, say = hasTalk && SP.say;
+    var pick = (L.length > 1 || hasTalk) ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' +
+      (hasTalk ? '<button class="chip" type="button" data-sp="say" aria-pressed="' + !!say + '"><span class="sp-thumb" aria-hidden="true">🗣️</span><small>Say: ' + esc(u.en) + '</small></button>' : "") +
+      L.map(function (x, k) {
+        return '<button class="chip" type="button" data-sp="pick" data-k="' + k + '" aria-pressed="' + (!say && x === s) + '"><span class="sp-thumb" aria-hidden="true">' + (x.intro && x.lines && x.lines.length ? introIc(x, u) : x.lines && x.lines[0] && x.lines[0][0] || u.ic || "🎤") + '</span><small>' + esc(x.t) + '</small></button>'; }).join("") + "</div>" : "";
+    if (say) return KID.panel("speech", { cls: "speech", id: "speech", extra: talkExtra(), body: pick + talkBody(u) +
+      '<div class="u-nav"><span></span><button class="btn primary" type="button" data-sp="pick" data-k="0">' + esc(L[0].t) + " →</button></div>" });
     var modes = [["listen", "👂", "Listen", "Listen and look"], ["repeat", "🦜", "Repeat", "Listen and say it"],
       ["stage", "🌟", "On stage!", "Speak to the class"]];
     return KID.panel("speech", { cls: "speech", id: "speech", extra: '<span class="muted">' + esc(s.t) + "</span>", body:
-      (L.length > 1 ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' + L.map(function (x, k) {
-        return '<button class="chip" type="button" data-sp="pick" data-k="' + k + '" aria-pressed="' + (x === s) + '"><span class="sp-thumb" aria-hidden="true">' + (x.intro && x.lines && x.lines.length ? introIc(x, u) : x.lines && x.lines[0] && x.lines[0][0] || u.ic || "🎤") + '</span><small>' + esc(x.t) + '</small></button>'; }).join("") + "</div>" : "") +
+      pick +
       '<div class="sp-lvls" role="group" aria-label="Speech level">' + [["1","🌱","Easy"],["2","🌿","Medium"],["3","🌳","Full"]].map(function (lv) { var on = +(SP.lvl || 3) === +lv[0]; return '<button class="chip' + (on ? " on" : "") + '" type="button" data-sp="lvl" data-lvl="' + lv[0] + '" aria-pressed="' + on + '">' + lv[1] + " " + lv[2] + "</button>"; }).join("") + "</div>" +
       '<p class="muted sp-tip">Speak loud. Look at your friends. Smile! 😊</p>' +
       '<div class="sp-modes">' + modes.map(function (m) { return '<button class="sp-mode ' + m[0] + '" type="button" data-sp="' + m[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + m[1] + "</span><b>" + m[2] + "</b><small>" + m[3] + "</small></button>"; }).join("") + "</div>" +
@@ -837,8 +841,8 @@
           '<span class="sp-body"><span class="sp-txt">' + g.html + "</span>" + vi(g.vi) + cueTag(g.cue) + '<span class="sp-turn" aria-hidden="true">🎤 Your turn!<i></i></span></span></button>';
       }).join("") + "</div>" +
       /* Nút qua bài nói khác trong Unit, không cần kéo lên bấm lại chip 🎤 ở trên (cô dặn 2026-12-05) */
-      (L.length > 1 ? '<div class="u-nav">' +
-        ((SP.k || 0) > 0 ? '<button class="btn" type="button" data-sp="prevsp">← ' + esc(L[(SP.k || 0) - 1].t) + "</button>" : "<span></span>") +
+      ((L.length > 1 || hasTalk) ? '<div class="u-nav">' +
+        ((SP.k || 0) > 0 ? '<button class="btn" type="button" data-sp="prevsp">← ' + esc(L[(SP.k || 0) - 1].t) + "</button>" : (hasTalk ? '<button class="btn" type="button" data-sp="say">← 🗣️ Say</button>' : "<span></span>")) +
         ((SP.k || 0) < L.length - 1 ? '<button class="btn primary" type="button" data-sp="nextsp">' + esc(L[(SP.k || 0) + 1].t) + " →</button>" : "") +
         "</div>" : "") });
   }
@@ -1034,8 +1038,13 @@
     if (!b) return;
     var a = b.getAttribute("data-sp"), st = SP.st;
     if (a === "jump") { var sp = $("#speech"); if (sp) sp.scrollIntoView({ behavior: "smooth" }); }
+    if (a === "say" && cur) {
+      spStop(); SP.say = true;
+      var o3 = $("#speech"); if (o3) { o3.outerHTML = speechBlock(cur); $("#speech").scrollIntoView({ block: "nearest" }); }
+      return;
+    }
     if (a === "pick" && cur) {
-      spStop(); SP.k = +b.getAttribute("data-k");
+      spStop(); SP.say = false; SP.k = +b.getAttribute("data-k");
       var old = $("#speech"); if (old) { old.outerHTML = speechBlock(cur); $("#speech").scrollIntoView({ block: "nearest" }); }
       return;
     }
@@ -1045,7 +1054,7 @@
       return;
     }
     if ((a === "prevsp" || a === "nextsp") && cur) {
-      spStop(); SP.k = (SP.k || 0) + (a === "nextsp" ? 1 : -1);
+      spStop(); SP.say = false; SP.k = (SP.k || 0) + (a === "nextsp" ? 1 : -1);
       var old2 = $("#speech"); if (old2) { old2.outerHTML = speechBlock(cur); var sp = $("#speech"); if (sp) sp.scrollIntoView({ block: "start", behavior: "smooth" }); }
       return;
     }
@@ -1130,7 +1139,7 @@
     $$("#units a[data-v]").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("data-v") === (u ? u.id : id) ? "page" : "false"); });
     spStop(); closeStage();
     document.body.classList.toggle("in-unit", !!u); /* bài học chỉ tiếng Anh: ẩn phần giới thiệu tiếng Việt ở đầu trang */
-    if (u) { if (cur !== u) { SP.k = 0; STEP = null; } cur = u; STEP = STEP || "words"; view.innerHTML = unitView(u); startGame(0); showStep(STEP, false); }
+    if (u) { if (cur !== u) { SP.k = 0; SP.say = true; STEP = null; } cur = u; STEP = STEP || "words"; view.innerHTML = unitView(u); startGame(0); showStep(STEP, false); }
     else if (id === "answers") { cur = null; G = null; view.innerHTML = guideView(); if (window.LopHocPIN) LopHocPIN.guard($("#answerBox"), guideBody); else guideBody($("#answerBox")); }
     else { cur = null; G = null; view.innerHTML = roadmap(); collapseRoadmap(); }
     var nav = $(".nav"); if (nav && nav.getBoundingClientRect().top <= 0) view.scrollIntoView();
