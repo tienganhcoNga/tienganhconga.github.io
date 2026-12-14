@@ -1117,6 +1117,8 @@
   if (window.MoreGames) MoreGames.list(WG_YOUNG).forEach(function (g) { GAMES.push(["mg-" + g[0], g[1], g[2]]); });
   /* 🌑 🦊 🏠 🐹 (assets/kid-games.js): chỉ Mầm non (trang nào nạp kid-games.js); đã có 🎴 Memory nên bỏ Picture pairs */
   if (window.KidGames && WG_YOUNG) KidGames.list(["pairs"]).forEach(function (g) { GAMES.push(["kg-" + g[0], g[1], g[2]]); });
+  /* 🌻 🕷️ 👾 🏰 🧙 ✨ trò có cảnh (assets/scene-games.js, cùng cảnh với Bài tập về nhà): trang nào nạp file đó mới có */
+  if (window.SceneGames) SceneGames.list(WG_YOUNG).forEach(function (g) { GAMES.push(["sg-" + g[0], g[1], g[2]]); });
   var G = null, GP = null; /* GP: từ của chủ đề đang chơi trong Word bank */
   function gbox() { return $(G && G.wb ? "#wbGameBox" : "#gameBox"); }
   /* game của Word bank: hỏi từ đã học trước, rồi mới đến từ mở rộng */
@@ -1158,8 +1160,9 @@
     if (window.WordGames) WordGames.stop();
     if (window.MoreGames) MoreGames.stop();
     if (window.KidGames) KidGames.stop();
+    if (window.SceneGames) SceneGames.stop();
     var gb0 = gbox(); if (gb0) { gb0.removeAttribute("data-th"); gb0.classList.remove("won"); } /* bỏ cảnh của trò chọn đáp án trước */
-    var WG = type.indexOf("wg-") === 0 ? window.WordGames : type.indexOf("mg-") === 0 ? window.MoreGames : type.indexOf("kg-") === 0 ? window.KidGames : null;
+    var WG = type.indexOf("wg-") === 0 ? window.WordGames : type.indexOf("mg-") === 0 ? window.MoreGames : type.indexOf("kg-") === 0 ? window.KidGames : type.indexOf("sg-") === 0 ? window.SceneGames : null;
     if (WG) return WG.start(type.slice(3), gbox(), { words: pool.map(function (x) { return [x.ic, x.w]; }),
       sentences: pool.filter(function (x) { return x.ex; }).map(function (x) { return plain(fill(x.ex)); }), young: WG_YOUNG,
       maxWords: D.shortSent && D.shortSent.test(r.id) ? 5 : 0, /* SPEAK.shortSent: các bài chỉ xếp câu ngắn (Metro) */

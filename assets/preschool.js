@@ -395,7 +395,9 @@
       /* 🏎️ 🎣 🚂 💂 (assets/word-games.js, bản Mầm non: chỉ nghe và hình, không có chữ) */
       if (window.WordGames) WordGames.list(true).forEach(function (g) { u._gs.push({ type: "wg", kind: g[0], name: g[1] + " " + g[2] }); });
       /* 🌑 🦊 🏠 🐹 🎴 (assets/kid-games.js, thêm 2026-12-10: Mầm non ít trò) */
-      if (window.KidGames) KidGames.list([]).forEach(function (g) { u._gs.push({ type: "kg", kind: g[0], name: g[1] + " " + g[2] }); });      var sd = 0; String(u.id || u.title || u.name || "").split("").forEach(function (c) { sd = (sd * 31 + c.charCodeAt(0)) % 100003; });
+      if (window.KidGames) KidGames.list([]).forEach(function (g) { u._gs.push({ type: "kg", kind: g[0], name: g[1] + " " + g[2] }); });
+      /* 🌻 🕷️ 👾 🏰 🧙 ✨ trò có cảnh (assets/scene-games.js); Mầm non: trò nào cũng nghe rồi bấm hình */
+      if (window.SceneGames) SceneGames.list(true, { words: u.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }) }).forEach(function (g) { u._gs.push({ type: "sg", kind: g[0], name: g[1] + " " + g[2] }); });      var sd = 0; String(u.id || u.title || u.name || "").split("").forEach(function (c) { sd = (sd * 31 + c.charCodeAt(0)) % 100003; });
       u._gs = mixGames(u._gs, sd, 15);
     }
     return u._gs;
@@ -405,7 +407,7 @@
   var GI = { pick: "Listen and tap the picture!", count: "Count and tap the number!", scene: "Listen and find it!", basket: "Listen and put it in the basket!",
     match: "Tap an animal. Then tap what it can do!", phrase: "What do you say?", simon: "Stand up! Listen and do it!" };
   function gameIntro() {
-    if (!G || G.cfg.type === "mystery" || G.cfg.type === "wg") return; /* hai loại này tự đọc lời hướng dẫn */ /* Mystery box tự hỏi "What's in the box?" */
+    if (!G || G.cfg.type === "mystery" || G.cfg.type === "wg" || G.cfg.type === "sg") return; /* hai loại này tự đọc lời hướng dẫn */ /* Mystery box tự hỏi "What's in the box?" */
     speak(G.cfg.listen ? "Listen and find it!" : GI[G.cfg.type] || "Let's play!");
     if (G.say && ROUND[G.cfg.type]) speak(G.say, { queue: true });
   }
@@ -416,10 +418,14 @@
     if (window.MysteryBox) MysteryBox.stop();
     if (window.WordGames) WordGames.stop();
     if (window.KidGames) KidGames.stop();
+    if (window.SceneGames) SceneGames.stop();
     var box = $("#game");
     side();
     if (cfg.type === "kg") return KidGames.start(cfg.kind, box, { words: cur.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }),
       icon: function (h) { return h; }, speak: speak, esc: esc, shuffle: shuffle, KID: KID, chime: chime, SPK: SPK,
+      onEnd: function (st) { if (st === 3) confetti(); markStep("games"); } });
+    if (cfg.type === "sg") return SceneGames.start(cfg.kind, box, { young: true, words: cur.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }),
+      icon: function (h) { return h; }, speak: speak, esc: esc, shuffle: shuffle, KID: KID, chime: chime,
       onEnd: function (st) { if (st === 3) confetti(); markStep("games"); } });
     if (cfg.type === "wg") return WordGames.start(cfg.kind, box, { young: true, words: cur.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }),
       icon: function (h) { return h; }, speak: speak, esc: esc, viT: function (t) { return vi(t); }, shuffle: shuffle, KID: KID, chime: chime, SPK: SPK,
