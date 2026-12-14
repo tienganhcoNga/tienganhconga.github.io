@@ -58,7 +58,7 @@
       ".hw-prt{text-align:center;margin:4px 0 0}" +
       /* chữ trong khung bài to hơn (cô dặn 2026-12-14) */
       "#hwBox .hw-gh h4{font-size:1.5rem}#hwBox .hw-how{font-size:1.2rem;color:var(--ink)}#hwBox .sk-gtop{font-size:1.15rem}" +
-      "#hwBox .sk-opt{font-size:1.6rem;padding:14px}#hwBox .sk-opts.words{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#hwBox .sk-gsent{font-size:clamp(1.6rem,4.6vw,2.2rem)}" +
+      "#hwBox .sk-opt{font-size:1.6rem;padding:14px}#hwBox .sk-opts.words{grid-template-columns:repeat(2,1fr)}#hwBox .sk-gsent{font-size:clamp(1.6rem,4.6vw,2.2rem)}" +
       "#hwBox .sk-gpic{font-size:5.5rem}#hwBox .sk-gword{font-size:2.6rem}#hwBox .sk-mem{font-size:1.3rem}" +
       "#hwBox .hw-word{font-size:clamp(2.3rem,7.5vw,3.3rem)}#hwBox .hw-q{font-size:1.5rem}#hwBox .hw-hint{font-size:1.2rem}" +
       "#hwBox .hw-slots span{width:54px;height:64px;font-size:2rem}#hwBox .hw-tl button{min-width:62px;min-height:62px;font-size:1.8rem}#hwBox .hw-tl.wd button{font-size:1.45rem}" +
