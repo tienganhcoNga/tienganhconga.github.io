@@ -11,10 +11,15 @@
 <script src="../assets/cta.js?v=20261202cta" defer></script>
 <link rel="stylesheet" href="../assets/speaking.css?v=20261205sp2">
 <style>:root{--accent:var(--gold);--accent-soft:var(--gold-soft)}</style>
-<!-- ?embed: trang này nằm gọn trong bước 🌟 Review của Unit (trang Giai đoạn, preschool.js revBlock): bỏ đầu trang, thanh ‹ ›, chân trang; báo chiều cao cho khung ngoài -->
-<script>(function(){if(!/[?&]embed\b/.test(location.search))return;document.documentElement.classList.add("embed");
-function h(){try{parent.postMessage({rvH:document.documentElement.scrollHeight,rv:location.hash.slice(1)},"*");}catch(e){}}
-addEventListener("load",function(){h();if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);setInterval(h,1500);});})();</script>
+<!-- ?embed: trang này nằm gọn trong bước 🌟 Review của bài học (speaking.js / preschool.js revBlock, van-hoa-viet-nam.html, lop-4/units-lop-4.html): bỏ đầu trang, thanh ‹ ›, chân trang; báo chiều cao, báo lúc mở On stage (khung ngoài phóng toàn màn hình), theo nút Song ngữ của trang ngoài -->
+<script>(function(){if(!/[?&]embed\b/.test(location.search))return;var R=document.documentElement;R.classList.add("embed");
+function post(o){try{parent.postMessage(o,"*");}catch(e){}}
+var last=0;function h(){var x=R.scrollHeight;if(x!==last){last=x;post({rvH:x,l4talk:x});}}
+var stg=false;function stage(){var on=R.classList.contains("sk-lock");if(on!==stg){stg=on;post({rvStage:on,l4stage:on});}}
+var P=null;try{P=parent.document.documentElement;}catch(e){}
+function syncBi(){if(P)R.classList.toggle("bi",P.classList.contains("bi"));}
+if(window.MutationObserver){new MutationObserver(stage).observe(R,{attributes:true,attributeFilter:["class"]});if(P)new MutationObserver(syncBi).observe(P,{attributes:true,attributeFilter:["class"]});}
+addEventListener("load",function(){syncBi();h();if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);setInterval(h,1000);});})();</script>
 <style>html.embed header.hero,html.embed .nav,html.embed .kn,html.embed footer{display:none!important}html.embed body{background:transparent}html.embed main.wrap{padding-top:4px}</style>
 </head>
 <body>
@@ -1498,7 +1503,7 @@ window.SPEAK={
 <script src="../assets/word-games.js?v=20261210img"></script>
 <script src="../assets/kid-games.js?v=20261210img"></script>
 <script src="../assets/more-games.js?v=20261211swap"></script>
-<script src="../assets/speaking.js?v=20261215badge"></script>
+<script src="../assets/speaking.js?v=20261215stg"></script>
 <script src="../assets/kidnav.js?v=20261128hwp"></script>
 <script src="../assets/flags.js?v=20261205a"></script>
 </body>

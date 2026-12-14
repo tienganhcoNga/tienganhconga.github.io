@@ -288,9 +288,14 @@
     if (!u.rev) return "";
     return KID.panel("rev", { body: '<iframe class="rev-frame" src="on-tap-noi.html?embed#' + u.rev[0] + '" loading="lazy" allow="microphone; autoplay" title="' + esc(u.rev[2]) + '" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>' });
   }
+  (function () { var st = document.createElement("style"); st.textContent = "iframe.rev-frame.rev-full{position:fixed!important;inset:0;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:9999;background:var(--bg,#fff)!important}"; document.head.appendChild(st); })();
   window.addEventListener("message", function (e) {
-    var d = e.data; if (!d || !d.rvH) return;
-    Array.prototype.forEach.call(document.querySelectorAll(".rev-frame"), function (f) { if (f.contentWindow === e.source) f.style.height = Math.max(400, d.rvH + 10) + "px"; });
+    var d = e.data; if (!d || !("rvH" in d || "rvStage" in d)) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".rev-frame"), function (f) {
+      if (f.contentWindow !== e.source) return;
+      if ("rvStage" in d) { f.classList.toggle("rev-full", !!d.rvStage); document.documentElement.style.overflow = d.rvStage ? "hidden" : ""; return; }
+      f.style.height = Math.max(400, d.rvH + 10) + "px";
+    });
   });
   /* 🎨 Picture talk (assets/pictalk.js): một mẫu câu, bé bấm hình của Unit để thay từ. Unit nào có mẫu câu trong mau-giao-pat.js thì hiện. */
   function picTalk(u) {

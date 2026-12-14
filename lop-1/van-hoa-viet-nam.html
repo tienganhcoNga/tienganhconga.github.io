@@ -560,7 +560,8 @@ function speak(t,onend,queue){
 /* 🏮 Our Vietnam!: bài Ôn tập nói sp-vn (lop-1/on-tap-noi.html) nằm luôn trong trang này, khung tự giãn (trang ôn mở với ?embed) */
 const VNT={id:'vn-talk',ic:'🎤',en:'Our Vietnam! Talk',vi:'Ôn tập nói: Việt Nam'};
 const ALL=PARTS.concat(SPK.sp.length?[SPK,VNT,BIG]:[VNT,BIG]);
-window.addEventListener('message',e=>{const d=e.data;if(!d||!d.rvH)return;document.querySelectorAll('.rev-frame').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.max(400,d.rvH+10)+'px';});});
+window.addEventListener('message',e=>{const d=e.data;if(!d||!('rvH' in d||'rvStage' in d))return;document.querySelectorAll('.rev-frame').forEach(f=>{if(f.contentWindow!==e.source)return;if('rvStage' in d){f.classList.toggle('rev-full',!!d.rvStage);document.documentElement.style.overflow=d.rvStage?'hidden':'';return;}f.style.height=Math.max(400,d.rvH+10)+'px';});});
+document.head.insertAdjacentHTML('beforeend','<style>iframe.rev-frame.rev-full{position:fixed!important;inset:0;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:9999;background:var(--bg,#fff)!important}</style>');
 const nav=$('#units');
 ALL.forEach(p=>{const a=document.createElement('a');a.href='#'+p.id;a.innerHTML=`<span aria-hidden="true">${p.ic}</span> ${esc(p.en)}`;nav.appendChild(a);});
 {const a=document.createElement('a');a.href='#answers';a.textContent='🔒 Đáp án';nav.appendChild(a);}
