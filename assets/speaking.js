@@ -409,12 +409,15 @@
     if (a === "gclose") { var g = $("#wbGame"); if (g) { g.hidden = true; g.innerHTML = ""; } G = null; if (hasSpeech) speechSynthesis.cancel(); }
   });
 
-  var MODE_VI = { listen: "Nghe mẫu", roleA: "Con nói phần này", roleB: "Con nói phần này", repeat: "Nghe rồi nói theo", self: "Tự nói, chữ được ẩn", stage: "Lên sân khấu nói cho cả lớp" };
+  var MODE_VI = { listen: "Nghe mẫu", roleA: "Con nói phần này", roleB: "Con nói phần này", repeat: "Nghe rồi nói theo", self: "Tự nói, chữ được ẩn", mem: "Nói theo trí nhớ: ẩn cả chữ lẫn tranh", stage: "Lên sân khấu nói cho cả lớp" };
   function modeBtns(t) {
     var m = [["listen", "👂", "Listen", "Listen and look"]];
     if (t.type === "talk") m.push(["roleA", t.roles.A[0], "Be " + roleName(t, "A"), "You say " + roleName(t, "A") + "'s part"], ["roleB", t.roles.B[0], "Be " + roleName(t, "B"), "You say " + roleName(t, "B") + "'s part"]);
     else m.push(["repeat", "🦜", "Repeat", "Listen and say it"]);
-    m.push(["self", "🙈", "Say it alone", "Look at the pictures"], ["stage", "🌟", "On stage!", "Speak to the class"]);
+    m.push(["self", "🙈", "Say it alone", "Look at the pictures"]);
+    /* Lớp 1: thêm mức 🧠 From memory (cô dặn 2026-12-14): ẩn chữ, từ khóa và tranh, chỉ còn số câu; bấm ô nào thì ô đó hiện lại một lúc */
+    if (LV === 2) m.push(["mem", "🧠", "From memory", "No words, no pictures"]);
+    m.push(["stage", "🌟", "On stage!", "Speak to the class"]);
     return '<div class="sp-modes">' + m.map(function (x) {
       return '<button class="sp-mode m-' + x[0] + '" type="button" data-sk="' + x[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + x[1] + "</span><b>" + esc(x[2]) + "</b><small>" + esc(x[3]) + vi(MODE_VI[x[0]]) + "</small></button>";
     }).join("") + "</div>";
@@ -862,8 +865,17 @@
       sayThen(g, slow, function () { if (mode === "repeat") yourTurn(); else { i++; later(step, 450); } });
     })();
   }
+  function memMode(btn) {
+    stop(); var a = $("#skArea"), on = !a.classList.contains("sk-recall");
+    a.classList.remove("sk-hide"); $$('[data-sk="self"]').forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    a.classList.toggle("sk-recall", on); btn.setAttribute("aria-pressed", on ? "true" : "false");
+    $$("#skArea .sk-ln").forEach(function (n, k) { n.setAttribute("data-n", k + 1); });
+    status(on ? "🧠 Can you remember it? Tap a card if you need help!" : "");
+    if (on) speak("Can you remember the whole talk? Let's try!");
+  }
   function selfMode(btn) {
     stop(); var a = $("#skArea"), on = !a.classList.contains("sk-hide");
+    a.classList.remove("sk-recall"); $$('[data-sk="mem"]').forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
     a.classList.toggle("sk-hide", on); btn.setAttribute("aria-pressed", on ? "true" : "false");
     status(on ? "🙈 Look at the pictures and say it!" : "");
     if (on) speak("Now you try! Look at the pictures.");
@@ -1217,7 +1229,7 @@
     var pick = (G.wb ? learnedFirst(G.pool) : shuffle(G.pool)).filter(function (x, k, a) { return a.findIndex(function (y) { return y.ic === x.ic; }) === k; }).slice(0, 6), cards = [];
     pick.forEach(function (x, k) { cards.push({ k: k, face: icon(x.ic), w: x.w, pic: true }, { k: k, face: esc(x.w), w: x.w }); });
     G.cards = shuffle(cards); G.open = []; G.done = 0; G.moves = 0; G.pairs = pick.length;
-    gbox().innerHTML = '<div class="sk-gtop"><span>Find the pairs!</span><span id="gMoves">0 moves</span></div><div class="sk-mem">' +
+    gbox().innerHTML = '<div class="sk-gtop"><span>Find the pairs!</span><span id="gMoves">0 moves</span></div><div class="sk-recall">' +
       G.cards.map(function (c, i) { return '<button class="sk-mc' + (c.pic ? " pic" : "") + '" type="button" data-g="flip" data-i="' + i + '"><span class="back">?</span><span class="face">' + c.face + "</span></button>"; }).join("") + "</div>";
   }
   function memFlip(btn) {
@@ -1295,6 +1307,7 @@
     if (a === "listen" || a === "repeat" || a === "roleA" || a === "roleB") { if (b.getAttribute("aria-pressed") === "true") stop(); else run(a); }
     if (a === "stop") stop();
     if (a === "self") selfMode(b);
+    if (a === "mem") memMode(b);
     if (a === "stage") stageOpen();
     if (a === "prevtask") { showTask(prevTi(cur.r, cur.ti)); $("#task").scrollIntoView({ behavior: "smooth" }); }
     if (a === "nexttask") { showTask(nextTi(cur.r, cur.ti)); $("#task").scrollIntoView({ behavior: "smooth" }); }
