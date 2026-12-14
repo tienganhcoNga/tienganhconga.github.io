@@ -50,7 +50,7 @@ window.SPEAK={ bankLevel:4,
   hello:'Hello, everyone. My name is {name}. I teach art.', ages:[20,40], profile:[{k:'town',ic:'🏡',label:'Hometown',def:'Quang Ngai',re:'\\bQuang Ngai\\b(,? in (<b>)?central Vietnam(</b>)?)?',vre:'Quảng Ngãi(,? (ở )?miền Trung Việt Nam)?'}] /* ô 🎂 Age: 20–40 tuổi */,
   guideTitle:'Tiếng Anh dạy Mỹ thuật',
   guideSub:'', guideTypes:false, cards:true, games:true,
-  tableTitle:'Lịch học (mỗi Unit 1 tuần, 2 buổi)', tableHead:['Unit','Khi nào','Nội dung','Bài nói'],
+  tableTitle:'Lịch học (2 bài nói mỗi buổi, 2 buổi mỗi tuần)', tableHead:['Unit','Khi nào','Nội dung','Bài nói'],
   units:LopHocVocab.units("my-thuat", { only:/^(s|m)[0-9]+$/ }) /* từ vựng: assets/vocab/my-thuat.js */,
   /* 🏠 Bài tập về nhà theo Unit (assets/homework.js): khối cuối mỗi Unit; #hw = bảng các Unit, #hw-m3 = Unit 3. Starter không có bài tập về nhà. */
   homework:{key:'lophoc.hw.mt',maxWords:10,
@@ -58,13 +58,13 @@ window.SPEAK={ bankLevel:4,
   guide:"<h3>Cho ai, học để làm gì</h3>"+
 "<p>Cho người lớn đang dạy vẽ cho trẻ em, muốn tự tin nói tiếng Anh với người nước ngoài trong đời sống và công việc. Mọi bài lấy ngữ cảnh từ đời thật: <b>chung cư</b> (thang máy, hàng xóm nước ngoài), <b>căn biệt thự</b> chung khu với các trung tâm Tiếng Anh, Toán, Lý, Hoá (giáo viên nước ngoài, phụ huynh đưa con đi học) và <b>lớp vẽ</b>.</p>"+
 "<h3>Mục tiêu sau 2 tháng</h3><ul><li>Mở lời được trong 3 giây khi gặp người nước ngoài ở thang máy, sảnh, cổng biệt thự.</li><li>Nói chuyện 3 phút: quê ở đâu, thích gì, khen, xin chụp ảnh, xin số điện thoại, mời đến lớp vẽ, chỉ đường.</li><li>Nhắn tin tư vấn phụ huynh bằng mẫu có sẵn và đọc hiểu tin phụ huynh trả lời.</li></ul>"+
-"<h3>Starter và 4 giai đoạn</h3><ul><li><b>Starter</b> (buổi khởi động, trước Unit 0): ôn khoảng 150 từ cơ bản hằng ngày, chia 12 nhóm (cảm xúc, gia đình, đồ ăn, vị, nhà, quần áo, thời tiết, giờ và ngày, cơ thể và sức khỏe, một ngày của tôi, nơi chốn và đi lại, tính từ trái nghĩa), qua 18 bài nói (truyện ngắn tự kể và kịch ngắn hai vai, mỗi bài trên 20 câu), có bài giới thiệu bản thân All About Me và Tell Me About Yourself. Ô ✏️ tên, 🎂 tuổi, 🏡 Hometown ở phần nói: học viên ghi thông tin thật, mọi bài nói tự đổi theo. Có thể học trong 2–3 buổi. Chỉ có phần từ vựng và phần nói.</li><li><b>Bài nói</b>: mọi bài nói (Starter, Unit 0–23, Giao tiếp hằng ngày) là truyện ngắn hoặc kịch ngắn 20–28 câu, có mở đầu, chuyện xảy ra và kết thúc. Học từng đoạn khoảng 6–8 câu, rồi ghép lại.</li><li><b>Giai đoạn 1 · Unit 0–7</b> (tháng 1–2): giao tiếp nền tảng.</li><li><b>Giai đoạn 2 · Unit 8–15</b> (tháng 3–4): đứng lớp Mỹ thuật: mở đầu buổi học, họa cụ, nét và hình, vị trí, pha màu, khen và sửa, giữ trật tự lớp, nói chuyện lúc phụ huynh đón con. Học sinh trong bài: Leo, Mia, Bin; bạn đóng vai giáo viên.</li><li><b>Giai đoạn 3 · Unit 16–19</b> (từ tháng 5): phong cách tranh, từ chuyên môn, đăng tranh lên mạng, triển lãm tranh của các bé.</li><li><b>Giai đoạn 4 · Unit 20–23</b> (sau Giai đoạn 3, lấy từ giáo án cô soạn): hỏi đáp tư vấn (sĩ số 4–6 bạn, nhận từ 4 tuổi đến người lớn, học bù, nghỉ lễ, workshop cho khách du lịch, thanh toán, portfolio), họa cụ chuyên sâu (poster, gouache, acrylic, giấy, các loại cọ, danh sách mua đồ), dạy online qua Zoom/Meet, tin nhắn mẫu (tư vấn, sau học thử, sau buổi học).</li></ul>"+
-"<p>Đi kèm: <b>💬 Giao tiếp hằng ngày</b> (12 bài ngắn, mỗi tuần một bài, học trong 10 phút phản xạ của buổi B).</p>"+
+"<h3>Starter và 4 giai đoạn</h3><ul><li><b>Starter</b> (buổi khởi động, trước Unit 0): ôn khoảng 150 từ cơ bản hằng ngày, chia 12 nhóm (cảm xúc, gia đình, đồ ăn, vị, nhà, quần áo, thời tiết, giờ và ngày, cơ thể và sức khỏe, một ngày của tôi, nơi chốn và đi lại, tính từ trái nghĩa), qua 18 bài nói (truyện ngắn tự kể và kịch ngắn hai vai, mỗi bài trên 20 câu), có bài giới thiệu bản thân All About Me và Tell Me About Yourself. Ô ✏️ tên, 🎂 tuổi, 🏡 Hometown ở phần nói: học viên ghi thông tin thật, mọi bài nói tự đổi theo. Học trong 9 buổi (2 bài nói mỗi buổi). Chỉ có phần từ vựng và phần nói.</li><li><b>Bài nói</b>: mọi bài nói (Starter, Unit 0–23, Giao tiếp hằng ngày) là truyện ngắn hoặc kịch ngắn 20–28 câu, có mở đầu, chuyện xảy ra và kết thúc. Học từng đoạn khoảng 6–8 câu, rồi ghép lại.</li><li><b>Giai đoạn 1 · Unit 0–7</b> (tuần 5–14, tháng 2–4): giao tiếp nền tảng.</li><li><b>Giai đoạn 2 · Unit 8–15</b> (tuần 14–22, tháng 4–6): đứng lớp Mỹ thuật: mở đầu buổi học, họa cụ, nét và hình, vị trí, pha màu, khen và sửa, giữ trật tự lớp, nói chuyện lúc phụ huynh đón con. Học sinh trong bài: Leo, Mia, Bin; bạn đóng vai giáo viên.</li><li><b>Giai đoạn 3 · Unit 16–19</b> (tuần 22–26, tháng 6–7): phong cách tranh, từ chuyên môn, đăng tranh lên mạng, triển lãm tranh của các bé.</li><li><b>Giai đoạn 4 · Unit 20–23</b> (tuần 26–30, tháng 7–8; lấy từ giáo án cô soạn): hỏi đáp tư vấn (sĩ số 4–6 bạn, nhận từ 4 tuổi đến người lớn, học bù, nghỉ lễ, workshop cho khách du lịch, thanh toán, portfolio), họa cụ chuyên sâu (poster, gouache, acrylic, giấy, các loại cọ, danh sách mua đồ), dạy online qua Zoom/Meet, tin nhắn mẫu (tư vấn, sau học thử, sau buổi học).</li></ul>"+
+"<h3>Lộ trình theo số bài nói</h3><p>Mỗi buổi học được <b>2 bài nói</b>. Tổng cộng 100 bài nói: Starter 18 bài, Unit 0–5 mỗi Unit 4 bài, Unit 6–7 mỗi Unit 5 bài, Unit 8–23 mỗi Unit 3 bài. Vậy cần <b>59 buổi</b>, học 2 buổi mỗi tuần là khoảng <b>30 tuần (7–8 tháng)</b>. Unit có số bài lẻ thì buổi cuối học 1 bài mới, thời gian còn lại ôn cả Unit. Xem cột Khi nào trong lịch bên dưới.</p>"+
+"<p>Đi kèm: <b>💬 Giao tiếp hằng ngày</b> (12 bài, mỗi bài 10 bài nói). Học ở nhà, mỗi ngày 2 bài nói, 5 ngày là xong một bài, nên mỗi tuần một bài; trên lớp dành 5 phút đầu buổi để phản xạ 3 giây với bài của tuần.</p>"+
 "<h3>Nhịp học: buổi 60 phút, học thật 45 phút</h3>"+
-"<table><tr><th>Buổi A · học mới</th><th>Buổi B · luyện nói</th></tr>"+
-"<tr><td>5′ phản xạ 3 giây với câu tuần trước<br>15′ từ mới (đã xem trước ở nhà), lồng 1 âm khó<br>10′ 2–3 mẫu câu<br>12′ bài nói mới: nghe → đọc theo → đọc đuổi<br>3′ giao bài về nhà</td>"+
-"<td>10′ nói bài nói không nhìn chữ, cô hỏi về nội dung<br>10′ phản xạ 3 giây (bài 💬 Giao tiếp hằng ngày của tuần)<br>20′ đóng vai, rồi đổi vai<br>5′ sửa 1–2 lỗi chính, giao thử thách tuần</td></tr></table>"+
-"<ul><li><b>Học trước ở nhà</b> (lớp học đảo ngược): xem từ mới của Unit ở 👂 Listen và 🎮 Play trước buổi A, để giờ trên lớp dành cho nói.</li><li><b>Mỗi ngày 15 phút ở nhà:</b> đọc đuổi bài nói, ghi âm gửi cô qua Zalo, làm 🏠 Bài tập về nhà.</li><li><b>15 phút ngoài giờ học:</b> nói tiếng Anh lúc đến và lúc về (<i>Hi! How was your week? / See you Thursday!</i>).</li><li>Mỗi giai đoạn 1 tháng có 8 buổi × 45 phút, tức 6 giờ học; phần ở nhà là phần quyết định.</li><li><b>Giai đoạn 2:</b> bài <i>own</i> (lời giáo viên nói với cả lớp) tập như đứng lớp thật: đứng lên, cầm bút vẽ mẫu, nói chậm, dừng chờ “các bé” làm theo. Cô đóng vai học sinh.</li></ul>"+
+"<table><tr><th>Mỗi buổi · 2 bài nói</th></tr>"+
+"<tr><td>5′ phản xạ 3 giây (bài 💬 Giao tiếp hằng ngày của tuần) và nói lại bài nói buổi trước không nhìn chữ<br>8′ từ mới và mẫu câu của 2 bài (đã xem trước ở nhà), lồng 1 âm khó<br>14′ bài nói thứ nhất: nghe → đọc theo → đọc đuổi → đóng vai, đổi vai<br>14′ bài nói thứ hai: như bài thứ nhất<br>4′ sửa 1–2 lỗi chính, giao bài về nhà và thử thách tuần</td></tr></table>"+
+"<ul><li><b>Học trước ở nhà</b> (lớp học đảo ngược): xem từ mới của Unit ở 👂 Listen và 🎮 Play trước buổi học, để giờ trên lớp dành cho nói.</li><li><b>Mỗi ngày 15 phút ở nhà:</b> đọc đuổi bài nói, ghi âm gửi cô qua Zalo, làm 🏠 Bài tập về nhà.</li><li><b>15 phút ngoài giờ học:</b> nói tiếng Anh lúc đến và lúc về (<i>Hi! How was your week? / See you Thursday!</i>).</li><li>Mỗi tháng có khoảng 8 buổi × 45 phút, tức 6 giờ học; phần ở nhà là phần quyết định.</li><li><b>Giai đoạn 2:</b> bài <i>own</i> (lời giáo viên nói với cả lớp) tập như đứng lớp thật: đứng lên, cầm bút vẽ mẫu, nói chậm, dừng chờ “các bé” làm theo. Cô đóng vai học sinh.</li></ul>"+
 "<h3>Dạy người lớn, không dạy như trẻ con</h3><ul><li>Đầu buổi nói một câu: học xong hôm nay làm được gì (“Hôm nay học xong, bạn chào được thầy Tom bên trung tâm”).</li><li>Mọi bài nói thay bằng thông tin thật của từng bạn: quê, tầng, số căn hộ, học phí, lịch học.</li><li>Không ngắt lời khi đang nói. Cô ghi lỗi, cuối buổi sửa chung 1–2 lỗi, không nêu tên ai sai.</li><li>Khen cụ thể (“Câu <i>Have you just moved in?</i> nói tự nhiên lắm”), không khen kiểu trẻ con, không phát sao, sticker.</li><li>Ngữ pháp chỉ giải thích 1–2 phút bằng tiếng Việt khi cần.</li><li>Bài ôn thêm ở các mục khác trên web: giữ từ, hình, mẫu câu, phát âm; không hát, không vỗ tay. Nói rõ với hai bạn: <i>What color is it? / Draw a circle. / Good job!</i> chính là tiếng Anh các bạn dùng để dạy trẻ ở lớp vẽ.</li><li>Tin nhắn cho phụ huynh được dùng mẫu (chép, điền chỗ trống); còn bài nói thì tập đến khi nói được không nhìn chữ.</li></ul>"+
 "<h3>Thử thách ngoài đời mỗi tuần</h3><table><tr><th>Unit</th><th>Thử thách</th><th>Ở đâu</th></tr>"+
 "<tr><td>0</td><td>Chào <i>Good morning!</i> giáo viên nước ngoài mỗi sáng đi làm</td><td>Biệt thự</td></tr>"+
@@ -116,7 +116,7 @@ window.SPEAK={ bankLevel:4,
   reviews:[
   /* Starter: ôn từ cơ bản hằng ngày trước Unit 0. 12 nhóm từ s1–s12 (groupCards: thẻ từ có tiêu đề nhóm).
      Chỉ có 👂 từ vựng và 🗣️ phần nói (noGames, noHome, hwHide). */
-  {id:"m00",n:"Starter",ic:"🌻",title:"Everyday words",span:"Everyday words",when:"Trước Unit 0 · Buổi khởi động",units:["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12"],fresh:["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12"],auto:0,noGames:true,noHome:true,hwHide:true,groupCards:true,tasks:[
+  {id:"m00",n:"Starter",ic:"🌻",title:"Everyday words",span:"Everyday words",when:"Tuần 1–5 · Buổi 1–9 · 18 bài nói",units:["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12"],fresh:["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12"],auto:0,noGames:true,noHome:true,hwHide:true,groupCards:true,tasks:[
     {type:"me",title:"My Family",ic:"👨‍👩‍👧",tip:"Kể một Chủ nhật ông bà lên chơi, cả nhà nấu ăn và làm bánh. Luyện từ gia đình, món ăn; thay bằng người và món thật của nhà bạn. Thành ngữ: out of this world, home sweet home. Ngữ pháp: hiện tại hoàn thành (I've lived with my family… for years), hiện tại tiếp diễn (My sister is studying art).",
      lines:[["👨‍👩‍👧","I've lived with my <b>family</b> in Vinhomes Grand Park for years.","Mình sống cùng gia đình ở Vinhomes Grand Park được mấy năm rồi."],
       ["🏢","Our <b>home</b> is on the fifteenth floor.","Nhà mình ở tầng mười lăm."],
@@ -559,7 +559,7 @@ window.SPEAK={ bankLevel:4,
       ["A","Ha! Me neither. Come on, let's go!","Haha! Mình cũng vậy. Đi nào!"],
       ["B","I'm so glad we met, Mark. See you around the building!","Rất vui vì gặp được bạn, Mark. Hẹn gặp ở tòa nhà nhé!"]]}]},
 
-  {id:"m0",n:"Unit 0",ic:"👋",title:"Hello, neighbors!",span:"Hello, neighbors!",when:"Tuần 1 · Buổi 1–2",units:["m0"],fresh:["m0"],auto:0,tasks:[
+  {id:"m0",n:"Unit 0",ic:"👋",title:"Hello, neighbors!",span:"Hello, neighbors!",when:"Tuần 5–6 · Buổi 10–11 · 4 bài nói",units:["m0"],fresh:["m0"],auto:0,tasks:[
     {type:"talk",title:"Meeting a New Neighbor",ic:"🏘️",roles:{"A":["👩","Sarah"],"B":["🎨","{name}"]},tip:"Sarah vừa chuyển đến, đang ôm thùng đồ ở sảnh. Bạn chào trước, giới thiệu tên, tầng, nghề, rồi giúp chị một tay. Thay tầng và nghề bằng thông tin thật của bạn. Thành ngữ: give someone a hand, home sweet home. Ngữ pháp: hiện tại hoàn thành (I've just moved in), hiện tại tiếp diễn (my box is falling).",
      lines:[["B","<b>Hello</b>! Are you new here?","Xin chào! Chị mới chuyển đến à?"],
       ["A","Yes, I've just moved in. I'm Sarah.","Ừ, chị vừa mới chuyển đến. Chị là Sarah."],
@@ -657,7 +657,7 @@ window.SPEAK={ bankLevel:4,
       ["🙂","I hope we can be friends, too.","Mong là tụi mình cũng sẽ thành bạn."],
       ["🤝","<b>Nice to meet you</b> all!","Rất vui được gặp mọi người!"]]}]},
 
-  {id:"m1",n:"Unit 1",ic:"🏢",title:"In the elevator",span:"In the elevator",when:"Tuần 2 · Buổi 3–4",units:["m1"],fresh:["m1"],auto:0,tasks:[
+  {id:"m1",n:"Unit 1",ic:"🏢",title:"In the elevator",span:"In the elevator",when:"Tuần 6–7 · Buổi 12–13 · 4 bài nói",units:["m1"],fresh:["m1"],auto:0,tasks:[
     {type:"talk",title:"Is It Going Up?",ic:"⬆️",roles:{"A":["👴","David"],"B":["🎨","{name}"]},tip:"Bác David xách túi đồ, đợi thang máy ở sảnh. Bạn giúp bác, mời bác vào trước (After you), hỏi Which floor? rồi bấm giúp. Thang dừng ở mọi tầng, hai bác cháu có dịp làm quen. Thành ngữ: give someone a hand, kids will be kids. Ngữ pháp: hiện tại hoàn thành (Some kids have pressed all the buttons), hiện tại tiếp diễn (It's going down).",
      lines:[["A","Excuse me, is this <b>elevator</b> <b>going up</b>?","Xin lỗi, thang này đi lên phải không cháu?"],
       ["B","No, it isn't. It's <b>going down</b>.","Không ạ. Thang đang đi xuống."],
@@ -764,7 +764,7 @@ window.SPEAK={ bankLevel:4,
       ["🌆","Every evening, I take the elevator back up. Home sweet home!","Chiều nào mình cũng đi thang máy lên lại. Về nhà thôi!"],
       ["😊","Numbers are a big part of my day!","Con số có mặt khắp nơi trong một ngày của mình!"]]}]},
 
-  {id:"m2",n:"Unit 2",ic:"😍",title:"Nice compliments",span:"Nice compliments",when:"Tuần 3 · Buổi 5–6",units:["m2"],fresh:["m2"],auto:0,tasks:[
+  {id:"m2",n:"Unit 2",ic:"😍",title:"Nice compliments",span:"Nice compliments",when:"Tuần 7–8 · Buổi 14–15 · 4 bài nói",units:["m2"],fresh:["m2"],auto:0,tasks:[
     {type:"talk",title:"I Love Your Scarf!",ic:"🧣",roles:{"A":["👩","Sarah"],"B":["🎨","{name}"]},tip:"Gặp Sarah trong thang máy. Bạn khen chiếc khăn, chị khen lại chiếc túi bạn tự vẽ, và hai người hẹn nhau một buổi vẽ túi. Thay món đồ và màu bằng cái bạn thấy thật. Thành ngữ: one of a kind, practice makes perfect. Ngữ pháp: hiện tại hoàn thành (I've never even drawn a cute cat), hiện tại tiếp diễn (I'm baking cookies on Saturday).",
      lines:[["B","Morning, Sarah! I love your <b>red</b> scarf!","Chào chị Sarah! Khăn đỏ của chị đẹp quá!"],
       ["A","Thanks! It's not new. I got it in Bangkok.","Cảm ơn em! Nó không mới đâu. Chị mua ở Bangkok."],
@@ -864,7 +864,7 @@ window.SPEAK={ bankLevel:4,
       ["🖍️","Every color is <b>beautiful</b> in a child's picture.","Trong tranh của trẻ con, màu nào cũng đẹp."],
       ["💖","That's why I love teaching art.","Đó là lý do mình yêu nghề dạy vẽ."]]}]},
 
-  {id:"m3",n:"Unit 3",ic:"🌏",title:"Where are you from?",span:"Where are you from?",when:"Tuần 4 · Buổi 7–8",units:["m3"],fresh:["m3"],auto:0,tasks:[
+  {id:"m3",n:"Unit 3",ic:"🌏",title:"Where are you from?",span:"Where are you from?",when:"Tuần 8–9 · Buổi 16–17 · 4 bài nói",units:["m3"],fresh:["m3"],auto:0,tasks:[
     {type:"talk",title:"Where Are You From?",ic:"🌏",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Giờ nghỉ ở biệt thự, bạn hỏi quê Tom, rồi kể về quê bạn. Tom định đưa Leo đi chơi, bạn gợi ý chỗ đi. Thay Quảng Ngãi bằng quê thật của bạn. Thành ngữ: out of this world (ngon/đẹp hết sẩy), over the moon (sướng rơn). Ngữ pháp: hiện tại hoàn thành (How long have you been in Vietnam?), hiện tại tiếp diễn (Actually, Leo and I are traveling next month).",
      lines:[["B","Tom, where are you from?","Anh Tom, anh quê ở đâu ạ?"],
       ["A","I'm from <b>Canada</b>. Toronto, actually.","Anh đến từ Ca-na-đa. Toronto."],
@@ -969,7 +969,7 @@ window.SPEAK={ bankLevel:4,
       ["😊","Every morning, it reminds me of home.","Sáng nào nó cũng làm mình nhớ nhà."],
       ["🙏","I'm planning to show Quang Ngai to my friends soon.","Mình đang lên kế hoạch sớm đưa bạn bè về thăm Quảng Ngãi."]]}]},
 
-  {id:"m4",n:"Unit 4",ic:"❤️",title:"What do you like?",span:"What do you like?",when:"Tuần 5 · Buổi 9–10",units:["m4"],fresh:["m4"],auto:0,tasks:[
+  {id:"m4",n:"Unit 4",ic:"❤️",title:"What do you like?",span:"What do you like?",when:"Tuần 9–10 · Buổi 18–19 · 4 bài nói",units:["m4"],fresh:["m4"],auto:0,tasks:[
     {type:"talk",title:"What Do You Like Doing?",ic:"❤️",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Giờ nghỉ, Tom hỏi bạn thích làm gì. Trả lời, hỏi lại (What about you?), dùng Me too / Me neither, và cuối cùng nhận lời rủ đi xem phim. Thành ngữ: not a wink (không chợp mắt tí nào), the more the merrier (càng đông càng vui), sleep like a log (ngủ say như chết). Ngữ pháp: hiện tại hoàn thành (He's gotten really into drawing, thanks to you), hiện tại tiếp diễn (Leo and I are going Saturday afternoon).",
      lines:[["A","So, {name}, what do you like doing in your free time?","Vậy {name}, lúc rảnh em thích làm gì?"],
       ["B","I <b>love</b> <b>painting</b>. And I really <b>like</b> <b>coffee</b>!","Em rất mê vẽ. Và em rất thích cà phê!"],
@@ -1074,7 +1074,7 @@ window.SPEAK={ bankLevel:4,
       ["🙂","I've learned that little things make me happy.","Mình đã hiểu ra: những điều nhỏ bé làm mình vui."],
       ["🗓️","Now I'm planning another Sunday just like it.","Giờ mình đang lên kế hoạch cho một Chủ nhật y như vậy nữa."]]}]},
 
-  {id:"m5",n:"Unit 5",ic:"📲",title:"Let's keep in touch",span:"Let's keep in touch",when:"Tuần 6 · Buổi 11–12",units:["m5"],fresh:["m5"],auto:0,tasks:[
+  {id:"m5",n:"Unit 5",ic:"📲",title:"Let's keep in touch",span:"Let's keep in touch",when:"Tuần 10–11 · Buổi 20–21 · 4 bài nói",units:["m5"],fresh:["m5"],auto:0,tasks:[
     {type:"talk",title:"Can I Take a Photo?",ic:"📸",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Tom sang xem tranh của các bé. Bạn xin chụp ảnh để đăng lên trang của lớp, chụp selfie, rồi xin WhatsApp để gửi ảnh. Gửi nhầm số thì hỏi lại cho đúng. Thành ngữ: a work of art (tác phẩm nghệ thuật), my bad (lỗi tôi), a natural (có khiếu bẩm sinh). Ngữ pháp: hiện tại hoàn thành (I've just sent you a message), hiện tại tiếp diễn (Okay, I'm sending it again).",
      lines:[["A","Wow, every painting here is a work of art!","Chà, bức nào ở đây cũng là tác phẩm nghệ thuật!"],
       ["B","Thanks! Can I <b>take a photo</b> of you with them?","Cảm ơn anh! Em chụp anh với mấy bức tranh được không?"],
@@ -1177,7 +1177,7 @@ window.SPEAK={ bankLevel:4,
       ["😊","Her daughter is getting better at painting every week.","Bé vẽ ngày càng giỏi hơn qua mỗi tuần."],
       ["🙋","Come by anytime!","Lúc nào ghé chơi cũng được nhé!"]]}]},
 
-  {id:"m6",n:"Unit 6",ic:"🎨",title:"Our art studio",span:"Our art studio",when:"Tuần 7 · Buổi 13–14",units:["m6"],fresh:["m6"],auto:0,tasks:[
+  {id:"m6",n:"Unit 6",ic:"🎨",title:"Our art studio",span:"Our art studio",when:"Tuần 11–12 · Buổi 22–24 · 5 bài nói",units:["m6"],fresh:["m6"],auto:0,tasks:[
     {type:"talk",title:"My Son Loves Drawing",ic:"🎨",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Tom hỏi về lớp vẽ cho con trai 6 tuổi. Bạn giới thiệu lớp: dạy gì, phong cách, tuổi học sinh, họa cụ, lịch học, rồi mời học thử. Thành ngữ: I'm all ears (tôi đang nghe đây), a handful (hiếu động, nghịch), safe and sound (bình yên vô sự). Ngữ pháp: hiện tại hoàn thành (He's even drawn on our kitchen wall), hiện tại tiếp diễn (My son Leo is six, and he's getting really into drawing).",
      lines:[["A","Hey, {name}! Got a minute? I have a question about your art class.","Chào em! Em rảnh chút không? Anh muốn hỏi về lớp vẽ của em."],
       ["B","Sure, Tom! I'm all ears.","Được chứ anh Tom! Em nghe đây."],
@@ -1302,7 +1302,7 @@ window.SPEAK={ bankLevel:4,
       ["📝","Write your name at the bottom, please.","Các con viết tên ở dưới cùng nhé."],
       ["🙌","Now hold up your pictures. They look beautiful!","Giờ giơ tranh lên nào. Đẹp quá!"]]}]},
 
-  {id:"m7",n:"Unit 7",ic:"👪",title:"Talking to parents",span:"Talking to parents",when:"Tuần 8 · Buổi 15–16",units:["m7"],fresh:["m7"],auto:0,tasks:[
+  {id:"m7",n:"Unit 7",ic:"👪",title:"Talking to parents",span:"Talking to parents",when:"Tuần 13–14 · Buổi 25–27 · 5 bài nói",units:["m7"],fresh:["m7"],auto:0,tasks:[
     {type:"talk",title:"Is Your Child Studying Here?",ic:"👪",roles:{"A":["👱‍♀️","Anna"],"B":["🎨","{name}"]},tip:"Anna đang đợi con học ở trung tâm Tiếng Anh. Bạn chào, đưa tờ rơi và mời học thử. Nói ngắn, không ép. Nhớ báo trước với các trung tâm trước khi phát tờ rơi. Thành ngữ: smile from ear to ear (cười tít mắt), a natural (có khiếu bẩm sinh).",
      lines:[["B","Hi! Is your child studying here?","Chào chị! Bé nhà chị học ở đây ạ?"],
       ["A","Yes, my daughter is in the English class.","Ừ, con gái chị học lớp tiếng Anh."],
@@ -1425,7 +1425,7 @@ window.SPEAK={ bankLevel:4,
       ["B","Me too! See you and Mia next Saturday.","Em cũng vui lắm! Hẹn gặp chị và Mia thứ Bảy tới."]]}]},
 
   /* ===== Giai đoạn 2 · Đứng lớp Mỹ thuật (Unit 8–15). Học sinh: Leo (6 tuổi, con Tom), Mia (8 tuổi, con Anna), Bin (7 tuổi). ===== */
-  {id:"m8",n:"Unit 8",ic:"🔔",title:"Hello, class!",span:"Hello, class!",when:"Tuần 9 · Buổi 17–18",units:["m8"],fresh:["m8"],auto:0,tasks:[
+  {id:"m8",n:"Unit 8",ic:"🔔",title:"Hello, class!",span:"Hello, class!",when:"Tuần 14–15 · Buổi 28–29 · 3 bài nói",units:["m8"],fresh:["m8"],auto:0,tasks:[
     {type:"talk",title:"Leo's First Class",ic:"👨",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Tom đưa Leo đến buổi học đầu tiên. Bạn chào cả hai, trấn an phụ huynh, hẹn giờ đón. Thành ngữ: butterflies in his tummy (hồi hộp), fit right in (hòa nhập ngay). Ngữ pháp: hiện tại hoàn thành (He hasn't made any friends here yet), hiện tại tiếp diễn (How are you feeling?).",
      lines:[["A","Good morning! This is Leo. It's his first class.","Chào em! Đây là Leo. Hôm nay là buổi học đầu tiên của cháu."],
       ["B","Hi, Leo! Welcome! How are you <b>feeling</b>?","Chào Leo! Chào mừng con! Con thấy thế nào?"],
@@ -1503,7 +1503,7 @@ window.SPEAK={ bankLevel:4,
       ["⏰","You have thirty minutes. I'll walk around and lend a hand.","Các con có ba mươi phút. Cô sẽ đi quanh lớp giúp các con một tay."],
       ["🚀","Are you <b>ready</b>? <b>Let's start</b>!","Các con sẵn sàng chưa? Mình bắt đầu nào!"]]}]},
 
-  {id:"m9",n:"Unit 9",ic:"✂️",title:"Art supplies",span:"Art supplies",when:"Tuần 10 · Buổi 19–20",units:["m9"],fresh:["m9"],auto:0,tasks:[
+  {id:"m9",n:"Unit 9",ic:"✂️",title:"Art supplies",span:"Art supplies",when:"Tuần 15–16 · Buổi 30–31 · 3 bài nói",units:["m9"],fresh:["m9"],auto:0,tasks:[
     {type:"talk",title:"Whose Eraser Is This?",ic:"❓",roles:{"A":["👧","Mia"],"B":["🎨","{name}"]},tip:"Mia cần đồ dùng trong giờ vẽ. Bạn trả lời ngắn, nhắc bé dùng xong thì cất. Thành ngữ: a little goes a long way (ít mà hiệu quả), hold your horses (từ từ đã). Ngữ pháp: hiện tại hoàn thành (I've knocked over my water cup), hiện tại tiếp diễn (How many pictures are you gluing?).",
      lines:[["A","Teacher, I don't have an <b>eraser</b>.","Cô ơi, con không có cục tẩy."],
       ["B","There's one on the table. <b>Whose</b> eraser is this?","Có một cục trên bàn kìa. Cục tẩy này của ai?"],
@@ -1576,7 +1576,7 @@ window.SPEAK={ bankLevel:4,
       ["✅","Palette, brush, water cup, paper towel, sponge, canvas.","Bảng pha màu, cọ, cốc nước, giấy lau, bọt biển, toan."],
       ["🚀","Great! Let's roll up our sleeves and start painting!","Tốt lắm! Mình xắn tay áo lên và bắt đầu vẽ nào!"]]}]},
 
-  {id:"m10",n:"Unit 10",ic:"🔷",title:"Lines and shapes",span:"Lines and shapes",when:"Tuần 11 · Buổi 21–22",units:["m10"],fresh:["m10"],auto:0,tasks:[
+  {id:"m10",n:"Unit 10",ic:"🔷",title:"Lines and shapes",span:"Lines and shapes",when:"Tuần 16–17 · Buổi 32–33 · 3 bài nói",units:["m10"],fresh:["m10"],auto:0,tasks:[
     {type:"talk",title:"Let's Draw a Cat!",ic:"🐱",roles:{"A":["👦","Leo"],"B":["🎨","{name}"]},tip:"Bạn hướng dẫn Leo vẽ mèo bằng các hình cơ bản. Mỗi bước một câu ngắn, bé hỏi thì trả lời có hoặc không. Thành ngữ: get the hang of it (quen tay, nắm được cách), a work of art (tác phẩm nghệ thuật). Ngữ pháp: hiện tại hoàn thành (I've finished), hiện tại tiếp diễn (Your cat is listening with one ear).",
      lines:[["B","Leo, let's draw a cat! First, draw a <b>big</b> <b>oval</b> for the body.","Leo, mình vẽ con mèo nhé! Đầu tiên, vẽ một hình bầu dục to làm thân."],
       ["A","Like an egg?","Giống quả trứng ạ?"],
@@ -1652,7 +1652,7 @@ window.SPEAK={ bankLevel:4,
       ["🎨","Now add colors. The sea can be blue, green or purple!","Giờ tô màu. Biển có thể xanh dương, xanh lá hay tím!"],
       ["👏","Wow, look at our dreamy sea! It's out of this world!","Chà, nhìn biển mơ màng của lớp mình kìa! Đẹp hết sẩy!"]]}]},
 
-  {id:"m11",n:"Unit 11",ic:"↕️",title:"Where does it go?",span:"Where does it go?",when:"Tuần 12 · Buổi 23–24",units:["m11"],fresh:["m11"],auto:0,tasks:[
+  {id:"m11",n:"Unit 11",ic:"↕️",title:"Where does it go?",span:"Where does it go?",when:"Tuần 17–18 · Buổi 34–35 · 3 bài nói",units:["m11"],fresh:["m11"],auto:0,tasks:[
     {type:"talk",title:"Where's the Sun?",ic:"☀️",roles:{"A":["👧","Mia"],"B":["🎨","{name}"]},tip:"Mia hỏi nên vẽ từng thứ ở đâu trên tờ giấy. Bạn chỉ vị trí bằng câu ngắn, kèm chỉ tay. Thành ngữ: back to the drawing board (làm lại từ đầu), good things come to those who wait (kiên nhẫn sẽ có quả ngọt). Ngữ pháp: hiện tại hoàn thành (I've finished), hiện tại tiếp diễn (Your picture is looking so dreamy).",
      lines:[["A","Teacher, my house is too tall. It doesn't fit!","Cô ơi, nhà con cao quá. Không vừa giấy!"],
       ["B","Then <b>turn your paper</b>. Make it tall, not wide.","Vậy con xoay giấy lại. Để giấy đứng, đừng để nằm ngang."],
@@ -1727,7 +1727,7 @@ window.SPEAK={ bankLevel:4,
       ["🔍","Now swap with a friend. Can you find their hidden cat?","Giờ đổi tranh với bạn. Con có tìm được con mèo bạn giấu không?"],
       ["👏","Beautiful work, everyone! You've turned our room into a big garden!","Cả lớp làm đẹp lắm! Các con biến phòng mình thành một khu vườn lớn rồi!"]]}]},
 
-  {id:"m12",n:"Unit 12",ic:"🌈",title:"Mixing colors",span:"Mixing colors",when:"Tuần 13 · Buổi 25–26",units:["m12"],fresh:["m12"],auto:0,tasks:[
+  {id:"m12",n:"Unit 12",ic:"🌈",title:"Mixing colors",span:"Mixing colors",when:"Tuần 18–19 · Buổi 36–37 · 3 bài nói",units:["m12"],fresh:["m12"],auto:0,tasks:[
     {type:"talk",title:"How Do I Make Orange?",ic:"🥣",roles:{"A":["👦","Leo"],"B":["🎨","{name}"]},tip:"Leo cần màu cam để tô con hổ. Bạn không đưa đáp án ngay mà hỏi gợi ý để bé tự pha, tự sửa khi màu bị đậm. Thành ngữ: a piece of cake (dễ như ăn kẹo), get the hang of it (quen tay). Ngữ pháp: hiện tại hoàn thành (I've made orange!), hiện tại tiếp diễn (What are you painting today?).",
      lines:[["A","Teacher, I don't have <b>orange</b>.","Cô ơi, con không có màu cam."],
       ["B","Really? What are you painting today, Leo?","Thật à? Hôm nay con vẽ gì thế Leo?"],
@@ -1807,7 +1807,7 @@ window.SPEAK={ bankLevel:4,
       ["⏰","We'll leave them on the table until they're <b>dry</b>.","Mình để tranh trên bàn đến khi khô nhé."],
       ["👏","Great job today, everyone. Give yourselves a big hand!","Hôm nay cả lớp giỏi lắm. Tự thưởng cho mình một tràng pháo tay nào!"]]}]},
 
-  {id:"m13",n:"Unit 13",ic:"👏",title:"Well done! Try again!",span:"Well done! Try again!",when:"Tuần 14 · Buổi 27–28",units:["m13"],fresh:["m13"],auto:0,tasks:[
+  {id:"m13",n:"Unit 13",ic:"👏",title:"Well done! Try again!",span:"Well done! Try again!",when:"Tuần 19–20 · Buổi 38–39 · 3 bài nói",units:["m13"],fresh:["m13"],auto:0,tasks:[
     {type:"talk",title:"I Made a Mistake!",ic:"❌",roles:{"A":["👧","Mia"],"B":["🎨","{name}"]},tip:"Mia buồn vì vẽ sai. Bạn trấn an trước, rồi cùng bé sửa. Không nói Wrong!, nói Almost! / Let's fix it. Thành ngữ: start from scratch (làm lại từ đầu), smile from ear to ear (cười tươi rói), over the moon (vui như mở cờ trong bụng). Ngữ pháp: hiện tại hoàn thành (I've made a mistake.), hiện tại tiếp diễn (Your mom is smiling from ear to ear now.).",
      lines:[["A","Oh no! I've made a <b>mistake</b>. The face is too big.","Ôi không! Con vẽ sai rồi. Khuôn mặt to quá."],
       ["B","Let me see. Hmm, it's a really big face!","Cho cô xem nào. Ừm, khuôn mặt to thật!"],
@@ -1884,7 +1884,7 @@ window.SPEAK={ bankLevel:4,
       ["👏","Let's give everyone a big hand!","Cả lớp cho nhau một tràng pháo tay thật to nào!"],
       ["👋","See you next Saturday, little artists!","Hẹn gặp các họa sĩ nhí thứ Bảy tuần sau nhé!"]]}]},
 
-  {id:"m14",n:"Unit 14",ic:"📜",title:"Class rules",span:"Class rules",when:"Tuần 15 · Buổi 29–30",units:["m14"],fresh:["m14"],auto:0,tasks:[
+  {id:"m14",n:"Unit 14",ic:"📜",title:"Class rules",span:"Class rules",when:"Tuần 20–21 · Buổi 40–41 · 3 bài nói",units:["m14"],fresh:["m14"],auto:0,tasks:[
     {type:"talk",title:"It's My Turn!",ic:"⏱️",roles:{"A":["👦","Leo"],"B":["🎨","{name}"]},tip:"Leo giành bút sáp của Bin. Bạn giữ giọng bình tĩnh, nhắc nội quy, giúp bé hiểu cảm xúc của bạn và tự xin lỗi. Thành ngữ: easier said than done (nói thì dễ, làm mới khó), sharing is caring (biết chia sẻ là biết yêu thương). Ngữ pháp: hiện tại hoàn thành (Have you drawn the ladder yet?), hiện tại tiếp diễn (He's nodding!).",
      lines:[["A","Teacher, I want the red crayon! Bin won't give it to me!","Cô ơi, con muốn bút sáp đỏ! Bin không đưa cho con!"],
       ["B","Leo, use your <b>inside voice</b>, please. What happened?","Leo, nói nhỏ thôi con. Có chuyện gì thế?"],
@@ -1963,7 +1963,7 @@ window.SPEAK={ bankLevel:4,
       ["🙋","Who can tell me rule number one? Mia?","Ai nói được điều số một nào? Mia?"],
       ["👏","Yes! Roll up your sleeves. You've got a great memory, everyone!","Đúng rồi! Xắn tay áo. Cả lớp nhớ giỏi lắm!"]]}]},
 
-  {id:"m15",n:"Unit 15",ic:"🚗",title:"Pick-up time",span:"Pick-up time",when:"Tuần 16 · Buổi 31–32",units:["m15"],fresh:["m15"],auto:0,tasks:[
+  {id:"m15",n:"Unit 15",ic:"🚗",title:"Pick-up time",span:"Pick-up time",when:"Tuần 21–22 · Buổi 42–43 · 3 bài nói",units:["m15"],fresh:["m15"],auto:0,tasks:[
     {type:"talk",title:"How Was He Today?",ic:"📈",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Tom đến đón Leo và hỏi con học thế nào. Kể một chuyện tốt, một điều tiến bộ, một gợi ý ở nhà. Thành ngữ: quiet as a mouse (im thin thít), a chatterbox (nhiều chuyện), goes a long way (tích tiểu thành đại). Ngữ pháp: hiện tại hoàn thành (He's become much more confident.), hiện tại tiếp diễn (He's making great progress.).",
      lines:[["A","Hi! I'm here to <b>pick up</b> Leo. How was he today?","Chào em! Anh đến đón Leo. Hôm nay cháu thế nào?"],
       ["B","Hi, Tom! He did really well. He's making great <b>progress</b>.","Chào anh Tom! Cháu học rất tốt ạ. Cháu tiến bộ nhiều lắm."],
@@ -2039,7 +2039,7 @@ window.SPEAK={ bankLevel:4,
       ["📆","I'm excited to see him again <b>next week</b>.","Mình mong gặp lại bé tuần sau."]]}]},
 
   /* ===== Giai đoạn 3 · Phong cách, từ chuyên môn, mạng xã hội, triển lãm (Unit 16–19) ===== */
-  {id:"m16",n:"Unit 16",ic:"☁️",title:"Dreamy and vintage",span:"Dreamy and vintage",when:"Tuần 17 · Buổi 33–34",units:["m16"],fresh:["m16"],auto:0,tasks:[
+  {id:"m16",n:"Unit 16",ic:"☁️",title:"Dreamy and vintage",span:"Dreamy and vintage",when:"Tuần 22–23 · Buổi 44–45 · 3 bài nói",units:["m16"],fresh:["m16"],auto:0,tasks:[
     {type:"talk",title:"What's Your Style?",ic:"👒",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Tom hỏi về phong cách tranh của lớp. Bạn giải thích thơ mộng, cổ điển là gì bằng ví dụ dễ hình dung (sách truyện cổ tích ngày xưa). Thành ngữ: kids will be kids (trẻ con mà), work like a charm (hiệu quả thật). Ngữ pháp: hiện tại hoàn thành (Leo's paintings have changed so much.), hiện tại tiếp diễn (Now he's painting everything green!).",
      lines:[["A","Leo's paintings have changed so much. What's your <b>style</b>?","Tranh của Leo thay đổi nhiều quá. Phong cách của lớp em là gì?"],
       ["B","Thanks for noticing! Our style is <b>dreamy</b> and <b>vintage</b>.","Cảm ơn anh để ý ạ! Phong cách lớp em là thơ mộng và cổ điển."],
@@ -2113,7 +2113,7 @@ window.SPEAK={ bankLevel:4,
       ["💖","That made my day. It was the best compliment for our class.","Câu đó làm mình vui cả ngày. Đó là lời khen tuyệt nhất cho lớp."],
       ["🖼️","Our door is always open. Come and see our paintings anytime.","Lớp lúc nào cũng mở cửa đón mọi người. Mời đến xem tranh bất cứ lúc nào."]]}]},
 
-  {id:"m17",n:"Unit 17",ic:"🎓",title:"Talking about art",span:"Talking about art",when:"Tuần 18 · Buổi 35–36",units:["m17"],fresh:["m17"],auto:0,tasks:[
+  {id:"m17",n:"Unit 17",ic:"🎓",title:"Talking about art",span:"Talking about art",when:"Tuần 23–24 · Buổi 46–47 · 3 bài nói",units:["m17"],fresh:["m17"],auto:0,tasks:[
     {type:"talk",title:"Is That a Portrait?",ic:"👤",roles:{"A":["👱‍♀️","Anna"],"B":["🎨","{name}"]},tip:"Anna xem tranh treo trên tường lớp và hỏi. Bạn giải thích bằng từ chuyên môn đơn giản, kể chuyện Mia vẽ tranh tĩnh vật. Thành ngữ: make my mouth water (thèm chảy nước miếng), can't do something to save my life (dở tệ), the patience of a saint (kiên nhẫn hết mức). Ngữ pháp: hiện tại hoàn thành (I've never seen that at home!), hiện tại tiếp diễn (Her grandma is always asking about her art.).",
      lines:[["A","These paintings are lovely! Is that a <b>portrait</b>?","Tranh đẹp quá! Bức kia là tranh chân dung à?"],
       ["B","Yes. Leo drew his mom.","Dạ vâng. Leo vẽ mẹ."],
@@ -2191,7 +2191,7 @@ window.SPEAK={ bankLevel:4,
       ["🥰","The kids were so proud. Their apples are hanging on our wall now.","Các bé tự hào lắm. Giờ tranh quả táo đang treo trên tường lớp."],
       ["🍏","And yes, Bin ate the real apple after class. Every last bite!","Và đúng vậy, học xong Bin ăn quả táo thật. Không chừa miếng nào!"]]}]},
 
-  {id:"m18",n:"Unit 18",ic:"🌐",title:"Sharing online",span:"Sharing online",when:"Tuần 19 · Buổi 37–38",units:["m18"],fresh:["m18"],auto:0,tasks:[
+  {id:"m18",n:"Unit 18",ic:"🌐",title:"Sharing online",span:"Sharing online",when:"Tuần 24–25 · Buổi 48–49 · 3 bài nói",units:["m18"],fresh:["m18"],auto:0,tasks:[
     {type:"talk",title:"Writing a Caption",ic:"🏷️",roles:{"A":["👩","Sarah"],"B":["🎨","{name}"]},tip:"Sarah (hàng xóm) giúp bạn viết chú thích ảnh bằng tiếng Anh cho trang của lớp, chọn hashtag và gắn thẻ đúng cách. Thành ngữ: draw a blank (bí ý tưởng), less is more (ít mà chất). Ngữ pháp: hiện tại hoàn thành (I've just sent it.), hiện tại tiếp diễn (I'm drawing a blank.).",
      lines:[["B","Sarah, can you help me write a <b>caption</b> in English?","Sarah, bạn giúp mình viết chú thích bằng tiếng Anh được không?"],
       ["A","Sure! What's the photo?","Được chứ! Ảnh gì thế?"],
@@ -2265,7 +2265,7 @@ window.SPEAK={ bankLevel:4,
       ["➕","Please <b>follow</b> us!","Mọi người theo dõi lớp nhé!"],
       ["😊","Watch your little artists grow, week by week.","Hãy xem các họa sĩ nhí lớn lên từng tuần."]]}]},
 
-  {id:"m19",n:"Unit 19",ic:"🏆",title:"Our art show",span:"Our art show",when:"Tuần 20 · Buổi 39–40",units:["m19"],fresh:["m19"],auto:0,tasks:[
+  {id:"m19",n:"Unit 19",ic:"🏆",title:"Our art show",span:"Our art show",when:"Tuần 25–26 · Buổi 50–51 · 3 bài nói",units:["m19"],fresh:["m19"],auto:0,tasks:[
     {type:"talk",title:"You're Invited!",ic:"💌",roles:{"A":["👨","Tom"],"B":["🎨","{name}"]},tip:"Mời Tom và gia đình đến buổi triển lãm tranh cuối khóa. Nói ngày, giờ, địa điểm, có gì ở buổi đó, trả lời các câu hỏi của Tom. Thành ngữ: spill the beans (lỡ miệng nói trước), the more the merrier (càng đông càng vui), wouldn't miss it for the world (nhất định không bỏ lỡ). Ngữ pháp: hiện tại hoàn thành (Have you told him yet?), hiện tại tiếp diễn (They're visiting from Canada that week!).",
      lines:[["B","Tom, here's an <b>invitation</b> for your family.","Anh Tom, đây là thiệp mời cho gia đình anh."],
       ["A","Oh, what's the occasion?","Ồ, dịp gì thế em?"],
@@ -2343,7 +2343,7 @@ window.SPEAK={ bankLevel:4,
       ["👏","Let's give our young artists a big <b>round of applause</b>!","Mọi người cho các họa sĩ nhí một tràng pháo tay thật lớn nhé!"],
       ["🙏","<b>Thank you for coming</b>, everyone! Enjoy the show!","Cảm ơn mọi người đã đến! Chúc mọi người xem tranh vui vẻ!"]]}]},
   /* ===== Giai đoạn 4 · Tư vấn chuyên sâu, họa cụ, lớp online, tin nhắn mẫu (Unit 20–23, từ giáo án cô soạn) ===== */
-  {id:"m20",n:"Unit 20",ic:"❓",title:"Parents' questions",span:"Parents' questions",when:"Tuần 21 · Buổi 41–42",units:["m20"],fresh:["m20"],auto:0,tasks:[
+  {id:"m20",n:"Unit 20",ic:"❓",title:"Parents' questions",span:"Parents' questions",when:"Tuần 26–27 · Buổi 52–53 · 3 bài nói",units:["m20"],fresh:["m20"],auto:0,tasks:[
     {type:"talk",title:"Is My Child Too Young?",ic:"🧒",roles:{"A":["👩","Emma"],"B":["🎨","{name}"]},tip:"Emma có con 4 tuổi chưa nói được tiếng Việt và chồng muốn học vẽ. Trả lời về độ tuổi, sĩ số, ngôn ngữ, lớp người lớn. Thành ngữ: kids will be kids (trẻ con mà), it's never too late (không bao giờ là quá muộn), the more the merrier (càng đông càng vui). Ngữ pháp: hiện tại hoàn thành (Have you ever taught kids that young?), hiện tại tiếp diễn (I'm looking for an art class for my son.).",
      lines:[["A","Hi! I'm looking for an art class for my son.","Chào em! Chị đang tìm lớp vẽ cho con trai."],
       ["B","Hi, welcome! How old is he?","Chào chị, mời chị vào! Bé mấy tuổi rồi ạ?"],
@@ -2424,7 +2424,7 @@ window.SPEAK={ bankLevel:4,
       ["📁","Want to see my work? My <b>portfolio</b> is on Instagram.","Muốn xem tranh của tôi? Bộ tranh ở trên Instagram."],
       ["❓","Do you have any questions?","Bạn có câu hỏi nào không?"],
       ["😊","I'd love to meet your family!","Tôi rất mong được gặp gia đình bạn!"]]}]},
-  {id:"m21",n:"Unit 21",ic:"🖌️",title:"Paints and brushes",span:"Paints and brushes",when:"Tuần 22 · Buổi 43–44",units:["m21"],fresh:["m21"],auto:0,tasks:[
+  {id:"m21",n:"Unit 21",ic:"🖌️",title:"Paints and brushes",span:"Paints and brushes",when:"Tuần 27–28 · Buổi 54–55 · 3 bài nói",units:["m21"],fresh:["m21"],auto:0,tasks:[
     {type:"talk",title:"Why Is It More Expensive?",ic:"🧴",roles:{"A":["👩","Rachel"],"B":["🎨","{name}"]},tip:"Rachel hỏi vì sao học phí cao hơn chỗ khác. Giải thích họa cụ: màu, giấy, cọ. Không chê chỗ khác. Thành ngữ: like night and day (khác một trời một vực), you get what you pay for (tiền nào của nấy), worth every penny (đáng đồng tiền). Ngữ pháp: hiện tại hoàn thành (I've checked a few studios.), hiện tại tiếp diễn (I'm looking at your price list right now.).",
      lines:[["A","Hi! I'm looking at your price list right now.","Chào em! Chị đang xem bảng học phí của em đây."],
       ["B","Hi, Rachel! Do you have any questions?","Chào chị Rachel! Chị có thắc mắc gì không ạ?"],
@@ -2504,7 +2504,7 @@ window.SPEAK={ bankLevel:4,
       ["🖼️","When you take it off, you get a clean white frame!","Bóc ra là có khung trắng sạch đẹp!"],
       ["❌","You don't need to bring anything. Everything is here.","Bạn không cần mang gì cả. Ở đây có hết."],
       ["🛍️","Want to paint at home? Ask me for a <b>shopping list</b>.","Muốn vẽ ở nhà? Hỏi tôi danh sách mua đồ nhé."]]}]},
-  {id:"m22",n:"Unit 22",ic:"💻",title:"Teaching online",span:"Teaching online",when:"Tuần 23 · Buổi 45–46",units:["m22"],fresh:["m22"],auto:0,tasks:[
+  {id:"m22",n:"Unit 22",ic:"💻",title:"Teaching online",span:"Teaching online",when:"Tuần 28–29 · Buổi 56–57 · 3 bài nói",units:["m22"],fresh:["m22"],auto:0,tasks:[
     {type:"talk",title:"Can You Hear Me?",ic:"🎤",roles:{"A":["👧","Mia"],"B":["🎨","{name}"]},tip:"Đầu buổi học online với Mia (8 tuổi). Kiểm tra tiếng, hình, đường truyền, rồi bắt đầu vẽ. Thành ngữ: a piece of cake (dễ như ăn kẹo), easier said than done (nói thì dễ, làm mới khó), loud and clear (rõ mồn một). Ngữ pháp: hiện tại hoàn thành (I've just fixed it.), hiện tại tiếp diễn (Today, we're painting a cloud.).",
      lines:[["B","Hi, Mia! Can you <b>hear</b> me okay?","Chào Mia! Con nghe cô rõ không?"],
       ["A","Hi, teacher! Yes, I can.","Chào cô! Dạ, con nghe rõ ạ."],
@@ -2580,7 +2580,7 @@ window.SPEAK={ bankLevel:4,
       ["✅","I've already tested everything, so we're good to go.","Cô đã kiểm tra mọi thứ rồi, nên mình sẵn sàng rồi."],
       ["🙋","Raise your hand if you're feeling excited!","Bạn nào đang thấy háo hức thì giơ tay nào!"],
       ["😊","Are you ready? Let's paint and have a blast!","Sẵn sàng chưa? Mình vẽ và chơi thật vui nhé!"]]}]},
-  {id:"m23",n:"Unit 23",ic:"💌",title:"Message templates",span:"Message templates",when:"Tuần 24 · Buổi 47–48",units:["m23"],fresh:["m23"],auto:0,tasks:[
+  {id:"m23",n:"Unit 23",ic:"💌",title:"Message templates",span:"Message templates",when:"Tuần 29–30 · Buổi 58–59 · 3 bài nói",units:["m23"],fresh:["m23"],auto:0,tasks:[
     {type:"talk",title:"A Parent Messages Us",ic:"💬",roles:{"A":["👩","Sarah"],"B":["🎨","{name}"]},tip:"Nhắn tin tư vấn qua Zalo/WhatsApp từ đầu đến khi chốt học thử. Tập gõ thật nhanh, thay [học phí] bằng số thật. Thành ngữ: fit right in (hòa nhập ngay), fingers crossed (cầu may), in good hands (được chăm sóc chu đáo). Ngữ pháp: hiện tại hoàn thành (Has she taken art classes before?), hiện tại tiếp diễn (She's always drawing at home.).",
      lines:[["A","Hi! I'm interested in your art class. Can you give me some information?","Chào bạn! Mình quan tâm lớp vẽ của bạn. Bạn cho mình xin thông tin nhé?"],
       ["B","Hi! <b>Thanks for reaching out</b>. May I ask <b>how old</b> your child is?","Chào bạn! Cảm ơn bạn đã liên hệ. Cho mình hỏi bé nhà bạn mấy tuổi ạ?"],
