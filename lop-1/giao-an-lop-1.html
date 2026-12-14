@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/course.css?v=20261209nx">
 <script src="../assets/cta.js?v=20261202cta" defer></script>
-<link rel="stylesheet" href="../assets/speaking.css?v=20261205sp2">
+<link rel="stylesheet" href="../assets/speaking.css?v=20261215th">
 <style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}</style>
 </head>
 <body>
@@ -38,7 +38,7 @@ window.SPEAK={
  lead:'Talk every day: 16 units, Math and Science words, fairy tales and speeches.',
  kid:'Nam', rate:0.88, shortSent:/^u[1-4]$/, /* 🚇 Metro: Unit 1–4 chỉ dùng câu ngắn 3–5 chữ (assets/word-games.js, maxWords) */ waitWord:650, guideName:'Lộ trình',
  guideTitle:'Giáo án tiếng Anh lớp 1',
- guideSub:'', guideTypes:false, cards:true, games:true, gamePick:8, /* mỗi bài 8 trò, bài sau bộ khác (speaking.js pickGames) */
+ guideSub:'', guideTypes:false, cards:true, games:true, dropGames:["listen","look","fill","say"], /* bỏ 4 trò chọn đáp án nhàm chán, giữ 🎴 Memory (speaking.js pickGames) */
  tableTitle:'Lịch học cả năm', tableHead:['Bài','Khi nào','Nội dung','Bài nói'],
  hello:'Hello, everyone. My name is {name}. I\'m six years old.',
  units:LopHocVocab.mix(LopHocVocab.units("lop-1"), LopHocVocab.units("mau-giao", { prefix:"p" })) /* từ vựng: assets/vocab/lop-1.js; 📒 Words I know (pa1–pc10): assets/vocab/mau-giao.js */,
@@ -915,7 +915,7 @@ window.SPEAK={
 <script src="../assets/mystery.js?v=20261202mbx"></script>
 <script src="../assets/word-games.js?v=20261210img"></script>
 <script src="../assets/more-games.js?v=20261215l4"></script>
-<script src="../assets/speaking.js?v=20261215gp"></script>
+<script src="../assets/speaking.js?v=20261215th"></script>
 <script src="../assets/kidnav.js?v=20261128hero"></script>
 <script src="../assets/flags.js?v=20261205a"></script>
 </body>

@@ -1121,18 +1121,8 @@
   function learnedFirst(p) { return shuffle(p.filter(function (x) { return x.st !== "m"; })).concat(shuffle(p.filter(function (x) { return x.st === "m"; }))); }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  /* SPEAK.gamePick = n (Giáo án lớp 1, cô dặn 2026-12-15 "game đơn điệu"): mỗi bài chỉ bày n trò, bài sau một bộ khác.
-     Luôn có 👂 Listen and choose mở đầu; các trò còn lại trộn xen kẽ ba nhóm (trò cơ bản · word-games · more-games)
-     rồi cắt n-1 trò bắt đầu từ vị trí theo số thứ tự bài → mỗi bộ đủ kiểu, cả năm vẫn chơi hết mọi trò. */
-  function pickGames(r, list) {
-    var n = D.gamePick; if (!n || list.length <= n) return list;
-    var first = list.filter(function (g) { return g[0] === "listen"; }), rest = list.filter(function (g) { return g[0] !== "listen"; });
-    var B = [rest.filter(function (g) { return !/^(wg|mg)-/.test(g[0]); }), rest.filter(function (g) { return /^wg-/.test(g[0]); }), rest.filter(function (g) { return /^mg-/.test(g[0]); })], mix = [];
-    for (var i = 0; mix.length < rest.length; i++) B.forEach(function (b) { if (b[i]) mix.push(b[i]); });
-    var k = D.reviews.filter(function (x) { return !x.teach; }).indexOf(r), m = n - first.length, out = [];
-    for (var j = 0; j < m; j++) out.push(mix[((k < 0 ? 0 : k) * m + j) % mix.length]);
-    return first.concat(out);
-  }
+  /* SPEAK.dropGames = [mã trò] (Giáo án lớp 1, cô dặn 2026-12-15: Listen and choose, Look and choose, Fill the gap, Say it! nhàm chán, bỏ; giữ Memory) */
+  function pickGames(r, list) { var d = D.dropGames || []; return list.filter(function (g) { return d.indexOf(g[0]) < 0; }); }
   function gamesBlock(r) {
     var P = poolOf(r), ex = P.some(function (x) { return x.ex; });
     return { cls: "sk-games", id: "games", body: '<div class="sk-gtabs">' + pickGames(r, GAMES.filter(function (g) { return (g[0] !== "fill" && g[0] !== "wg-metro" && g[0].indexOf("mg-") !== 0) || ex; })).map(function (g) {
@@ -1158,6 +1148,7 @@
     if (window.WordGames) WordGames.stop();
     if (window.MoreGames) MoreGames.stop();
     if (window.KidGames) KidGames.stop();
+    var gb0 = gbox(); if (gb0) { gb0.removeAttribute("data-th"); gb0.classList.remove("won"); } /* bỏ cảnh của trò chọn đáp án trước */
     var WG = type.indexOf("wg-") === 0 ? window.WordGames : type.indexOf("mg-") === 0 ? window.MoreGames : type.indexOf("kg-") === 0 ? window.KidGames : null;
     if (WG) return WG.start(type.slice(3), gbox(), { words: pool.map(function (x) { return [x.ic, x.w]; }),
       sentences: pool.filter(function (x) { return x.ex; }).map(function (x) { return plain(fill(x.ex)); }), young: WG_YOUNG,
@@ -1177,24 +1168,34 @@
     var back = '<button class="sp-btn" type="button" data-g="g-prev"' + (G.i ? "" : " disabled") + ' aria-label="Back">◀</button>';
     return '<div class="sk-ctl" style="margin-top:10px">' + back + (G.type === "say" ? "" : '<button class="sp-btn go" type="button" data-g="g-next">Next ▶</button>') + "</div>";
   }
+  /* Cảnh cho các trò chọn đáp án (Listen, Look, Fill the gap, Say it): mỗi câu một cảnh khác nhau, nút đáp án theo cảnh,
+     trả lời đúng có hiệu ứng riêng (cô dặn 2026-12-15: trò này đơn điệu). CSS: .sk-gbox[data-th] trong speaking.css. */
+  var GTH = [["space", "🚀 ✨ 🌙 ⭐"], ["garden", "🐝 🌻 🌷 🦋"], ["sea", "🐠 🐙 🐚 🐳"], ["candy", "🍭 🍬 🧁 🍩"], ["train", "🚂 🚃 🚃 🚃"]];
+  function gTheme(box) {
+    if (G.th == null) G.th = Math.floor(Math.random() * GTH.length);
+    var t = GTH[(G.th + G.i) % GTH.length]; box.setAttribute("data-th", t[0]);
+    return '<div class="sk-gdeco" aria-hidden="true">' + t[1].split(" ").map(function (e, k) { return '<b style="animation-delay:' + (k * 0.3) + 's">' + e + "</b>"; }).join("") + "</div>";
+  }
   function gameShow() {
     var box = gbox(); if (!box || !G) return;
+    box.removeAttribute("data-th"); box.classList.remove("won");
     if (G.i >= G.list.length) return gameEnd();
     box.scrollIntoView({ block: "nearest", behavior: "smooth" });
     var it = G.list[G.i]; G.miss = false;
+    var TH = /^(listen|look|fill|say)$/.test(G.type) ? gTheme(box) : "";
     if (G.type === "listen") {
-      box.innerHTML = gTop() + '<div class="sk-gq"><button class="sp-btn go" type="button" data-g="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
+      box.innerHTML = TH + gTop() + '<div class="sk-gq"><button class="sp-btn go" type="button" data-g="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
         options(it, 4, "ic").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '" aria-label="picture">' + icon(o.ic) + "</button>"; }).join("") + "</div>" + gNav();
       setTimeout(function () { speak(it.w, { rate: 0.8, queue: true }); }, 300);
     } else if (G.type === "look") {
-      box.innerHTML = gTop() + '<div class="sk-gq"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><span class="muted">What is it?</span></div><div class="sk-opts words">' +
+      box.innerHTML = TH + gTop() + '<div class="sk-gq"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><span class="muted">What is it?</span></div><div class="sk-opts words">' +
         options(it, 4, "w").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>" + gNav();
     } else if (G.type === "fill") {
       var gap = fill(it.ex).replace(/<b>[\s\S]*?<\/b>/, '<span class="sk-gap">____</span>');
-      box.innerHTML = gTop() + '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gsent">' + gap + '</p></div><div class="sk-opts words">' +
+      box.innerHTML = TH + gTop() + '<div class="sk-gq col"><span class="sk-gpic sm" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gsent">' + gap + '</p></div><div class="sk-opts words">' +
         options(it, 3, "w").map(function (o) { return '<button class="sk-opt" type="button" data-g="ans" data-w="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>" + gNav();
     } else if (G.type === "say") {
-      box.innerHTML = gTop() + '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gword" id="gWord" hidden>' + esc(it.w) + "</p>" +
+      box.innerHTML = TH + gTop() + '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span><p class="sk-gword" id="gWord" hidden>' + esc(it.w) + "</p>" +
         '<p class="sk-gmsg" id="gMsg">' + (SR ? "Say the word!" : "Say the word, then check!") + "</p></div>" +
         '<div class="sk-ctl">' + (SR ? '<button class="sp-btn go" type="button" data-g="mic">🎤 Say it</button>' : "") +
         '<button class="sp-btn" type="button" data-g="hint">🔊 Help</button>' +
@@ -1205,7 +1206,7 @@
     var it = G.list[G.i], ok = btn.getAttribute("data-w") === it.w;
     if (!ok) { btn.classList.add("bad"); btn.disabled = true; G.miss = true; chime(false); return; }
     if (!G.miss) G.score++; G.res[G.i] = !G.miss;
-    btn.classList.add("ok"); $$(".sk-opt").forEach(function (b) { b.disabled = true; }); chime(true);
+    btn.classList.add("ok", "win"); var gb = gbox(); if (gb) gb.classList.add("won"); $$(".sk-opt").forEach(function (b) { b.disabled = true; }); chime(true);
     var next = function () { G.i++; gameShow(); };
     if (G.type === "fill") { var s = $(".sk-gsent"); if (s) s.innerHTML = fill(it.ex); speak(plain(fill(it.ex)), { onend: function () { setTimeout(next, 500); } }); }
     else { speak(it.w, { rate: 0.8 }); setTimeout(next, 1300); }
