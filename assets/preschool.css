@@ -375,3 +375,7 @@ img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}
 @media (prefers-reduced-motion:reduce){.g-guide .gg-steps{animation:none}}
 /* Mầm non: hướng dẫn đã nằm ở dải How to play (.g-guide) → ẩn dòng chữ hướng dẫn trong khung trò (word-games.js .lg-head .muted) */
 #game .lg-head .muted{display:none}
+/* Bảng chọn hình vừa một màn hình (cô dặn 2026-12-15: màn 100% thấy quá to, phải cuộn) */
+.g-opts{max-width:min(520px,max(280px,calc((100vh - 330px) * 1.6)))}
+.g-opts.n2{max-width:min(360px,max(240px,calc((100vh - 330px) * 1.9)))}
+.g-opts.n4{max-width:min(620px,max(320px,calc((100vh - 330px) * 3.6)))}

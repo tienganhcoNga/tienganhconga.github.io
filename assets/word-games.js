@@ -371,7 +371,7 @@
     ".lg-bub2.wrong{animation-play-state:paused;border-color:var(--lg-bad)}" +
     "@keyframes lgRise{to{transform:translateY(calc(-340px - 200px))}}@keyframes lgPop{to{transform:scale(1.6);opacity:0}}" +
     /* 📹 Video call */
-    ".lg-call{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:560px;margin:0 auto;padding:10px;border-radius:22px;background:#202124}" +
+    ".lg-call{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:min(560px,max(300px,calc((100vh - 330px) * 1.25)));margin:0 auto;padding:10px;border-radius:22px;background:#202124}" +
     ".lg-tile2{position:relative;aspect-ratio:4/3;border-radius:14px;border:4px solid transparent;cursor:pointer;padding:0;display:grid;place-items:center;font-size:3.6rem;line-height:1;transition:border-color .2s,transform .15s}" +
     ".lg-tile2:hover,.lg-tile2:focus-visible{transform:scale(1.03)}.lg-tile2 img{height:1em;width:auto}.lg-tile2 .ball{width:1em;height:1em}" +
     ".lg-tile2 .fr{position:absolute;left:8px;bottom:6px;font-size:1.6rem;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 6px}" +
