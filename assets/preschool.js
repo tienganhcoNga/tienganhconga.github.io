@@ -372,6 +372,14 @@
     });
   });
   /* Mỗi bài có thêm trò "🎁 Mystery box" (assets/mystery.js): hộp quà bí mật, bé nói to tên hình thì hộp mở. */
+  function mixGames(list, seed, cap) {
+    /* Cô dặn 2026-12-15: mỗi Unit xáo thứ tự trò (bé không nhớ vị trí), tối đa 15 trò; Unit sau trượt cửa sổ 5 trò → có trò mới, vài Unit sau gặp lại trò cũ */
+    function rnd(s) { return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+    function sh(a, s) { var r = rnd(s), b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+    seed = Math.abs(seed | 0); var out = list;
+    if (list.length > cap) { var all = sh(list, 7), st = (seed * 5) % all.length; out = []; for (var i = 0; i < cap; i++) out.push(all[(st + i) % all.length]); }
+    return sh(out, seed * 31 + 11);
+  }
   function gamesOf(u) {
     if (!u._gs) {
       u._gs = [];
@@ -387,7 +395,8 @@
       /* 🏎️ 🎣 🚂 💂 (assets/word-games.js, bản Mầm non: chỉ nghe và hình, không có chữ) */
       if (window.WordGames) WordGames.list(true).forEach(function (g) { u._gs.push({ type: "wg", kind: g[0], name: g[1] + " " + g[2] }); });
       /* 🌑 🦊 🏠 🐹 🎴 (assets/kid-games.js, thêm 2026-12-10: Mầm non ít trò) */
-      if (window.KidGames) KidGames.list([]).forEach(function (g) { u._gs.push({ type: "kg", kind: g[0], name: g[1] + " " + g[2] }); });
+      if (window.KidGames) KidGames.list([]).forEach(function (g) { u._gs.push({ type: "kg", kind: g[0], name: g[1] + " " + g[2] }); });      var sd = 0; String(u.id || u.title || u.name || "").split("").forEach(function (c) { sd = (sd * 31 + c.charCodeAt(0)) % 100003; });
+      u._gs = mixGames(u._gs, sd, 15);
     }
     return u._gs;
   }

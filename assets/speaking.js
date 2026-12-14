@@ -1124,7 +1124,15 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* SPEAK.dropGames = [mã trò] (Giáo án lớp 1, cô dặn 2026-12-15: Listen and choose, Look and choose, Fill the gap, Say it! nhàm chán, bỏ; giữ Memory) */
-  function pickGames(r, list) { var d = D.dropGames || []; return list.filter(function (g) { return d.indexOf(g[0]) < 0; }); }
+  function mixGames(list, seed, cap) {
+    /* Cô dặn 2026-12-15: mỗi Unit xáo thứ tự trò (bé không nhớ vị trí), tối đa 15 trò; Unit sau trượt cửa sổ 5 trò → có trò mới, vài Unit sau gặp lại trò cũ */
+    function rnd(s) { return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+    function sh(a, s) { var r = rnd(s), b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+    seed = Math.abs(seed | 0); var out = list;
+    if (list.length > cap) { var all = sh(list, 7), st = (seed * 5) % all.length; out = []; for (var i = 0; i < cap; i++) out.push(all[(st + i) % all.length]); }
+    return sh(out, seed * 31 + 11);
+  }
+  function pickGames(r, list) { var d = D.dropGames || [], k = (D.reviews || []).indexOf(r); return mixGames(list.filter(function (g) { return d.indexOf(g[0]) < 0; }), k < 0 ? 0 : k, D.gameCap || 15); }
   function gamesBlock(r) {
     var P = poolOf(r), ex = P.some(function (x) { return x.ex; });
     return { cls: "sk-games", id: "games", body: '<div class="sk-gtabs">' + pickGames(r, GAMES.filter(function (g) { return (g[0] !== "fill" && g[0] !== "wg-metro" && g[0].indexOf("mg-") !== 0) || ex; })).map(function (g) {
