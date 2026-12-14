@@ -364,3 +364,12 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 .say-in-speak .say-head .btn{margin-left:auto}
 /* emoji động (preschool.js ani) */
 img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}
+
+/* Hướng dẫn chơi trên mỗi trò (preschool.js guide) */
+.g-guide{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#fff8e1;border:2px dashed #ffcc66}
+.g-guide .gg-say{min-width:52px;min-height:52px;border-radius:50%;border:0;background:#ffcc66;font-size:26px;cursor:pointer}
+.g-guide .gg-steps{font-size:30px;letter-spacing:4px;white-space:nowrap}
+.g-guide .gg-steps{animation:ggPulse 1.6s ease-in-out 3}
+.g-guide .gg-txt{font-size:18px;flex:1;min-width:180px}
+@keyframes ggPulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.g-guide .gg-steps{animation:none}}

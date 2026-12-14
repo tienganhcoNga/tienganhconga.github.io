@@ -288,6 +288,7 @@
     h += songBlock(u);
     var gs = gamesOf(u);
     h += KID.panel("games", { body: '<div class="gtabs">' + gs.map(function (g, k) { var m = /^(\S+)\s+(.*)$/.exec(g.name) || [0, "🎮", g.name]; return '<button class="chip gt" type="button" data-g="' + k + '" aria-pressed="' + (k === 0) + '"><span class="e" aria-hidden="true">' + m[1] + "</span><small>" + esc(m[2]) + "</small></button>"; }).join("") + "</div>" +
+      '<div class="g-guide" id="gguide" hidden></div>' +
       '<div class="gq"><div class="game" id="game" aria-live="polite"></div><aside class="gside" id="gside" hidden></aside></div>' });
     h += sayIn + speechBlock(u);
     h += hwBlock(u);
@@ -420,6 +421,42 @@
     speak(G.cfg.listen ? "Listen and find it!" : GI[G.cfg.type] || "Let's play!");
     if (G.say && ROUND[G.cfg.type]) speak(G.say, { queue: true });
   }
+  /* Hướng dẫn chơi (cô dặn 2026-12-15 "trò chơi mầm non nên có hướng dẫn"): dải trên mỗi trò = hình các bước (bé chưa đọc chữ) + câu tiếng Anh
+     + nghĩa tiếng Việt khi bật Song ngữ + nút 🔊 nghe lại. Khoá: kiểu trò (GI) hoặc mã trò kg/wg/sg. */
+  var HOW = {
+    pick: ["👂 👆 ⭐", "Listen and tap the picture!", "Nghe rồi bấm vào hình đúng."],
+    count: ["👀 🔢 👆", "Count and tap the number!", "Đếm rồi bấm vào số đúng."],
+    scene: ["👂 🔍 👆", "Listen and find it in the picture!", "Nghe rồi tìm trong tranh."],
+    basket: ["👂 👆 🧺", "Listen and put it in the basket!", "Nghe rồi bỏ đúng đồ vào giỏ."],
+    match: ["👆 🐶 ➜ 👆 🏃", "Tap an animal. Then tap what it can do!", "Bấm một con vật, rồi bấm việc nó làm được."],
+    phrase: ["👀 💬 👆", "Look and tap what you say!", "Nhìn tranh rồi bấm câu nên nói."],
+    listen: ["👂 🔍 👆", "Listen and find it!", "Nghe rồi tìm hình đúng."],
+    simon: ["🧍 👂 🙌", "Stand up! Listen and do it!", "Đứng lên, nghe rồi làm theo."],
+    mystery: ["🎁 👂 🗣️", "What's in the box? Say it!", "Đoán xem trong hộp có gì, nói to lên."],
+    shadow: ["👂 🌑 👆", "Listen and tap the shadow!", "Nghe rồi bấm vào cái bóng đúng."],
+    fox: ["👂 👆 🦊", "Listen and give it to Foxy!", "Nghe rồi đưa đúng đồ cho bạn Cáo."],
+    home: ["👂 👆 🐰 🏠", "Listen and tap the stone. Help Bunny hop home!", "Nghe rồi bấm hòn đá đúng để Thỏ nhảy về nhà."],
+    peek: ["👂 👀 👆", "Listen. When you see it, tap it fast!", "Nghe, thấy hình đúng hiện lên thì bấm thật nhanh."],
+    pairs: ["👆 👆 🎴🎴", "Find two pictures that are the same!", "Lật thẻ, tìm hai hình giống nhau."],
+    memory: ["👆 👆 🎴🎴", "Find two pictures that are the same!", "Lật thẻ, tìm hai hình giống nhau."],
+    race: ["👂 👆 🏎️", "Listen and tap the picture. Win the race!", "Nghe rồi bấm hình đúng để xe về đích."],
+    fish: ["👂 👆 🎣", "Listen and catch the right fish!", "Nghe rồi câu con cá có hình đúng."],
+    train: ["👂 👆 👆 🚂", "Listen. Tap the pictures in order!", "Nghe rồi bấm các hình theo đúng thứ tự."],
+    guard: ["👂 👀 👍 👎", "Is it the same? Tap yes or no!", "Nghe và nhìn: giống thì bấm có, khác thì bấm không."],
+    sun: ["👂 👆 🌻", "Listen and tap the picture. Grow a sunflower!", "Nghe rồi bấm hình đúng để hoa lớn lên."],
+    spider: ["👂 👆 🕷️", "Listen and tap the picture. Help the spider climb!", "Nghe rồi bấm hình đúng để nhện leo lên."],
+    monster: ["👂 👆 👾", "Listen and feed the monster the right picture!", "Nghe rồi cho quái vật ăn đúng hình."],
+    castle: ["👂 👆 🏰", "Listen and tap the picture. Build the castle!", "Nghe rồi bấm hình đúng để xây lâu đài."],
+    witch: ["👀 👆 🧪", "Look at the picture. Tap its word!", "Nhìn hình rồi bấm vào chữ của nó."],
+    wand: ["👀 👆 ✨", "Look at the picture. Tap its word!", "Nhìn hình rồi bấm vào chữ của nó."]
+  };
+  function howOf(cfg) { return HOW[cfg.kind] || HOW[cfg.listen ? "listen" : cfg.type] || null; }
+  function guide(cfg) {
+    var el = $("#gguide"); if (!el) return; var h = howOf(cfg);
+    el.hidden = !h; if (!h) return;
+    el.innerHTML = '<button class="gg-say" type="button" data-act="g-guide" aria-label="Listen to how to play">🔊</button>' +
+      '<span class="gg-steps" aria-hidden="true">' + h[0] + '</span><span class="gg-txt"><b class="en">How to play: </b><span class="en">' + esc(h[1]) + "</span>" + vi(h[2]) + "</span>";
+  }
   function startGame(k) {
     $$(".gtabs .chip").forEach(function (c) { c.setAttribute("aria-pressed", +c.getAttribute("data-g") === k); });
     var cfg = gamesOf(cur)[k];
@@ -429,6 +466,7 @@
     if (window.KidGames) KidGames.stop();
     if (window.SceneGames) SceneGames.stop();
     var box = $("#game");
+    guide(cfg);
     side();
     if (cfg.type === "kg") return KidGames.start(cfg.kind, box, { words: cur.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }),
       icon: function (h) { return h; }, speak: speak, esc: esc, shuffle: shuffle, KID: KID, chime: chime, SPK: SPK,
@@ -608,6 +646,7 @@
     if (a) {
       var act = a.getAttribute("data-act");
       if (act === "hear") speak(G.say);
+      if (act === "g-guide") { var hw = G && howOf(G.cfg); if (hw) speak(hw[1]); return; }
       if (act === "replay") { startGame(G ? G.k : 0); gameIntro(); }
       if (act === "g-wrong") retryWrong();
       if (act === "cmd") nextCmd(false);
