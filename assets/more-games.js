@@ -792,6 +792,7 @@
     ".lg-tile2{font-size:min(6rem,13vw)!important}" +
     ".sg-opts.pics .sg-o,.lg-opts.pics .lg-opt,.sk-opts.pics .sk-opt{font-size:min(5rem,12vw)!important}" +
     ".sg-pic{font-size:min(6.5rem,16vw)!important}" +
+    ".opt .ic:has(svg.pos),.sg-o:has(svg.pos),.lg-opt:has(svg.pos),.sk-opt:has(svg.pos),.kg-opt:has(svg.pos),.lg-tile2:has(svg.pos),.lg-rx:has(svg.pos),.lg-fish .fw:has(svg.pos){font-size:4rem!important}" +
     /* 🌑 Shadows, Foxy, Hop home · 👏 Reactions · 🎣 Go fishing: hình to hơn */
     ".kg-opt{width:min(180px,28vw)!important;height:min(180px,28vw)!important;font-size:min(7rem,17vw)!important}" +
     ".lg-scr{height:240px!important}.lg-scr .me{font-size:7.5rem!important}" +

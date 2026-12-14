@@ -529,6 +529,8 @@
     ".lg-scr{height:240px!important}.lg-scr .me{font-size:7.5rem!important}" +
     ".lg-rx{width:min(96px,17vw)!important;height:min(96px,17vw)!important;font-size:min(3.8rem,10vw)!important}" +
     ".lg-fish{width:200px!important}.lg-fish .fe{font-size:3.8rem!important}.lg-fish .fw{font-size:1.35rem!important}.lg-fish.pic .fw{font-size:3.2rem!important;padding:8px!important}" +
-    ".lg-bub2{font-size:3.4rem!important}";
+    ".lg-bub2{font-size:3.4rem!important}"
+    ".opt .ic:has(svg.pos),.sg-o:has(svg.pos),.lg-opt:has(svg.pos),.sk-opt:has(svg.pos),.kg-opt:has(svg.pos),.lg-tile2:has(svg.pos),.lg-rx:has(svg.pos),.lg-fish .fw:has(svg.pos){font-size:4rem!important}" +
+    "";
   document.head.appendChild(st);
 })();
