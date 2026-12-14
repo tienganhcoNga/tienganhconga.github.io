@@ -163,14 +163,6 @@ img.sk-img{display:inline-block;width:1.2em;height:1.2em;object-fit:contain;vert
 .sk-hide .sk-txt b{color:var(--lacquer);border-bottom:3px dashed var(--lacquer)}
 .sk-hide .sk-txt .sk-nm{color:transparent;border-color:var(--pink)}
 .sk-hide .sk-ln.peek .sk-txt,.sk-hide .sk-ln.peek .sk-txt .sk-nm{color:var(--ink)}
-/* 🧠 From memory (Lớp 1): ẩn cả chữ, từ khóa và tranh; chỉ còn số câu. Bấm ô (peek) thì hiện lại */
-.sk-recall .sk-ln{position:relative}
-.sk-recall .sk-txt,.sk-recall .sk-txt b,.sk-recall .sk-txt .sk-nm{color:transparent!important;border-color:transparent!important}
-.sk-recall .sk-art,.sk-recall .sk-pic,.sk-recall .sk-av{visibility:hidden}
-.sk-recall .sk-ln:not(.peek)::before{content:attr(data-n);position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:var(--f-display);font-weight:800;font-size:1.6rem;color:var(--lacquer);opacity:.55}
-.sk-recall .sk-ln.peek .sk-txt,.sk-recall .sk-ln.peek .sk-txt b,.sk-recall .sk-ln.peek .sk-txt .sk-nm{color:var(--ink)!important}
-.sk-recall .sk-ln.peek .sk-txt b{color:var(--lacquer)!important}
-.sk-recall .sk-ln.peek .sk-art,.sk-recall .sk-ln.peek .sk-pic,.sk-recall .sk-ln.peek .sk-av{visibility:visible}
 
 /* hội thoại */
 .sk-chat{display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
