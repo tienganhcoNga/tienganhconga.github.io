@@ -362,3 +362,5 @@ html.sp-lock,html.sp-lock body{overflow:hidden}
 /* Say gộp vào Speak (2026-12-15): khối hội thoại đầu bước Speak */
 .say-in-speak .say-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--f-display);font-size:1.2rem;margin-bottom:8px}
 .say-in-speak .say-head .btn{margin-left:auto}
+/* emoji động (preschool.js ani) */
+img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}

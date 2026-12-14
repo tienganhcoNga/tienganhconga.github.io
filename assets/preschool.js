@@ -352,7 +352,16 @@
   }
   function vis(o, big) {
     if (o.x && o.x.color) return '<span class="ball" style="--c:' + o.x.color + '" aria-hidden="true"></span>';
-    return '<span class="ic" aria-hidden="true">' + o.ic + "</span>";
+    return '<span class="ic" aria-hidden="true">' + ani(o.ic) + "</span>";
+  }
+  /* Hình động (cô dặn 2026-12-15: bé dễ hiểu hơn): emoji đơn thì dùng bản động Noto Animated Emoji của Google;
+     emoji nào chưa có bản động (ảnh lỗi) thì tự quay về emoji tĩnh. Hình SVG / HTML giữ nguyên. */
+  function ani(ic) {
+    var s = String(ic || "");
+    if (!s || /[<&a-z0-9]/i.test(s) || s.length > 16) return s;
+    var cp = Array.from(s).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (x) { return x !== "fe0f"; });
+    if (!cp.length || parseInt(cp[0], 16) < 0x2000) return s;
+    return '<img class="ani" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + cp.join("_") + '/512.webp" alt="' + s + '" loading="lazy" decoding="async" onerror="this.outerHTML=this.alt">';
   }
 
   /* ---------- games ---------- */
