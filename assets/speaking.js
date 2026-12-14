@@ -396,7 +396,7 @@
         return '<button class="chip gt" type="button" data-g="start" data-wbp="1" data-gt="' + g[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + g[1] + "</span><small>" + g[2] + "</small></button>";
       }).join("") + '</div><div class="sk-gbox" id="wbGameBox"></div>';
     var tc = $("#wb-" + id); if (tc) tc.insertAdjacentElement("afterend", box);
-    gameStart("listen", true);
+    gameStart("memory", true); /* trò mở sẵn của 🎮 Play trong Word bank (Listen and choose đã bỏ) */
     box.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   document.addEventListener("click", function (e) {
@@ -1105,7 +1105,9 @@
   }
 
   /* ---------- trò chơi với từ của bài (D.games) ---------- */
-  var GAMES = [["listen", "👂", "Listen and choose"], ["look", "👀", "Look and choose"], ["fill", "✏️", "Fill the gap"], ["memory", "🎴", "Memory"], ["say", "🎤", "Say it!"]];
+  /* Cô dặn 2026-12-15: Listen and choose, Look and choose, Fill the gap, Say it! nhàm chán → bỏ ở MỌI trang, chỉ giữ 🎴 Memory
+     (code các trò đó vẫn còn trong gameShow, chỉ không bày ra nữa). */
+  var GAMES = [["memory", "🎴", "Memory"]];
   /* 🎁 Mystery box (assets/mystery.js): chỉ trang nào nạp mystery.js mới có (Mầm non, Lớp 1) */
   if (window.MysteryBox) GAMES.push(["mystery", "🎁", "Mystery box"]);
   /* 🏎️ 🎣 🚇/🚂 💂 (assets/word-games.js): chỉ trang nào nạp word-games.js mới có (Giáo án Lớp 1). Mầm non dùng bản chỉ nghe và hình. */
