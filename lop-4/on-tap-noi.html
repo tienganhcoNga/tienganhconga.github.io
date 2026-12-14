@@ -20,7 +20,7 @@ var P=null;try{P=parent.document.documentElement;}catch(e){}
 function syncBi(){if(P)R.classList.toggle("bi",P.classList.contains("bi"));}
 if(window.MutationObserver){new MutationObserver(stage).observe(R,{attributes:true,attributeFilter:["class"]});if(P)new MutationObserver(syncBi).observe(P,{attributes:true,attributeFilter:["class"]});}
 addEventListener("load",function(){syncBi();h();if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);setInterval(h,1000);});})();</script>
-<style>html.embed header.hero,html.embed .nav,html.embed .kn,html.embed footer{display:none!important}html.embed body{background:transparent}html.embed main.wrap{padding-top:4px}</style>
+<style>html.embed header.hero,html.embed .nav,html.embed .kn,html.embed footer,html.embed a.btn[href="#hw"],html.embed .hw ~ .u-nav,html.embed .u-nav:has(a[href^="#hw"]){display:none!important}html.embed body{background:transparent}html.embed main.wrap{padding-top:4px}</style>
 <script>(function(){try{var g=document.documentElement.getAttribute("data-grade"),k="lophoc-grade-"+g;if(!(sessionStorage.getItem(k)==="1"||localStorage.getItem(k)==="1"))document.documentElement.classList.add("grade-locked")}catch(e){}})()</script><style>html.grade-locked body>*:not(.pin-gate){visibility:hidden}</style>
 </head>
 <body>
@@ -757,7 +757,7 @@ window.SPEAK={
 <script src="../assets/lop4-review-talks.js?v=20261205a"></script>
 <script src="../assets/word-games.js?v=20261210img"></script>
 <script src="../assets/more-games.js?v=20261215l4"></script>
-<script src="../assets/speaking.js?v=20261215stg"></script>
+<script src="../assets/speaking.js?v=20261215hw"></script>
 <script src="../assets/kidnav.js?v=20261128hwp"></script>
 <script src="../assets/flags.js?v=20261205a"></script>
 </body>

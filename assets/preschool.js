@@ -246,6 +246,7 @@
     if (u.song) s.push({ k: "song", ic: "🎵", t: "Sing", say: "Let's sing and dance!", vi: "Cùng hát và múa" });
     s.push({ k: "games", ic: "🎮", t: "Play", say: "Let's play a game!", vi: "Cùng chơi" });
     if (u.speech) s.push({ k: "speech", ic: "🎤", t: "Speak", say: "Let's make a speech!", vi: "Tập thuyết trình" });
+    if (hwId(u)) s.push({ k: "hwk", ic: "🏠", t: "Home", say: "Homework time! Let's play and talk at home.", vi: "Bài tập về nhà" });
     if (u.rev) s.push({ k: "rev", ic: "🌟", t: "Review", say: "Great job! Let's review and talk!", vi: "Ôn tập nói" });
     return s;
   }
@@ -281,6 +282,7 @@
     h += KID.panel("games", { body: '<div class="gtabs">' + gs.map(function (g, k) { var m = /^(\S+)\s+(.*)$/.exec(g.name) || [0, "🎮", g.name]; return '<button class="chip gt" type="button" data-g="' + k + '" aria-pressed="' + (k === 0) + '"><span class="e" aria-hidden="true">' + m[1] + "</span><small>" + esc(m[2]) + "</small></button>"; }).join("") + "</div>" +
       '<div class="gq"><div class="game" id="game" aria-live="polite"></div><aside class="gside" id="gside" hidden></aside></div>' });
     h += speechBlock(u);
+    h += hwBlock(u);
     h += revBlock(u);
     h += '<div class="u-nav">' + (prev ? '<a class="btn" href="#' + prev.id + '">← ' + esc(prev.n) + "</a>" : '<a class="btn" href="#lo-trinh">← Start</a>') +
       (next ? '<a class="btn primary" href="#' + next.id + '">' + esc(next.n) + ": " + esc(next.en) + " →</a>" : (P.next ? '<a class="btn primary" target="_top" href="' + P.next.href + '">' + esc(P.next.label) + " →</a>" : "")) + "</div>";
@@ -288,6 +290,13 @@
   }
   /* 🌟 Review: Unit nào là chỗ ôn (sau Unit 3, 5, 7…) ghi rev:['r1','🐮','Hello, Animals!'] → bước cuối chứa luôn bài Ôn tập nói đó
      (mau-giao/on-tap-noi.html?embed#r1 trong khung, tự giãn theo chiều cao), phụ huynh học hết trong Unit, không phải sang trang khác. */
+  /* 🏠 Home: bài tập về nhà của Unit (homework.js trong mau-giao/on-tap-noi.html, mã #hw-a1…#hw-c10) nằm luôn trong Unit.
+     Trang ghi hwPre:'a' (GĐ1) / 'b' / 'c': Unit uN → #hw-<hwPre>N. */
+  function hwId(u) { var m = P.hwPre && /^u(\d+)$/.exec(u.id); return m ? "hw-" + P.hwPre + m[1] : ""; }
+  function hwBlock(u) {
+    var id = hwId(u); if (!id) return "";
+    return KID.panel("hwk", { body: '<iframe class="rev-frame" src="on-tap-noi.html?embed#' + id + '" loading="lazy" allow="microphone; autoplay" title="Homework" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>' });
+  }
   function revBlock(u) {
     if (!u.rev) return "";
     return KID.panel("rev", { body: '<iframe class="rev-frame" src="on-tap-noi.html?embed#' + u.rev[0] + '" loading="lazy" allow="microphone; autoplay" title="' + esc(u.rev[2]) + '" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>' });
