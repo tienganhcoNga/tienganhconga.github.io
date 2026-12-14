@@ -26,7 +26,7 @@ LopHocVocab.add("my-thuat", {
   s2: { n:"Starter 2", en:"Family and people", vi:"Gia đình và mọi người", ic:"👨‍👩‍👧", w:[
     ["👨‍👩‍👧","family","gia đình","I live with my <b>family</b>.","Mình sống cùng gia đình."],
     ["👩","mom","mẹ","My <b>mom</b> is a great cook.","Mẹ mình nấu ăn rất ngon."],
-    ["👨","dad","bố","Does your <b>dad</b> live in Hue, too?","Bố bạn cũng sống ở Huế à?"],
+    ["👨","dad","bố","Does your <b>dad</b> live in Quang Ngai, too?","Bố bạn cũng sống ở Quảng Ngãi à?"],
     ["👦","brother","anh, em trai","I have one <b>brother</b>.","Mình có một anh trai."],
     ["👧","sister","chị, em gái","My <b>sister</b> doesn't live here.","Chị gái mình không sống ở đây."],
     ["👵","grandma","bà","My <b>grandma</b> is eighty years old.","Bà mình tám mươi tuổi rồi."],
@@ -224,12 +224,12 @@ LopHocVocab.add("my-thuat", {
   ]},
   m3: { n:"Unit 3", en:"Where are you from?", vi:"Quê ở đâu", ic:"🌏", w:[
     ["🌏","country","đất nước","Which <b>country</b> are you from?","Bạn đến từ nước nào?"],
-    ["🏡","hometown","quê nhà","My <b>hometown</b> is Hue.","Quê mình ở Huế."],
+    ["🏡","hometown","quê nhà","My <b>hometown</b> is Quang Ngai.","Quê mình ở Quảng Ngãi."],
     ["🦘","Australia","nước Úc","Sarah is from <b>Australia</b>.","Sarah đến từ Úc."],
     ["🗽","the US","nước Mỹ","Is Anna from <b>the US</b>?","Anna là người Mỹ phải không?"],
     ["🍁","Canada","nước Ca-na-đa","Tom isn't from the US. He's from <b>Canada</b>.","Tom không phải người Mỹ. Anh ấy đến từ Ca-na-đa."],
     ["💂","the UK","nước Anh","My old English teacher was from <b>the UK</b>.","Thầy dạy tiếng Anh cũ của mình là người Anh."],
-    ["🧭","central Vietnam","miền Trung Việt Nam","Hue is in <b>central Vietnam</b>.","Huế ở miền Trung Việt Nam."],
+    ["🧭","central Vietnam","miền Trung Việt Nam","Quang Ngai is in <b>central Vietnam</b>.","Quảng Ngãi ở miền Trung Việt Nam."],
     ["🏙️","city","thành phố","It's a small <b>city</b>, but it's very beautiful.","Đó là một thành phố nhỏ nhưng rất đẹp."],
     ["⛰️","mountains","núi","Da Lat is in the <b>mountains</b>.","Đà Lạt nằm trên núi."],
     ["🏖️","beach","bãi biển","Is your hometown near the <b>beach</b>?","Quê bạn có gần biển không?"],
