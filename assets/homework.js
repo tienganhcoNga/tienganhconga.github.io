@@ -203,7 +203,7 @@
     /* dữ liệu cho trò chơi của bước Play (giống speaking.js gameStart) */
     function gctx(g) {
       return { words: uniqPics(words(g)).map(function (x) { return [x.ic, x.w]; }),
-        sentences: words(g).filter(function (x) { return x.ex; }).map(function (x) { return plain(fill(x.ex)); }), young: false,
+        sentences: words(g).filter(function (x) { return x.ex; }).map(function (x) { return plain(fill(x.ex)); }).concat(HD.sentences ? (HD.sentences(g) || []).map(function (x) { return plain(fill(x[0])); }) : []), young: false, /* + câu thêm của Unit (Lớp 4: mẫu câu, hội thoại) */
         maxWords: /^g[1-4]$/.test(g) ? 5 : 0, speak: K.speak, icon: K.icon, esc: esc, viT: K.vi, shuffle: shuffle, KID: window.KID, chime: K.chime,
         SPK: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>' };
     }

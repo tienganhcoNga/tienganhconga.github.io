@@ -236,13 +236,15 @@
     if (c.onEnd) c.onEnd(sc.stars);
   }
   /* câu ngắn 3–5 chữ: tách câu ví dụ theo " – ", " / " rồi theo dấu . ! ? */
-  function short(c) {
+  /* Lớp 4, người lớn: câu ví dụ dài, ít câu 3–5 chữ; khi chưa đủ 4 câu thì nhận câu tới 7 chữ (cô dặn 2026-12-15: bài tập về nhà có đủ trò như Swap it!) */
+  function short(c) { var a = shortN(c, 5); return a.length >= 4 ? a : shortN(c, 7); }
+  function shortN(c, max) {
     var out = [];
     (c.sentences || []).forEach(function (p) {
       String(p).replace(/<[^>]+>/g, "").split(/\s+[–\/]\s+/).forEach(function (part) {
         (part.match(/[^.!?]+[.!?]*/g) || []).forEach(function (s) {
           s = s.trim(); var n = s.split(/\s+/).length;
-          if (n >= 3 && n <= 5 && out.indexOf(s) < 0 && !/_{2,}|…|\{|\(/.test(s)) out.push(s);
+          if (n >= 3 && n <= max && out.indexOf(s) < 0 && !/_{2,}|…|\{|\(/.test(s)) out.push(s);
         });
       });
     });
