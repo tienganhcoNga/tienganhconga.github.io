@@ -229,6 +229,7 @@
       '<ul class="hw-rules"><li>Cứ 3–5 phút cho bé đứng dậy vận động: chạy đi lấy đồ, nhảy, vỗ tay.</li>' +
       "<li>Khen ngay khi bé mở lời (<i>Good job!</i>). Không sửa lỗi giữa chừng, chỉ nhắc lại câu đúng một lần như kỹ thuật 1.</li>" +
       "<li>Web chỉ để nghe mẫu và chơi 5–10 phút. Phần còn lại là nói chuyện thật với đồ thật.</li></ul>" +
+      (P.hwPre ? "<h4>🏠 Bước Home trong từng Unit</h4><p>Bài tập trên web nằm ngay trong Unit, ở bước <b>🏠 Home</b> (sau 🎤 Speak): trò nghe chọn hình, nhìn chọn hình, Yes or no, nối, Memory, 🎤 Say it!, 💬 Talk at home. Mỗi ngày chơi 2–3 trò, 5–10 phút. Bấm <b>🖨️ Worksheet</b> để in phiếu tô chữ, khoanh hình, nối, vẽ.</p>" : "") +
       "<h4>Bài tập theo từng Unit</h4><p class=\"muted\">Mỗi Unit có một ví dụ cho từng kỹ thuật, dùng đúng từ bé đang học.</p>" +
       P.units.filter(function (u) { return u.hw; }).map(function (u) {
         return '<details class="hw-unit"><summary>' + u.ic + " " + esc(u.n) + ": " + esc(u.en) + "</summary>" + hwItems(u) + "</details>";
