@@ -78,9 +78,12 @@
     }
     h += '<div class="sg-nav"><button class="sp-btn" type="button" data-sg="prev"' + (S.i ? "" : " disabled") + ' aria-label="Back">◀</button><button class="sp-btn go" type="button" data-sg="next">Next ▶</button></div></div>';
     c.box.innerHTML = h;
-    if (pic) { if (S.intro) { c.speak(S.intro); S.intro = null; c.speak(it[1], { queue: true }); } else later(function () { c.speak(it[1]); }, 300); }
-    else if (S.intro) { c.speak(S.intro); S.intro = null; }
+    if (pic) { if (S.intro) { c.speak(S.intro); S.intro = null; c.speak(ask(it), { queue: true }); } else later(function () { c.speak(ask(it)); }, 300); }
+    else if (S.intro) { c.speak(S.intro); S.intro = null; c.speak("What's this? Tap the word!", { queue: true }); }
+    else later(function () { c.speak("What's this? Tap the word!"); }, 300);
   }
+  /* Hỏi đủ câu (cô dặn 2026-12-15: đừng hỏi một từ, để bé nghe nhiều) */
+  function ask(it) { return "Listen: " + it[1] + "! Which picture is it?"; }
   function finish(c) {
     var res = []; for (var k = 0; k < S.n; k++) if (k in S.ans) res.push(S.ans[k]);
     var sc = c.KID.score({ ok: res.filter(Boolean).length, n: res.length || S.n, res: res });
@@ -96,7 +99,7 @@
     if (c.chime) c.chime(true);
     S.ans[S.i] = !S.miss; S.ok = 0; for (var k in S.ans) if (S.ans[k]) S.ok++;
     var sc = c.box.querySelector(".sg-sc"); if (sc) sc.outerHTML = scene(S.kind, S.ok, S.n, !S.miss);
-    c.speak(it[1]);
+    c.speak("Yes! " + it[1] + "!");
     var s = S; later(function () { if (S !== s) return; S.i++; show(c, false); }, 1500);
   }
   function start(kind, box, c) {
@@ -109,7 +112,7 @@
       var b = e.target.closest("[data-sg]"); if (!b || !S) return;
       var a = b.getAttribute("data-sg");
       if (a === "again") return start(kind, box, c);
-      if (a === "hear") c.speak(S.list[S.i][1]);
+      if (a === "hear") c.speak(PIC[S.kind] || c.young ? ask(S.list[S.i]) : S.list[S.i][1]);
       if (a === "ans") answer(c, b);
       if (a === "next") { timers.forEach(clearTimeout); S.i++; show(c, false); }
       if (a === "prev" && S.i > 0) { timers.forEach(clearTimeout); S.i--; show(c, false); }

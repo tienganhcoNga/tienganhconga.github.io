@@ -91,7 +91,18 @@
     if (s.indexOf("i:") === 0) return '<img class="sk-img" src="' + esc(IMG + s.slice(2)) + '" alt="" draggable="false">';
     if (s.indexOf("m:") === 0) return mathPic(s.slice(2));
     if (s.indexOf("z:") === 0) { var q = s.slice(2).split(":"); return '<span class="sk-z-' + esc(q[0]) + '">' + q.slice(1).join(":") + "</span>"; }
-    return s;
+    return ANI ? ani(s) : s;
+  }
+  /* Hình động cho Lớp 1 (cô dặn 2026-12-15, giống Mầm non): emoji đơn dùng bản động Noto Animated Emoji;
+     emoji chưa có bản động (ảnh lỗi) thì tự quay về emoji tĩnh. */
+  var ANI = /^(lop-1|mau-giao)$/.test(document.documentElement.getAttribute("data-grade") || ""); /* + Ôn tập nói Mầm non */
+  if (ANI) { var aniCss = document.createElement("style"); aniCss.textContent = "img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}"; document.head.appendChild(aniCss); }
+  function ani(ic) {
+    var t = String(ic || "");
+    if (!t || /[<&a-z0-9]/i.test(t) || t.length > 16) return t;
+    var cp = Array.from(t).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (x) { return x !== "fe0f"; });
+    if (!cp.length || parseInt(cp[0], 16) < 0x2000) return t;
+    return '<img class="ani" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + cp.join("_") + '/512.webp" alt="' + t + '" loading="lazy" decoding="async" draggable="false" onerror="this.outerHTML=this.alt">';
   }
 
   /* ---------- tên bé (dùng chung với mục "Bé thuyết trình" của trang mẫu giáo) ---------- */
