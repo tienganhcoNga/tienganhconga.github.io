@@ -117,6 +117,25 @@
   function ageVi(h, en) { var a = kidAge(); return a && AGE_RE.test(en) ? (AGE_RE.lastIndex = 0, String(h).replace(AGE_VRE, AGE_VI[a] + " tuổi")) : (AGE_RE.lastIndex = 0, h); }
   function ageHit(h) { AGE_RE.lastIndex = 0; var r = AGE_RE.test(String(h || "")); AGE_RE.lastIndex = 0; return r; }
   function ageSel(id) { var a = kidAge(), o = '<option value="">?</option>'; for (var i = AGES[0]; i <= AGES[1]; i++) o += "<option" + (i === a ? " selected" : "") + ">" + i + "</option>"; return '<label>🎂 Age: <select id="' + id + '">' + o + "</select></label>"; }
+  /* thông tin người học (trang người lớn): SPEAK.profile = [{k, ic, label, def, re?, vre?}]. Ô nhập nằm cạnh ô tên.
+     Người học gõ quê thật thì mọi câu khớp re (mặc định chữ def) đổi theo; nghĩa tiếng Việt đổi phần khớp vre. Lưu ở lophoc-profile-<k>. */
+  var PROF = D.profile || [];
+  function profVal(p) { try { return (localStorage.getItem("lophoc-profile-" + p.k) || "").trim(); } catch (e) { return ""; } }
+  function profFill(g) {
+    PROF.forEach(function (p) {
+      var v = profVal(p); if (!v || v === p.def) return;
+      var re = new RegExp(p.re || "\\b" + p.def + "\\b", "g");
+      if (!re.test(String(g.html))) return;
+      re.lastIndex = 0;
+      g.html = String(g.html).replace(re, esc(v));
+      if (p.vre) g.vi = String(g.vi || "").replace(new RegExp(p.vre, "g"), v);
+    });
+  }
+  function profBar() {
+    return PROF.map(function (p) {
+      return "<label>" + p.ic + " " + esc(p.label) + ': <input class="sk-prof" data-pk="' + esc(p.k) + '" type="text" maxlength="30" placeholder="' + esc(p.def) + '" autocomplete="off" value="' + esc(profVal(p)) + '"></label>';
+    }).join("");
+  }
   function fill(h) { return String(ageFill(h)).replace(/\{name\}/g, '<span class="sk-nm">' + esc(nameOf()) + "</span>"); }
 
   var TYPES = {
@@ -141,7 +160,7 @@
       else if (!t.own) out.push({ who: "N", ic: "🙇", html: "Thank you for listening!", vi: "Cảm ơn mọi người đã lắng nghe!", extra: true });
     }
     if (t.sub && window.PicTalk) out.forEach(function (g) { var r = PicTalk.subLine(g.html, g.vi, t.sub); g.html = r[0]; g.vi = r[1]; });
-    out.forEach(function (g, k) { g.k = k; g.html = fill(g.html); g.say = plain(g.html); g.vi = ageVi(String(g.vi || "").replace(/\{name\}/g, nameOf()), g.say); });
+    out.forEach(function (g, k) { g.k = k; profFill(g); g.html = fill(g.html); g.say = plain(g.html); g.vi = ageVi(String(g.vi || "").replace(/\{name\}/g, nameOf()), g.say); });
     return out;
   }
   /* Bài nói dùng từ của Unit nào: tự dò từ trong kho từ (bỏ qua vài từ quá ngắn hay gặp như in, on, OK) */
@@ -677,7 +696,7 @@
     /* tên bài nói đã ghi trên nút chọn bài (.sk-tab) nên không lặp lại tiêu đề ở đây */
     return '<div class="sk-task type-' + t.type + '" id="task">' +
       levelBar(r, ti) + (t.gen === "math" ? mgBar(t) : "") + modeBtns(t) +
-      '<div class="sk-bar"><label>✏️ My name: <input id="skName" type="text" maxlength="24" placeholder="' + esc(D.kid || "Bin") + '" autocomplete="off" value="' + esc(kidName()) + '"></label>' + ageSel("skAge") + speedBar() +
+      '<div class="sk-bar"><label>✏️ My name: <input id="skName" type="text" maxlength="24" placeholder="' + esc(D.kid || "Bin") + '" autocomplete="off" value="' + esc(kidName()) + '"></label>' + ageSel("skAge") + profBar() + speedBar() +
       '<button class="btn" type="button" data-sk="stop" id="skStop" hidden>⏹ Stop</button><span class="sk-status" id="skStatus" aria-live="polite"></span></div>' +
       '<div class="sk-area" id="skArea">' + content(t, L) + "</div>" + extras(t) +
       '<div class="u-nav">' + (pi >= 0 ? '<button class="btn" type="button" data-sk="prevtask">← ' + esc(r.tasks[pi].title.replace(/\{name\}/g, nameOf())) + "</button>" : "<span></span>") +
@@ -1308,6 +1327,12 @@
     var open = $$(".sk-wgrp[open]").map(function (d) { return d.getAttribute("data-wg"); });
     try { localStorage.setItem("lophoc.wgrp." + cur.r.id, JSON.stringify(open)); } catch (err) {}
   }, true);
+  /* ô thông tin người học: gõ xong (rời ô hoặc Enter) thì lưu và vẽ lại bài */
+  document.addEventListener("change", function (e) {
+    if (!e.target.classList || !e.target.classList.contains("sk-prof")) return;
+    try { localStorage.setItem("lophoc-profile-" + e.target.getAttribute("data-pk"), e.target.value.trim()); } catch (err) {}
+    if (cur.r) showTask(cur.ti);
+  });
   document.addEventListener("change", function (e) { if (e.target.id === "skAge") setKidAge(e.target.value); if ((e.target.id === "skName" || e.target.id === "skAge") && cur.r) showTask(cur.ti); });
 
   /* Bài tập về nhà theo Unit (assets/homework.js, nạp trước file này; chỉ bật khi trang có SPEAK.homework) */
