@@ -1,5 +1,5 @@
 /* Tiếng Anh dạy Mỹ thuật (người lớn 20–40 tuổi dạy lớp vẽ cho trẻ em). SỬA TỪ Ở ĐÂY, không sửa trong từng trang.
-   s1–s12: Starter (ôn từ cơ bản, 12 nhóm). m0–m7: Giai đoạn 1 · Giao tiếp nền tảng. m8–m15: Giai đoạn 2 · Đứng lớp. m16–m19: Giai đoạn 3 (my-thuat/giao-an.html). t1–t12: 12 bài 💬 Giao tiếp hằng ngày (my-thuat/giao-tiep.html).
+   s1–s12: Starter (ôn từ cơ bản, 12 nhóm). m0–m7: Giai đoạn 1 · Giao tiếp nền tảng. m8–m15: Giai đoạn 2 · Đứng lớp. m16–m19: Giai đoạn 3. m20–m23: Giai đoạn 4 · Tư vấn chuyên sâu (my-thuat/giao-an.html). t1–t12: 12 bài 💬 Giao tiếp hằng ngày (my-thuat/giao-tiep.html).
    Ngữ cảnh: người học ở chung cư, dạy vẽ ở một căn biệt thự chung khu với các trung tâm Tiếng Anh, Toán, Lý, Hoá;
    gặp hàng xóm nước ngoài, giáo viên nước ngoài bên trung tâm và phụ huynh.
    Mỗi từ: [hình, từ tiếng Anh, nghĩa, câu ví dụ (từ chính trong <b>…</b>, viết đúng như từ, kể cả dấu câu), nghĩa câu ví dụ]
@@ -482,6 +482,66 @@ LopHocVocab.add("my-thuat", {
     ["👏","round of applause","tràng pháo tay","Let's give them a big <b>round of applause</b>!","Mọi người cho các bé một tràng pháo tay thật lớn nhé!"],
     ["📷","take pictures","chụp ảnh","Feel free to <b>take pictures</b>, but please don't touch the paintings.","Mọi người cứ tự nhiên chụp ảnh, nhưng xin đừng chạm vào tranh."],
     ["🙏","thank you for coming","cảm ơn mọi người đã đến","<b>Thank you for coming</b>, everyone!","Cảm ơn mọi người đã đến!"]
+  ]},
+  /* ---------- Giai đoạn 4 · Tư vấn chuyên sâu, họa cụ, lớp online, tin nhắn mẫu (Unit 20–23, từ giáo án cô soạn 12/2026) ---------- */
+  m20: { n:"Unit 20", en:"Parents' questions", vi:"Hỏi đáp tư vấn: sĩ số, độ tuổi, học bù, thanh toán", ic:"❓", w:[
+    ["👥","small class","lớp ít người","We keep it a <b>small class</b>, just four to six students.","Lớp mình ít người thôi, chỉ bốn đến sáu bạn."],
+    ["🧒","age group","nhóm tuổi","We teach every <b>age group</b>, from four-year-olds to adults.","Lớp dạy mọi nhóm tuổi, từ bé bốn tuổi đến người lớn."],
+    ["🧑","adult","người lớn","Yes, we teach <b>adult</b> beginners, too.","Có ạ, lớp cũng dạy người lớn mới bắt đầu."],
+    ["🐢","at their own pace","theo tốc độ riêng","Each child learns <b>at their own pace</b>.","Mỗi bé học theo tốc độ riêng của mình."],
+    ["🌍","language barrier","rào cản ngôn ngữ","Art doesn't have a <b>language barrier</b>.","Hội họa không có rào cản ngôn ngữ."],
+    ["🔁","make-up session","buổi học bù","If she misses a class, we'll book a <b>make-up session</b>.","Nếu bé nghỉ một buổi, lớp sẽ xếp buổi học bù."],
+    ["⏳","in advance","trước (báo trước)","Please let me know 24 hours <b>in advance</b>.","Bạn báo mình trước 24 tiếng nhé."],
+    ["🎟️","trial class","buổi học thử","Would you like to book a <b>trial class</b>?","Bạn có muốn đăng ký một buổi học thử không?"],
+    ["🧳","one-day workshop","workshop một ngày","Are you only here for a week? Try our <b>one-day workshop</b>.","Bạn chỉ ở đây một tuần à? Thử workshop một ngày của lớp nhé."],
+    ["🎌","public holidays","ngày nghỉ lễ","There's no class on <b>public holidays</b>.","Ngày nghỉ lễ thì lớp nghỉ."],
+    ["🏦","bank transfer","chuyển khoản","Can I pay by <b>bank transfer</b>?","Mình chuyển khoản được không?"],
+    ["🧾","receipt","biên lai, hóa đơn","I'll send you a <b>receipt</b> after you pay.","Bạn thanh toán xong mình gửi biên lai nhé."],
+    ["📁","portfolio","bộ tranh, hồ sơ tác phẩm","You can see my <b>portfolio</b> on Instagram.","Bạn xem bộ tranh của mình trên Instagram nhé."]
+  ]},
+  m21: { n:"Unit 21", en:"Paints and brushes", vi:"Họa cụ chuyên sâu: màu, giấy, cọ", ic:"🖌️", w:[
+    ["🧴","poster color","màu poster (màu bột)","We use <b>poster color</b> in most classes.","Hầu hết các buổi lớp dùng màu poster."],
+    ["🖼️","gouache","màu gouache","<b>Gouache</b> is perfect for dreamy illustrations.","Màu gouache rất hợp với tranh minh họa thơ mộng."],
+    ["🧪","acrylic","màu acrylic","Don't let <b>acrylic</b> dry on your brush.","Đừng để màu acrylic khô trên cọ nhé."],
+    ["🖊️","acrylic marker","bút marker acrylic","Can I use an <b>acrylic marker</b> on this mug?","Con dùng bút marker acrylic vẽ lên cốc này được không ạ?"],
+    ["📄","thick paper","giấy dày","This <b>thick paper</b> doesn't curl when it gets wet.","Giấy dày này ướt cũng không bị cong."],
+    ["📝","practice paper","giấy tập","Try the colors on <b>practice paper</b> first.","Thử màu trên giấy tập trước nhé."],
+    ["⚪","round brush","cọ tròn","Use a small <b>round brush</b> for the details.","Dùng cọ tròn nhỏ để vẽ chi tiết."],
+    ["⬛","flat brush","cọ dẹt","A <b>flat brush</b> is great for the sky.","Cọ dẹt vẽ bầu trời rất hợp."],
+    ["✒️","detail brush","cọ nét","Paint the cat's eyes with a <b>detail brush</b>.","Vẽ mắt mèo bằng cọ nét nhé."],
+    ["🎨","palette","bảng pha màu","Squeeze a little paint onto your <b>palette</b>.","Nặn một ít màu ra bảng pha màu."],
+    ["💧","water bucket","xô rửa cọ","Is your <b>water bucket</b> clean?","Xô rửa cọ của con sạch chưa?"],
+    ["🎗️","masking tape","băng keo giấy","Tape the edges with <b>masking tape</b>.","Dán viền giấy bằng băng keo giấy."],
+    ["🛍️","shopping list","danh sách mua đồ","Here's a <b>shopping list</b> for home practice.","Đây là danh sách đồ cần mua để tập ở nhà."]
+  ]},
+  m22: { n:"Unit 22", en:"Teaching online", vi:"Dạy vẽ online qua Zoom, Google Meet", ic:"💻", w:[
+    ["🔗","link","đường link","I'll send you the <b>link</b> ten minutes before class.","Mình gửi link trước giờ học mười phút."],
+    ["🎤","mic","micrô","Your <b>mic</b> is off. Can you turn it on?","Mic của con đang tắt. Con bật lên được không?"],
+    ["📹","camera","camera","Can you move your <b>camera</b> a little lower?","Con hạ camera xuống một chút được không?"],
+    ["👂","hear","nghe thấy","Can you <b>hear</b> me okay?","Con nghe cô rõ không?"],
+    ["👀","see","nhìn thấy","I can't <b>see</b> your paper.","Cô không thấy tờ giấy của con."],
+    ["🐌","connection","đường truyền","The <b>connection</b> is a bit slow today.","Hôm nay đường truyền hơi chậm."],
+    ["🔇","mute","tắt tiếng","Please <b>mute</b> yourself while I'm talking.","Con tắt tiếng khi cô đang nói nhé."],
+    ["🖥️","share my screen","chia sẻ màn hình","Let me <b>share my screen</b>.","Để cô chia sẻ màn hình nhé."],
+    ["🔍","hold it closer","giơ lại gần","<b>Hold it closer</b> to the camera.","Giơ tranh lại gần camera hơn nhé."],
+    ["👍","thumbs up","giơ ngón cái","Give me a <b>thumbs up</b> when you're done.","Xong rồi thì giơ ngón cái cho cô nhé."],
+    ["❄️","frozen","bị đứng hình","Oh no, you're <b>frozen</b>!","Ôi, con bị đứng hình rồi!"],
+    ["🚪","leave the meeting","thoát khỏi lớp online","Don't <b>leave the meeting</b> yet.","Đừng thoát lớp vội nhé."]
+  ]},
+  m23: { n:"Unit 23", en:"Message templates", vi:"Tin nhắn mẫu: tư vấn, sau học thử, sau buổi học", ic:"💌", w:[
+    ["💬","message","tin nhắn","Thanks for your <b>message</b>!","Cảm ơn bạn đã nhắn tin!"],
+    ["🙌","thanks for reaching out","cảm ơn đã liên hệ","Hi! <b>Thanks for reaching out</b>.","Chào bạn! Cảm ơn bạn đã liên hệ."],
+    ["🎂","how old","mấy tuổi","May I ask <b>how old</b> your child is?","Cho mình hỏi bé nhà bạn mấy tuổi ạ?"],
+    ["✅","all materials included","đã gồm mọi họa cụ","The fee is per month, <b>all materials included</b>.","Học phí tính theo tháng, đã gồm mọi họa cụ."],
+    ["💺","reserve a spot","giữ chỗ","Shall I <b>reserve a spot</b> for you on Saturday?","Mình giữ chỗ cho bạn vào thứ Bảy nhé?"],
+    ["📍","location pin","định vị trên bản đồ","I'll send you the <b>location pin</b>.","Mình gửi bạn định vị nhé."],
+    ["😊","lovely meeting","rất vui được gặp","It was <b>lovely meeting</b> Mia today!","Hôm nay gặp Mia vui lắm!"],
+    ["📝","register","đăng ký","Would you like to <b>register</b> for the full course?","Bạn có muốn đăng ký cả khóa không?"],
+    ["⭐","did a great job","làm rất tốt","Leo <b>did a great job</b> today!","Hôm nay Leo làm rất tốt!"],
+    ["📸","here's a photo","đây là ảnh","<b>Here's a photo</b> of his painting.","Đây là ảnh bức tranh của bé."],
+    ["⏰","reminder","lời nhắc","Just a quick <b>reminder</b>: class starts at nine tomorrow.","Mình nhắc nhanh: mai lớp bắt đầu lúc chín giờ."],
+    ["🔜","get back to you","trả lời bạn sau","Let me check and <b>get back to you</b> in five minutes.","Để mình kiểm tra rồi trả lời bạn trong năm phút nhé."],
+    ["🌱","artistic journey","hành trình nghệ thuật","I'd love to be part of her <b>artistic journey</b>.","Mình rất mong được đồng hành trên hành trình nghệ thuật của bé."]
   ]},
 
   /* ---------- 💬 Giao tiếp hằng ngày: mỗi bài 6 câu chính (my-thuat/giao-tiep.html) ---------- */
