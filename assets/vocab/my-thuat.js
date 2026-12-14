@@ -1,11 +1,41 @@
-/* Tiếng Anh dạy Mỹ thuật (người lớn lấy gốc, dạy lớp vẽ cho trẻ em). SỬA TỪ Ở ĐÂY, không sửa trong từng trang.
-   m0–m7: Giai đoạn 1 · Giao tiếp nền tảng (my-thuat/giao-an.html). t1–t12: 12 bài 💬 Giao tiếp hằng ngày (my-thuat/giao-tiep.html).
+/* Tiếng Anh dạy Mỹ thuật (người lớn 20–40 tuổi dạy lớp vẽ cho trẻ em). SỬA TỪ Ở ĐÂY, không sửa trong từng trang.
+   m00: Starter (ôn từ cơ bản). m0–m7: Giai đoạn 1 · Giao tiếp nền tảng. m8–m15: Giai đoạn 2 · Đứng lớp. m16–m19: Giai đoạn 3 (my-thuat/giao-an.html). t1–t12: 12 bài 💬 Giao tiếp hằng ngày (my-thuat/giao-tiep.html).
    Ngữ cảnh: người học ở chung cư, dạy vẽ ở một căn biệt thự chung khu với các trung tâm Tiếng Anh, Toán, Lý, Hoá;
    gặp hàng xóm nước ngoài, giáo viên nước ngoài bên trung tâm và phụ huynh.
    Mỗi từ: [hình, từ tiếng Anh, nghĩa, câu ví dụ (từ chính trong <b>…</b>, viết đúng như từ, kể cả dấu câu), nghĩa câu ví dụ]
      hình: emoji (bản 12 trở xuống), "c:#hex" ô màu, "s:circle:#hex" hình khối, "n:12" ô số, "i:<file>.svg" hình trong assets/img/.
    Câu ví dụ mỗi Unit có cả câu khẳng định, phủ định và câu hỏi. Cách dùng chung: xem đầu file assets/vocab.js. */
 LopHocVocab.add("my-thuat", {
+  /* Starter (trước Unit 0): ôn từ cơ bản hằng ngày, chọn từ các chủ đề Mầm non và Lớp 1 (gia đình, đồ ăn, nhà, quần áo,
+     thời tiết, giờ, ngày, đi lại, cảm xúc), câu ví dụ theo đời sống người lớn. Trang chỉ có phần từ vựng và phần nói. */
+  m00: { n:"Starter", en:"Everyday words", vi:"Ôn từ vựng cơ bản hằng ngày", ic:"🌻", w:[
+    ["👨‍👩‍👧","family","gia đình","I live with my <b>family</b>.","Mình sống cùng gia đình."],
+    ["👩","mom","mẹ","My <b>mom</b> is a great cook.","Mẹ mình nấu ăn rất ngon."],
+    ["👨","dad","bố","Does your <b>dad</b> live in Hue, too?","Bố bạn cũng sống ở Huế à?"],
+    ["🍚","rice","cơm, gạo","We have <b>rice</b> for dinner every day.","Ngày nào nhà mình cũng ăn cơm tối."],
+    ["🍜","noodles","mì, phở, bún","I don't eat <b>noodles</b> for breakfast.","Mình không ăn mì vào bữa sáng."],
+    ["🍞","bread","bánh mì","Do you want some <b>bread</b>?","Bạn ăn chút bánh mì không?"],
+    ["🍌","banana","quả chuối","I always have a <b>banana</b> after lunch.","Ăn trưa xong mình luôn ăn một quả chuối."],
+    ["💧","water","nước","Can I have some <b>water</b>, please?","Cho mình xin ít nước được không?"],
+    ["🏠","home","nhà","I get <b>home</b> at six.","Sáu giờ mình về đến nhà."],
+    ["🍳","kitchen","nhà bếp","My <b>kitchen</b> is small, but it's cozy.","Bếp nhà mình nhỏ nhưng ấm cúng."],
+    ["🛏️","bedroom","phòng ngủ","My <b>bedroom</b> doesn't have a window.","Phòng ngủ của mình không có cửa sổ."],
+    ["👕","T-shirt","áo phông","I usually wear a <b>T-shirt</b> to work.","Mình hay mặc áo phông đi làm."],
+    ["👟","shoes","giày","Where are my <b>shoes</b>?","Giày của mình đâu rồi?"],
+    ["☀️","sunny","nắng","It's <b>sunny</b> today. Let's go out!","Hôm nay trời nắng. Mình ra ngoài đi!"],
+    ["🌧️","rainy","mưa","It isn't <b>rainy</b> this morning.","Sáng nay trời không mưa."],
+    ["🕗","o'clock","giờ đúng","My class starts at nine <b>o'clock</b>.","Lớp của mình bắt đầu lúc chín giờ."],
+    ["📅","Monday","thứ Hai","Are you free on <b>Monday</b>?","Thứ Hai bạn rảnh không?"],
+    ["🌞","Sunday","Chủ nhật","I don't work on <b>Sunday</b>.","Chủ nhật mình không đi làm."],
+    ["🚌","bus","xe buýt","I take the <b>bus</b> to work.","Mình đi làm bằng xe buýt."],
+    ["🛵","motorbike","xe máy","Do you have a <b>motorbike</b>?","Bạn có xe máy không?"],
+    ["🛒","supermarket","siêu thị","There's a <b>supermarket</b> near my building.","Gần tòa nhà mình có một siêu thị."],
+    ["🍽️","eat","ăn","What do you usually <b>eat</b> for lunch?","Bữa trưa bạn hay ăn gì?"],
+    ["💤","sleep","ngủ","I can't <b>sleep</b> when it's too hot.","Trời nóng quá là mình không ngủ được."],
+    ["😊","happy","vui","I'm so <b>happy</b> to see you!","Gặp bạn mình vui quá!"],
+    ["😴","tired","mệt","I'm a bit <b>tired</b> today.","Hôm nay mình hơi mệt."],
+    ["🤒","sick","ốm","Are you <b>sick</b>? You look tired.","Bạn ốm à? Trông bạn mệt quá."]
+  ]},
   m0: { n:"Unit 0", en:"Hello, neighbors!", vi:"Chào hỏi, giới thiệu bản thân", ic:"👋", w:[
     ["👋","hello","xin chào","<b>Hello</b>! I'm Lan. I live on the fifteenth floor.","Xin chào! Mình là Lan. Mình ở tầng 15."],
     ["🌅","good morning","chào buổi sáng","<b>Good morning</b>! Have a nice day at work.","Chào buổi sáng! Chúc bạn một ngày làm việc vui vẻ."],
@@ -125,6 +155,190 @@ LopHocVocab.add("my-thuat", {
     ["⭐","great job","làm rất tốt","She did a <b>great job</b> today!","Hôm nay bé làm rất tốt!"],
     ["📤","post","đăng lên mạng","Is it okay if I <b>post</b> her painting on our page?","Mình đăng tranh của bé lên trang của lớp được không?"],
     ["🗒️","details","thông tin chi tiết","Here are the <b>details</b>.","Thông tin chi tiết đây ạ."]
+  ]},
+
+  /* ---------- Giai đoạn 2 · Đứng lớp Mỹ thuật (Unit 8–15) ---------- */
+  m8: { n:"Unit 8", en:"Hello, class!", vi:"Mở đầu buổi học", ic:"🔔", w:[
+    ["👋","good morning, class","chào cả lớp (buổi sáng)","<b>Good morning, class</b>! How are you today?","Chào cả lớp! Hôm nay các con thế nào?"],
+    ["💺","sit down","ngồi xuống","Please <b>sit down</b> and find your name card.","Các con ngồi xuống và tìm thẻ tên của mình nhé."],
+    ["✅","ready","sẵn sàng","Is everyone <b>ready</b>?","Cả lớp sẵn sàng chưa?"],
+    ["📅","today","hôm nay","<b>Today</b>, we're going to paint a cat.","Hôm nay mình sẽ vẽ một chú mèo."],
+    ["👀","look","nhìn","<b>Look</b> at this picture. What do you see?","Nhìn bức tranh này. Các con thấy gì?"],
+    ["👂","listen","lắng nghe","Please don't talk now. <b>Listen</b>.","Bây giờ các con đừng nói chuyện nhé. Nghe cô nói."],
+    ["👁️","watch me","nhìn cô làm","<b>Watch me</b> first, then you try.","Nhìn cô làm trước, rồi các con làm theo."],
+    ["🥼","apron","tạp dề","Don't forget to put on your <b>apron</b>.","Đừng quên mặc tạp dề nhé."],
+    ["✋","raise your hand","giơ tay","If you know the answer, <b>raise your hand</b>.","Con nào biết câu trả lời thì giơ tay nhé."],
+    ["🤫","quiet","yên lặng","Can everyone be <b>quiet</b> for a minute?","Cả lớp yên lặng một phút được không?"],
+    ["🚀","let's start","mình bắt đầu nào","Okay, <b>let's start</b>!","Được rồi, mình bắt đầu nào!"],
+    ["❔","any questions","có câu hỏi nào không","<b>Any questions</b>? No? Great!","Có câu hỏi nào không? Không à? Tốt lắm!"],
+    ["🙂","feeling","cảm thấy","How are you <b>feeling</b> today, Leo?","Hôm nay con thấy thế nào, Leo?"]
+  ]},
+  m9: { n:"Unit 9", en:"Art supplies", vi:"Họa cụ trong lớp", ic:"✂️", w:[
+    ["✂️","scissors","cái kéo","Don't run with the <b>scissors</b>.","Đừng cầm kéo mà chạy nhé."],
+    ["🧴","glue","keo dán","Can I have some <b>glue</b>, please?","Cho con xin ít keo được không ạ?"],
+    ["s:rectangle:#F48FB1","eraser","cục tẩy","I don't have an <b>eraser</b>.","Con không có cục tẩy."],
+    ["🖊️","marker","bút lông","Put the cap back on your <b>marker</b>.","Đậy nắp bút lông lại nhé."],
+    ["🎨","palette","bảng pha màu","Put a little paint on your <b>palette</b>.","Cho một ít màu lên bảng pha màu."],
+    ["🥛","water cup","cốc nước rửa cọ","Is your <b>water cup</b> full?","Cốc nước của con đầy chưa?"],
+    ["🧻","paper towel","giấy lau","Wipe your brush on a <b>paper towel</b>.","Lau cọ vào giấy lau nhé."],
+    ["🧽","sponge","miếng bọt biển","Use a <b>sponge</b> to make soft clouds.","Dùng miếng bọt biển để chấm những đám mây mềm."],
+    ["🖼️","canvas","toan vẽ (vải bố)","Today, we're painting on <b>canvas</b>.","Hôm nay mình vẽ trên toan."],
+    ["🤲","pass","đưa (cho ai)","Can you <b>pass</b> me the scissors?","Con đưa cô cái kéo được không?"],
+    ["🧺","basket","cái rổ","Put the crayons back in the <b>basket</b>.","Cất bút sáp lại vào rổ nhé."],
+    ["🔢","how many","bao nhiêu (đếm được)","<b>How many</b> brushes do you need?","Con cần mấy cây cọ?"],
+    ["❓","whose","của ai","<b>Whose</b> eraser is this?","Cục tẩy này của ai?"]
+  ]},
+  m10: { n:"Unit 10", en:"Lines and shapes", vi:"Nét và hình", ic:"🔷", w:[
+    ["📏","straight line","đường thẳng","Use a ruler to draw a <b>straight line</b>.","Dùng thước để kẻ một đường thẳng."],
+    ["〰️","wavy line","đường lượn sóng","Draw a <b>wavy line</b> for the sea.","Vẽ một đường lượn sóng làm mặt biển."],
+    ["⚡","zigzag line","đường zíc zắc","Is that a <b>zigzag line</b> or a wavy line?","Đó là đường zíc zắc hay đường lượn sóng?"],
+    ["⚫","dot","dấu chấm","Add a <b>dot</b> for each eye.","Chấm một chấm cho mỗi con mắt."],
+    ["🌀","spiral","đường xoắn ốc","Start in the middle and draw a <b>spiral</b>.","Bắt đầu từ giữa và vẽ một đường xoắn ốc."],
+    ["🥚","oval","hình bầu dục","The cat's body is a big <b>oval</b>.","Thân con mèo là một hình bầu dục to."],
+    ["s:rectangle:#43A047","rectangle","hình chữ nhật","The door isn't a square. It's a <b>rectangle</b>.","Cái cửa không phải hình vuông. Nó là hình chữ nhật."],
+    ["s:heart:#E53935","heart","hình trái tim","Can you draw a <b>heart</b>?","Con vẽ được hình trái tim không?"],
+    ["s:star:#FDD835","star","ngôi sao","Draw a <b>star</b> in the sky.","Vẽ một ngôi sao trên bầu trời."],
+    ["🐘","big","to","Make it <b>big</b>!","Vẽ to lên nào!"],
+    ["🐭","small","nhỏ","The eyes are too <b>small</b>.","Mắt nhỏ quá."],
+    ["✍️","trace","đồ theo nét","<b>Trace</b> the dotted line with your pencil.","Lấy bút chì đồ theo đường chấm chấm."],
+    ["📐","ruler","thước kẻ","Don't use a <b>ruler</b> for this one.","Hình này thì đừng dùng thước nhé."]
+  ]},
+  m11: { n:"Unit 11", en:"Where does it go?", vi:"Vị trí trên tranh", ic:"↕️", w:[
+    ["🔝","at the top","ở trên cùng","Draw the sun <b>at the top</b> of the paper.","Vẽ mặt trời ở phía trên tờ giấy."],
+    ["🔽","at the bottom","ở dưới cùng","Don't write your name at the top. Write it <b>at the bottom</b>.","Đừng viết tên ở trên. Viết ở dưới cùng nhé."],
+    ["◀️","on the left","bên trái","Is the tree <b>on the left</b> or on the right?","Cái cây ở bên trái hay bên phải?"],
+    ["▶️","on the right","bên phải","Put the house <b>on the right</b>.","Đặt ngôi nhà ở bên phải."],
+    ["🎯","in the middle","ở giữa","Draw a big flower <b>in the middle</b>.","Vẽ một bông hoa to ở giữa."],
+    ["📌","in the corner","ở góc","Put a little bird <b>in the corner</b>.","Vẽ một chú chim nhỏ ở góc tranh."],
+    ["☁️","above","phía trên","Draw some clouds <b>above</b> the house.","Vẽ vài đám mây phía trên ngôi nhà."],
+    ["🌊","below","phía dưới","The fish are swimming <b>below</b> the boat.","Đàn cá đang bơi phía dưới chiếc thuyền."],
+    ["🌳","behind","phía sau","The cat is hiding <b>behind</b> the tree.","Con mèo đang trốn sau cái cây."],
+    ["🏠","in front of","phía trước","Can you draw a dog <b>in front of</b> the house?","Con vẽ một con chó ở trước ngôi nhà được không?"],
+    ["↔️","between","ở giữa (hai vật)","Draw a flower <b>between</b> the two trees.","Vẽ một bông hoa ở giữa hai cái cây."],
+    ["🏞️","background","nền, cảnh phía sau","Let's paint the <b>background</b> first.","Mình tô nền trước nhé."],
+    ["🔄","turn your paper","xoay giấy","Don't <b>turn your paper</b> yet.","Chưa xoay giấy vội nhé."]
+  ]},
+  m12: { n:"Unit 12", en:"Mixing colors", vi:"Pha màu", ic:"🌈", w:[
+    ["🥣","mix","pha, trộn","<b>Mix</b> red and yellow. What do you get?","Pha đỏ với vàng. Con được màu gì?"],
+    ["c:#FB8C00","orange","màu cam","Red and yellow make <b>orange</b>.","Đỏ với vàng ra màu cam."],
+    ["c:#8E24AA","purple","màu tím","Do blue and red make <b>purple</b>?","Xanh dương với đỏ có ra màu tím không?"],
+    ["c:#6D4C41","brown","màu nâu","The tree trunk is <b>brown</b>.","Thân cây màu nâu."],
+    ["c:#90CAF9","light blue","xanh nhạt","Add white to make <b>light blue</b>.","Thêm màu trắng để được xanh nhạt."],
+    ["c:#0D47A1","dark blue","xanh đậm","The night sky is <b>dark blue</b>.","Bầu trời đêm màu xanh đậm."],
+    ["➕","add","thêm vào","<b>Add</b> a little water.","Thêm một chút nước."],
+    ["🤏","a little","một chút","Just <b>a little</b> black. Not too much!","Chỉ một chút màu đen thôi. Đừng nhiều quá!"],
+    ["😱","too much","quá nhiều","Oops! That's <b>too much</b> water.","Ối! Nhiều nước quá rồi."],
+    ["💧","wet","ướt","Don't touch it. The paint is still <b>wet</b>.","Đừng chạm vào. Màu còn ướt."],
+    ["☀️","dry","khô","Is your painting <b>dry</b> yet?","Tranh của con khô chưa?"],
+    ["🚿","wash your brush","rửa cọ","<b>Wash your brush</b> before you use a new color.","Rửa cọ trước khi dùng màu mới nhé."],
+    ["🌈","rainbow","cầu vồng","Let's paint a <b>rainbow</b>!","Mình cùng vẽ cầu vồng nào!"]
+  ]},
+  m13: { n:"Unit 13", en:"Well done! Try again!", vi:"Khen và sửa", ic:"👏", w:[
+    ["💡","great idea","ý hay","What a <b>great idea</b>!","Ý tưởng hay quá!"],
+    ["👏","well done","làm tốt lắm","<b>Well done</b>, Leo!","Giỏi lắm, Leo!"],
+    ["🔜","almost","gần được rồi","<b>Almost</b>! Just one more line.","Gần được rồi! Thêm một nét nữa thôi."],
+    ["🔁","try again","thử lại","It's okay. <b>Try again</b>.","Không sao đâu. Thử lại nhé."],
+    ["🐌","take your time","cứ từ từ","Don't rush. <b>Take your time</b>.","Đừng vội. Cứ từ từ thôi."],
+    ["❌","mistake","lỗi sai","Don't worry about the <b>mistake</b>. We can fix it.","Đừng lo chuyện vẽ sai. Mình sửa được mà."],
+    ["🔧","fix","sửa","Can we <b>fix</b> it together?","Mình cùng sửa nhé?"],
+    ["🏃","keep going","cứ tiếp tục","You're doing great. <b>Keep going</b>!","Con làm tốt lắm. Cứ tiếp tục nhé!"],
+    ["🏅","proud","tự hào","I'm so <b>proud</b> of you!","Cô tự hào về con lắm!"],
+    ["✨","neat","gọn gàng, sạch đẹp","Your coloring is so <b>neat</b>.","Con tô màu gọn gàng quá."],
+    ["🎨","I love how","cô rất thích cách con…","<b>I love how</b> you used pink here.","Cô rất thích cách con dùng màu hồng ở chỗ này."],
+    ["⚠️","be careful","cẩn thận","<b>Be careful</b>! Don't press too hard.","Cẩn thận! Đừng ấn mạnh quá."],
+    ["🤔","what do you think","con thấy sao","<b>What do you think</b>? Is it finished?","Con thấy sao? Xong chưa?"]
+  ]},
+  m14: { n:"Unit 14", en:"Class rules", vi:"Giữ trật tự lớp", ic:"📜", w:[
+    ["📜","rule","nội quy","Here's our first <b>rule</b>.","Đây là nội quy đầu tiên của lớp mình."],
+    ["⏱️","wait your turn","chờ đến lượt","Please <b>wait your turn</b>.","Con chờ đến lượt nhé."],
+    ["🤝","share","dùng chung","Can you <b>share</b> the crayons with Bin?","Con dùng chung bút sáp với Bin được không?"],
+    ["🧍","line up","xếp hàng","<b>Line up</b> at the door, please.","Các con xếp hàng ở cửa nhé."],
+    ["🧼","wash your hands","rửa tay","Don't forget to <b>wash your hands</b>.","Đừng quên rửa tay nhé."],
+    ["🧹","clean up","dọn dẹp","It's time to <b>clean up</b>!","Đến giờ dọn dẹp rồi!"],
+    ["📦","put away","cất đi","<b>Put away</b> your brushes, please.","Các con cất cọ đi nhé."],
+    ["🚶","walk","đi chậm, đi bộ","Please <b>walk</b>. Don't run.","Đi chậm thôi. Đừng chạy."],
+    ["🤫","inside voice","nói nhỏ trong lớp","Use your <b>inside voice</b>, please.","Con nói nhỏ thôi nhé."],
+    ["🕊️","gentle","nhẹ nhàng","Be <b>gentle</b> with the brushes.","Cầm cọ nhẹ nhàng thôi."],
+    ["👕","roll up your sleeves","xắn tay áo","<b>Roll up your sleeves</b> before you paint.","Xắn tay áo lên trước khi tô màu nhé."],
+    ["🥤","spill","làm đổ","Oh no, did you <b>spill</b> the water?","Ôi, con làm đổ nước à?"],
+    ["🙅","no running","không chạy","<b>No running</b> in the art room!","Không chạy trong phòng vẽ!"]
+  ]},
+  m15: { n:"Unit 15", en:"Pick-up time", vi:"Phụ huynh đón con", ic:"🚗", w:[
+    ["🚗","pick up","đón","I'm here to <b>pick up</b> Leo.","Anh đến đón Leo."],
+    ["⏰","early","sớm","Sorry, I'm a bit <b>early</b>.","Xin lỗi, chị đến hơi sớm."],
+    ["🕓","late","muộn","Don't worry. You're not <b>late</b>.","Đừng lo. Chị không muộn đâu."],
+    ["🏁","finish","làm xong","Mia didn't <b>finish</b> her painting today.","Hôm nay Mia chưa vẽ xong tranh."],
+    ["🎒","take home","mang về nhà","Can she <b>take home</b> her painting today?","Hôm nay bé mang tranh về nhà được không?"],
+    ["📈","progress","sự tiến bộ","Leo is making great <b>progress</b>!","Leo tiến bộ rất nhiều!"],
+    ["🎯","focus","tập trung","She can <b>focus</b> for the whole class now.","Giờ bé tập trung được cả buổi rồi."],
+    ["🙈","shy","nhút nhát","He was a little <b>shy</b> at first.","Lúc đầu bé hơi nhút nhát."],
+    ["💪","confident","tự tin","She's much more <b>confident</b> now.","Giờ bé tự tin hơn nhiều."],
+    ["😄","enjoy","thích, vui với","Did he <b>enjoy</b> the class?","Bé có thích buổi học không?"],
+    ["🏡","at home","ở nhà","Does she draw <b>at home</b>?","Ở nhà bé có vẽ không?"],
+    ["📆","next week","tuần sau","See you <b>next week</b>!","Hẹn gặp lại tuần sau!"],
+    ["🖐️","wave goodbye","vẫy tay chào","<b>Wave goodbye</b> to your friends!","Vẫy tay chào các bạn nào!"]
+  ]},
+
+  /* ---------- Giai đoạn 3 · Phong cách, từ chuyên môn, mạng xã hội, triển lãm (Unit 16–19) ---------- */
+  m16: { n:"Unit 16", en:"Dreamy and vintage", vi:"Phong cách tranh", ic:"☁️", w:[
+    ["👒","style","phong cách","What's your art <b>style</b>?","Phong cách vẽ của bạn là gì?"],
+    ["☁️","dreamy","thơ mộng","Our paintings look soft and <b>dreamy</b>.","Tranh của lớp trông dịu dàng và thơ mộng."],
+    ["📻","vintage","cổ điển, hoài cổ","I love <b>vintage</b> picture books.","Mình rất thích sách tranh cổ điển."],
+    ["🧸","soft","dịu, mềm","Use <b>soft</b> colors, not bright ones.","Dùng màu dịu, đừng dùng màu chói."],
+    ["c:#F8BBD0","pastel","màu pastel (màu phấn nhạt)","Do you like <b>pastel</b> colors?","Bạn có thích màu pastel không?"],
+    ["🔥","warm colors","màu nóng","Red and orange are <b>warm colors</b>.","Đỏ và cam là màu nóng."],
+    ["❄️","cool colors","màu lạnh","Blue and green are <b>cool colors</b>.","Xanh dương và xanh lá là màu lạnh."],
+    ["🛋️","cozy","ấm cúng","The room in her picture looks so <b>cozy</b>.","Căn phòng trong tranh của bé trông ấm cúng quá."],
+    ["🧶","texture","chất liệu bề mặt","This paper has a lovely <b>texture</b>.","Giấy này có bề mặt đẹp lắm."],
+    ["🔍","details","chi tiết","Don't add too many <b>details</b>.","Đừng thêm nhiều chi tiết quá."],
+    ["🌓","shadow","bóng","Where does the <b>shadow</b> go?","Bóng đổ về phía nào?"],
+    ["🌙","mood","không khí, cảm xúc của tranh","What's the <b>mood</b> of this painting?","Bức tranh này mang cảm xúc gì?"],
+    ["🎞️","inspired by","lấy cảm hứng từ","Our style is <b>inspired by</b> old fairy-tale books.","Phong cách của lớp lấy cảm hứng từ sách truyện cổ tích ngày xưa."]
+  ]},
+  m17: { n:"Unit 17", en:"Talking about art", vi:"Từ chuyên môn Mỹ thuật", ic:"🎓", w:[
+    ["✏️","sketch","bản phác thảo","First, make a light <b>sketch</b>.","Đầu tiên, phác thảo nhẹ tay."],
+    ["🌑","shading","đánh bóng","<b>Shading</b> makes the apple look round.","Đánh bóng làm quả táo trông tròn hơn."],
+    ["🖼️","composition","bố cục","The <b>composition</b> isn't balanced yet.","Bố cục chưa cân đối."],
+    ["🛤️","perspective","luật xa gần","<b>Perspective</b> makes the road look long.","Luật xa gần làm con đường trông dài ra."],
+    ["📏","proportion","tỉ lệ","Is the head in <b>proportion</b> to the body?","Cái đầu có đúng tỉ lệ với thân không?"],
+    ["✨","highlight","điểm sáng","Add a white <b>highlight</b> on the eye.","Thêm một điểm sáng màu trắng vào mắt."],
+    ["☯️","contrast","độ tương phản","Dark and light colors create <b>contrast</b>.","Màu đậm và màu nhạt tạo độ tương phản."],
+    ["✂️","collage","tranh cắt dán","Next week, we're making a <b>collage</b>.","Tuần sau lớp mình làm tranh cắt dán."],
+    ["🍎","still life","tranh tĩnh vật","Have you ever painted a <b>still life</b>?","Bạn vẽ tranh tĩnh vật bao giờ chưa?"],
+    ["👤","portrait","tranh chân dung","Leo drew a <b>portrait</b> of his mom.","Leo vẽ chân dung mẹ."],
+    ["🏞️","landscape","tranh phong cảnh","This <b>landscape</b> is from Da Lat.","Bức tranh phong cảnh này vẽ Đà Lạt."],
+    ["📖","illustration","tranh minh họa","I love the <b>illustration</b> in this storybook.","Mình rất thích tranh minh họa trong cuốn truyện này."],
+    ["🎓","technique","kỹ thuật","Is this <b>technique</b> too hard for kids?","Kỹ thuật này có khó quá với các bé không?"]
+  ]},
+  m18: { n:"Unit 18", en:"Sharing online", vi:"Đăng tranh lên mạng", ic:"🌐", w:[
+    ["📄","page","trang (mạng xã hội)","Do you follow our <b>page</b>?","Bạn có theo dõi trang của lớp không?"],
+    ["📤","upload","tải lên","I'll <b>upload</b> the photos tonight.","Tối nay mình sẽ tải ảnh lên."],
+    ["🏷️","caption","chú thích ảnh","Can you help me write a <b>caption</b>?","Bạn viết chú thích ảnh giúp mình được không?"],
+    ["#️⃣","hashtag","thẻ hashtag","Which <b>hashtag</b> should we use?","Mình nên dùng hashtag nào?"],
+    ["➕","follow","theo dõi","<b>Follow</b> us for more kids' art!","Theo dõi lớp để xem thêm tranh của các bé nhé!"],
+    ["💬","comment","bình luận","A parent left a lovely <b>comment</b>.","Một phụ huynh để lại bình luận rất dễ thương."],
+    ["👍","likes","lượt thích","Wow, the video has two hundred <b>likes</b>!","Ồ, video được hai trăm lượt thích!"],
+    ["✅","permission","sự cho phép","We always ask for <b>permission</b> first.","Lớp luôn xin phép trước."],
+    ["🙈","show faces","để lộ mặt","We don't <b>show faces</b> on our page.","Trang của lớp không đăng mặt các bé."],
+    ["🎬","video","video","Let's make a short <b>video</b> of the class.","Mình quay một video ngắn về buổi học nhé."],
+    ["📥","inbox","hộp thư","Check our <b>inbox</b>. A parent sent a message.","Xem hộp thư đi. Có phụ huynh nhắn tin."],
+    ["👥","tag","gắn thẻ (người)","Can I <b>tag</b> you in the photo?","Mình gắn thẻ bạn vào ảnh được không?"],
+    ["🔗","link","đường dẫn","Here's the <b>link</b> to our page.","Đây là đường dẫn đến trang của lớp."]
+  ]},
+  m19: { n:"Unit 19", en:"Our art show", vi:"Triển lãm tranh của các bé", ic:"🏆", w:[
+    ["🏆","art show","buổi triển lãm tranh","Our <b>art show</b> is on Sunday, June 1st.","Buổi triển lãm tranh của lớp vào Chủ nhật, ngày 1 tháng 6."],
+    ["📌","display","trưng bày","We'll <b>display</b> every child's painting.","Lớp sẽ trưng bày tranh của tất cả các bé."],
+    ["🔲","frame","khung tranh","Do we need a <b>frame</b> for each painting?","Mỗi bức tranh có cần một cái khung không?"],
+    ["💌","invitation","thiệp mời","Here's an <b>invitation</b> for your family.","Đây là thiệp mời cho gia đình mình ạ."],
+    ["👥","guest","khách mời","Is there a <b>guest</b> list?","Có danh sách khách mời không?"],
+    ["🎉","welcome","chào mừng","<b>Welcome</b> to our art show!","Chào mừng mọi người đến với buổi triển lãm tranh!"],
+    ["👩‍🎨","young artist","họa sĩ nhí","Every child here is a <b>young artist</b>.","Mỗi bé ở đây đều là một họa sĩ nhí."],
+    ["📛","title","tên tranh","What's the <b>title</b> of your painting?","Bức tranh của con tên là gì?"],
+    ["📜","certificate","giấy chứng nhận","Every child gets a <b>certificate</b>.","Bé nào cũng được nhận giấy chứng nhận."],
+    ["🍪","snacks","đồ ăn nhẹ","There'll be <b>snacks</b> and drinks.","Sẽ có đồ ăn nhẹ và nước uống."],
+    ["👏","round of applause","tràng pháo tay","Let's give them a big <b>round of applause</b>!","Mọi người cho các bé một tràng pháo tay thật lớn nhé!"],
+    ["📷","take pictures","chụp ảnh","Feel free to <b>take pictures</b>, but please don't touch the paintings.","Mọi người cứ tự nhiên chụp ảnh, nhưng xin đừng chạm vào tranh."],
+    ["🙏","thank you for coming","cảm ơn mọi người đã đến","<b>Thank you for coming</b>, everyone!","Cảm ơn mọi người đã đến!"]
   ]},
 
   /* ---------- 💬 Giao tiếp hằng ngày: mỗi bài 6 câu chính (my-thuat/giao-tiep.html) ---------- */

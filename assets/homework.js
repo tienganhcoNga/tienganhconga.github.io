@@ -132,7 +132,11 @@
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
     /* ---------- dữ liệu của Unit ---------- */
-    var unitIds = Object.keys(D.units);
+    /* Unit chỉ nằm trong bài ghi hwHide:true (vd. Starter của Tiếng Anh dạy Mỹ thuật) thì không có trong bảng Bài tập về nhà */
+    var unitIds = Object.keys(D.units).filter(function (g) {
+      var R = (D.reviews || []).filter(function (r) { return r.units.indexOf(g) >= 0; });
+      return !R.length || R.some(function (r) { return !r.hwHide; });
+    });
     function words(g) {
       var seen = {}, out = [];
       (D.units[g] ? D.units[g].w : []).forEach(function (w) { if (!seen[w[1]]) { seen[w[1]] = 1; out.push({ ic: w[0], w: w[1], vi: w[2] || "", ex: w[3] || "", exVi: w[4] || "" }); } });

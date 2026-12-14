@@ -98,17 +98,25 @@
   function kidName() { try { return (localStorage.getItem("lophoc-kid-name") || "").trim(); } catch (e) { return ""; } }
   function setKidName(v) { try { localStorage.setItem("lophoc-kid-name", v); } catch (e) {} }
   var nameOf = function () { return kidName() || D.kid || "Bin"; };
-  /* tuổi bé: ô 🎂 cạnh ô tên; câu "I'm six years old" trong bài nói tự đổi theo tuổi đã chọn */
-  var AGE_EN = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-  var AGE_VI = ["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai"];
-  function kidAge() { try { return +(localStorage.getItem("lophoc-kid-age") || 0); } catch (e) { return 0; } }
-  function setKidAge(v) { try { localStorage.setItem("lophoc-kid-age", v || ""); } catch (e) {} }
+  /* tuổi bé: ô 🎂 cạnh ô tên; câu "I'm six years old" trong bài nói tự đổi theo tuổi đã chọn.
+     Mặc định 3–12 tuổi. Trang người lớn ghi SPEAK.ages:[20,40] (khoảng tuổi riêng, lưu riêng ở lophoc-adult-age). */
+  var AGES = D.ages || [3, 12], AGE_KEY = D.ages ? "lophoc-adult-age" : "lophoc-kid-age";
+  var EN1 = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  var VI1 = ["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"];
+  var AGE_EN = [], AGE_VI = [];
+  for (var ai = 0; ai <= AGES[1]; ai++) {
+    var at = Math.floor(ai / 10), ao = ai % 10;
+    AGE_EN.push(ai < 20 ? EN1[ai] : ["", "", "twenty", "thirty", "forty", "fifty", "sixty"][at] + (ao ? "-" + EN1[ao] : ""));
+    AGE_VI.push(ai < 10 ? VI1[ai] : ai < 20 ? "mười" + (ao ? " " + (ao === 5 ? "lăm" : VI1[ao]) : "") : VI1[at] + " mươi" + (ao ? " " + (ao === 1 ? "mốt" : ao === 4 ? "tư" : ao === 5 ? "lăm" : VI1[ao]) : ""));
+  }
+  function kidAge() { try { var a = +(localStorage.getItem(AGE_KEY) || 0); return a >= AGES[0] && a <= AGES[1] ? a : 0; } catch (e) { return 0; } }
+  function setKidAge(v) { try { localStorage.setItem(AGE_KEY, v || ""); } catch (e) {} }
   var AGE_RE = new RegExp("(I'm |I am )(<b>)?(" + AGE_EN.slice(1).join("|") + ")(</b>)?( years? old|(?=[.!,]))", "g");
   var AGE_VRE = new RegExp("(" + AGE_VI.slice(1).reverse().join("|") + ") tuổi", "g");
   function ageFill(h) { var a = kidAge(); return a ? String(h).replace(AGE_RE, function (m, p, b1, w, b2, y) { return p + (b1 || "") + AGE_EN[a] + (b2 || "") + (y || ""); }) : h; }
   function ageVi(h, en) { var a = kidAge(); return a && AGE_RE.test(en) ? (AGE_RE.lastIndex = 0, String(h).replace(AGE_VRE, AGE_VI[a] + " tuổi")) : (AGE_RE.lastIndex = 0, h); }
   function ageHit(h) { AGE_RE.lastIndex = 0; var r = AGE_RE.test(String(h || "")); AGE_RE.lastIndex = 0; return r; }
-  function ageSel(id) { var a = kidAge(), o = '<option value="">?</option>'; for (var i = 3; i <= 12; i++) o += "<option" + (i === a ? " selected" : "") + ">" + i + "</option>"; return '<label>🎂 Age: <select id="' + id + '">' + o + "</select></label>"; }
+  function ageSel(id) { var a = kidAge(), o = '<option value="">?</option>'; for (var i = AGES[0]; i <= AGES[1]; i++) o += "<option" + (i === a ? " selected" : "") + ">" + i + "</option>"; return '<label>🎂 Age: <select id="' + id + '">' + o + "</select></label>"; }
   function fill(h) { return String(ageFill(h)).replace(/\{name\}/g, '<span class="sk-nm">' + esc(nameOf()) + "</span>"); }
 
   var TYPES = {
