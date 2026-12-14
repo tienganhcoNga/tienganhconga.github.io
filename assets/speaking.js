@@ -1022,8 +1022,8 @@
       '<button class="sp-btn go" type="button" data-sk="st-next">' + (ST.i === ST.L.length - 1 ? "Finish! 🎉" : "Next ▶") + "</button>";
     chime(true);
   }
-  /* TA chuyên ngành, TA Mỹ thuật (học trò người lớn): On stage không có hiệu ứng chúc mừng (cô dặn 2026-12-14) */
-  var STAGE_QUIET = /\/(chuyen-nganh|my-thuat)\//.test(location.pathname);
+  /* TA chuyên ngành, TA Mỹ thuật, Học trò lấy gốc (người lớn; trang khác thì ghi quiet:true): On stage không có hiệu ứng chúc mừng (cô dặn 2026-12-14) */
+  var STAGE_QUIET = /\/(chuyen-nganh|my-thuat|lay-goc|hoc-tro)[^/]*\//.test(location.pathname) || D.quiet;
   function stageEnd() {
     recStop(); $("#skRecOn").hidden = true;
     $("#skDots").innerHTML = ST.L.map(function () { return '<i class="ok"></i>'; }).join("");
