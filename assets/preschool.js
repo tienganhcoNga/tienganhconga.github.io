@@ -317,7 +317,7 @@
     var key = Object.keys(window.PICTALK).filter(function (k) { var P = window.PICTALK[k]; return P.length && P.every(function (p) { return p.fills.every(function (f) { return ws[f.w]; }); }); })[0];
     if (!key) return "";
     var o = {}; o[key] = u.words;
-    return PicTalk.html({ units: [key], words: o, icon: function (ic) { return ic; } });
+    return PicTalk.html({ units: [key], words: o, icon: function (ic) { return ani(ic); } }); /* hình động (cô dặn 2026-12-15) */
   }
   /* ---------- bài hát ----------
      Unit khai báo song:{t, verses:[{ic, cue:[gợi ý EN, gợi ý VI], lines:[câu (có <b>)], vi:"nghĩa"}]}.

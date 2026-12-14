@@ -19,7 +19,15 @@
     ".pt-s{flex:1}.pt-en{display:block;font-size:1.5em;font-weight:800}.pt-en b{color:#E53935}.pt-ear{font-size:1.6em}" +
     ".pt-grid{display:flex;flex-wrap:wrap;gap:8px}" +
     ".pt-pic{font-size:2em;line-height:1;width:1.9em;height:1.9em;display:grid;place-items:center;border:2px solid #d5dde5;background:#fff;border-radius:14px;cursor:pointer;padding:0}" +
-    ".pt-pic[aria-pressed=true]{border-color:#E53935;box-shadow:0 0 0 3px rgba(229,57,53,.25);transform:scale(1.08)}";
+    ".pt-pic[aria-pressed=true]{border-color:#E53935;box-shadow:0 0 0 3px rgba(229,57,53,.25);transform:scale(1.08)}" +
+    /* minh họa sinh động (cô dặn 2026-12-15): hình to trong vòng tròn màu, nhún nhảy; ô chọn hình to hơn */
+    ".pt-big{font-size:5.2em!important;width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8 60%,#ffd166);box-shadow:0 6px 14px -6px rgba(0,0,0,.35);animation:ptBob 2.2s ease-in-out infinite;flex:none}" +
+    ".pt-big img,.pt-big .ani{height:1em!important;width:1em!important}" +
+    "@keyframes ptBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}" +
+    ".pt-say{min-height:120px}" +
+    ".pt-pic{font-size:2.6em!important}.pt-pic img,.pt-pic .ani{height:1em!important;width:1em!important}" +
+    ".pt-pic:hover{transform:translateY(-3px) scale(1.06)}" +
+    "@media (prefers-reduced-motion:reduce){.pt-big{animation:none}}";
   document.head.appendChild(css);
   var BOXES = {};
 
