@@ -133,7 +133,7 @@
       "#hwPrint ol{margin:0;padding-left:1.4em}#hwPrint ol li{margin-bottom:10px;break-inside:avoid}" +
       "#hwPrint .wb{border:1.5px solid #000;border-radius:10px;padding:6px 10px;margin-bottom:8px;font-weight:700}" +
       "#hwPrint .ans{break-before:page;font-size:11pt}#hwPrint .ans ol{columns:2}" +
-      "#hwPrint .tw{font-family:var(--f-display,inherit);font-size:24pt;font-weight:800;letter-spacing:3px;color:#fff;-webkit-text-stroke:1.2px #888;line-height:1.3}" +
+      "#hwPrint .tw{font-family:\"Playwrite VN\",var(--f-display,inherit);font-size:22pt;font-weight:400;letter-spacing:3px;color:#fff;-webkit-text-stroke:1.2px #888;line-height:1.3}" +
       "#hwPrint li.row{display:flex;gap:28px;align-items:center;margin-bottom:12px}#hwPrint li.row .p{font-size:30pt;border:1.5px solid #bbb;border-radius:12px;padding:2px 12px}" +
       "#hwPrint .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}#hwPrint .dr .box{height:150px;border:1.5px dashed #999;border-radius:10px;margin:6px 0}" +
       "#hwPrint small{font-weight:400;font-size:10pt;color:#555}" +
@@ -448,6 +448,8 @@
       G.hint = Math.min(w.length, (G.hint || 0) + 1); inp.value = w.slice(0, G.hint); inp.focus(); speak(w);
     }
     /* ✍️ bảng tô chữ: dòng trên chữ mờ để tô, dòng dưới để tự viết (ngón tay hoặc chuột) */
+    (function () { if (document.getElementById("pwvnFont")) return; var l = document.createElement("link"); l.id = "pwvnFont"; l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@400&display=swap"; document.head.appendChild(l); })();
     function padInit(word) {
       var wrap = $("#hwBox .hw-pad"); if (!wrap) return;
       var g = wrap.querySelector(".g"), ink = wrap.querySelector(".ink"), dpr = window.devicePixelRatio || 1;
@@ -463,10 +465,19 @@
         x.setLineDash([2, 6]); x.beginPath(); x.moveTo(8, base + 20); x.lineTo(W - 8, base + 20); x.stroke();
       }
       x.setLineDash([]);
-      var fs = 80; x.font = "700 " + fs + "px " + fam;
-      while (fs > 30 && x.measureText(word).width > W - 40) { fs -= 4; x.font = "700 " + fs + "px " + fam; }
-      x.textBaseline = "alphabetic"; x.fillStyle = "rgba(120,140,170,.28)"; x.strokeStyle = "rgba(90,110,150,.55)"; x.lineWidth = 1.5;
-      x.setLineDash([4, 4]); x.fillText(word, 20, 96); x.strokeText(word, 20, 96); x.setLineDash([]);
+      /* chữ mẫu viết tay tiểu học Việt Nam (Playwrite VN); chưa tải được font thì dùng chữ in */
+      var VN = '"Playwrite VN", ' + fam;
+      var drawWord = function () {
+        x.clearRect(0, 18, W, 79);
+        x.strokeStyle = "#9bb7d4"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(8, 18); x.lineTo(W - 8, 18); x.moveTo(8, 96); x.lineTo(W - 8, 96); x.stroke();
+        x.setLineDash([6, 6]); x.beginPath(); x.moveTo(8, 57); x.lineTo(W - 8, 57); x.stroke(); x.setLineDash([]);
+        x.font = "400 100px " + VN; var asc = x.measureText("lhkfbd").actualBoundingBoxAscent || 90; var fs = Math.round(100 * 72 / asc); x.font = "400 " + fs + "px " + VN;
+        while (fs > 24 && x.measureText(word).width > W - 40) { fs -= 3; x.font = "400 " + fs + "px " + VN; }
+        x.textBaseline = "alphabetic"; x.fillStyle = "rgba(120,140,170,.28)"; x.strokeStyle = "rgba(90,110,150,.6)"; x.lineWidth = 1.5;
+        x.setLineDash([3, 4]); x.fillText(word, 20, 96); x.strokeText(word, 20, 96); x.setLineDash([]);
+      };
+      drawWord();
+      if (document.fonts && document.fonts.load) document.fonts.load('400 54px "Playwrite VN"', word).then(drawWord, function () {});
       var c = ink.getContext("2d"), down = false, lx = 0, ly = 0;
       c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 7; c.strokeStyle = "#1e66d0"; c.fillStyle = "#1e66d0";
       G.inked = 0;
