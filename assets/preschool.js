@@ -242,8 +242,10 @@
      Bé 4–6 tuổi tự dùng: mỗi Unit là một con đường nhiều bước (👂 Nghe → 🗣️ Nói → 🎵 Hát → 🎮 Chơi → 🎤 Thuyết trình).
      Mỗi lần chỉ hiện một bước; vào bước nào máy đọc lời hướng dẫn của bước đó; xong bước được ⭐ (nhớ trên máy). */
   function stepsOf(u) {
-    var s = [{ k: "words", ic: "👂", t: "Listen", say: "Tap a picture and listen!", vi: "Bấm vào hình để nghe" },
-      { k: "talk", ic: "🗣️", t: "Say", say: "Listen and say it!", vi: "Nghe rồi nói theo" }];
+    /* Bước Say gộp vào Speak (cô dặn 2026-12-15): Unit có bài thuyết trình thì hội thoại + Picture talk nằm đầu bước Speak;
+       Unit chưa có bài thuyết trình thì bước hội thoại mang tên Speak. */
+    var s = [{ k: "words", ic: "👂", t: "Listen", say: "Tap a picture and listen!", vi: "Bấm vào hình để nghe" }];
+    if (!u.speech) s.push({ k: "talk", ic: "🎤", t: "Speak", say: "Listen and say it!", vi: "Nghe rồi nói theo" });
     if (u.song) s.push({ k: "song", ic: "🎵", t: "Sing", say: "Let's sing and dance!", vi: "Cùng hát và múa" });
     s.push({ k: "games", ic: "🎮", t: "Play", say: "Let's play a game!", vi: "Cùng chơi" });
     if (u.speech) s.push({ k: "speech", ic: "🎤", t: "Speak", say: "Let's make a speech!", vi: "Tập thuyết trình" });
@@ -273,16 +275,21 @@
       if (g !== lastG) { head = (lastG !== null ? "</div>" : "") + (lastG !== null ? '<div class="grp-gap"></div>' : "") + '<div class="cards">'; lastG = g; }
       return head + '<button class="card" type="button" data-w="' + k + '">' + vis(o, true) + '<span class="en">' + esc(o.en) + "</span>" + vi(o.vi) + '<i class="heard" aria-hidden="true">⭐</i></button>';
     }).join("") + "</div>" });
-    h += KID.panel("talk", { extra: '<button class="btn all" type="button" data-act="all-talk" aria-label="Listen to all">🔊 All</button>' + speedBar(), body: picTalk(u) + '<div class="talk">' +
+    var talkExtra = '<button class="btn all" type="button" data-act="all-talk" aria-label="Listen to all">🔊 All</button>' + speedBar(),
+      talkBody = picTalk(u) + '<div class="talk">' +
       u.talk.map(function (t, k) {
         var who = P.chars[t[2] || 0];
         return '<div class="bub ' + ((t[2] || 0) === 2 ? "r" : "") + '" data-t="' + k + '"><span class="who" aria-hidden="true">' + who + '</span><button class="bb" type="button" data-t="' + k + '"><span class="en">' + esc(t[0]) + "</span>" + vi(t[1]) + "</button></div>";
-      }).join("") + "</div>" });
+      }).join("") + "</div>";
+    /* có bài thuyết trình: hội thoại là khối đầu của bước Speak (cùng data-step="speech", hiện/ẩn theo bước) */
+    var sayIn = u.speech ? '<div class="block kstep say-in-speak' + (KID.cur() === "speech" ? " on" : "") + '" data-step="speech"><div class="say-head">🗣️ <b>Say</b> ' + talkExtra + "</div>" + talkBody + "</div>"
+      : "";
+    if (!u.speech) h += KID.panel("talk", { extra: talkExtra, body: talkBody });
     h += songBlock(u);
     var gs = gamesOf(u);
     h += KID.panel("games", { body: '<div class="gtabs">' + gs.map(function (g, k) { var m = /^(\S+)\s+(.*)$/.exec(g.name) || [0, "🎮", g.name]; return '<button class="chip gt" type="button" data-g="' + k + '" aria-pressed="' + (k === 0) + '"><span class="e" aria-hidden="true">' + m[1] + "</span><small>" + esc(m[2]) + "</small></button>"; }).join("") + "</div>" +
       '<div class="gq"><div class="game" id="game" aria-live="polite"></div><aside class="gside" id="gside" hidden></aside></div>' });
-    h += speechBlock(u);
+    h += sayIn + speechBlock(u);
     h += hwBlock(u);
     h += revBlock(u);
     h += '<div class="u-nav">' + (prev ? '<a class="btn" href="#' + prev.id + '">← ' + esc(prev.n) + "</a>" : '<a class="btn" href="#lo-trinh">← Start</a>') +

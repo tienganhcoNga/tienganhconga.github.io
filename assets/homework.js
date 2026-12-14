@@ -51,12 +51,24 @@
       ".hw-ut .e{font-size:1.6rem}.hw-ut small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}" +
       ".hw-ut[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft)}" +
       ".hw-pg{font-size:.78rem;font-weight:800;color:var(--accent);margin-top:2px;display:block}" +
-      ".hw-tabs{justify-content:center}.hw .chip.gt{min-width:104px;min-height:88px}.hw .chip.gt .e{font-size:2.3rem}" +
+      ".hw-tabs{justify-content:center}.hw-tabs.mg-car{justify-content:flex-start}" + /* thanh cuộn ngang: căn giữa làm các trò đầu bị đẩy ra ngoài bên trái, không cuộn tới được */
+      ".hw .chip.gt{min-width:104px;min-height:88px}.hw .chip.gt .e{font-size:2.3rem}" +
       ".hw .chip.gt small{font-size:.92rem;color:var(--ink)}.hw .chip.gt .st{display:block;font-size:.72rem;letter-spacing:1px;color:var(--muted);margin-top:2px}" +
       ".hw .chip.gt.x{border-style:dashed}.hw .chip.gt.done{border-color:var(--ok)}" +
       ".hw .chip.gt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 4px 0 var(--accent)}" +
       ".hw-prt{text-align:center;margin:4px 0 0}" +
       /* chữ trong khung bài to hơn (cô dặn 2026-12-14) */
+      /* cảnh của 6 trò (scene) */
+      ".hw-sc{display:flex;align-items:flex-end;justify-content:center;gap:4px;min-height:96px;margin:4px auto 10px;padding:8px 12px;border-radius:18px;position:relative;max-width:560px}" +
+      ".hw-sc .pop{animation:hwPop .6s ease}@keyframes hwPop{0%{transform:scale(.2)}60%{transform:scale(1.35)}100%{transform:scale(1)}}" +
+      ".hw-sc.sun{background:linear-gradient(#bfe9ff,#e9f9d6);flex-wrap:wrap}.hw-sc.sun .f{font-size:2.4rem;line-height:1}" +
+      ".hw-sc.spider{height:190px;background:radial-gradient(circle at 50% 20%,#4a3f6b,#221d36);align-items:stretch}.hw-sc.spider .thr{position:absolute;left:50%;top:22px;bottom:6px;border-left:2px dashed #ddd}" +
+      ".hw-sc.spider .top{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:1.6rem}.hw-sc.spider .sp{position:absolute;left:50%;transform:translateX(-50%);font-size:2.6rem;transition:bottom .7s cubic-bezier(.3,1.6,.5,1)}" +
+      ".hw-sc.mon{background:linear-gradient(#e7ffe0,#b8f0c8);align-items:center;gap:14px}.hw-sc.mon .m{line-height:1;transition:font-size .5s}.hw-sc.mon .yum{font-family:var(--f-display);font-weight:800;font-size:1.3rem;background:#fff;border-radius:14px;padding:4px 12px}" +
+      ".hw-sc.witch{background:linear-gradient(#3a2b5e,#6b4fa0);align-items:flex-end}.hw-sc.witch .w{font-size:3.4rem;line-height:1}.hw-sc.witch .bb{animation:hwBub 1.6s ease-in-out infinite}@keyframes hwBub{50%{transform:translateY(-6px)}}" +
+      ".hw-sc.wand{background:linear-gradient(#20143d,#45307a);align-items:center;gap:10px}.hw-sc.wand .wd{font-size:3rem;animation:hwWave 1.4s ease-in-out infinite;transform-origin:20% 80%}.hw-sc.wand .stars{font-size:1.6rem;display:flex;flex-wrap:wrap;max-width:260px}@keyframes hwWave{50%{transform:rotate(-18deg)}}" +
+      ".sk-gpic.magic{animation:hwMagic .9s ease}@keyframes hwMagic{0%{opacity:0;transform:scale(.1) rotate(-200deg);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}" +
+      ".hw-sc.castle{background:linear-gradient(#cfeaff,#fff6d8);min-height:150px}.hw-sc.castle .tw{display:grid;grid-template-columns:repeat(3,auto);direction:rtl;gap:0;align-content:end;transform:scaleY(-1)}.hw-sc.castle .b{font-size:2rem;line-height:1;transform:scaleY(-1)}.hw-sc.castle .done{font-size:5rem;line-height:1}" +
       "#hwBox .hw-gh h4{font-size:1.5rem}#hwBox .hw-how{font-size:1.2rem;color:var(--ink)}#hwBox .sk-gtop{font-size:1.15rem}" +
       "#hwBox .sk-opt{font-size:1.6rem;padding:14px}#hwBox .sk-opts.words{grid-template-columns:repeat(2,1fr)}#hwBox .sk-gsent{font-size:clamp(1.6rem,4.6vw,2.2rem)}" +
       "#hwBox .sk-gpic{font-size:5.5rem}#hwBox .sk-gword{font-size:2.6rem}#hwBox .sk-mem{font-size:1.3rem}" +
@@ -183,9 +195,39 @@
     /* bài ôn ghi noHome (vd. ôn nói Toán, Khoa học của Lớp 1) không tính: Unit chỉ nằm trong bài đó thì không có Bài tập về nhà */
     function reviewOf(g) { var R = D.reviews.filter(function (r) { return !r.noHome; }); return R.filter(function (r) { return (r.fresh || []).indexOf(g) >= 0; })[0] || R.filter(function (r) { return r.units.indexOf(g) >= 0; })[0]; }
 
+    /* đũa phép (emoji 🪄 là bản 13, Windows 10 không hiện) và nồi thuốc: vẽ SVG */
+    var WAND = '<svg viewBox="0 0 64 64" width="1.2em" height="1.2em" style="vertical-align:-.2em" aria-hidden="true"><path d="M10 54 40 24" stroke="#3b2a4a" stroke-width="7" stroke-linecap="round"/><path d="M34 30 40 24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M48 4l3.5 8.5 9 .8-6.9 5.9 2.1 8.8L48 23.3 40.3 28l2.1-8.8-6.9-5.9 9-.8z" fill="#ffc83d" stroke="#c98a00" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    var CAUL = function (n) { var b = ""; for (var i = 0; i < n; i++) b += '<circle class="bb" cx="' + (22 + (i * 13) % 44) + '" cy="' + (30 - (i % 3) * 7) + '" r="' + (4 + i % 3) + '" fill="' + ["#9be15d", "#c77dff", "#5ee7df", "#ffd166"][i % 4] + '" style="animation-delay:' + (i % 4) * 0.35 + 's"/>';
+      return '<svg viewBox="0 0 88 80" width="150" height="136" aria-hidden="true">' + b + '<ellipse cx="44" cy="40" rx="34" ry="8" fill="#7bd389"/><path d="M10 40c0 22 12 34 34 34s34-12 34-34z" fill="#2b2b3a"/><ellipse cx="44" cy="40" rx="34" ry="8" fill="none" stroke="#2b2b3a" stroke-width="5"/><path d="M22 72l-4 7M66 72l4 7" stroke="#2b2b3a" stroke-width="5" stroke-linecap="round"/></svg>'; };
+    var TH = { "th-sun": "pic", "th-spider": "pic", "th-monster": "pic", "th-castle": "pic", "th-witch": "word", "th-wand": "word" };
+    /* cảnh tiến độ: p câu đúng / n câu; nw = vừa đúng xong (hiệu ứng nảy cho phần mới) */
+    function scene(id, p, n, nw) {
+      var i, h = "", pop = function (k) { return nw && k === p - 1 ? " pop" : ""; };
+      if (id === "th-sun") { for (i = 0; i < n; i++) h += '<span class="f' + pop(i) + '">' + (i < p ? "🌻" : "🌱") + "</span>"; return '<div class="hw-sc sun">' + h + "</div>"; }
+      if (id === "th-spider") return '<div class="hw-sc spider"><div class="thr"></div><span class="top">🍯</span><span class="sp' + (nw ? " pop" : "") + '" style="bottom:' + Math.round(4 + p / n * 70) + '%">🕷️</span></div>';
+      if (id === "th-monster") return '<div class="hw-sc mon"><span class="m' + (nw ? " pop" : "") + '" style="font-size:' + (3 + p * 0.35).toFixed(2) + 'rem">👾</span>' + (p ? '<span class="yum">' + (nw ? "Yum yum!" : "Yum!") + "</span>" : '<span class="yum">I\'m hungry!</span>') + "</div>";
+      if (id === "th-witch") return '<div class="hw-sc witch"><span class="w">🧙</span>' + CAUL(p) + "</div>";
+      if (id === "th-wand") { for (i = 0; i < p; i++) h += '<span class="' + pop(i).trim() + '">⭐</span>'; return '<div class="hw-sc wand"><span class="wd">' + WAND + '</span><span class="stars">' + h + "</span></div>"; }
+      if (id === "th-castle") { for (i = 0; i < p; i++) h += '<span class="b' + pop(i) + '">🧱</span>'; return '<div class="hw-sc castle">' + (p >= n ? '<span class="done pop">🏰</span>' : '<div class="tw">' + h + "</div>") + "</div>"; }
+      return "";
+    }
+    function themeQ(it, id) {
+      var pic = YOUNG || TH[id] === "pic", sc = scene(id, G.score, G.list.length, false);
+      if (pic) { setTimeout(function () { speak(it.w); }, 300);
+        return sc + '<div class="sk-gq"><button class="sp-btn go" type="button" data-hw="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
+          shuffle(others(G.P, it, "ic", 3).concat([it])).map(function (o) { return '<button class="sk-opt" type="button" data-hw="ans" data-v="' + esc(o.w) + '" aria-label="picture">' + icon(o.ic) + "</button>"; }).join("") + "</div>"; }
+      return sc + '<div class="sk-gq"><span class="sk-gpic' + (id === "th-wand" ? " magic" : "") + '" aria-hidden="true">' + icon(it.ic) + '</span></div><div class="sk-opts words">' +
+        shuffle(others(G.P, it, "w", 3).concat([it])).map(function (o) { return '<button class="sk-opt" type="button" data-hw="ans" data-v="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>";
+    }
     var BASE = [
-      ["listen", "👂", "Listen and choose", "Nghe rồi chọn hình đúng", "Listen. Tap the right picture.", "Nghe từ, bấm vào hình đúng."],
-      ["look", "👀", "Look and choose", "Nhìn hình, chọn từ đúng", "Look at the picture. Tap the right word.", "Nhìn hình, bấm vào từ đúng."],
+      /* Cô dặn 2026-12-15: bỏ Listen and choose / Look and choose (nhàm chán), thay bằng 6 trò có cảnh:
+         mỗi câu đúng làm cảnh đổi (hoa nở, nhện leo, quái vật lớn, nồi thuốc sủi, đũa phép hiện hình, lâu đài cao thêm). Xem TH, themeQ(), scene(). */
+      ["th-sun", "🌻", "Sunflower garden", "Vườn hoa hướng dương", "Listen. Tap the right picture. Grow a sunflower!", "Nghe từ, bấm hình đúng: mỗi câu đúng nở một bông hướng dương."],
+      ["th-spider", "🕷️", "Spider climb", "Nhện leo tơ", "Listen and tap the picture. Help the spider climb up!", "Nghe từ, bấm hình đúng: nhện leo lên một bậc."],
+      ["th-monster", "👾", "Feed the monster", "Cho quái vật ăn", "The monster is hungry! Listen and give it the right picture.", "Quái vật đói! Nghe từ, bấm hình đúng để cho nó ăn."],
+      ["th-witch", "🧙", "Witch's potion", "Nồi thuốc phù thủy", "Look at the picture. Tap its word to drop it in the pot!", "Nhìn hình, bấm từ đúng để thả vào nồi thuốc."],
+      ["th-wand", WAND, "Magic wand", "Đũa phép", "Abracadabra! Look at the picture and tap its word.", "Đũa phép làm hiện hình, bé bấm từ đúng."],
+      ["th-castle", "🏰", "Build a castle", "Xây lâu đài", "Listen and tap the picture. Build the castle brick by brick!", "Nghe từ, bấm hình đúng: mỗi câu đúng xây thêm một viên gạch."],
       ["yesno", "✅", "Yes or no?", "Hình và chữ có khớp không?", "Look and read. Is it right?", "Nhìn hình, đọc chữ. Đúng thì bấm Yes, sai thì bấm No."],
       ["match", "🔗", "Match", "Nối hình với chữ", "Tap a picture, then tap its word.", "Bấm một hình rồi bấm chữ đi cùng hình đó."],
       ["letter", "🔤", "Missing letter", "Điền chữ cái còn thiếu", "Which letter is missing?", "Chữ cái nào còn thiếu?"],
@@ -210,9 +252,9 @@
     function stopGames() { if (window.WordGames) WordGames.stop(); if (window.MoreGames) MoreGames.stop(); }
     function typesFor(g) {
       var P = words(g), S = P.filter(isSpell), out = [];
-      var ok = { listen: uniqPics(P).length >= 4, look: P.length >= 4, yesno: P.length >= 3, match: uniqPics(P).length >= 4, letter: S.length >= 3, spell: S.length >= 3,
+      var th4 = uniqPics(P).length >= 4, ok = { "th-sun": th4, "th-spider": th4, "th-monster": th4, "th-witch": th4, "th-wand": th4, "th-castle": th4, yesno: P.length >= 3, match: uniqPics(P).length >= 4, letter: S.length >= 3, spell: S.length >= 3,
         trace: P.length >= 3, write: S.length >= 3, wsent: orderPool(g).length >= 2, gap: gapPool(g).length >= 3, order: orderPool(g).length >= 3, memory: uniqPics(P).length >= 4, say: P.length >= 3, talk: !!TALK[g], qa: qaPool(g).length >= 2 };
-      BASE.forEach(function (b) { if (ok[b[0]] && (!ONLY || ONLY.indexOf(b[0]) >= 0)) out.push({ id: b[0], ic: b[1], t: b[2], vi: b[3], how: b[4], howVi: b[5] }); });
+      BASE.forEach(function (b) { if (ok[b[0]] && (!ONLY || ONLY.indexOf(b[0]) >= 0)) out.push({ id: b[0], ic: b[1], t: b[2], vi: b[3], how: YOUNG && TH[b[0]] === "word" ? "Listen and tap the right picture!" : b[4], howVi: YOUNG && TH[b[0]] === "word" ? "Nghe từ, bấm hình đúng." : b[5] }); });
       /* các trò ở bước 🎮 Play của từng Unit (assets/word-games.js, assets/more-games.js), trang nào nạp hai file đó mới có */
       if (!ONLY) { var c = gctx(g); [["wg-", window.WordGames], ["mg-", window.MoreGames]].forEach(function (L) {
         if (L[1]) L[1].list(false, c).forEach(function (x) { out.push({ id: L[0] + x[0], ic: x[1], t: x[2], vi: "Trò chơi như trong bài học", how: "", howVi: "", game: L[1] }); }); }); }
@@ -317,8 +359,8 @@
         return;
       }
       if (t.extra) G.list = t.x.items.slice();
-      else if (t.id === "listen") G.list = pickN(uniqPics(P), N);
-      else if (t.id === "look" || t.id === "say") G.list = pickN(P, N);
+      else if (TH[t.id]) G.list = pickN(uniqPics(P), N);
+      else if (t.id === "say") G.list = pickN(P, N);
       else if (t.id === "yesno") G.list = pickN(P, N).map(function (it, k) { var o = others(P, it, "w", 1)[0]; return { it: it, sh: k % 2 && o ? o : it }; });
       else if (t.id === "match") { var M = pickN(uniqPics(P), N); G.list = []; for (var k = 0; k < M.length; k += 4) G.list.push(M.slice(k, k + 4)); if (G.list.length > 1 && G.list[G.list.length - 1].length < 2) G.list[G.list.length - 2] = G.list[G.list.length - 2].concat(G.list.pop()); }
       else if (t.id === "letter" || t.id === "spell" || t.id === "write") G.list = pickN(S, 6);
@@ -355,13 +397,8 @@
       G.miss = false; G.pos = 0;
       var t = G.t, it = G.list[G.i], h = "";
       if (t.extra) return showExtra(box);
-      if (t.id === "listen") {
-        h = '<div class="sk-gq"><button class="sp-btn go" type="button" data-hw="hear">🔊 Listen</button></div><div class="sk-opts pics">' +
-          shuffle(others(G.P, it, "ic", 3).concat([it])).map(function (o) { return '<button class="sk-opt" type="button" data-hw="ans" data-v="' + esc(o.w) + '" aria-label="picture">' + icon(o.ic) + "</button>"; }).join("") + "</div>";
-        setTimeout(function () { speak(it.w); }, 300);
-      } else if (t.id === "look") {
-        h = '<div class="sk-gq"><span class="sk-gpic" aria-hidden="true">' + icon(it.ic) + '</span></div><div class="sk-opts words">' +
-          shuffle(others(G.P, it, "w", 3).concat([it])).map(function (o) { return '<button class="sk-opt" type="button" data-hw="ans" data-v="' + esc(o.w) + '">' + esc(o.w) + "</button>"; }).join("") + "</div>";
+      if (TH[t.id]) {
+        h = themeQ(it, t.id);
       } else if (t.id === "yesno") {
         h = '<div class="sk-gq col"><span class="sk-gpic" aria-hidden="true">' + icon(it.it.ic) + '</span><p class="hw-word">' + esc(it.sh.w) + "?</p>" + spk(it.sh.w) + "</div>" +
           '<div class="hw-yn"><button class="sk-opt" type="button" data-hw="ans" data-v="yes">✔ Yes</button><button class="sk-opt" type="button" data-hw="ans" data-v="no">✘ No</button></div>';
@@ -417,6 +454,7 @@
     function right(btn, say, wait) {
       if (!G.miss) G.score++; G.res[G.i] = !G.miss;
       if (btn) btn.classList.add("ok");
+      if (TH[G.t.id]) { var sc = $("#hwBox .hw-sc"); if (sc) sc.outerHTML = scene(G.t.id, G.score, G.list.length, !G.miss); }
       $$("#hwBox [data-hw=ans]").forEach(function (b) { b.disabled = true; });
       K.chime(true);
       var me = G, fired = false, go = function () { if (fired || G !== me) return; fired = true; G.i++; show(); };
