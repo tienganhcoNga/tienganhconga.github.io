@@ -134,6 +134,10 @@
        ["3. Say it alone", "Tự nói", "Chữ được ẩn, chỉ còn hình và từ khóa. Bé nhìn hình để nói. Bấm vào tờ giấy để xem gợi ý."], ["4. On stage!", "Lên sân khấu", "Bé tự bấm Next để nói từng câu. Hết bài cả lớp vỗ tay. Có thể tick “Record my voice” để bé nghe lại giọng mình."]]
         .map(function (x) { return '<div class="part"><span class="pl">' + x[0] + "</span><b>" + x[1] + "</b><small>" + x[2] + "</small></div>"; }).join("") +
       '</div><p class="muted" style="margin-top:8px">Gõ tên bé vào ô “My name” một lần, bài nói sẽ tự điền “My name is …”.</p></div>';
+    /* 🌟 Ôn tập nói: Unit nào có rev thì bài ôn nằm ở bước Review cuối Unit đó (revBlock) */
+    var rvU = P.units.filter(function (u) { return u.rev; });
+    if (rvU.length) h += '<div class="block"><h3>🌟 Ôn tập nói (bước 🌟 Review, cuối Unit)</h3><p>Bài ôn nói nằm ngay trong Unit, không phải mở trang khác. Học xong các bước của Unit thì bấm <b>🌟 Review</b>: bé nghe lại từ của tất cả Unit đã học, tập nói và lên sân khấu (On stage), cuối bài có 🏠 Bài tập về nhà.</p><ul>' +
+      rvU.map(function (u) { return '<li><a href="#' + u.id + '">' + u.ic + " " + esc(u.n) + ": " + esc(u.en) + "</a> → " + u.rev[1] + " <b>" + esc(u.rev[2]) + "</b></li>"; }).join("") + "</ul></div>";
     if (P.units.some(function (u) { return u.hw; })) h += homework();
     var k = 0, months = Math.ceil(weeks / 4);
     for (var m = 0; m < months; m++) {
