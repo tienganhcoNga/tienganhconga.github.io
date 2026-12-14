@@ -31,7 +31,9 @@
     ".pt-kid{font-size:3.2em;line-height:1;animation:ptKid 1.8s ease-in-out infinite}.pt-kid img,.pt-cue img{height:1em!important;width:1em!important}" +
     ".pt-cue{font-size:1.9em;line-height:1;align-self:flex-start;background:#fff;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15);animation:ptPop 1.8s ease-in-out infinite}" +
     ".pt-big.neg{position:relative}.pt-big.neg::after{content:'';position:absolute;inset:12%;border:6px solid #E53935;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#E53935 46%,#E53935 54%,transparent 54%)}" +
-    "@keyframes ptKid{50%{transform:translateY(-4px)}}@keyframes ptPop{50%{transform:scale(1.15)}}" +
+    ".pt-art{flex:none;width:min(220px,38vw);aspect-ratio:1;border-radius:20px;overflow:hidden;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);animation:ptIn .45s ease}.pt-art img{width:100%;height:100%;object-fit:cover;display:block}" +
+    "@keyframes ptIn{from{transform:scale(.85);opacity:0}}" +
+        "@keyframes ptKid{50%{transform:translateY(-4px)}}@keyframes ptPop{50%{transform:scale(1.15)}}" +
     "@media (prefers-reduced-motion:reduce){.pt-big,.pt-kid,.pt-cue{animation:none}}";
   document.head.appendChild(css);
   var BOXES = {};
@@ -61,6 +63,8 @@
     [/\b(drink|thirsty)\b/, "🥤"], [/\b(like|love|favou?rite)\b/, "❤️"], [/\bclap/, "👏"], [/\b(walk|run|jump|hop|swim|climb|fly|dance|stomp|kick)\b/, "💨"],
     [/\b(good morning|hello|hi|bye|good night)\b/, "👋"], [/\b(count|how many|how old)\b/, "🔢"], [/\b(touch|point|show me)\b/, "👆"], [/\b(wear|put on)\b/, "✨"],
     [/\b(play|let's)\b/, "🎉"], [/\b(says|say)\b/, "💬"], [/\b(have|has|got)\b/, "🤲"], [/\b(want|please)\b/, "🙏"], [/\b(sleep|nap|tired)\b/, "💤"], [/\b(wash|brush|clean)\b/, "💧"]];
+  /* Tranh vẽ riêng cho câu (fill.img, ví dụ "pt/a4-eyes.webp" trong assets/img/) thay cho tranh ghép */
+  var ART = (function () { var sc = document.querySelector('script[src*="pictalk.js"]'); return sc ? sc.getAttribute("src").replace(/pictalk\.js.*$/, "img/") : "../assets/img/"; })();
   function scene(b, text, pic) {
     var t = text.toLowerCase(), cue = "✨", neg = /n't\b|\bnot\b|\bno\b/.test(t), q = /\?\s*$/.test(text);
     for (var i = 0; i < CUE.length; i++) if (CUE[i][0].test(t)) { cue = CUE[i][1]; break; }
@@ -80,7 +84,7 @@
       if (!b.more && P.length > 3 && k !== b.p) return "";
       return '<button class="pt-chip pt-pat" type="button" data-pt="p" data-v="' + k + '" aria-pressed="' + (k === b.p) + '">' + esc(p.en.replace(/^\{x\}/, "").replace(/\{x\}/, "___").length > 3 ? put(p.en, "___") : put(p.en, p.fills[0].en)) + "</button>";
     }).join("") + (P.length > 3 ? '<button class="pt-chip pt-more" type="button" data-pt="more" aria-expanded="' + !!b.more + '" aria-label="' + (b.more ? "Fewer sentences" : "More sentences") + '">' + (b.more ? "▴" : "▾ More") + "</button>" : "") + "</div>";
-    h += '<button class="pt-say" type="button" data-pt="say">' + scene(b, plain(put(pat.en, f.en)), picOf(b, f.w)) + '<span class="pt-s"><span class="pt-en">' +
+    h += '<button class="pt-say" type="button" data-pt="say">' + (f.img ? '<span class="pt-art" aria-hidden="true"><img src="' + ART + esc(f.img) + '" alt=""></span>' : scene(b, plain(put(pat.en, f.en)), picOf(b, f.w))) + '<span class="pt-s"><span class="pt-en">' +
       put(esc(pat.en), "<b>" + esc(f.en) + "</b>") + '</span><span class="vi-t" lang="vi">' + esc(put(pat.vi, f.vi)) + "</span></span><span class=\"pt-ear\" aria-hidden=\"true\">🔊</span></button>";
     h += '<div class="pt-grid">' + pat.fills.map(function (x, k) {
       return '<button class="pt-pic" type="button" data-pt="k" data-v="' + k + '" aria-pressed="' + (k === b.k) + '" aria-label="' + esc(x.w) + '">' + picOf(b, x.w) + "</button>";
