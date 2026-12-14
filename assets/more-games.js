@@ -772,3 +772,24 @@
 
   window.MoreGames = { list: list, has: function (k) { return !!RUN[k]; }, start: start, stop: stop };
 })();
+/* Gọn màn chơi (cô dặn 2026-12-15, mọi khối): chip chọn trò nhỏ lại; bấm chọn một trò thì trang tự cuộn để
+   dãy chọn trò nằm sát mép trên, trò chơi hiện trọn trong màn hình. */
+(function () {
+  var st = document.createElement("style");
+  st.textContent =
+    ".mg-car{padding-top:8px!important;padding-bottom:8px!important}" +
+    ".mg-car .chip.gt{min-height:64px!important;min-width:84px!important;padding:4px 8px!important}" +
+    ".mg-car.on .chip.gt[aria-pressed=\"true\"]{transform:scale(1.08)!important}" +
+    ".mg-title{font-size:1.25rem!important;margin:0 0 4px!important}" +
+    ".g-guide[hidden]{display:none!important}" +
+    ".g-guide{gap:8px!important;padding:6px 10px!important;margin:0 0 8px!important}" +
+    ".g-guide .gg-say{min-width:40px!important;min-height:40px!important;font-size:20px!important}" +
+    ".g-guide .gg-steps{font-size:22px!important;letter-spacing:2px!important}" +
+    ".g-guide .gg-txt{font-size:16px!important}";
+  document.head.appendChild(st);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".mg-car .chip"); if (!b) return;
+    var w = b.closest(".mg-carw") || b.closest(".mg-car");
+    setTimeout(function () { var off = 8; Array.prototype.forEach.call(document.querySelectorAll("body *"), function (x) { if (x.offsetHeight && x.offsetHeight < 200) { var cs = getComputedStyle(x); if ((cs.position === "sticky" || cs.position === "fixed") && x.getBoundingClientRect().top <= 1 && x.getBoundingClientRect().width > innerWidth / 2) off = Math.max(off, x.getBoundingClientRect().bottom + 8); } }); var r = w.getBoundingClientRect(); if (Math.abs(r.top - off) > 40) window.scrollBy({ top: r.top - off, behavior: "smooth" }); }, 450);
+  });
+})();
