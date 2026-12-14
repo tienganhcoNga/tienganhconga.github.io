@@ -200,11 +200,22 @@
       ["talk", "💬", "Talk at home", "Nói cùng ba mẹ", "Talk with Mom or Dad. Say your part!", "Ba mẹ đọc câu của ba mẹ, con nói câu của con. Câu của con được che, bấm 👀 để xem."],
       ["qa", "🙋", "Ask and answer", "Hỏi – đáp", "Read the question. Say the answer, then tap 👀 to check.", "Ba mẹ (hoặc bạn) đọc câu hỏi, con trả lời; câu trả lời được che, bấm 👀 để xem lại."]
     ];
+    /* dữ liệu cho trò chơi của bước Play (giống speaking.js gameStart) */
+    function gctx(g) {
+      return { words: uniqPics(words(g)).map(function (x) { return [x.ic, x.w]; }),
+        sentences: words(g).filter(function (x) { return x.ex; }).map(function (x) { return plain(fill(x.ex)); }), young: false,
+        maxWords: /^g[1-4]$/.test(g) ? 5 : 0, speak: K.speak, icon: K.icon, esc: esc, viT: K.vi, shuffle: shuffle, KID: window.KID, chime: K.chime,
+        SPK: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>' };
+    }
+    function stopGames() { if (window.WordGames) WordGames.stop(); if (window.MoreGames) MoreGames.stop(); }
     function typesFor(g) {
       var P = words(g), S = P.filter(isSpell), out = [];
       var ok = { listen: uniqPics(P).length >= 4, look: P.length >= 4, yesno: P.length >= 3, match: uniqPics(P).length >= 4, letter: S.length >= 3, spell: S.length >= 3,
         trace: P.length >= 3, write: S.length >= 3, wsent: orderPool(g).length >= 2, gap: gapPool(g).length >= 3, order: orderPool(g).length >= 3, memory: uniqPics(P).length >= 4, say: P.length >= 3, talk: !!TALK[g], qa: qaPool(g).length >= 2 };
       BASE.forEach(function (b) { if (ok[b[0]] && (!ONLY || ONLY.indexOf(b[0]) >= 0)) out.push({ id: b[0], ic: b[1], t: b[2], vi: b[3], how: b[4], howVi: b[5] }); });
+      /* các trò ở bước 🎮 Play của từng Unit (assets/word-games.js, assets/more-games.js), trang nào nạp hai file đó mới có */
+      if (!ONLY) { var c = gctx(g); [["wg-", window.WordGames], ["mg-", window.MoreGames]].forEach(function (L) {
+        if (L[1]) L[1].list(false, c).forEach(function (x) { out.push({ id: L[0] + x[0], ic: x[1], t: x[2], vi: "Trò chơi như trong bài học", how: "", howVi: "", game: L[1] }); }); }); }
       ((HD.extra || {})[g] || []).forEach(function (x, k) { out.push({ id: "x" + k, ic: x.ic || "⭐", t: x.t, vi: x.vi || "", how: x.how || "", howVi: x.howVi || "", x: x, extra: true }); });
       return out;
     }
@@ -293,10 +304,18 @@
       return out;
     }
     function open(g, tid) {
-      K.stop();
+      K.stop(); stopGames();
       var t = typesFor(g).filter(function (x) { return x.id === tid; })[0]; if (!t) return;
       var P = words(g), S = P.filter(isSpell);
       G = { g: g, t: t, P: P, i: 0, score: 0, miss: false, list: [], res: [] };
+      if (t.game) {
+        $$(".hw-tile").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-t") === tid && b.getAttribute("data-u") === g)); });
+        var gb = $("#hwBox"); gb.hidden = false; gb.innerHTML = gh(false) + '<div class="hw-wg"></div>';
+        var c = gctx(g); c.onEnd = function (st) { saveStars(g, tid, st || 0); refreshTiles(); if (st === 3) K.confetti(); };
+        t.game.start(tid.slice(3), $(".hw-wg", gb), c);
+        gb.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       if (t.extra) G.list = t.x.items.slice();
       else if (t.id === "listen") G.list = pickN(uniqPics(P), N);
       else if (t.id === "look" || t.id === "say") G.list = pickN(P, N);
@@ -726,7 +745,7 @@
       if (a === "open") { open(b.getAttribute("data-u"), b.getAttribute("data-t")); return; }
       if (a === "print") { printSheet(b.getAttribute("data-u")); return; }
       if (!G) return;
-      if (a === "close") { G = null; var box = $("#hwBox"); box.hidden = true; box.innerHTML = ""; $$(".hw-tile").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); return; }
+      if (a === "close") { stopGames(); G = null; var box = $("#hwBox"); box.hidden = true; box.innerHTML = ""; $$(".hw-tile").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); return; }
       if (a === "hear") speak(G.list[G.i].w, { rate: 0.75 });
       if (a === "ans") answer(b);
       if (a === "tile") spellTap(b);
