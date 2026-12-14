@@ -673,7 +673,7 @@
     if (!r.tasks || r.tasks.length < 2 || r.keepOrder) return;
     var txt = function (t) { return (t.lines || []).map(function (l) { return t.type === "compare" ? l[2] : t.type === "talk" ? l[1] : l[1]; }); };
     var gs = [], seen = {};
-    r.tasks.forEach(function (t, k) { var g = t.group; if (g && seen[g]) { seen[g].items.push(t); return; } var o = { items: [t], k: k, d: t.first ? -1e9 : diffOf(txt(t)) }; /* first:true = ghim bài lên đầu */ gs.push(o); if (g) seen[g] = o; });
+    r.tasks.forEach(function (t, k) { var g = t.group; if (g && seen[g]) { seen[g].items.push(t); return; } var o = { items: [t], k: k, d: t.first ? -1e9 : diffOf(txt(t)) + (t.last ? 1e9 : 0) }; /* first:true = ghim bài lên đầu; last:true = để cuối (bài Ôn tập nói của giai đoạn) */ gs.push(o); if (g) seen[g] = o; });
     gs.sort(function (x, y) { return x.d - y.d || x.k - y.k; });
     r.tasks = [].concat.apply([], gs.map(function (o) { return o.items; }));
   });
