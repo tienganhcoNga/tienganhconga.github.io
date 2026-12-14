@@ -21,13 +21,18 @@
     ".pt-pic{font-size:2em;line-height:1;width:1.9em;height:1.9em;display:grid;place-items:center;border:2px solid #d5dde5;background:#fff;border-radius:14px;cursor:pointer;padding:0}" +
     ".pt-pic[aria-pressed=true]{border-color:#E53935;box-shadow:0 0 0 3px rgba(229,57,53,.25);transform:scale(1.08)}" +
     /* minh họa sinh động (cô dặn 2026-12-15): hình to trong vòng tròn màu, nhún nhảy; ô chọn hình to hơn */
-    ".pt-big{font-size:5.2em!important;width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8 60%,#ffd166);box-shadow:0 6px 14px -6px rgba(0,0,0,.35);animation:ptBob 2.2s ease-in-out infinite;flex:none}" +
+    ".pt-big{font-size:4.2em!important;width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8 60%,#ffd166);box-shadow:0 6px 14px -6px rgba(0,0,0,.35);animation:ptBob 2.2s ease-in-out infinite;flex:none}" +
     ".pt-big img,.pt-big .ani{height:1em!important;width:1em!important}" +
     "@keyframes ptBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}" +
     ".pt-say{min-height:120px}" +
     ".pt-pic{font-size:2.6em!important}.pt-pic img,.pt-pic .ani{height:1em!important;width:1em!important}" +
     ".pt-pic:hover{transform:translateY(-3px) scale(1.06)}" +
-    "@media (prefers-reduced-motion:reduce){.pt-big{animation:none}}";
+    ".pt-scn{display:flex;align-items:flex-end;gap:2px;flex:none;padding:6px 10px 4px;border-radius:20px;background:linear-gradient(#e3f4ff,#fdf6e3)}" +
+    ".pt-kid{font-size:3.2em;line-height:1;animation:ptKid 1.8s ease-in-out infinite}.pt-kid img,.pt-cue img{height:1em!important;width:1em!important}" +
+    ".pt-cue{font-size:1.9em;line-height:1;align-self:flex-start;background:#fff;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15);animation:ptPop 1.8s ease-in-out infinite}" +
+    ".pt-big.neg{position:relative}.pt-big.neg::after{content:'';position:absolute;inset:12%;border:6px solid #E53935;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#E53935 46%,#E53935 54%,transparent 54%)}" +
+    "@keyframes ptKid{50%{transform:translateY(-4px)}}@keyframes ptPop{50%{transform:scale(1.15)}}" +
+    "@media (prefers-reduced-motion:reduce){.pt-big,.pt-kid,.pt-cue{animation:none}}";
   document.head.appendChild(css);
   var BOXES = {};
 
@@ -50,6 +55,19 @@
     for (var i = 0; i < list.length; i++) if (list[i][1] === w) return b.opt.icon(list[i][0]);
     return "";
   }
+  /* Tranh cảnh cho câu (cô dặn 2026-12-15: "có hình minh họa nhìn được, học người ta"): bạn nhỏ + bong bóng hành động + hình chính;
+     câu phủ định thì gạch chéo hình, câu hỏi thì có dấu hỏi. Tự đoán theo chữ trong câu, mọi Unit đều có. */
+  var CUE = [[/\b(see|look|watch)\b/, "👀"], [/\bsmell/, "🌸"], [/\b(hear|listen|sing|song)\b/, "🎵"], [/\b(eat|chew|hungry|yummy|lunch|breakfast|dinner)\b/, "😋"],
+    [/\b(drink|thirsty)\b/, "🥤"], [/\b(like|love|favou?rite)\b/, "❤️"], [/\bclap/, "👏"], [/\b(walk|run|jump|hop|swim|climb|fly|dance|stomp|kick)\b/, "💨"],
+    [/\b(good morning|hello|hi|bye|good night)\b/, "👋"], [/\b(count|how many|how old)\b/, "🔢"], [/\b(touch|point|show me)\b/, "👆"], [/\b(wear|put on)\b/, "✨"],
+    [/\b(play|let's)\b/, "🎉"], [/\b(says|say)\b/, "💬"], [/\b(have|has|got)\b/, "🤲"], [/\b(want|please)\b/, "🙏"], [/\b(sleep|nap|tired)\b/, "💤"], [/\b(wash|brush|clean)\b/, "💧"]];
+  function scene(b, text, pic) {
+    var t = text.toLowerCase(), cue = "✨", neg = /n't\b|\bnot\b|\bno\b/.test(t), q = /\?\s*$/.test(text);
+    for (var i = 0; i < CUE.length; i++) if (CUE[i][0].test(t)) { cue = CUE[i][1]; break; }
+    var I = b.opt.icon;
+    return '<span class="pt-scn" aria-hidden="true"><span class="pt-kid">' + I("🧒") + '</span><span class="pt-cue">' + I(q ? "❓" : cue) + '</span>' +
+      '<span class="pt-big' + (neg ? " neg" : "") + '">' + pic + "</span></span>";
+  }
   function body(b) {
     var P = D[b.u] || [], pat = P[b.p] || P[0], f = pat.fills[b.k] || pat.fills[0];
     var units = b.opt.units.filter(function (id) { return D[id] && D[id].length; });
@@ -62,7 +80,7 @@
       if (!b.more && P.length > 3 && k !== b.p) return "";
       return '<button class="pt-chip pt-pat" type="button" data-pt="p" data-v="' + k + '" aria-pressed="' + (k === b.p) + '">' + esc(p.en.replace(/^\{x\}/, "").replace(/\{x\}/, "___").length > 3 ? put(p.en, "___") : put(p.en, p.fills[0].en)) + "</button>";
     }).join("") + (P.length > 3 ? '<button class="pt-chip pt-more" type="button" data-pt="more" aria-expanded="' + !!b.more + '" aria-label="' + (b.more ? "Fewer sentences" : "More sentences") + '">' + (b.more ? "▴" : "▾ More") + "</button>" : "") + "</div>";
-    h += '<button class="pt-say" type="button" data-pt="say"><span class="pt-big" aria-hidden="true">' + picOf(b, f.w) + '</span><span class="pt-s"><span class="pt-en">' +
+    h += '<button class="pt-say" type="button" data-pt="say">' + scene(b, plain(put(pat.en, f.en)), picOf(b, f.w)) + '<span class="pt-s"><span class="pt-en">' +
       put(esc(pat.en), "<b>" + esc(f.en) + "</b>") + '</span><span class="vi-t" lang="vi">' + esc(put(pat.vi, f.vi)) + "</span></span><span class=\"pt-ear\" aria-hidden=\"true\">🔊</span></button>";
     h += '<div class="pt-grid">' + pat.fills.map(function (x, k) {
       return '<button class="pt-pic" type="button" data-pt="k" data-v="' + k + '" aria-pressed="' + (k === b.k) + '" aria-label="' + esc(x.w) + '">' + picOf(b, x.w) + "</button>";
