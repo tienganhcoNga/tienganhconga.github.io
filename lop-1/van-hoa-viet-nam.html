@@ -557,7 +557,10 @@ function speak(t,onend,queue){
 }
 
 /* ===== Chọn phần theo địa chỉ (#country, #nature…, #big, #answers) ===== */
-const ALL=PARTS.concat(SPK.sp.length?[SPK,BIG]:[BIG]);
+/* 🏮 Our Vietnam!: bài Ôn tập nói sp-vn (lop-1/on-tap-noi.html) nằm luôn trong trang này, khung tự giãn (trang ôn mở với ?embed) */
+const VNT={id:'vn-talk',ic:'🎤',en:'Our Vietnam! Talk',vi:'Ôn tập nói: Việt Nam'};
+const ALL=PARTS.concat(SPK.sp.length?[SPK,VNT,BIG]:[VNT,BIG]);
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.rvH)return;document.querySelectorAll('.rev-frame').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.max(400,d.rvH+10)+'px';});});
 const nav=$('#units');
 ALL.forEach(p=>{const a=document.createElement('a');a.href='#'+p.id;a.innerHTML=`<span aria-hidden="true">${p.ic}</span> ${esc(p.en)}`;nav.appendChild(a);});
 {const a=document.createElement('a');a.href='#answers';a.textContent='🔒 Đáp án';nav.appendChild(a);}
@@ -593,6 +596,7 @@ function readAll(){
 }
 function start(p){
   if(p===SPK){startSpeak(p,0);return;}
+  if(p===VNT){S=null;const n=ALL.indexOf(p);$('#unit').innerHTML=`<div class="p-head"><span class="p-ic" aria-hidden="true">${ico(p.ic)}</span><div><div class="u-n">Part ${n+1}${vi("Phần "+(n+1),1)}</div><h2>${esc(p.en)}${vi(p.vi)}</h2></div></div><iframe class="rev-frame" src="on-tap-noi.html?embed#sp-vn" allow="microphone; autoplay" title="Our Vietnam!" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>`;return;}
   const qs=p===BIG?shuffle(PARTS.flatMap(x=>x.qs)).slice(0,p.n):p.qs;
   S={p,qs,i:0,first:[],tried:[]};
   const n=ALL.indexOf(p);

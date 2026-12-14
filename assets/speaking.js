@@ -710,8 +710,19 @@
     words: { k: "words", ic: "👂", t: "Listen", say: "Tap a card and listen!", vi: "Bấm vào thẻ để nghe" },
     games: { k: "games", ic: "🎮", t: "Play", say: "Let's play a game!", vi: "Cùng chơi nào" },
     talk: { k: "talk", ic: "🗣️", t: "Speak", say: "Let's speak! Listen first, then say it.", vi: "Cùng nói nào: nghe mẫu trước rồi nói theo" },
-    home: { k: "home", ic: "🏠", t: "Home", say: "Homework time! Choose your unit and play.", vi: "Bài tập về nhà: chọn Unit rồi chơi" }
+    home: { k: "home", ic: "🏠", t: "Home", say: "Homework time! Choose your unit and play.", vi: "Bài tập về nhà: chọn Unit rồi chơi" },
+    rev: { k: "rev", ic: "🌟", t: "Review", say: "Great job! Let's review and talk!", vi: "Ôn tập nói" }
   };
+  /* 🌟 Review: bài nào là chỗ ôn ghi rev:"on-tap-noi.html#r1" (đường dẫn tính từ trang này) → bước cuối chứa luôn bài Ôn tập nói đó
+     trong khung tự giãn (trang ôn mở với ?embed, tự báo chiều cao). Lớp 1: lop-1/giao-an-lop-1.html. */
+  function revPart(r) {
+    var m = /^([^#]+)#(.+)$/.exec(r.rev); if (!m) return null;
+    return { body: '<iframe class="rev-frame" src="' + m[1] + "?embed#" + m[2] + '" loading="lazy" allow="microphone; autoplay" title="Review" style="display:block;width:100%;height:900px;border:0;background:transparent"></iframe>' };
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || !d.rvH) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".rev-frame"), function (f) { if (f.contentWindow === e.source) f.style.height = Math.max(400, d.rvH + 10) + "px"; });
+  });
   KID.setup({ store: "lophoc.sk.steps." + (D.pageName || location.pathname), id: function () { return cur.r && cur.r.id; }, say: function (t) { speak(t); },
     stop: function () { stop(); if (hasSpeech) speechSynthesis.cancel(); AW++; },
     talk: function (st) { STEP = st.k; speak(st.say); } });
@@ -728,13 +739,14 @@
       words: D.cards && !r.noCards && hasEx(r) ? cardsBlock(r) : bank(r),
       games: D.games && !r.noGames ? gamesBlock(r) : null,
       talk: r.tasks.length ? { cls: "sk-talk", body: "" } : null,
-      home: HW && !r.noHome ? HW.parts(r) : null /* noHome: bài ôn theo chủ đề (Toán, Khoa học…) không có khối Bài tập về nhà */
+      home: HW && !r.noHome ? HW.parts(r) : null, /* noHome: bài ôn theo chủ đề (Toán, Khoa học…) không có khối Bài tập về nhà */
+      rev: r.rev ? revPart(r) : null
     };
     /* D.only: chỉ giữ một số bước (vd. ["talk"] ở lop-4/noi-unit.html, phần nói nhúng vào bước Talk của từng Unit lớp 4) */
     if (D.only) Object.keys(parts).forEach(function (k) { if (D.only.indexOf(k) < 0) parts[k] = null; });
     /* Không đưa nút 🏆 cuối bước (K.next END): cuối trang đã có nút "Bài sau →" ở .u-nav rồi,
        hai nút giống hệt nhau đứng sát nhau dễ khiến bé bấm nhầm qua bài khác (cô dặn 2026-12-05). */
-    STEP = KID.use(["words", "games", "talk", "home"].filter(function (k) { return parts[k]; }).map(function (k) { return STEP_INFO[k]; }), STEP);
+    STEP = KID.use(["words", "games", "talk", "home", "rev"].filter(function (k) { return parts[k]; }).map(function (k) { return STEP_INFO[k]; }), STEP);
     return '<div class="u-head"><span class="u-ic" aria-hidden="true">' + r.ic + '</span><div><div class="u-n">' + esc(r.n) + " · " + esc(r.span) + "</div><h2>" + esc(r.title) + "</h2>" + vi(r.when) +
       /* các Unit của bài ôn: hàng icon nhỏ ngay dưới tên bài (bài chỉ một Unit thì không cần) */
       (r.units.length > 1 ? '<div class="sk-map" aria-label="Units">' + r.units.map(function (id) { var u = D.units[id]; return '<span class="' + (r.fresh.indexOf(id) >= 0 ? "new" : "") + '" title="' + esc(u.n + ": " + u.en) + '">' + u.ic + "</span>"; }).join("") + "</div>" : "") + "</div></div>" +
@@ -748,7 +760,7 @@
         return '<button class="sk-tab" type="button" role="tab" data-ti="' + k + '" data-type="' + t.type + '" aria-selected="' + sameGroup(r, k, cur.ti) + '"><span class="sk-thumb" aria-hidden="true">' + icon(t.ic || T.ic) + '</span><span class="sk-tab-body"><b>' + esc(T.en) + "</b>" + vi(T.vi) + "<small>" + (t.badge ? esc(t.badge) + " · " : "") + fill(t.title) + "</small></span></button>";
       }).join("") + "</div>" +
       '<div id="taskBox">' + taskView(r, cur.ti) + "</div>" } : null) +
-      KID.panel("home", parts.home) +
+      KID.panel("home", parts.home) + KID.panel("rev", parts.rev) +
       '<div class="u-nav">' + (pr ? '<a class="btn" href="#' + pr.id + '">← ' + esc(pr.n) + "</a>" : '<a class="btn" href="#lo-trinh">← 🗺️</a>') +
       (nr ? '<a class="btn primary" href="#' + nr.id + '">' + esc(nr.n) + " →</a>" : "") + "</div>";
   }

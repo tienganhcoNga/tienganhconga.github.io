@@ -397,7 +397,7 @@ button{font:inherit;color:inherit}
             <div class="gbox"><h3>Có gì trong Lớp 1?</h3><ul>
               <li><b>📚 Giáo án lớp 1</b>: 🗺️ Lộ trình cả năm · 📒 <i>Words I know</i> (từ bé đã biết) · <b>16 Unit</b> theo chủ đề trên lớp · <b>Math 1–5</b> · <b>Science 1–6</b> · chủ đề thêm (ngày tháng, chỉ đường, từ trái nghĩa, các vị, bốn mùa) · <b>Story Time</b> (truyện cổ tích) · <b>Speeches</b> (bài nói về con vật).</li>
               <li>Mỗi Unit: thẻ từ có câu ví dụ, trò chơi, hội thoại và bài nói.</li>
-              <li><b>🎤 Ôn tập nói</b>: Speaking 1 (sau Unit 3), rồi cứ 2 Unit một lần, Big Show cuối năm. Mỗi bài có 5 kiểu nói (hội thoại, kể chuyện, thuyết trình, so sánh, kể về mình) và tab <b>Speech</b> có 3 mức.</li>
+              <li><b>🎤 Ôn tập nói</b>: nằm ngay trong Giáo án, bước 🌟 Review cuối Unit 3, 5, 7… 15, 16 (Big Show), cuối Math 5, Science 6, Seasons, Speeches; bài Vietnam nằm trong trang Văn hóa Việt Nam. Mỗi bài có 5 kiểu nói (hội thoại, kể chuyện, thuyết trình, so sánh, kể về mình) và tab <b>Speech</b> có 3 mức.</li>
               <li><b>🏠 Bài tập về nhà (theo Unit)</b>: 16 Unit, ở cuối mỗi bài ôn và ở menu.</li>
               <li><b>🏮 Văn hóa Việt Nam</b>: 28 câu đố (đất nước, thiên nhiên, địa điểm nổi tiếng, văn hóa nghệ thuật, lễ hội) và ⭐ Big quiz. Đáp án và bảng lễ hội ở mục 🔒 Đáp án.</li></ul></div>
             <div class="gbox"><h3>Một tuần ở nhà gợi ý</h3><ul>
@@ -409,7 +409,7 @@ button{font:inherit;color:inherit}
               <li>Bé trả lời một từ thì ba mẹ nói lại cả câu một lần; bé tự nói cả câu thì khen thật to.</li>
               <li>Ô <b>🔄 Make it yours</b>: cho bé đổi từ in đậm thành chuyện thật của mình (tên bạn, món ăn bé thích…).</li>
               <li>Ô <b>❓ Teacher asks</b>: ba mẹ hỏi, bé trả lời bằng câu của mình.</li>
-              <li>Hướng dẫn chi tiết: mục <b>🗺️ Cách ôn và lịch ôn</b> của Ôn tập nói lớp 1.</li></ul></div>
+              </ul></div>
           </div>
           <button class="btn" type="button" data-go="lop-1/bai-tap/hw">🏠 Mở Bài tập về nhà Lớp 1</button>
         </div>
@@ -508,10 +508,6 @@ const GRADES=[
    ['sci1','Science 1: Plants','🌱'],['sci2','Science 2: Animal world','🐾'],['sci3','Science 3: Animal homes','🏞️'],['sci4','Science 4: My body','🧍'],['sci5','Science 5: Foods and drinks','🥗'],['sci6','Science 6: Sky and weather','🌈'],
    ['days','📅 Days and months','📅'],['dirs','🧭 Directions','🧭'],['opp','↔️ Opposites','↔️'],['tastes','👅 Tastes','👅'],['seasons','🍂 Seasons','🍂'],
    ['tales','Story Time: Fairy tales','🏰'],['speeches','Speeches: Animals','🎤']]},
-  {id:'on-noi',ic:'🎤',name:'Ôn tập nói (Speaking)',en:'Speaking',file:'lop-1/on-tap-noi.html',answers:true,topics:[
-   ['lo-trinh','🗺️ Cách ôn và lịch ôn'],['r1','Speaking 1: Units 1–3','🛒'],['r2','Speaking 2: Units 1–5','🍟'],['r3','Speaking 3: Units 1–7','🌷'],['r4','Speaking 4: Units 1–9','🎂'],
-   ['r5','Speaking 5: Units 1–11','🦒'],['r6','Speaking 6: Units 1–13','🏞️'],['r7','Speaking 7: Units 1–15','⚽'],['r8','Big Show: all 16 units','🌟'],
-   ['sp-math','Math Talk: Toán (Math 1–5)','🔢'],['sp-sci','Science Talk: Khoa học (Science 1–6)','🔬'],['sp-topics','Topic Talk: Chủ đề thêm','📅'],['sp-tales','Story Talk: Truyện và thuyết trình','🏰'],['sp-vn','Văn hóa Việt Nam: 8 bài nói','🏮']]},
   /* Bài tập về nhà nằm ở cuối mỗi bài Ôn tập nói (cùng file), chia theo 16 Unit. alias: link cũ của trang bai-tap-ve-nha.html */
   {id:'bai-tap',ic:'🏠',name:'Bài tập về nhà (theo Unit)',en:'Homework',file:'lop-1/on-tap-noi.html',answers:true,
    alias:{plan:'hw','home-talk':'hw',numbers:'hw-g16',animals:'hw-g10',talk:'hw-g10'},topics:[
@@ -523,7 +519,7 @@ const GRADES=[
   /* Câu đố Văn hóa Việt Nam: 28 câu chia 5 phần + 4 phần hội thoại (32 câu) + 5 phần mở rộng (bản sắc, thế giới, kỹ năng sống) + Big quiz (10 câu ngẫu nhiên) */
   {id:'van-hoa',ic:'🏮',name:'Văn hóa Việt Nam',en:'Vietnam Quiz',file:'lop-1/van-hoa-viet-nam.html',answers:true,topics:[
    ['country','Our country: Đất nước & Lịch sử','🗺️'],['nature','Nature: Danh lam & Thiên nhiên','⛰️'],['places','Famous places: Địa điểm nổi tiếng','🏛️'],
-   ['arts','Culture and art: Văn hóa & Nghệ thuật','🎨'],['festivals','Festivals: Lễ hội & Di sản','🏮'],['hello','Hello, Vietnam!: Hội thoại chào hỏi','👋'],['food','Yummy food: Hội thoại món ăn','🍜'],['trip','Around Vietnam: Hội thoại đi chơi','🧳'],['fun','Fun days: Hội thoại ngày vui','🏡'],['proud','Proud of Vietnam: Tự hào quê hương','🌾'],['world','Around the world: Vòng quanh thế giới','🌏'],['same','Same and different: Giống và khác','🔍'],['kind','Be kind: Tôn trọng & thân thiện','🤗'],['green','Our green Earth: Trái Đất xanh','🌱'],['big','Big quiz: 10 câu ngẫu nhiên','⭐']]}]},
+   ['arts','Culture and art: Văn hóa & Nghệ thuật','🎨'],['festivals','Festivals: Lễ hội & Di sản','🏮'],['hello','Hello, Vietnam!: Hội thoại chào hỏi','👋'],['food','Yummy food: Hội thoại món ăn','🍜'],['trip','Around Vietnam: Hội thoại đi chơi','🧳'],['fun','Fun days: Hội thoại ngày vui','🏡'],['proud','Proud of Vietnam: Tự hào quê hương','🌾'],['world','Around the world: Vòng quanh thế giới','🌏'],['same','Same and different: Giống và khác','🔍'],['kind','Be kind: Tôn trọng & thân thiện','🤗'],['green','Our green Earth: Trái Đất xanh','🌱'],['vn-talk','Our Vietnam! Talk: Ôn tập nói Việt Nam','🎤'],['big','Big quiz: 10 câu ngẫu nhiên','⭐']]}]},
  {id:'lop-4',name:'Lớp 4',c:'jade',note:'Từ vựng 20 Unit · Ôn nói · Ôn thi HK1 · Ôn thi IOE',lessons:[
   {id:'units',ic:'📗',name:'Từ vựng & Lộ trình',en:'Units',file:'lop-4/units-lop-4.html',answers:false,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['tu-dien','📒 Tất cả từ vựng','📒'],['s','Starter: Hello again!','👋'],['u1','Unit 1: My friends','🌏'],['u2','Unit 2: Time and daily routines','⏰'],['u3','Unit 3: My week','📅'],
