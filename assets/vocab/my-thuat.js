@@ -6,7 +6,7 @@
      hình: emoji (bản 12 trở xuống), "c:#hex" ô màu, "s:circle:#hex" hình khối, "n:12" ô số, "i:<file>.svg" hình trong assets/img/.
    Câu ví dụ mỗi Unit có cả câu khẳng định, phủ định và câu hỏi. Cách dùng chung: xem đầu file assets/vocab.js. */
 LopHocVocab.add("my-thuat", {
-  m0: { n:"Unit 0 · A1", en:"Hello, neighbors!", vi:"Chào hỏi, giới thiệu bản thân", ic:"👋", w:[
+  m0: { n:"Unit 0", en:"Hello, neighbors!", vi:"Chào hỏi, giới thiệu bản thân", ic:"👋", w:[
     ["👋","hello","xin chào","<b>Hello</b>! I'm Lan. I live on the fifteenth floor.","Xin chào! Mình là Lan. Mình ở tầng 15."],
     ["🌅","good morning","chào buổi sáng","<b>Good morning</b>! Have a nice day at work.","Chào buổi sáng! Chúc bạn một ngày làm việc vui vẻ."],
     ["🤝","nice to meet you","rất vui được gặp bạn","I'm Lan. <b>Nice to meet you</b>!","Mình là Lan. Rất vui được gặp bạn!"],
@@ -20,7 +20,7 @@ LopHocVocab.add("my-thuat", {
     ["🤔","understand","hiểu","Sorry, I don't <b>understand</b>. Can you show me?","Xin lỗi, mình không hiểu. Bạn chỉ cho mình được không?"],
     ["👀","see you","hẹn gặp lại","<b>See you</b> tomorrow!","Hẹn gặp lại bạn ngày mai!"]
   ]},
-  m1: { n:"Unit 1 · A1", en:"In the elevator", vi:"Thang máy: số, tầng, số điện thoại", ic:"🏢", w:[
+  m1: { n:"Unit 1", en:"In the elevator", vi:"Thang máy: số, tầng, số điện thoại", ic:"🏢", w:[
     ["i:elevator.svg","elevator","thang máy","The <b>elevator</b> isn't working today, so I'm taking the stairs.","Hôm nay thang máy hỏng nên mình đi cầu thang bộ."],
     ["🏢","floor","tầng","Which <b>floor</b> are you going to?","Bạn lên tầng mấy?"],
     ["⬆️","going up","đi lên","Is this elevator <b>going up</b>?","Thang này đi lên phải không?"],
@@ -34,7 +34,7 @@ LopHocVocab.add("my-thuat", {
     ["🔤","spell","đánh vần","How do you <b>spell</b> your name?","Tên bạn đánh vần thế nào?"],
     ["🔢","apartment number","số căn hộ","I don't remember your <b>apartment number</b>.","Mình không nhớ số căn hộ của bạn."]
   ]},
-  m2: { n:"Unit 2 · A1", en:"Nice compliments", vi:"Màu sắc và lời khen", ic:"😍", w:[
+  m2: { n:"Unit 2", en:"Nice compliments", vi:"Màu sắc và lời khen", ic:"😍", w:[
     ["c:#E53935","red","màu đỏ","I love your <b>red</b> scarf!","Khăn đỏ của bạn đẹp quá!"],
     ["c:#1E88E5","blue","màu xanh dương","<b>Blue</b> is my favorite color.","Xanh dương là màu mình thích nhất."],
     ["c:#43A047","green","màu xanh lá","Is your bag <b>green</b> or blue?","Túi của bạn màu xanh lá hay xanh dương?"],
@@ -49,7 +49,7 @@ LopHocVocab.add("my-thuat", {
     ["🐶","cute","dễ thương (con vật, em bé)","Your dog is so <b>cute</b>! What's her name?","Chó của bạn dễ thương quá! Bé tên gì vậy?"],
     ["💗","kind","tốt bụng, chu đáo","Thank you, that's so <b>kind</b> of you.","Cảm ơn bạn, bạn tốt quá."]
   ]},
-  m3: { n:"Unit 3 · A1", en:"Where are you from?", vi:"Quê ở đâu", ic:"🌏", w:[
+  m3: { n:"Unit 3", en:"Where are you from?", vi:"Quê ở đâu", ic:"🌏", w:[
     ["🌏","country","đất nước","Which <b>country</b> are you from?","Bạn đến từ nước nào?"],
     ["🏡","hometown","quê nhà","My <b>hometown</b> is Hue.","Quê mình ở Huế."],
     ["🦘","Australia","nước Úc","Sarah is from <b>Australia</b>.","Sarah đến từ Úc."],
@@ -64,7 +64,7 @@ LopHocVocab.add("my-thuat", {
     ["🥶","cold","lạnh","It doesn't get very <b>cold</b> in my hometown.","Quê mình không lạnh lắm."],
     ["⏳","how long","bao lâu","<b>How long</b> have you been in Vietnam?","Bạn ở Việt Nam bao lâu rồi?"]
   ]},
-  m4: { n:"Unit 4 · A1", en:"What do you like?", vi:"Sở thích", ic:"❤️", w:[
+  m4: { n:"Unit 4", en:"What do you like?", vi:"Sở thích", ic:"❤️", w:[
     ["❤️","like","thích","I <b>like</b> drawing animals.","Mình thích vẽ con vật."],
     ["💕","love","rất thích","I <b>love</b> Vietnamese iced coffee.","Mình rất mê cà phê sữa đá."],
     ["🎯","favorite","yêu thích nhất","What's your <b>favorite</b> food?","Món bạn thích nhất là gì?"],
@@ -78,7 +78,7 @@ LopHocVocab.add("my-thuat", {
     ["🙌","me too","mình cũng vậy","You like cats? <b>Me too</b>!","Bạn thích mèo à? Mình cũng vậy!"],
     ["🙅","me neither","mình cũng không","You don't like horror movies? <b>Me neither</b>!","Bạn không thích phim kinh dị à? Mình cũng không!"]
   ]},
-  m5: { n:"Unit 5 · A1", en:"Let's keep in touch", vi:"Xin chụp ảnh, xin liên lạc, chỉ đường", ic:"📲", w:[
+  m5: { n:"Unit 5", en:"Let's keep in touch", vi:"Xin chụp ảnh, xin liên lạc, chỉ đường", ic:"📲", w:[
     ["📸","take a photo","chụp ảnh","Can I <b>take a photo</b> with you?","Mình chụp chung một tấm ảnh được không?"],
     ["🤳","selfie","ảnh tự chụp","Let's take a <b>selfie</b>!","Mình chụp một tấm tự sướng nhé!"],
     ["📱","WhatsApp","ứng dụng nhắn tin WhatsApp","Are you on <b>WhatsApp</b>?","Bạn có dùng WhatsApp không?"],
@@ -94,7 +94,7 @@ LopHocVocab.add("my-thuat", {
     ["➡️","turn right","rẽ phải","Do I <b>turn right</b> at the bakery?","Tới tiệm bánh thì mình rẽ phải à?"],
     ["🙋","keep in touch","giữ liên lạc","Let's <b>keep in touch</b>!","Mình giữ liên lạc nhé!"]
   ]},
-  m6: { n:"Unit 6 · A1", en:"Our art studio", vi:"Lớp vẽ: họa cụ, hình, đường nét, học phí, giờ học", ic:"🎨", w:[
+  m6: { n:"Unit 6", en:"Our art studio", vi:"Lớp vẽ: họa cụ, hình, đường nét, học phí, giờ học", ic:"🎨", w:[
     ["✏️","pencil","bút chì","Kids don't need to bring a <b>pencil</b>. We have everything here.","Các bé không cần mang bút chì. Lớp có sẵn mọi thứ."],
     ["🖍️","crayon","bút sáp màu","Can I borrow a blue <b>crayon</b>?","Cho con mượn một cây bút sáp xanh được không ạ?"],
     ["🖌️","brush","cọ vẽ","Don't press too hard with the <b>brush</b>.","Đừng ấn cọ mạnh quá nhé."],
@@ -111,7 +111,7 @@ LopHocVocab.add("my-thuat", {
     ["🕘","class","buổi học","Our <b>class</b> starts at nine on Saturday.","Buổi học bắt đầu lúc chín giờ sáng thứ Bảy."],
     ["🎟️","trial class","buổi học thử","Would you like to book a <b>trial class</b>?","Bạn có muốn đăng ký một buổi học thử không?"]
   ]},
-  m7: { n:"Unit 7 · A1", en:"Talking to parents", vi:"Tư vấn phụ huynh: gặp trực tiếp và nhắn tin", ic:"👪", w:[
+  m7: { n:"Unit 7", en:"Talking to parents", vi:"Tư vấn phụ huynh: gặp trực tiếp và nhắn tin", ic:"👪", w:[
     ["👪","parent","phụ huynh","A <b>parent</b> messaged us about the Saturday class.","Một phụ huynh đã nhắn hỏi về lớp thứ Bảy."],
     ["🎂","how old","mấy tuổi","<b>How old</b> is your child?","Bé nhà mình mấy tuổi rồi ạ?"],
     ["🌱","beginner","người mới bắt đầu","Is the class okay for a <b>beginner</b>?","Lớp có hợp với bé mới bắt đầu không ạ?"],
