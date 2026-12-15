@@ -44,7 +44,7 @@ LopHocVocab.add("mau-giao", {
     ["🐙","octopus","bạch tuộc"],
     ["🦀","crab","con cua"],
     ["🐢","turtle","con rùa"],
-    ["⭐","starfish","sao biển"],
+    ["i:starfish.svg","starfish","sao biển"],
     ["🐬","dolphin","cá heo"],
     ["i:clownfish.svg","clownfish","cá hề"],
     ["i:seahorse.svg","seahorse","cá ngựa"],

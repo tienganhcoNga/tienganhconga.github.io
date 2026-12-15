@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="starfish">
+<!-- Sao biển màu cam: năm cánh mập bo tròn, chấm vàng trên cánh, mặt cười. Dùng: i:starfish.svg -->
+<path d="M56.9 30.3 Q64.0 12.0 71.1 30.3 Q78.1 48.6 97.7 49.6 Q117.3 50.7 102.0 63.1 Q86.8 75.4 91.9 94.4 Q96.9 113.3 80.5 102.7 Q64.0 92.0 47.5 102.7 Q31.1 113.3 36.1 94.4 Q41.2 75.4 26.0 63.1 Q10.7 50.7 30.3 49.6 Q49.9 48.6 56.9 30.3 Z" fill="#ff7a45" stroke="#3a2a1e" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="64.0" cy="34.0" r="3.2" fill="#ffd166"/><circle cx="64.0" cy="22.0" r="2.4" fill="#ffd166"/><circle cx="96.3" cy="57.5" r="3.2" fill="#ffd166"/><circle cx="107.7" cy="53.8" r="2.4" fill="#ffd166"/><circle cx="84.0" cy="95.5" r="3.2" fill="#ffd166"/><circle cx="91.0" cy="105.2" r="2.4" fill="#ffd166"/><circle cx="44.0" cy="95.5" r="3.2" fill="#ffd166"/><circle cx="37.0" cy="105.2" r="2.4" fill="#ffd166"/><circle cx="31.7" cy="57.5" r="3.2" fill="#ffd166"/><circle cx="20.3" cy="53.8" r="2.4" fill="#ffd166"/>
+<circle cx="57" cy="64" r="3.6" fill="#3a2a1e"/><circle cx="71" cy="64" r="3.6" fill="#3a2a1e"/>
+<path d="M58 73 q6 6 12 0" fill="none" stroke="#3a2a1e" stroke-width="3" stroke-linecap="round"/>
+</svg>

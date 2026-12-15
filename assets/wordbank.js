@@ -21,7 +21,7 @@ window.WORDBANK = { sections: [
   { ic: "🐦", en: "Birds", vi: "Các loài chim", w:
     "🐦 bird=con chim; 🦉 owl=con cú; 🦅 eagle=đại bàng; 🐧 penguin=chim cánh cụt; 🦚 peacock=con công; 🦢 swan=thiên nga; 🦩 flamingo=hồng hạc; 🕊️ dove=chim bồ câu; 🦜 parrot=con vẹt; 🐥 baby bird=chim non; 🐣 nest=tổ chim; 🥚 egg=quả trứng; 🦚 feather=lông vũ; 🦆 duck=con vịt; 🐓 rooster=gà trống" },
   { ic: "🐟", en: "Fish and sea animals", vi: "Cá và sinh vật biển", w:
-    "🐟 fish=con cá; i:clownfish.svg tropical fish=cá nhiệt đới; 🐡 pufferfish=cá nóc; 🦈 shark=cá mập; 🐳 whale=cá voi; 🐬 dolphin=cá heo; 🐙 octopus=bạch tuộc; 🦑 squid=con mực; ⭐ starfish=sao biển; 🐢 sea turtle=rùa biển; 🐚 shell=vỏ sò, vỏ ốc; 🌊 sea=biển; 🌊 ocean=đại dương^2" },
+    "🐟 fish=con cá; i:clownfish.svg tropical fish=cá nhiệt đới; 🐡 pufferfish=cá nóc; 🦈 shark=cá mập; 🐳 whale=cá voi; 🐬 dolphin=cá heo; 🐙 octopus=bạch tuộc; 🦑 squid=con mực; i:starfish.svg starfish=sao biển; 🐢 sea turtle=rùa biển; 🐚 shell=vỏ sò, vỏ ốc; 🌊 sea=biển; 🌊 ocean=đại dương^2" },
   { ic: "🦀", en: "Crabs, shrimps and lobsters", vi: "Giáp xác (cua, tôm, tôm hùm)", w:
     "🦀 crab=con cua; 🦐 shrimp=con tôm; 🦞 lobster=tôm hùm; 🐚 hermit crab=ốc mượn hồn; 🦞 crayfish=tôm càng^2; 🦐 prawn=tôm he^3; 🦀 claws=cái càng; 🛡️ hard shell=lớp vỏ cứng^2; 🦵 ten legs=mười cái chân^2; 🦐 crustacean=loài giáp xác^3" },
   { ic: "🐍", en: "Reptiles", vi: "Bò sát", w:
