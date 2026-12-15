@@ -103,6 +103,10 @@
 .speak-qs{list-style:none;padding:0;margin:0 0 10px}
 .speak-qs li{padding:4px 0;font-weight:600}
 .speak-qs li::before{content:"🎤 ";font-size:1.1rem}
+.qs-tog{display:block;margin:0 0 6px auto}
+.qs-hidden{display:none;margin:4px 0 12px;padding:14px;border:2px dashed var(--gold,#b98110);border-radius:12px;text-align:center;font-weight:700;color:var(--muted)}
+.speak-block.qs-off .speak-qs{display:none}
+.speak-block.qs-off .qs-hidden{display:block}
 .speak-model{padding:10px;background:var(--surface);border-radius:10px;font-size:.95rem;line-height:1.6;display:none}
 .speak-model b{color:var(--accent)}
 .reveal-btn{font:inherit;font-weight:700;padding:6px 14px;border:2px solid var(--gold,#b98110);background:transparent;color:var(--gold,#b98110);border-radius:10px;cursor:pointer;font-size:.9rem}
@@ -886,8 +890,14 @@ function renderQA(block,task,eid){
 /* --- SPEAKING --- */
 function renderSpeaking(block,task){
   var sb=ce("div","speak-block",block);
+  /* 🙈 Ẩn câu hỏi: cô hỏi miệng, bé trả lời không nhìn chữ */
+  var hb=ce("button","reveal-btn qs-tog",sb);
   var ul=ce("ul","speak-qs",sb);
   task.qs.forEach(function(q){var li=ce("li","",ul);li.textContent=q});
+  var ph=ce("p","qs-hidden",sb);ph.textContent="🤫 Câu hỏi đang được ẩn";
+  function setQs(hide){sb.classList.toggle("qs-off",hide);hb.textContent=hide?"👀 Hiện câu hỏi":"🙈 Ẩn câu hỏi";}
+  hb.onclick=function(){setQs(!sb.classList.contains("qs-off"))};
+  setQs(false);
   var rb=ce("button","reveal-btn",sb);
   rb.textContent="👀 Xem mẫu";
   var model=ce("div","speak-model",sb);
