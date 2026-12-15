@@ -671,6 +671,11 @@
     r.tasks = keep.concat(pick.sort(function (a, b) { return hard(a) - hard(b); }), other);
     r.auto = 0;
   });
+  /* 🎓 Bài nói kiểu thi cuối kỳ Lớp 4 (assets/lop4-exam-talks.js): luôn đứng cuối (last) */
+  if (window.L4_EXAM) (D.reviews || []).forEach(function (r) {
+    var ex = window.L4_EXAM[r.id]; if (!ex || r.teach || !r.tasks) return;
+    ex.forEach(function (t, i) { var c = JSON.parse(JSON.stringify(t)); c.gen = true; c.last = true; r.tasks.push(c); });
+  });
   (D.reviews || []).forEach(function (r) {
     /* auto:0 = bài nói của Unit này đã viết tay đủ, không dựng thêm */
     if (r.teach || r.auto === 0 || !(r.tasks || []).length) return;
