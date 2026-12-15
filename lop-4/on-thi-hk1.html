@@ -109,6 +109,9 @@
 .speak-block.qs-off .qs-hidden{display:block}
 .speak-model{padding:10px;background:var(--surface);border-radius:10px;font-size:.95rem;line-height:1.6;display:none}
 .speak-model b{color:var(--accent)}
+.m-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.m-tabs button,.m-say{font:inherit;font-weight:700;font-size:.85rem;padding:4px 12px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.m-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .reveal-btn{font:inherit;font-weight:700;padding:6px 14px;border:2px solid var(--gold,#b98110);background:transparent;color:var(--gold,#b98110);border-radius:10px;cursor:pointer;font-size:.9rem}
 .reveal-btn:hover{background:var(--gold-soft,#faefd3)}
 
@@ -231,11 +234,11 @@ var EXAMS=[
   {part:3,type:"speaking",title:"Getting to know you",
    inst:"Answer the questions about yourself.",
    qs:["What's your name?","Where are you from?","What time do you get up?","What's your favourite subject? Why?","Can you ride a bike?"],
-   model:"My name is ___. I'm from Viet Nam. I get up at six o'clock. My favourite subject is ___ because ___. Yes, I can. / No, I can't, but I can ___."},
+   models:["My name is Minh. I'm from Viet Nam. I get up at six o'clock. My favourite subject is English because I like singing English songs. Yes, I can. I ride my bike to the park on Sundays.", "My name is Lan. I'm from Viet Nam. I get up at half past five. My favourite subject is art because I love drawing pictures. No, I can't, but I can swim.", "My name is Nam. I'm from Viet Nam. I get up at six fifteen. My favourite subject is maths because it's fun. Yes, I can. I can ride a bike very fast!", "My name is Mai. I'm from Viet Nam. I get up at six o'clock. My favourite subject is music because I want to be a singer. No, I can't, but I can dance.", "My name is Phong. I'm from Viet Nam. I get up at a quarter to six. My favourite subject is PE because I like playing football. Yes, I can. My dad taught me last summer."]},
   {part:3,type:"speaking",title:"Talk about your school",
    inst:"Look at your school and talk about it. Say 4–5 sentences.",
    qs:["Where is your school?","How many buildings are there?","What is there at your school?","What is your favourite place?"],
-   model:"My school is in the city. There are three buildings. There's a library, a playground and a computer room. My favourite place is the library because I like reading books."}
+   models:["My school is in the city. There are three buildings. There's a library, a playground and a computer room. My favourite place is the library because I like reading books.", "My school is in the countryside. There are two buildings. There's a big garden and a music room. There isn't a swimming pool. My favourite place is the garden because it's green and beautiful.", "My school is near my house. There are four buildings. There's a gym, an art room and a computer room. My favourite place is the gym because I like playing basketball.", "My school is in Ha Noi. There's one big building with twenty classrooms. There's a library and a playground. My favourite place is the playground because I can play with my friends at break time.", "My school is in the town. There are three buildings. There's a music room, a computer room and a big playground. My favourite place is the music room because I love singing."]}
 ]},
 
 /* ===================== ĐỀ 2 ===================== */
@@ -303,11 +306,11 @@ var EXAMS=[
   {part:3,type:"speaking",title:"Getting to know you",
    inst:"Answer the questions about yourself.",
    qs:["What's your name? Where are you from?","When's your birthday?","What can you do?","What do you do on Saturdays?","Where were you last summer?"],
-   model:"My name is ___. I'm from Viet Nam. My birthday is in ___. I can ___ and ___. On Saturdays, I ___. Last summer, I was at the ___."},
+   models:["My name is Minh. I'm from Viet Nam. My birthday is in May. I can swim and play football. On Saturdays, I go to the park with my dad. Last summer, I was at the beach.", "My name is Lan. I'm from Viet Nam. My birthday is in October. I can sing and dance. On Saturdays, I help my mum at home. Last summer, I was in the countryside.", "My name is Nam. I'm from Viet Nam. My birthday is in January. I can draw and ride a bike. On Saturdays, I play chess with my grandpa. Last summer, I was in Da Nang.", "My name is Mai. I'm from Viet Nam. My birthday is in July. I can play the piano and cook. On Saturdays, I go to my piano class. Last summer, I was at my grandparents' house.", "My name is Hoa. I'm from Viet Nam. My birthday is in December. I can skate and swim. On Saturdays, I watch cartoons and read books. Last summer, I was at a summer camp."]},
   {part:3,type:"speaking",title:"Talk about your family's weekends",
    inst:"Tell about what your family does on weekends. Say 4–5 sentences.",
    qs:["What does your father do on Saturdays?","What does your mother do?","Where do you go on Sundays?","What do you do?"],
-   model:"On Saturdays, my father goes to the sports centre. He plays tennis. My mother does yoga in the morning. On Sundays, we go to the cinema and watch films together. I love weekends!"}
+   models:["On Saturdays, my father goes to the sports centre. He plays tennis. My mother does yoga in the morning. On Sundays, we go to the cinema and watch films together. I love weekends!", "On Saturdays, my father cleans the car. My mother cooks lunch for us. On Sundays, we go to the park. I ride my bike and my little sister plays on the swings. We have fun together.", "On Saturdays, my father waters the flowers. My mother goes shopping. On Sundays, we visit my grandparents. I play with my cousins in the garden. Our weekends are great!", "On Saturdays, my father plays badminton with me. My mother reads books. On Sundays, we go to the swimming pool. I swim with my brother. I love Sundays!", "On Saturdays, my father goes fishing. My mother does the housework and I help her. On Sundays, we go to the zoo. I like watching the monkeys. We don't stay at home on Sundays."]}
 ]},
 
 /* ===================== ĐỀ 3 ===================== */
@@ -375,11 +378,11 @@ var EXAMS=[
   {part:3,type:"speaking",title:"Getting to know you",
    inst:"Answer the questions about yourself.",
    qs:["What's your name? How old are you?","Where do you live? What's your street like?","What subjects do you have on Mondays?","What do you want to be? Why?","Where were you last weekend?"],
-   model:"My name is ___. I'm ten years old. I live in ___ Street. It's ___. On Mondays, I have ___. I want to be a ___ because ___. Last weekend, I was ___."},
+   models:["My name is Minh. I'm ten years old. I live in Tran Phu Street. It's busy and noisy. On Mondays, I have Vietnamese, maths and English. I want to be a doctor because I want to help sick people. Last weekend, I was at the zoo.", "My name is Lan. I'm nine years old. I live in Hoa Binh Street. It's quiet and beautiful. On Mondays, I have maths, science and music. I want to be a teacher because I like children. Last weekend, I was at my grandparents' house.", "My name is Nam. I'm ten years old. I live in Le Loi Street. It's big and busy. On Mondays, I have English, art and PE. I want to be a pilot because I want to fly a plane. Last weekend, I was at the cinema.", "My name is Mai. I'm ten years old. I live in a small street in the village. It's quiet and clean. On Mondays, I have Vietnamese, maths and IT. I want to be a singer because I love music. Last weekend, I was at home.", "My name is Phong. I'm nine years old. I live in Nguyen Hue Street. It's wide and nice. On Mondays, I have science, English and history. I want to be a farmer because I like growing vegetables. Last weekend, I was at the beach."]},
   {part:3,type:"speaking",title:"Describe a holiday",
    inst:"Talk about your summer holiday. Say 4–5 sentences.",
    qs:["Where were you last summer?","Were you at the beach or in the countryside?","What did you do?","Did you like it?"],
-   model:"Last summer, I was in the countryside with my family. My grandparents live there. The village is quiet and nice. I can ride a bike and fly a kite there. I had a great holiday!"}
+   models:["Last summer, I was in the countryside with my family. My grandparents live there. The village is quiet and nice. I can ride a bike and fly a kite there. I had a great holiday!", "Last summer, I was at the beach in Nha Trang. I was there with my mum and dad. It was sunny and hot. I swam in the sea every day. I liked it very much!", "Last summer, I was in Da Lat with my family. It wasn't hot. It was cool and windy. We visited a big flower garden. It was a lovely holiday.", "Last summer, I was at a summer camp. I was there with my classmates. We played games and sang songs around the campfire. I wasn't at home for a week, but I was happy!", "Last summer, I was at my aunt's house in Hue. The weather was hot. My cousins and I played in the garden and read comic books. Yes, I liked it. I want to go there again!"]}
 ]},
 
 /* ===================== ĐỀ 4 ===================== */
@@ -450,11 +453,11 @@ var EXAMS=[
   {part:3,type:"speaking",title:"Getting to know you",
    inst:"Answer the questions about yourself.",
    qs:["Where are you from?","What time do you go to school?","What day do you have English?","What can you do?","Where were you last weekend?"],
-   model:"I'm from Viet Nam. I go to school at seven o'clock. I have English on ___ and ___. I can ___ and ___. Last weekend, I was ___."},
+   models:["I'm from Viet Nam. I go to school at seven o'clock. I have English on Monday and Thursday. I can swim and play badminton. Last weekend, I was at the park.", "I'm from Viet Nam. I go to school at half past six. I have English on Tuesday and Friday. I can sing and draw. Last weekend, I was at my grandma's house.", "I'm from Viet Nam. I go to school at a quarter to seven. I have English on Wednesday and Friday. I can play the guitar and cook noodles. Last weekend, I was at the bookshop.", "I'm from Viet Nam. I go to school at six forty-five. I have English on Monday, Wednesday and Friday. I can ride a horse and skate. Last weekend, I was in the countryside.", "I'm from Viet Nam. I go to school at seven o'clock. I have English on Tuesday and Thursday. I can dance, but I can't swim. Last weekend, I was at the zoo with my family."]},
   {part:3,type:"speaking",title:"Talk about your best friend",
    inst:"Tell about your best friend. Say 4–5 sentences.",
    qs:["What's your friend's name?","Where is he or she from?","What can he or she do?","What is his or her favourite subject?"],
-   model:"My best friend is ___. She's from Viet Nam. She can sing and dance. Her favourite subject is music because she wants to be a singer. We play together at the weekend."}
+   models:["My best friend is Lan. She's from Viet Nam. She can sing and dance. Her favourite subject is music because she wants to be a singer. We play together at the weekend.", "My best friend is Nam. He's from Viet Nam. He can play football very well. His favourite subject is PE. He isn't tall, but he runs very fast!", "My best friend is Akiko. She's from Japan. She can draw and play the piano. Her favourite subject is art because she loves drawing animals. We talk on the phone every Sunday.", "My best friend is Tom. He's from Australia. He can swim and ride a bike. His favourite subject is science. He can speak a little Vietnamese, and I help him with it.", "My best friend is Mai. She's from Viet Nam. She can cook and skate. Her favourite subject is maths because she's good at numbers. She sits next to me in class."]}
 ]},
 
 /* ===================== ĐỀ 5 ===================== */
@@ -525,11 +528,11 @@ var EXAMS=[
   {part:3,type:"speaking",title:"Getting to know you",
    inst:"Answer the questions about yourself.",
    qs:["Where do you live? What is your street like?","What subjects do you have on Tuesdays?","When is your birthday?","What do you want to be? Why?","Where were you last summer?"],
-   model:"I live in ___ Street. It's ___. On Tuesdays, I have ___ and ___. My birthday is in ___. I want to be a ___ because ___. Last summer, I was ___."},
+   models:["I live in Tran Hung Dao Street. It's busy and noisy. On Tuesdays, I have maths and English. My birthday is in March. I want to be a doctor because I want to help people. Last summer, I was at the beach.", "I live in Hoa Hong Street. It's quiet and beautiful. On Tuesdays, I have Vietnamese and art. My birthday is in August. I want to be a nurse because I like helping sick people. Last summer, I was in the countryside.", "I live in Ly Thuong Kiet Street. It's long and busy. On Tuesdays, I have science and music. My birthday is in November. I want to be a footballer because I love football. Last summer, I was in Ha Long Bay.", "I live in a small street near the river. It's quiet and clean. On Tuesdays, I have English and PE. My birthday is in February. I want to be a teacher because I like my teachers very much. Last summer, I was at home.", "I live in Le Duan Street. It's big and busy. On Tuesdays, I have maths, IT and history. My birthday is in June. I want to be a cook because I like making cakes. Last summer, I was at my grandparents' farm."]},
   {part:3,type:"speaking",title:"Talk about your sports day",
    inst:"Tell about your school's sports day. Say 4–5 sentences.",
    qs:["When is your sports day?","What do you want to do?","Can you do it?","Do you like sports day?"],
-   model:"Our sports day is in November. I want to play volleyball. Yes, I can play it. My friends want to run a race. We cheer for our team. I love sports day!"}
+   models:["Our sports day is in November. I want to play volleyball. Yes, I can play it. My friends want to run a race. We cheer for our team. I love sports day!", "Our sports day is in October. I want to run a race. Yes, I can run fast. My best friend wants to play table tennis. Sports day is fun!", "Our sports day is in December. I want to play basketball. No, I can't play it well, but I want to try! My class wants to win the tug of war. I like sports day very much.", "Our sports day is in March. I want to play football with my classmates. Yes, I can. My friend Lan wants to do the long jump. We are very excited!", "Our sports day is in April. I want to play badminton. Yes, I can play it well. My teacher wants us to wear red T-shirts. Yes, I like sports day because I can play with all my friends."]}
 ]},
 /* 🗣️ Luyện Speaking: 16 bài đúng khuôn Part 3 của đề (câu hỏi gợi ý + Xem mẫu), từ Starter + Unit 1–10 */
 {id:"noi",n:"Speaking",ic:"🗣️",speak:true,tasks:[
@@ -952,7 +955,12 @@ function renderSpeaking(block,task){
   var rb=ce("button","reveal-btn",sb);
   rb.textContent="👀 Xem mẫu";
   var model=ce("div","speak-model",sb);
-  model.innerHTML="<b>Model answer:</b><br>"+task.model;
+  var ms=task.models||[task.model];
+  /* nhiều bài mẫu: nút Mẫu 1…5 để bé xem nhiều cách trả lời */
+  function showM(i){model.innerHTML=(ms.length>1?'<div class="m-tabs">'+ms.map(function(_,k){return '<button type="button" data-k="'+k+'"'+(k===i?' aria-pressed="true"':'')+'>Mẫu '+(k+1)+'</button>'}).join("")+'</div>':'')+
+    "<b>Model answer"+(ms.length>1?" "+(i+1):"")+":</b><br>"+ms[i]+(ms.length>1?' <button type="button" class="m-say" aria-label="Nghe">🔊</button>':'');}
+  model.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k)showM(+b.dataset.k);else if(b.classList.contains("m-say")){var on=model.querySelector('[aria-pressed="true"]');say(ms[on?+on.dataset.k:0]);}});
+  showM(0);
   rb.onclick=function(){
     model.style.display=model.style.display==="block"?"none":"block";
     rb.textContent=model.style.display==="block"?"🙈 Ẩn mẫu":"👀 Xem mẫu";
