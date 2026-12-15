@@ -59,7 +59,7 @@
     opt = opt || {};
     var min = opt.minutes || 40;
     try { var m0 = parseInt(localStorage.getItem('lophoc.examMin'), 10); if (m0 > 0) min = m0; } catch (e) {}
-    var left = min * 60, endAt = 0, tick = null, running = false;
+    var left = min * 60, endAt = 0, tick = null, running = false, pinned = false;
 
     var el = document.createElement('div'); el.className = 'xt'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Đồng hồ làm bài');
     box.appendChild(el);
@@ -83,7 +83,7 @@
       var c = el.querySelector('.xt-clock'); if (c) c.textContent = fmt(left);
       fl.querySelector('.xt-fc').textContent = fmt(left);
       fl.querySelector('.xt-fp').textContent = running ? '⏸' : '▶';
-      fl.hidden = !running && !(left > 0 && left < min * 60);
+      fl.hidden = !running && !pinned && !(left > 0 && left < min * 60);
       var w = left <= 300 && left > 60, e = left <= 60;
       [el, fl].forEach(function (x) { x.classList.toggle('xt-warn', w); x.classList.toggle('xt-end', e); });
     }
@@ -111,13 +111,12 @@
       if (b.dataset.m) setMin(+b.dataset.m);
       else if (b.classList.contains('xt-dn')) setMin(min - 1);
       else if (b.classList.contains('xt-up1')) setMin(min + 1);
-      else if (b.classList.contains('xt-rs')) reset();
+      else if (b.classList.contains('xt-rs')) { pinned = false; reset(); }
       else if (b.classList.contains('xt-bell')) { unlockAudio(); beep(); }
       else if (b.classList.contains('xt-go')) { if (left <= 0) reset(); else toggle(); }
     });
-    fl.querySelector('.xt-fr').onclick = function () { reset(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+    fl.querySelector('.xt-fr').onclick = function () { pinned = true; reset(); }; /* ở nguyên chỗ, đồng hồ nổi vẫn hiện để bấm ▶ chạy lại */
     fl.querySelector('.xt-fp').onclick = function () { unlockAudio(); toggle(); };
-    fl.querySelector('.xt-fc').onclick = function () { el.scrollIntoView({ block: 'center' }); };
 
     draw();
     T = { destroy: function () { clearInterval(tick); fl.remove(); el.remove(); T = null; } };
