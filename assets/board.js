@@ -30,7 +30,7 @@
 
   var btn = document.createElement('button'); btn.id = 'bd-btn'; btn.title = 'Bảng vẽ'; btn.textContent = '✏️';
   var box = document.createElement('div'); box.id = 'bd';
-  var h = '<div class="bar"><span class="mv" title="Giữ để kéo bảng đi chỗ khác">✥</span>';
+  var h = '<div class="bar"><span class="mv" title="Giữ để kéo bảng đi chỗ khác">🖊️</span>';
   COLORS.forEach(function (c, i) { h += '<button class="c' + (i ? '' : ' sel') + '" data-c="' + c + '" style="background:' + c + '"></button>'; });
   h += '<span style="width:8px"></span>';
   SIZES.forEach(function (s, i) { h += '<button data-s="' + s[0] + '"' + (i == 1 ? ' class="sel"' : '') + ' title="Cỡ nét">' + s[1] + '</button>'; });
@@ -55,7 +55,7 @@
   function sel(attr, el) { box.querySelectorAll('[' + attr + ']').forEach(function (b) { b.classList.toggle('sel', b === el); }); }
 
   if (window.ResizeObserver) new ResizeObserver(function () { if (box.classList.contains('on')) fit(); }).observe(cv);
-  /* Kéo bảng (✥) và đổi cỡ (góc ◢): giữ chuột (capture) nên thả ra ở đâu cũng dừng, không dính theo chuột. */
+  /* Kéo bảng (🖊️) và đổi cỡ (góc ◢): giữ chuột (capture) nên thả ra ở đâu cũng dừng, không dính theo chuột. */
   function grab(el, onMove) {
     el.addEventListener('pointerdown', function (e) {
       if (box.classList.contains('full')) return;
