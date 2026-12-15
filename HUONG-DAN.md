@@ -5,6 +5,7 @@
 ```
 lop-hoc/
 ├── index.html              ← Trang chủ: cột trái Khối lớp → Chủ đề, bên phải là bài học + tab Đáp án. Trang đầu có mục 📖 Hướng dẫn cho ba mẹ (tab Cách dùng chung · Mầm non · Lớp 1 · Lớp 4; link #huong-dan hoặc #huong-dan/lop-1), viết thẳng trong index.html: thêm phần mới cho bé thì sửa cả ở đây
+├── manifest.webmanifest, sw.js, assets/app/ ← Web App (cài lên màn hình điện thoại): sw.js luôn lấy bản mới trên mạng trước, mất mạng thì dùng bản đã mở; đổi cách lưu thì tăng CACHE trong sw.js. Nút 📲 Cài app ở cột trái index.html
 ├── .nojekyll               ← File rỗng, giữ nguyên (để GitHub không xử lý lại file)
 ├── assets/
 │   ├── pin.js              ← Khóa phần Đáp án bằng mã PIN (đổi mã PIN ở đây)
