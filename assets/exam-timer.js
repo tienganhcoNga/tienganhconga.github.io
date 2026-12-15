@@ -26,17 +26,32 @@
   var T = null; /* đồng hồ đang gắn */
 
   function fmt(s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  /* Âm thanh phải "mở khóa" lúc cô bấm ▶ Bắt đầu (iPad/Chrome chặn tiếng nếu không có cú bấm) */
+  var AC = null;
+  function unlockAudio() {
+    try {
+      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      var b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination); s.start(0);
+    } catch (e) {}
+  }
+  /* Chuông reng: 1 tiếng chuông = nhiều âm bội tắt dần; reng 2 hồi, mỗi hồi 3 tiếng */
+  function bell(A, t0) {
+    [[1, .5], [2.76, .25], [5.4, .12], [8.93, .06]].forEach(function (h) {
+      var o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = 784 * h[0];
+      o.connect(g); g.connect(A.destination);
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(h[1], t0 + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + 1.4); o.start(t0); o.stop(t0 + 1.5);
+    });
+  }
   function beep() {
     try {
-      var A = new (window.AudioContext || window.webkitAudioContext)();
-      [0, .45, .9].forEach(function (t) {
-        var o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = 880;
-        o.connect(g); g.connect(A.destination);
-        g.gain.setValueAtTime(.0001, A.currentTime + t); g.gain.exponentialRampToValueAtTime(.4, A.currentTime + t + .03);
-        g.gain.exponentialRampToValueAtTime(.0001, A.currentTime + t + .35); o.start(A.currentTime + t); o.stop(A.currentTime + t + .4);
-      });
+      if (!AC) unlockAudio();
+      var A = AC; if (A.state === 'suspended') A.resume();
+      var n = A.currentTime + .05;
+      [0, .35, .7, 1.8, 2.15, 2.5].forEach(function (t) { bell(A, n + t); });
     } catch (e) {}
-    try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400, 600, 400, 150, 400, 150, 400]); } catch (e) {}
   }
 
   function mount(box, opt) {
@@ -61,7 +76,7 @@
         '<span class="xt-clock" aria-live="polite">' + fmt(left) + '</span>' +
         (running || left < min * 60 ? '' : '<button type="button" class="xt-up1" aria-label="Thêm 1 phút">+</button>') +
         '<button type="button" class="xt-go">' + (running ? '⏸ Tạm dừng' : left < min * 60 && left > 0 ? '▶ Chạy tiếp' : left <= 0 ? '↺ Làm lại' : '▶ Bắt đầu') + '</button>' +
-        (warn && left > 0 ? '<button type="button" class="xt-rs">↺ Làm lại</button>' : '');
+        (warn && left > 0 ? '<button type="button" class="xt-rs">↺ Làm lại</button>' : '<button type="button" class="xt-bell" aria-label="Thử chuông" title="Thử chuông">🔔</button>');
       paint();
     }
     function paint() {
@@ -73,7 +88,7 @@
       [el, fl].forEach(function (x) { x.classList.toggle('xt-warn', w); x.classList.toggle('xt-end', e); });
     }
     function setMin(m) { min = Math.max(1, Math.min(180, m)); left = min * 60; try { localStorage.setItem('lophoc.examMin', String(min)); } catch (e) {} draw(); }
-    function start() { if (left <= 0) left = min * 60; running = true; endAt = Date.now() + left * 1000; tick = setInterval(step, 250); draw(); }
+    function start() { unlockAudio(); if (left <= 0) left = min * 60; running = true; endAt = Date.now() + left * 1000; tick = setInterval(step, 250); draw(); }
     function pause() { running = false; clearInterval(tick); left = Math.max(0, (endAt - Date.now()) / 1000); draw(); }
     function reset() { running = false; clearInterval(tick); left = min * 60; draw(); }
     function step() {
@@ -97,9 +112,10 @@
       else if (b.classList.contains('xt-dn')) setMin(min - 1);
       else if (b.classList.contains('xt-up1')) setMin(min + 1);
       else if (b.classList.contains('xt-rs')) reset();
+      else if (b.classList.contains('xt-bell')) { unlockAudio(); beep(); }
       else if (b.classList.contains('xt-go')) { if (left <= 0) reset(); else toggle(); }
     });
-    fl.querySelector('.xt-fp').onclick = toggle;
+    fl.querySelector('.xt-fp').onclick = function () { unlockAudio(); toggle(); };
     fl.querySelector('.xt-fc').onclick = function () { el.scrollIntoView({ block: 'center' }); };
 
     draw();
