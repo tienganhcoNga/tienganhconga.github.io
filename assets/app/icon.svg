@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFC93C"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- tổ ong mờ -->
+  <g fill="none" stroke="#F2B21F" stroke-width="6" opacity=".55">
+    <path d="M40 70l26-15 26 15v30l-26 15-26-15z"/><path d="M92 100l26-15 26 15v30l-26 15-26-15z"/>
+    <path d="M420 380l26-15 26 15v30l-26 15-26-15z"/><path d="M368 410l26-15 26 15v30l-26 15-26-15z"/>
+  </g>
+  <!-- quyển sách mở -->
+  <path d="M96 400c60-22 110-18 160 8c50-26 100-30 160-8v34c-60-20-110-16-160 8c-50-24-100-28-160-8z" fill="#2E6FB7" stroke="#1C2A36" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M110 392c55-18 100-14 146 8c46-22 91-26 146-8" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <!-- hũ mật -->
+  <path d="M176 196h160c34 40 44 90 34 140c-8 40-44 64-114 64s-106-24-114-64c-10-50 0-100 34-140z" fill="#F59E0B" stroke="#1C2A36" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M196 250c-12 26-16 56-10 84" fill="none" stroke="#FFD66B" stroke-width="14" stroke-linecap="round"/>
+  <!-- miệng hũ + mật chảy -->
+  <rect x="164" y="176" width="184" height="34" rx="14" fill="#C2410C" stroke="#1C2A36" stroke-width="10"/>
+  <path d="M214 210v26a12 12 0 0 0 24 0v-26M282 210v40a11 11 0 0 0 22 0v-40" fill="#FBBF24" stroke="#1C2A36" stroke-width="8" stroke-linejoin="round"/>
+  <!-- chữ ABC trên hũ -->
+  <text x="256" y="345" text-anchor="middle" font-family="Segoe UI Black, Arial Black, sans-serif" font-weight="900" font-size="74" fill="#fff" stroke="#1C2A36" stroke-width="3">ABC</text>
+  <!-- mũ tốt nghiệp -->
+  <path d="M256 82l118 44-118 44-118-44z" fill="#1C2A36" stroke="#1C2A36" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M190 146v26c0 12 30 22 66 22s66-10 66-22v-26l-66 24z" fill="#1C2A36"/>
+  <path d="M374 126v56" stroke="#E11D48" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="374" cy="190" r="12" fill="#E11D48" stroke="#1C2A36" stroke-width="5"/>
+  <!-- chú ong -->
+  <g transform="translate(402 262) rotate(-15)">
+    <ellipse cx="-6" cy="-24" rx="20" ry="14" fill="#fff" stroke="#1C2A36" stroke-width="6" opacity=".95"/>
+    <ellipse cx="14" cy="-26" rx="18" ry="13" fill="#fff" stroke="#1C2A36" stroke-width="6" opacity=".95"/>
+    <ellipse cx="0" cy="0" rx="36" ry="26" fill="#FFC93C" stroke="#1C2A36" stroke-width="7"/>
+    <path d="M-8 -24v48M12 -22v44" stroke="#1C2A36" stroke-width="9"/>
+    <circle cx="26" cy="-6" r="4.5" fill="#1C2A36"/>
+    <path d="M-36 0l-12 4" stroke="#1C2A36" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="M330 300q30 10 40-12" fill="none" stroke="#1C2A36" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round" opacity=".6"/>
+</svg>
