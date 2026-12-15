@@ -136,7 +136,7 @@
 
 <script src="../assets/lop4-words.js?v=20261205neg"></script>
 <script src="../assets/pin.js?v=20261127e"></script>
-<script src="../assets/exam-timer.js?v=20261215"></script>
+<script src="../assets/exam-timer.js?v=20261215b"></script>
 <script>
 (function(){
 "use strict";
@@ -550,7 +550,7 @@ function loadExam(idx){
 
   /* header */
   var hd=ce("div","exam-head",view);
-  hd.innerHTML='<h2>'+ex.n+' — Ôn thi cuối Học kỳ 1</h2><p>Lớp 4 · Starter + Unit 1–10 · 40 phút</p><div class="score-bar" id="totalScore"></div>';
+  hd.innerHTML='<h2>'+ex.n+' — Ôn thi cuối Học kỳ 1</h2><p>Lớp 4 · Starter + Unit 1–10</p><div class="score-bar" id="totalScore"></div>';
   if(window.ExamTimer)ExamTimer.mount(hd,{id:ex.id,minutes:40});
 
   /* group by part */

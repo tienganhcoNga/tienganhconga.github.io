@@ -12,7 +12,7 @@
     '.xt .xt-go{background:#2a7a67;border-color:#2a7a67;color:#fff;font-size:1.05rem;padding:8px 18px}' +
     '.xt .xt-clock{font-family:var(--f-display,inherit);font-size:1.7rem;font-weight:800;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}' +
     '.xt-float{position:fixed;top:10px;right:10px;z-index:9999;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;background:#1c2a36;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);font-weight:800}' +
-    '.xt-float .xt-fc{font-size:1.5rem;font-variant-numeric:tabular-nums}' +
+    '.xt-float[hidden]{display:none!important}.xt-float .xt-fc{font-size:1.5rem;font-variant-numeric:tabular-nums}' +
     '.xt-float button{font:inherit;border:0;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;padding:4px 10px;cursor:pointer}' +
     '.xt-warn .xt-clock,.xt-float.xt-warn{color:#f59e0b}.xt-float.xt-warn{color:#fff;background:#c2620c}' +
     '.xt-end .xt-clock{color:#dc2626}.xt-float.xt-end{background:#dc2626;animation:xtp 1s infinite}' +
