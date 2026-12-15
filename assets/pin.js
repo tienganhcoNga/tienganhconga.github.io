@@ -152,11 +152,11 @@
   }
 
   /* Khối đáp án trong bài: khóa thì hiện thẻ "Nhập mã PIN", mở thì hiện nội dung + nút Khóa lại */
-  function guard(container, renderFn) {
+  function guard(container, renderFn, title) {
     function draw(unlocked) {
       if (!unlocked) {
         container.innerHTML = '<div class="pin-locked"><span class="big" aria-hidden="true">🔒</span>' +
-          '<b>Đáp án đang được khóa</b><span>Dành cho giáo viên và phụ huynh, để các em không bấm nhầm.</span>' +
+          '<b>' + (title || 'Đáp án đang được khóa') + '</b><span>Dành cho giáo viên và phụ huynh, để các em không bấm nhầm.</span>' +
           '<button type="button" class="pin-btn">Nhập mã PIN</button></div>';
         container.querySelector(".pin-btn").onclick = function () { unlockAnswers(); };
       } else {

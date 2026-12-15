@@ -215,10 +215,20 @@
   }
   function unitLabel(id) { var u = D.units[id]; return u ? u.n : id; }
 
+  /* guideLock:true — trang Lộ trình cho bé: chỉ có thẻ Unit có hình; lịch học (tiếng Việt) khóa PIN */
+  function kidsGuide() {
+    return '<style>.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 22px}' +
+      '.lg-grid .lg-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;justify-content:flex-start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:16px;background:var(--surface,#fff);border:2px solid var(--line,#ddd);text-decoration:none;color:inherit;text-align:center}' +
+      '.lg-card:hover{border-color:var(--accent,#4a90d9)}.lg-card .lg-ic{font-size:2.4rem;line-height:1.1}.lg-card b{font-size:1.05rem}.lg-card .lg-t{display:block;font-size:.85rem;font-weight:600;opacity:.75;line-height:1.3}</style>' +
+      '<div class="u-head"><span class="u-ic" aria-hidden="true">🗺️</span><div><h2>' + esc(D.guideTitle || "Lộ trình") + "</h2></div></div>" +
+      '<div class="lg-grid">' + D.reviews.filter(function (r) { return !r.teach; }).map(function (r) {
+        return '<a class="lg-card" href="#' + r.id + '"><span class="lg-ic" aria-hidden="true">' + r.ic + "</span><b>" + esc(r.n) + "</b><span class=\"lg-t\">" + esc(r.title || "") + "</span></a>";
+      }).join("") + "</div>" + '<div id="guideBox"></div>';
+  }
   function guide() {
     var rows = D.reviews.map(function (r) {
       return "<tr><td><a href=\"#" + r.id + "\">" + r.ic + " " + esc(r.n) + "</a></td><td>" + esc(r.when) + "</td><td>" + esc(r.span) + "</td><td>" +
-        r.tasks.map(function (t) { return TYPES[t.type].ic + " " + esc(t.title); }).join("<br>") + "</td></tr>";
+        r.tasks.map(function (t) { return TYPES[t.type].ic + " " + esc(t.title); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join("<br>") + "</td></tr>";
     }).join("");
     var th = D.tableHead || ["Bài ôn", "Học sau", "Từ vựng của", "5 bài nói"];
     return '<div class="u-head"><span class="u-ic" aria-hidden="true">🗺️</span><div><div class="u-n">' + esc(D.guideName || "Lộ trình") + "</div><h2>" + esc(D.guideTitle || "Ôn tập nói") + "</h2>" +
@@ -824,6 +834,8 @@
       if (window.LopHocPIN) window.LopHocPIN.guard($("#notesBox"), notesBody); else notesBody($("#notesBox"));
     }
     else if (hw && hw.hub) { cur.r = null; main.innerHTML = HW.hub(); }
+    else if (D.guideLock && window.LopHocPIN) { cur.r = null; id = "lo-trinh"; main.innerHTML = kidsGuide();
+      window.LopHocPIN.guard($("#guideBox"), function (b) { b.innerHTML = guide(); collapseGuide(); }, "📒 Lịch học dành cho cô và ba mẹ"); }
     else { cur.r = null; id = "lo-trinh"; main.innerHTML = guide(); collapseGuide(); }
     $$("#units a[data-id]").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("data-id") === id ? "page" : "false"); });
     var on = $('#units a[aria-current="page"]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
