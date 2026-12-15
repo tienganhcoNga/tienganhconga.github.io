@@ -109,6 +109,16 @@
 .speak-block.qs-off .qs-hidden{display:block}
 .speak-model{padding:10px;background:var(--surface);border-radius:10px;font-size:.95rem;line-height:1.6;display:none}
 .speak-model b{color:var(--accent)}
+.m-tools{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.m-tools button{font:inherit;font-weight:800;font-size:.9rem;padding:6px 14px;border:2px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--accent);cursor:pointer}
+.m-tools .m-hide[aria-pressed=true]{background:var(--accent);color:#fff}
+.m-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.m-lines li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;background:var(--bg,#f3f6f4);font-size:1.05rem;font-weight:600;line-height:1.45}
+.m-lines li.m-now{outline:3px solid var(--accent);background:var(--accent-soft)}
+.m-lines .m-ic{font-size:2rem;flex:none;width:2.4rem;text-align:center}
+.m-lines .m-tx{flex:1}
+.m-lines .m-one{flex:none;font:inherit;border:0;background:none;font-size:1.2rem;cursor:pointer}
+.m-off li{cursor:pointer}.m-off li .m-tx{filter:blur(6px);opacity:.5;user-select:none}.m-off li.m-show .m-tx{filter:none;opacity:1}
 .m-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .m-tabs button,.m-say{font:inherit;font-weight:700;font-size:.85rem;padding:4px 12px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
 .m-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -942,6 +952,20 @@ function renderQA(block,task,eid){
 }
 
 /* --- SPEAKING --- */
+/* Hình cho từng câu bài mẫu (dò từ khóa, câu không khớp thì 💬) */
+var PICS=[[/birthday|party/i,"🎂"],[/my name is|i'm (nine|ten)|years old/i,"🙋"],[/japan/i,"🗾"],[/australia/i,"🦘"],[/viet nam|from/i,"🌏"],
+ [/get up|o'clock|half past|quarter|fifteen|forty|go to school at/i,"⏰"],[/doctor|nurse|sick/i,"👨‍⚕️"],[/pilot|plane/i,"✈️"],[/teacher|children/i,"👩‍🏫"],
+ [/singer|sing|music|song/i,"🎵"],[/farmer|farm|vegetable/i,"👨‍🌾"],[/cook|cake|noodles/i,"🍳"],[/footballer|football/i,"⚽"],
+ [/volleyball/i,"🏐"],[/basketball|gym/i,"🏀"],[/table tennis/i,"🏓"],[/badminton/i,"🏸"],[/tennis/i,"🎾"],[/race|run/i,"🏃"],[/long jump|tug of war/i,"🤸"],
+ [/sports day|cheer|win/i,"🏅"],[/yoga/i,"🧘"],[/fishing/i,"🎣"],[/housework|clean/i,"🧹"],[/car\b/i,"🚗"],[/shopping/i,"🛒"],[/flowers|garden/i,"🌸"],
+ [/chess/i,"♟️"],[/piano/i,"🎹"],[/guitar/i,"🎸"],[/horse/i,"🐴"],[/skate/i,"⛸️"],[/swim|pool|sea/i,"🏊"],[/bike/i,"🚲"],[/draw|art|picture/i,"🎨"],
+ [/maths|numbers/i,"🔢"],[/science/i,"🔬"],[/english|vietnamese|subject|history|\bIT\b|PE/i,"📚"],[/library|read|book/i,"📖"],[/computer/i,"💻"],
+ [/building|classroom/i,"🏢"],[/school/i,"🏫"],[/playground|break time|play/i,"🤾"],[/cinema|film/i,"🎬"],[/zoo|monkey/i,"🐒"],[/park/i,"🌳"],
+ [/grand|aunt|cousin/i,"👵"],[/father|dad/i,"👨"],[/mother|mum/i,"👩"],[/sister|brother|family/i,"👨‍👩‍👧"],[/friend|classmate|sits next/i,"👫"],
+ [/beach|nha trang/i,"🏖️"],[/countryside|village/i,"🌾"],[/camp/i,"🏕️"],[/sunny|hot/i,"☀️"],[/cool|windy/i,"🍃"],[/summer|holiday/i,"🏝️"],
+ [/street|live|river/i,"🏘️"],[/busy|noisy/i,"🚦"],[/quiet|clean|beautiful|nice/i,"🏡"],[/weekend|saturday|sunday|monday|tuesday|wednesday|thursday|friday/i,"📅"],
+ [/love|like|fun|great|happy|excited/i,"😊"]];
+function picOf(t){for(var i=0;i<PICS.length;i++)if(PICS[i][0].test(t))return PICS[i][1];return "💬"}
 function renderSpeaking(block,task){
   var sb=ce("div","speak-block",block);
   /* 🙈 Ẩn câu hỏi: cô hỏi miệng, bé trả lời không nhìn chữ */
@@ -957,9 +981,21 @@ function renderSpeaking(block,task){
   var model=ce("div","speak-model",sb);
   var ms=task.models||[task.model];
   /* nhiều bài mẫu: nút Mẫu 1…5 để bé xem nhiều cách trả lời */
-  function showM(i){model.innerHTML=(ms.length>1?'<div class="m-tabs">'+ms.map(function(_,k){return '<button type="button" data-k="'+k+'"'+(k===i?' aria-pressed="true"':'')+'>Mẫu '+(k+1)+'</button>'}).join("")+'</div>':'')+
-    "<b>Model answer"+(ms.length>1?" "+(i+1):"")+":</b><br>"+ms[i]+(ms.length>1?' <button type="button" class="m-say" aria-label="Nghe">🔊</button>':'');}
-  model.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k)showM(+b.dataset.k);else if(b.classList.contains("m-say")){var on=model.querySelector('[aria-pressed="true"]');say(ms[on?+on.dataset.k:0]);}});
+  /* Bài mẫu kiểu trang Speaking: mỗi câu một dòng có hình, 🔊 từng câu, ▶ nghe cả bài, 🖼️ chỉ nhìn hình tự nói */
+  var cur=0,hide=false;
+  function showM(i){cur=i;var sents=ms[i].match(/[^.!?]+[.!?]+/g)||[ms[i]];
+    model.innerHTML=(ms.length>1?'<div class="m-tabs">'+ms.map(function(_,k){return '<button type="button" data-k="'+k+'"'+(k===i?' aria-pressed="true"':'')+'>Mẫu '+(k+1)+'</button>'}).join("")+'</div>':'')+
+      '<div class="m-tools"><button type="button" class="m-all">▶ Nghe cả bài</button><button type="button" class="m-hide"'+(hide?' aria-pressed="true"':'')+'>'+(hide?'👀 Hiện chữ':'🖼️ Chỉ nhìn hình, tự nói')+'</button></div>'+
+      '<ol class="m-lines'+(hide?' m-off':'')+'">'+sents.map(function(t,k){t=t.trim();return '<li data-n="'+k+'"><span class="m-ic" aria-hidden="true">'+picOf(t)+'</span><span class="m-tx">'+t+'</span><button type="button" class="m-one" aria-label="Nghe câu này">🔊</button></li>'}).join("")+'</ol>';}
+  function lineAt(n){return model.querySelector('.m-lines li[data-n="'+n+'"]')}
+  function playAll(n){var li=lineAt(n);model.querySelectorAll(".m-lines li").forEach(function(x){x.classList.remove("m-now")});if(!li)return;li.classList.add("m-now");
+    say(li.querySelector(".m-tx").textContent,0.8,function(){setTimeout(function(){if(li.classList.contains("m-now"))playAll(n+1)},350)});}
+  model.addEventListener("click",function(e){var b=e.target.closest("button"),li=e.target.closest(".m-lines li");
+    if(b&&b.dataset.k){speechSynthesis.cancel();showM(+b.dataset.k);return;}
+    if(b&&b.classList.contains("m-all")){playAll(0);return;}
+    if(b&&b.classList.contains("m-hide")){hide=!hide;showM(cur);return;}
+    if(b&&b.classList.contains("m-one")){say(li.querySelector(".m-tx").textContent,0.8);return;}
+    if(li&&hide)li.classList.toggle("m-show");});
   showM(0);
   rb.onclick=function(){
     model.style.display=model.style.display==="block"?"none":"block";
