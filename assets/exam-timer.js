@@ -64,7 +64,7 @@
     var el = document.createElement('div'); el.className = 'xt'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Đồng hồ làm bài');
     box.appendChild(el);
     var fl = document.createElement('div'); fl.className = 'xt-float'; fl.hidden = true;
-    fl.innerHTML = '<span aria-hidden="true">⏱️</span><span class="xt-fc" aria-live="off"></span><button type="button" class="xt-fp"></button>';
+    fl.innerHTML = '<span aria-hidden="true">⏱️</span><span class="xt-fc" aria-live="off"></span><button type="button" class="xt-fp"></button><button type="button" class="xt-fr" aria-label="Làm lại" title="Làm lại">↺</button>';
     document.body.appendChild(fl);
 
     function draw() {
@@ -115,6 +115,7 @@
       else if (b.classList.contains('xt-bell')) { unlockAudio(); beep(); }
       else if (b.classList.contains('xt-go')) { if (left <= 0) reset(); else toggle(); }
     });
+    fl.querySelector('.xt-fr').onclick = function () { reset(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     fl.querySelector('.xt-fp').onclick = function () { unlockAudio(); toggle(); };
     fl.querySelector('.xt-fc').onclick = function () { el.scrollIntoView({ block: 'center' }); };
 
