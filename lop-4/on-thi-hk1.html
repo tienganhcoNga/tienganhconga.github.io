@@ -168,7 +168,7 @@ var view=$("#view"), nav=$("#examNav");
 /* =========== TTS =========== */
 function say(text,rate,cb){
   speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
+  var u=new SpeechSynthesisUtterance(String(text).replace(/_{2,}/g," ").replace(/\s+([.,!?])/g,"$1"));
   u.lang="en-US"; u.rate=rate||0.82;
   if(cb)u.onend=cb;
   speechSynthesis.speak(u);
