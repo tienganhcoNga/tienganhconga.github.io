@@ -12,6 +12,10 @@
 <style>
 :root{--accent:var(--sky);--accent-soft:var(--sky-soft)}
 /* Exam page styles */
+#examNav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#examNav button{font:inherit;font-family:var(--f-display);font-weight:800;font-size:1.05rem;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer}
+#examNav button:hover{border-color:var(--accent)}
+#examNav button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.08);box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .ex-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .ex-nav button{font:inherit;font-family:var(--f-display);font-weight:800;font-size:1.1rem;padding:10px 20px;border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:border-color .2s}
 .ex-nav button:hover{border-color:var(--accent)}
