@@ -390,6 +390,3 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .z-game .z-match .z-opt.z-mi .hz{font-size:1.8rem}
 .z-game .z-fb{font-size:1.25rem}.z-game .z-fb .hz{font-size:2rem}
 
-/* nút chuyển bài nói trên sân khấu */
-.z-stsw{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
-.z-stsw b{font-size:.9rem}

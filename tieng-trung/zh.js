@@ -940,6 +940,13 @@
     return "";
   }
   var sentBr = function (h) { return String(h).replace(/([。！？])(?=[^<]|<b>)/g, "$1<br>"); };
+  /* nút chuyển bài nói: ở hàng nút dưới (thanh trên bị rèm che) */
+  function stSw(d) {
+    if (!ST || ST.list.length < 2) return "";
+    var n = ST.list.indexOf(ST.t) + 1;
+    return d === "tprev" ? '<button class="sp-btn" type="button" data-st="tprev">◀ Bài trước</button>'
+      : '<button class="sp-btn" type="button" data-st="tnext">Bài khác ▶ <small>' + n + "/" + ST.list.length + "</small></button>";
+  }
   function stageOpen(t, list, sync) {
     stopAll(); closeStage();
     list = (list || [t]).filter(function (x) { return x.lines && x.lines.length; });
@@ -947,8 +954,7 @@
     var o = document.createElement("div"); o.className = "sk-stage z-stage"; o.id = "skStage";
     o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Lên sân khấu");
     o.innerHTML = '<div class="sk-curtain l" aria-hidden="true"></div><div class="sk-curtain r" aria-hidden="true"></div>' +
-      '<div class="sk-top"><button class="sp-btn sm" type="button" data-st="close">✕ Thoát</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● Đang ghi</span>' +
-      (list.length > 1 ? '<span class="z-stsw"><button class="sp-btn sm" type="button" data-st="tprev" aria-label="Bài nói trước">◀ Bài</button><b>' + (list.indexOf(t) + 1) + "/" + list.length + '</b><button class="sp-btn sm" type="button" data-st="tnext" aria-label="Bài nói khác">Bài ▶</button></span>' : "") + "</div>" +
+      '<div class="sk-top"><button class="sp-btn sm" type="button" data-st="close">✕ Thoát</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● Đang ghi</span></div>' +
       '<div class="sk-scard" id="skCard"></div><div class="sk-ctl" id="skCtl"></div>';
     document.body.appendChild(o); document.documentElement.classList.add("sk-lock");
     var c = $("#skCard"); c.className = "sk-scard c1 enter";
@@ -956,7 +962,7 @@
       (t.type === "talk" ? '<p class="sk-ssub">🎭 ' + esc(t.roles.A[3]) + " & " + esc(t.roles.B[3]) + "</p>" : t.type === "compare" ? '<p class="sk-ssub">👫 Hai bạn, mỗi bạn một bên</p>' : "") +
       '<p class="sk-ssub">Đứng thẳng, nhìn mọi người, nói thật to!</p>' +
       (canRec ? '<label class="sk-check"><input type="checkbox" id="skRecBox"> 🎙️ Ghi âm giọng mình</label>' : "");
-    $("#skCtl").innerHTML = '<button class="sp-btn go" type="button" data-st="start">Bắt đầu ▶</button>';
+    $("#skCtl").innerHTML = stSw("tprev") + '<button class="sp-btn go" type="button" data-st="start">Bắt đầu ▶</button>' + stSw("tnext");
     speak("准备好了吗？开始！");
   }
   function stageShow() {
@@ -978,7 +984,7 @@
     c.innerHTML = '<span class="sk-big" aria-hidden="true">🏆</span><p class="sk-sline">' + line3("太棒了！", "Tài bàng le!", "Giỏi quá!") + '</p><p class="sk-ssub">Mọi người vỗ tay nào! 👏👏👏</p><div class="sk-stars" aria-hidden="true">⭐⭐⭐⭐⭐</div>';
     $("#skCtl").innerHTML = (ST.rec ? '<button class="sp-btn go" type="button" data-st="play" id="skPlay" hidden>▶ Nghe lại giọng mình</button>' :
       ST.recFail ? '<button class="sp-btn" type="button" disabled>🎙️ Chưa ghi âm được<small style="display:block;font-size:.7rem;font-weight:500">' + esc(REC.err || "?") + "</small></button>" : "") +
-      '<button class="sp-btn" type="button" data-st="again">↺ Nói lại</button><button class="sp-btn" type="button" data-st="close">✕ Đóng</button>';
+      '<button class="sp-btn" type="button" data-st="again">↺ Nói lại</button>' + stSw("tnext") + '<button class="sp-btn" type="button" data-st="close">✕ Đóng</button>';
     applause(3.5); confetti(110); if (window.KID) KID.mark("tasks");
     setTimeout(function () { if (ST && !REC.audio) speak("太棒了！"); }, 900);
   }
