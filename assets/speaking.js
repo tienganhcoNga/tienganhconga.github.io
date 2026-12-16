@@ -3,6 +3,9 @@
    - units: { mã: { n, en, ic, w:[[biểu tượng, từ, nghĩa]] } }  ← kho từ của từng Unit
    - reviews: [{ id, n, span (tiếng Anh), when (tiếng Việt), ic, title, units:[mã…], fresh:[mã của 2–3 Unit mới], tasks:[…] }]
    - task: { type, title, ic, tip, lines, swap:[…], ask:[…] }  (nhãn "Words from" tự dò từ trong câu)
+   - 📦 Trang lớn (Giáo án Lớp 1, Ôn tập nói Lớp 1 và Mầm non, Lớp vẽ, Chuyên ngành, Giao tiếp) để tasks ở FILE RIÊNG mỗi bài:
+     <thư mục trang>/<tên trang>/<id>.js = SPEAK_TASKS("id", [ …bài nói… ]); trong trang bài đó chỉ ghi "tf":1,"tv":"…","tl":[[kiểu, tên]].
+     Sửa bài nói thì sửa file riêng đó rồi đổi "tv" (và tl nếu đổi tên bài). Bé mở bài nào máy tải bài đó (needTasks).
    Bài học của bé chỉ có tiếng Anh. Phần tiếng Việt (when, tip, nghĩa từng câu) chỉ hiện ở 🗺️ Lộ trình và 🔒 Cẩm nang (#answers, khóa PIN).
        type "talk"    (hội thoại):   roles:{A:[hình, tên], B:[hình, tên]}, lines:[[A|B, câu, nghĩa, hình?]]
        type "story"   (kể chuyện):   lines:[[hình, câu, nghĩa]]  → tranh truyện, tự thêm "The end!"
@@ -228,7 +231,7 @@
   function guide() {
     var rows = D.reviews.map(function (r) {
       return "<tr><td><a href=\"#" + r.id + "\">" + r.ic + " " + esc(r.n) + "</a></td><td>" + esc(r.when) + "</td><td>" + esc(r.span) + "</td><td>" +
-        r.tasks.map(function (t) { return TYPES[t.type].ic + " " + esc(t.title); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join("<br>") + "</td></tr>";
+        (r.tasks || (r.tl || []).map(function (x) { return { type: x[0], title: x[1] }; })).map(function (t) { return TYPES[t.type].ic + " " + esc(t.title); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join("<br>") + "</td></tr>";
     }).join("");
     var th = D.tableHead || ["Bài ôn", "Học sau", "Từ vựng của", "5 bài nói"];
     return '<div class="u-head"><span class="u-ic" aria-hidden="true">🗺️</span><div><div class="u-n">' + esc(D.guideName || "Lộ trình") + "</div><h2>" + esc(D.guideTitle || "Ôn tập nói") + "</h2>" +
@@ -615,7 +618,9 @@
       '<div class="sk-mg-r">' + chip("th", "mix", o.th === "mix", "🎲", "Mix", "Trộn") + MG.things.map(function (x) { return chip("th", x[0], o.th === x[0], x[0], "", ""); }).join("") + "</div>" +
       '<button class="btn primary sk-mg-new" type="button" data-mg="new">🎲 New questions' + vi("Đổi đề mới", true) + "</button></div>";
   }
-  (D.reviews || []).forEach(function (r) { (r.tasks || []).forEach(function (t) { if (t.gen === "math") mathGen(t); }); });
+  /* Các bước chuẩn bị bài nói (sinh bài Toán, thêm bài Lớp 4, bài tự dựng, xếp theo độ khó) chạy cho TỪNG bài trong prep(r):
+     bài có tasks ngay trong trang thì chạy lúc mở trang; bài để ở file riêng (tf) thì chạy khi file đó tải xong (xem needTasks). */
+  function prepMath(r) { (r.tasks || []).forEach(function (t) { if (t.gen === "math") mathGen(t); }); }
   /* Bài Show and tell tự dựng cho các Unit mới của mỗi bài (cô dặn 2026-12-05, theo khuôn Mầm non):
      Mầm non lấy mẫu câu Picture talk (PicTalk.speeches); Lớp 1 lấy câu ví dụ của từng từ; Lớp 4 lấy mẫu câu p của Unit.
      Mở đầu "Today, I'm going to tell you about <chủ đề>." Bài chỉ có một Unit mới thì đủ 7 bài nói, nhiều Unit thì 2–3 bài mỗi Unit. */
@@ -652,7 +657,8 @@
   function enOf(l) { return plain(/^[LR]$/.test(l[0]) ? l[2] : l[1]); }
   function hard(t) { return (t.lines || []).reduce(function (n, l) { return n + enOf(l).split(/\s+/).length; }, 0); }
   function hasNeg(t) { return (t.lines || []).some(function (l) { return NEG.test(enOf(l)); }); }
-  if (window.L4_TALK) (D.reviews || []).forEach(function (r) {
+  function prepL4(r) {
+    if (!window.L4_TALK) return;
     if (r.teach || !(r.tasks || []).length) return;
     var per = (r.fresh || []).map(function (id) {
       var U = D.units[id] || {};
@@ -670,13 +676,13 @@
     var other = r.tasks.filter(function (t) { return t.gen; });
     r.tasks = keep.concat(pick.sort(function (a, b) { return hard(a) - hard(b); }), other);
     r.auto = 0;
-  });
+  }
   /* 🎓 Bài nói kiểu thi cuối kỳ Lớp 4 (assets/lop4-exam-talks.js): luôn đứng cuối (last) */
-  if (window.L4_EXAM) (D.reviews || []).forEach(function (r) {
-    var ex = window.L4_EXAM[r.id]; if (!ex || r.teach || !r.tasks) return;
+  function prepExam(r) {
+    var ex = (window.L4_EXAM || {})[r.id]; if (!ex || r.teach || !r.tasks) return;
     ex.forEach(function (t, i) { var c = JSON.parse(JSON.stringify(t)); c.gen = true; c.last = true; r.tasks.push(c); });
-  });
-  (D.reviews || []).forEach(function (r) {
+  }
+  function prepAuto(r) {
     /* auto:0 = bài nói của Unit này đã viết tay đủ, không dựng thêm */
     if (r.teach || r.auto === 0 || !(r.tasks || []).length) return;
     var fr = r.fresh || [], one = fr.length === 1;
@@ -686,7 +692,7 @@
         r.tasks.push({ type: "show", auto: 1, ic: U.ic, title: s.t, lines: s.lines });
       });
     });
-  });
+  }
   /* Độ khó một bài nói (cô dặn 2026-12-05: xếp bài theo độ khó tăng dần, trái sang phải, trên xuống dưới):
      số chữ trung bình mỗi câu + số câu/3 + câu phủ định/câu hỏi cộng thêm 0,5 mỗi câu */
   function diffOf(texts) {
@@ -695,14 +701,50 @@
     return texts.length ? ws / texts.length + texts.length / 3 + extra : 0;
   }
   /* xếp bài trong mỗi bài ôn theo độ khó tăng dần; các bài cùng group (Level) đi liền nhau theo bài đầu nhóm */
-  (D.reviews || []).forEach(function (r) {
+  function prepSort(r) {
     if (!r.tasks || r.tasks.length < 2 || r.keepOrder) return;
     var txt = function (t) { return (t.lines || []).map(function (l) { return t.type === "compare" ? l[2] : t.type === "talk" ? l[1] : l[1]; }); };
     var gs = [], seen = {};
     r.tasks.forEach(function (t, k) { var g = t.group; if (g && seen[g]) { seen[g].items.push(t); return; } var o = { items: [t], k: k, d: t.first ? -1e9 : diffOf(txt(t)) + (t.last ? 1e9 : 0) }; /* first:true = ghim bài lên đầu; last:true = để cuối (bài Ôn tập nói của giai đoạn) */ gs.push(o); if (g) seen[g] = o; });
     gs.sort(function (x, y) { return x.d - y.d || x.k - y.k; });
     r.tasks = [].concat.apply([], gs.map(function (o) { return o.items; }));
-  });
+  }
+  function prep(r) { if (r._prep || !r.tasks) return; r._prep = 1; prepMath(r); prepL4(r); prepExam(r); prepAuto(r); prepSort(r); }
+  (D.reviews || []).forEach(prep);
+
+  /* 📦 Bài nói để ở file riêng (cho trang nhẹ, cô dặn 2026-12-16): bài ghi tf:1 không có tasks trong trang,
+     tasks nằm ở file <D.taskDir><id>.js?v=<tv> (mặc định: thư mục cùng tên trang, vd. lop-1/giao-an-lop-1/u1.js),
+     file đó gọi SPEAK_TASKS("u1", [ …bài nói… ]). tl: [[kiểu, tên]] để bảng Lộ trình hiện tên bài khi chưa tải.
+     Mở bài nào thì tải bài đó (và tải sẵn bài kế tiếp); Cẩm nang cần mọi bài nên tải hết. */
+  var TDIR = D.taskDir || location.pathname.replace(/^.*\//, "").replace(/\.html?$/i, "") + "/";
+  var TWAIT = {};
+  window.SPEAK_TASKS = function (id, tasks) {
+    var r = D.reviews.filter(function (x) { return x.id === id; })[0]; if (!r || r.tasks) return;
+    r.tasks = tasks; prep(r);
+    if (window.LopHocBi && LopHocBi.add) LopHocBi.add({}); /* nút Song ngữ học thêm nghĩa từ bài vừa tải */
+  };
+  function needTasks(r, cb) {
+    if (r.tasks || !r.tf) { cb(true); return; }
+    var w = TWAIT[r.id];
+    if (w) { w.push(cb); return; }
+    w = TWAIT[r.id] = [cb];
+    var sc = document.createElement("script");
+    sc.src = TDIR + r.id + ".js" + (r.tv ? "?v=" + r.tv : "");
+    var done = function (ok) { delete TWAIT[r.id]; sc.remove(); w.forEach(function (f) { f(ok && !!r.tasks); }); };
+    sc.onload = function () { done(true); }; sc.onerror = function () { done(false); };
+    document.head.appendChild(sc);
+  }
+  function needAll(cb) {
+    var R = D.reviews.filter(function (r) { return !r.tasks && r.tf; }), n = R.length, ok = true;
+    if (!n) { cb(true); return; }
+    R.forEach(function (r) { needTasks(r, function (y) { ok = ok && y; if (!--n) cb(ok); }); });
+  }
+  function loadingView(r, failed) {
+    return '<div class="block" style="text-align:center;padding:40px 16px"><div style="font-size:2.6rem" aria-hidden="true">' + (failed ? "📶" : r.ic) + "</div>" +
+      (failed ? "<p><b>Oops! Can't open this lesson.</b>" + vi("Không tải được bài. Kiểm tra mạng rồi thử lại nhé.", true) + '</p><button class="btn primary" type="button" data-sk="reload-tasks">🔄 Try again</button>'
+        : "<p><b>" + esc(r.n) + "</b> …</p>") + "</div>";
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest('[data-sk="reload-tasks"]')) route(); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-mg]"), t = curTask(); if (!b || !t || !t.opt) return;
     var k = b.getAttribute("data-mg"), v = b.getAttribute("data-v");
@@ -804,6 +846,11 @@
     return '<div class="u-head"><span class="u-ic" aria-hidden="true">📒</span><div><div class="u-n">Dành cho cô và ba mẹ</div><h2>Cẩm nang ôn tập nói</h2>' +
       '<div class="u-vi">Gợi ý cách dạy từng bài nói và nghĩa tiếng Việt của từng câu. Trong bài học của bé chỉ có tiếng Anh.</div></div></div><div id="notesBox"></div>';
   }
+  function notesAll(box) {
+    if (!D.reviews.some(function (r) { return !r.tasks && r.tf; })) { notesBody(box); return; }
+    box.innerHTML = '<p class="muted">⏳ …</p>';
+    needAll(function (ok) { if (!box.isConnected) return; if (ok) notesBody(box); else box.innerHTML = '<p>📶 Không tải được hết bài nói. Kiểm tra mạng rồi mở lại Cẩm nang.</p>'; });
+  }
   function notesBody(box) {
     box.innerHTML = '<div class="sk-nchips">' + D.reviews.map(function (r) { return '<a class="chip" href="#n-' + r.id + '">' + r.ic + " " + esc(r.n) + "</a>"; }).join("") + "</div>" +
       D.reviews.map(function (r) {
@@ -833,10 +880,15 @@
     navMode(hwPage);
     document.body.classList.toggle("in-unit", !!r || hwPage); /* đang học một bài: ẩn phần giới thiệu, thu gọn đầu bài (course.css) */
     if (hwPage) { cur.r = null; main.innerHTML = HW.page(hw.g); window.scrollTo(0, 0); }
-    else if (r) { if (cur.r !== r) { cur.ti = 0; BK.sec = null; BK.view = "lesson"; BK.more = false; BK.none = false; STEP = null; } cur.r = r; main.innerHTML = reviewView(r); showStep(STEP, false); }
+    else if (r && !r.tasks && r.tf) {
+      cur.r = null; main.innerHTML = loadingView(r, false);
+      needTasks(r, function (ok) { if (location.hash.slice(1) !== r.id) return; if (ok) route(); else main.innerHTML = loadingView(r, true); });
+    }
+    else if (r) { if (cur.r !== r) { cur.ti = 0; BK.sec = null; BK.view = "lesson"; BK.more = false; BK.none = false; STEP = null; } cur.r = r; main.innerHTML = reviewView(r); showStep(STEP, false);
+      var nx = D.reviews[D.reviews.indexOf(r) + 1]; if (nx && nx.tf && !nx.tasks) setTimeout(function () { needTasks(nx, function () {}); }, 1500); }
     else if (id === "answers") {
       cur.r = null; main.innerHTML = notesView();
-      if (window.LopHocPIN) window.LopHocPIN.guard($("#notesBox"), notesBody); else notesBody($("#notesBox"));
+      if (window.LopHocPIN) window.LopHocPIN.guard($("#notesBox"), notesAll); else notesAll($("#notesBox"));
     }
     else if (hw && hw.hub) { cur.r = null; main.innerHTML = HW.hub(); }
     else if (D.guideLock && window.LopHocPIN) { cur.r = null; id = "lo-trinh"; main.innerHTML = kidsGuide();
