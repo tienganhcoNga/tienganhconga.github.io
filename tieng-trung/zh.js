@@ -9,9 +9,8 @@
    Từ: [hình, chữ Hán, pinyin, nghĩa, {s:"tiếng kêu", sp:"pinyin"}?]  hoặc  [hình, chữ Hán, pinyin, nghĩa, câu ví dụ, pinyin câu, nghĩa câu]
    Hình: emoji, "n:3" (ô số), "c:#hex" (ô màu), "i:ten.svg" (hình vẽ trong assets/img/).
    Câu: [chữ Hán, pinyin, nghĩa] (hội thoại thêm vai 0 = 🐼, 1 = 🙂). Từ khóa bọc <b>…</b>.
-   Trò chơi (games): pick (mode listen | read | sound), phrase, count, simon, match, pairs, gap. Unit không ghi games thì tự có:
-   Ai kêu thế? (nếu có từ 3 con vật có tiếng kêu), nghe chọn hình, nhìn chữ chọn hình, nối chữ với hình, điền từ vào câu (nếu từ có câu ví dụ).
-   moreGames: trò viết tay thêm vào trước các trò tự sinh. Mẫu câu dùng {w} (từ), {s} (tiếng kêu). */
+   Trò viết tay (games / moreGames): pick (mode listen | read | sound), phrase, count, simon, match, pairs, gap, đứng đầu bước 🎮 Chơi;
+   sau đó là bộ trò dùng chung của web tiếng Anh (xem sharedGames). Mẫu câu dùng {w} (từ), {s} (tiếng kêu). */
 (function () {
   "use strict";
   var Z = window.ZH; if (!Z) return;
@@ -106,7 +105,7 @@
   }
   var say = function (text, role) { return new Promise(function (r) { speak(text, { queue: true, role: role, onend: r }); }); };
   var RUN = 0;
-  function stopAll() { RUN++; if (hasSpeech) speechSynthesis.cancel(); $$(".on-say").forEach(function (e) { e.classList.remove("on-say"); }); $$(".z-yt").forEach(function (e) { e.remove(); }); }
+  function stopAll() { RUN++; if (typeof stopShared === "function") stopShared(); if (hasSpeech) speechSynthesis.cancel(); $$(".on-say").forEach(function (e) { e.classList.remove("on-say"); }); $$(".z-yt").forEach(function (e) { e.remove(); }); }
   if (hasSpeech) speechSynthesis.onvoiceschanged = function () { fillVoices(); warnVoice(); };
 
   var actx = null;
@@ -569,33 +568,78 @@
     });
   }
 
-  function autoGames(u) {
-    var ws = u.words.map(W), g = [{ type: "pick", mode: "listen", name: "🎧 Nghe và chọn" }, { type: "pick", mode: "read", name: "👀 Nhìn chữ, chọn hình" }, { type: "pairs", name: "🔗 Nối chữ với hình" }];
-    if (ws.filter(function (w) { return w.x && w.x.s; }).length >= 3) g.unshift({ type: "pick", mode: "sound", name: "🔊 Ai kêu thế?", prompt: ["{s}！谁在叫？", "{s}! Shéi zài jiào?", "{s}! Ai đang kêu?"], after: ["{w}{s}叫！", "{w} {s} jiào!", "{w} kêu {s}!"] });
-    if (ws.filter(function (w) { return w.ex && /<b>/.test(w.ex[0]); }).length >= 3) g.push({ type: "gap", name: "✏️ Điền từ vào câu" });
-    return g;
+  /* ---------- 🎮 Chơi: dùng chung bộ trò của web tiếng Anh (cô dặn 2026-12-16 "làm Game như của Tiếng Anh, thay các game cũ") ----------
+     assets/word-games.js (🏎️ 🎣 🚂 💂 👏 ☁️ 📹), kid-games.js (🌑 🦊 🏠 🐹 🎴, chỉ Mầm non), more-games.js (✈️ 🔮 + thanh chọn trò carousel),
+     scene-games.js (🌻 🕷️ 👾 🏰 🧙 ✨). Trang nạp các file đó trước zh.js. Mầm non: bản chỉ nghe và bấm hình; Lớp 1 trở lên: nhìn hình chọn chữ Hán.
+     Máy chỉ đọc phần chữ Hán (lời hướng dẫn tiếng Anh của trò thì bỏ qua); chữ tiếng Anh trên màn hình thay bằng nghĩa tiếng Việt (zhGameVi).
+     Trò viết tay của Unit (games / moreGames, ví dụ ❓ Đố vui của Văn hóa) vẫn giữ, đứng đầu. */
+  var YOUNG = /^mau-giao\//.test(KEY);
+  var GNAME = { race: "Đua xe", fish: "Câu cá", train: "Tàu hỏa", guard: "Lính gác", react: "Thả tim", rise: "Bay lên mây", call: "Gọi video",
+    shadow: "Tìm bóng", fox: "Giúp cáo con", home: "Thỏ về nhà", peek: "Ú òa", pairs: "Lật thẻ", plane: "Lái máy bay", ball: "Quả cầu pha lê",
+    sun: "Vườn hoa", spider: "Nhện leo", monster: "Cho quái vật ăn", castle: "Xây lâu đài", witch: "Nồi phép thuật", wand: "Đũa thần" };
+  function gWords(u) {
+    var seen = {};
+    return (u.words || []).map(W).filter(function (w) { if (!w.ic || !w.zh || seen[w.ic] || seen[w.zh]) return false; seen[w.ic] = seen[w.zh] = 1; return true; })
+      .map(function (w) { return [icon(w.ic), w.zh]; });
   }
-  /* games: thay hẳn trò tự sinh; moreGames: trò viết tay, đứng trước các trò tự sinh */
-  function gamesOf(u) { return u.games || (u._g = u._g || (u.moreGames || []).concat(autoGames(u))); }
+  function sharedGames(u) {
+    var ws = gWords(u), out = [], add = function (lib, k, e) { out.push({ type: "shared", lib: lib, kind: k, name: e + " " + (GNAME[k] || k) }); };
+    if (ws.length < 4) return out;
+    if (window.WordGames) (YOUNG ? [["race", "🏎️"], ["fish", "🎣"], ["train", "🚂"], ["guard", "💂"]] : [["race", "🏎️"], ["fish", "🎣"]])
+      .concat([["react", "👏"], ["rise", "☁️"], ["call", "📹"]]).forEach(function (g) { if (WordGames.has(g[0])) add("WordGames", g[0], g[1]); });
+    if (window.KidGames && YOUNG) KidGames.list([], { words: ws }).forEach(function (g) { add("KidGames", g[0], g[1]); });
+    if (window.MoreGames && !YOUNG) [["plane", "✈️"], ["ball", "🔮"]].forEach(function (g) { if (MoreGames.has(g[0])) add("MoreGames", g[0], g[1]); });
+    if (window.SceneGames) SceneGames.list(YOUNG, { words: ws }).forEach(function (g) { add("SceneGames", g[0], g[1]); });
+    /* mỗi Unit xáo thứ tự trò (giống web tiếng Anh), tối đa 15 trò */
+    var sd = 0; String(KEY + "/" + u.id).split("").forEach(function (c) { sd = (sd * 31 + c.charCodeAt(0)) % 100003; });
+    var r = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+    for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
+    return out.slice(0, 15);
+  }
+  function gamesOf(u) { return u._g = u._g || (u.games || u.moreGames || []).concat(sharedGames(u)); }
+  function stopShared() { ["WordGames", "KidGames", "MoreGames", "SceneGames"].forEach(function (k) { if (window[k]) try { window[k].stop(); } catch (e) {} }); }
+  /* máy chỉ đọc chữ Hán: "猫, please!" → "猫"; câu toàn tiếng Anh (lời hướng dẫn, lời khen) thì bỏ qua */
+  function gSpeak(t, o) {
+    o = o || {}; var m = strip(t).match(/[㐀-鿿，。！？]+/g), zh = m ? m.join("，").replace(/^[，。！？]+/, "") : "";
+    if (!/[㐀-鿿]/.test(zh)) { if (o.onend) setTimeout(o.onend, 300); return; }
+    speak(zh, { queue: o.queue, rate: o.rate ? o.rate * 0.95 : 0.8, onend: o.onend });
+  }
+  /* chữ tiếng Anh của trò → tiếng Việt: dòng có sẵn nghĩa (.vi-t) thì bỏ phần tiếng Anh; nút lẻ thì tra bảng */
+  var GVI = { "↺ Play again": "↺ Chơi lại", "Play again": "Chơi lại", "Next ▶": "Tiếp ▶", "Next": "Tiếp", "Back": "Lùi", "Yes": "Đúng", "No": "Sai",
+    "Not this one!": "Không phải!", "Start": "Bắt đầu", "Go!": "Bắt đầu!", "Ready?": "Sẵn sàng?" };
+  function zhGameVi(root) {
+    $$(".vi-t:not([data-zv])", root).forEach(function (s) {
+      s.setAttribute("data-zv", "1"); s.style.display = "inline";
+      for (var p = s.previousSibling; p && p.nodeType === 3; p = p.previousSibling) if (/[A-Za-z]/.test(p.nodeValue)) p.nodeValue = p.nodeValue.replace(/[A-Za-z0-9][\s\S]*$/, "");
+    });
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, k;
+    while ((n = tw.nextNode())) { k = n.nodeValue.trim(); if (GVI[k]) n.nodeValue = n.nodeValue.replace(k, GVI[k]); }
+  }
   function stepPlay(u) {
-    return '<div class="z-gtabs z-gcards" role="tablist">' + gamesOf(u).map(function (g, i) {
-      /* thẻ trò to như Homework của web tiếng Anh: emoji đầu tên làm hình to, phần còn lại làm tên (cô dặn 2026-12-14) */
-      var m = /^(\S+)\s+([\s\S]*)$/.exec(String(g.name || "")), e = m && !/[A-Za-zÀ-ỹ0-9\u4e00-\u9fff]/.test(m[1]) ? m[1] : "", nm = e ? m[2] : g.name;
-      return '<button type="button" class="z-tg" data-g="' + i + '" aria-pressed="' + (i === 0) + '">' + (e ? '<span class="e" aria-hidden="true">' + esc(e) + "</span>" : "") + "<small>" + esc(nm) + "</small></button>"; }).join("") +
+    /* thanh chọn trò giống web tiếng Anh (.gtabs .chip.gt): more-games.js tự đổi thành carousel vuốt ngang */
+    return '<div class="gtabs z-gtabs" role="tablist">' + gamesOf(u).map(function (g, i) {
+      var m = /^(\S+)\s+([\s\S]*)$/.exec(String(g.name || "")), e = m && !/[A-Za-zÀ-ỹ0-9一-鿿]/.test(m[1]) ? m[1] : "", nm = e ? m[2] : g.name;
+      return '<button type="button" class="chip gt" data-g="' + i + '" aria-pressed="false">' + (e ? '<span class="e" aria-hidden="true">' + esc(e) + "</span>" : "") + "<small>" + esc(nm) + "</small></button>"; }).join("") +
       '</div><div class="z-game" data-gamebox></div>';
   }
   function bindPlay(box, u) {
-    var started = false;
+    var started = false, host = $("[data-gamebox]", box), obs = null;
     function start(i) {
-      stopAll(); started = true;
+      stopAll(); stopShared(); started = true;
       $$("[data-g]", box).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-g") === i)); });
-      var host = $("[data-gamebox]", box), g = gamesOf(u)[i], el = document.createElement("div");
+      var g = gamesOf(u)[i], el = document.createElement("div"), done = function () { if (window.KID) KID.mark("play"); };
       host.innerHTML = ""; host.appendChild(el);
-      GAMES[g.type](el, u, g, function () { if (window.KID) KID.mark("play"); });
+      if (g.type !== "shared") return GAMES[g.type](el, u, g, done);
+      if (!obs && window.MutationObserver) { obs = new MutationObserver(function () { zhGameVi(host); }); obs.observe(host, { childList: true, subtree: true, characterData: false }); }
+      window[g.lib].start(g.kind, el, { young: YOUNG, words: gWords(u), sentences: [], icon: function (h) { return h; }, speak: gSpeak, esc: esc,
+        viT: function (t) { return '<span class="vi-t" lang="vi">' + esc(t) + "</span>"; }, shuffle: shuffle, KID: KID, chime: chime,
+        SPK: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
+        onEnd: function (st) { if (st === 3) confetti(60); done(); } });
+      zhGameVi(host);
     }
     $$("[data-g]", box).forEach(function (b) { b.onclick = function () { start(+b.getAttribute("data-g")); }; });
     /* trò đầu chỉ bắt đầu khi mở bước Chơi (để máy không đọc khi đang ở bước khác) */
-    box._start = function () { if (!started) start(0); };
+    box._start = function () { if (!started && gamesOf(u).length) start(0); };
   }
 
   function spLine(l, ic) {
@@ -784,7 +828,7 @@
           stopAll(); mathGen(t); host.innerHTML = taskBody(t); wire();
         };
       });
-      $("[data-act=stage]", host).onclick = function () { stageOpen(host._t); };
+      $("[data-act=stage]", host).onclick = function () { stageOpen(host._t, u.tasks, function (t) { var b = $$("[data-tki]", box)[u.tasks.indexOf(t)]; if (b) b.click(); }); };
       $("[data-act=tkhide]", host).onclick = function () { var on = !sp.classList.contains("hide"); sp.classList.toggle("hide", on); this.setAttribute("aria-pressed", String(on)); };
       $$("[data-tk]", host).forEach(function (b) {
         b.onclick = async function () {
@@ -896,13 +940,15 @@
     return "";
   }
   var sentBr = function (h) { return String(h).replace(/([。！？])(?=[^<]|<b>)/g, "$1<br>"); };
-  function stageOpen(t) {
+  function stageOpen(t, list, sync) {
     stopAll(); closeStage();
-    ST = { t: t, L: stLines(t), i: -1, text: true, rec: false };
+    list = (list || [t]).filter(function (x) { return x.lines && x.lines.length; });
+    ST = { t: t, L: stLines(t), i: -1, text: true, rec: false, list: list, sync: sync };
     var o = document.createElement("div"); o.className = "sk-stage z-stage"; o.id = "skStage";
     o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Lên sân khấu");
     o.innerHTML = '<div class="sk-curtain l" aria-hidden="true"></div><div class="sk-curtain r" aria-hidden="true"></div>' +
-      '<div class="sk-top"><button class="sp-btn sm" type="button" data-st="close">✕ Thoát</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● Đang ghi</span></div>' +
+      '<div class="sk-top"><button class="sp-btn sm" type="button" data-st="close">✕ Thoát</button><div class="sk-dots" id="skDots"></div><span class="sk-rec-on" id="skRecOn" hidden>● Đang ghi</span>' +
+      (list.length > 1 ? '<span class="z-stsw"><button class="sp-btn sm" type="button" data-st="tprev" aria-label="Bài nói trước">◀ Bài</button><b>' + (list.indexOf(t) + 1) + "/" + list.length + '</b><button class="sp-btn sm" type="button" data-st="tnext" aria-label="Bài nói khác">Bài ▶</button></span>' : "") + "</div>" +
       '<div class="sk-scard" id="skCard"></div><div class="sk-ctl" id="skCtl"></div>';
     document.body.appendChild(o); document.documentElement.classList.add("sk-lock");
     var c = $("#skCard"); c.className = "sk-scard c1 enter";
@@ -946,7 +992,11 @@
     var a = b.getAttribute("data-st");
     if (a === "close") closeStage();
     else if (a === "start") { var go = function () { ST.i = 0; stageShow(); }, box = $("#skRecBox"); if (box && box.checked) recStart(function (ok) { ST.rec = ok; ST.recFail = !ok; $("#skRecOn").hidden = !ok; go(); }); else go(); }
-    else if (a === "again") stageOpen(ST.t);
+    else if (a === "again") stageOpen(ST.t, ST.list, ST.sync);
+    else if (a === "tprev" || a === "tnext") {
+      var Ls = ST.list, sy = ST.sync, nt = Ls[(Ls.indexOf(ST.t) + (a === "tnext" ? 1 : Ls.length - 1)) % Ls.length];
+      if (sy) sy(nt); stageOpen(nt, Ls, sy);
+    }
     else if (a === "hint") speak(strip(ST.L[ST.i].zh), { role: ST.L[ST.i].who === "B" && ST.t.type === "talk" || ST.L[ST.i].who === "R" ? 1 : 0 });
     else if (a === "next") { if (ST.i >= ST.L.length - 1) stageEnd(); else { applause(1); confetti(24); ST.i++; stageShow(); } }
     else if (a === "prev" && ST.i > 0) { ST.i--; stageShow(); }
@@ -1045,7 +1095,7 @@
     if (!u.units && u.talk && (u.tasks || []).some(function (t) { return t.type === "talk"; })) u.talk = null;
     var idx = units.indexOf(u), nu = units[idx + 1], pu = units[idx - 1];
     var steps = STEPS.filter(function (s) { return s.k !== "talk" || (u.talk && u.talk.length) || patsOf(u); }).filter(function (s) { return s.k !== "speak" || u.speech; }).filter(function (s) { return s.k !== "keys" || (u.keys && u.keys.length); })
-      .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return (s.k !== "listen" && s.k !== "play") || (u.words && u.words.length >= 3) || (s.k === "play" && u.games); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; })
+      .filter(function (s) { return s.k !== "tasks" || (u.tasks && u.tasks.length); }).filter(function (s) { return s.k === "play" ? gamesOf(u).length > 0 : s.k !== "listen" || (u.words && u.words.length >= 3); }).filter(function (s) { return s.k !== "tips" || u.tips || u.home; })
       .filter(function (s) { return s.k !== "write" || writeWords(u).length; });
     var want = (function () { try { return sessionStorage.getItem("zh.step." + KEY + "/" + u.id); } catch (e) { return null; } })();
     /* Không đưa nút cuối bước (K.next END): cuối trang đã có nút chuyển Unit ở .u-nav rồi, bỏ cho khỏi trùng */
