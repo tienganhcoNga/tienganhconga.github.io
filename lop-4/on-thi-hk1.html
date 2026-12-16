@@ -140,6 +140,72 @@
 .guide-block .guide-body{margin-top:12px;font-size:.95rem;line-height:1.7}
 .guide-block .guide-body h3{margin:12px 0 4px;color:var(--accent)}
 .guide-block .guide-body ul{margin:4px 0;padding-left:20px}
+
+/* Đề 6–10: khuôn A–D */
+.ab-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--accent);margin:0 0 14px;padding-bottom:4px}
+.ab-sh h3{font-family:var(--f-display);font-size:1.4rem;margin:0;color:var(--accent)}
+.ab-sh span{font-weight:700;color:var(--muted);font-size:.9rem}
+.ab-item{padding:10px 4px;border-top:1px dashed var(--line)}
+.ex-block h4+.inst+.ab-item,.ex-block h4+.ab-item{border-top:0}
+.ab-q{font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ab-q .listen-btn{margin:0}
+.pic-opts{display:flex;gap:12px;flex-wrap:wrap}
+.pic-opt{font:inherit;position:relative;width:92px;height:92px;border:3px solid var(--line);border-radius:18px;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pic-opt .pe{font-size:3rem;line-height:1}
+.pe .clk{width:1.25em;height:1.25em;display:block}
+.pic-opt .pl{position:absolute;top:4px;left:7px;font-weight:800;font-size:.85rem;color:var(--muted)}
+.pic-opt.sel{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.06)}
+.pic-opt.right{border-color:var(--ok)}
+.pic-opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.pic-opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.ab-dlg{font-size:1.05rem;line-height:2;font-weight:500}
+.ab-dlg .gap,.fill-passage .sel-gap{display:inline-block;min-width:110px;border-bottom:3px dashed var(--accent);text-align:center;font-weight:700;padding:0 4px}
+.ab-dlg .gap input{font:inherit;font-weight:700;text-align:center;width:100%;border:0;background:transparent;color:var(--ink);padding:0}
+.ab-dlg .gap input:focus{outline:none}
+.ab-dlg .gap.ok,.sel-gap.ok{border-color:var(--ok)}.ab-dlg .gap.ok input{color:var(--ok)}
+.ab-dlg .gap.bad,.sel-gap.bad{border-color:var(--bad)}.ab-dlg .gap.bad input{color:var(--bad)}
+.sel-gap select,.num-card select{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:2px 6px}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:10px 0}
+.num-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:3px solid var(--line);border-radius:18px;background:var(--surface)}
+.num-card .pe{font-size:3rem;line-height:1}
+.num-card select{font-size:1.2rem;min-width:70px;text-align:center}
+.num-card.ok{border-color:var(--ok);background:var(--ok-soft)}.num-card.bad{border-color:var(--bad);background:var(--bad-soft)}
+.num-want{font-weight:800;color:var(--ok);margin-left:4px}
+.ab-read div{white-space:pre-line;margin-top:6px}
+.ab-look{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ab-look>.pe{font-size:2.6rem;line-height:1}
+.ab-look .ab-dlg{flex:1;min-width:220px}
+.ab-look .ab-note{flex-basis:100%}
+.ab-prompt{font-weight:600;line-height:1.6;margin:0 0 10px}
+.ab-msg{font:inherit;font-size:1.05rem;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);resize:vertical}
+.ab-msg:focus{outline:none;border-color:var(--accent)}
+.ab-wc{margin:4px 0 0;font-size:.9rem;color:var(--muted);font-weight:600}
+.ab-note,.ab-script,.ab-model{display:none}
+.ab-done .ab-note,.ab-done .ab-script,.ab-done .ab-model{display:block}
+.ab-note{margin-top:6px;font-weight:700;font-size:.92rem}
+.ab-note.ok{color:var(--ok)}.ab-note.bad{color:var(--bad)}
+.ab-script{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--accent-soft);font-size:.92rem;line-height:1.55}
+.ab-model{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--ok-soft);line-height:1.6}
+.ab-struct{margin-top:10px;text-align:left}
+.ab-struct summary{cursor:pointer;font-weight:700;text-align:center}
+.ab-struct table{width:100%;border-collapse:collapse;margin-top:8px;background:var(--surface);border-radius:12px;overflow:hidden}
+.ab-struct th,.ab-struct td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:center}
+.ab-struct td:first-child,.ab-struct th:first-child{text-align:left}
+.ab-struct small{display:block;color:var(--muted);font-weight:500}
+.ab-struct .tot td{font-weight:800}
+.ab-struct p{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+.ab-submit{text-align:center;margin:24px 0}
+.ab-go{font-size:1.3rem;padding:14px 40px}
+.ab-confirm{margin:0 auto 14px;max-width:520px;padding:12px 16px;border:2px solid var(--gold,#b98110);border-radius:16px;background:var(--gold-soft,#faefd3);display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.ab-confirm p{flex-basis:100%;margin:0;font-weight:600}
+.ab-result{margin:0 0 24px;padding:18px;border:3px solid var(--accent);border-radius:20px;background:var(--surface);text-align:center;scroll-margin-top:70px}
+.ab-big{font-family:var(--f-display);font-size:3rem;font-weight:800;color:var(--accent);line-height:1}
+.ab-big small{font-size:1.3rem;color:var(--muted)}
+.ab-msgline{margin:8px 0;display:flex;flex-direction:column;gap:2px}
+.ab-msgline span{color:var(--muted);font-size:.9rem}
+.ab-bd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.ab-bd span{padding:6px 12px;border-radius:999px;background:var(--accent-soft);font-weight:600}
+.ab-fine{font-size:.88rem;color:var(--muted);margin:8px 0 12px}
 </style>
 <script>(function(){try{var g=document.documentElement.getAttribute("data-grade"),k="lophoc-grade-"+g;if(!(sessionStorage.getItem(k)==="1"||localStorage.getItem(k)==="1"))document.documentElement.classList.add("grade-locked")}catch(e){}})()</script><style>html.grade-locked body>*:not(.pin-gate){visibility:hidden}</style>
 </head>
@@ -148,7 +214,7 @@
   <header class="hero">
     <div class="eyebrow">Grade 4 · End-of-Semester 1 Review</div>
     <h1>📝 Ôn thi cuối <span style="color:var(--accent)">Học kỳ 1</span></h1>
-    <p class="lead">Starter + Unit 1–10 · 5 đề ôn tập · Tự chấm điểm</p>
+    <p class="lead">Starter + Unit 1–10 · 10 đề ôn tập · Tự chấm điểm</p>
   </header>
 </div>
 <nav class="nav" aria-label="Chọn đề"><div class="wrap" id="examNav"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
@@ -546,6 +612,145 @@ var EXAMS=[
 ]}
 ];
 
+/* ===================== ĐỀ 6–10: khuôn A Listening · B Reading · C Writing · D Speaking ===================== */
+EXAMS=EXAMS.concat([
+{id:"de6",n:"Đề 6",abcd:1,focus:"Trọng tâm Unit 1–5: quê quán, giờ giấc, các ngày, sinh nhật, can / can't",
+L1:[{"q": "What time does Nam get up?", "p": ["🕕", "🕡", "🕖"], "a": 1, "s": ["A: What time do you get up, Nam?", "B: I get up at six thirty."]},
+  {"q": "What can Minh's sister do?", "p": ["🚲", "🏊", "🐎"], "a": 0, "s": ["A: Can your sister swim, Minh?", "B: No, she can't. But she can ride a bike."]},
+  {"q": "What does Mary want to eat?", "p": ["🍟", "🧃", "🍇"], "a": 2, "s": ["A: What do you want to eat, Mary?", "B: I want some grapes, please."]},
+  {"q": "What does Lucy do on Sundays?", "p": ["🧹", "🎵", "🏫"], "a": 1, "s": ["A: What do you do on Sundays, Lucy?", "B: I listen to music at home."]}],
+L2:[{"q": ["A: Where are you from?", "B: I'm from ___."], "a": "Japan", "s": ["A: Where are you from?", "B: I'm from Japan."]},
+  {"q": ["A: When's your birthday?", "B: It's in ___."], "a": "May", "s": ["A: When's your birthday?", "B: It's in May."]},
+  {"q": ["A: What time is it?", "B: It's ___ o'clock."], "a": "eight", "s": ["A: What time is it?", "B: It's eight o'clock."]},
+  {"q": ["A: What day is it today?", "B: It's ___."], "a": "Friday", "s": ["A: What day is it today?", "B: It's Friday."]}],
+L3:{"p": ["🎹", "🐎", "🏊", "🍳"], "a": [4, 2, 1, 3], "s": ["Number one.", "A: Can you swim?", "B: Yes, I can.", "Number two.", "A: Can he ride a horse?", "B: Yes, he can.", "Number three.", "A: Can your mother cook?", "B: Yes, she can.", "Number four.", "A: Can you play the piano?", "B: Yes, I can."]},
+R1:[{"q": "Where ______ you from?", "o": ["is", "are", "am"], "a": 1, "why": "Chủ ngữ you đi với are."},
+  {"q": "She ______ from Japan.", "o": ["am", "are", "is"], "a": 2, "why": "Chủ ngữ she đi với is."},
+  {"q": "What do you want to drink? – I want ______ juice.", "o": ["some", "a", "an"], "a": 0, "why": "juice không đếm được nên dùng some."},
+  {"q": "He can swim, ______ he can't ride a horse.", "o": ["and", "but", "or"], "a": 1, "why": "Hai ý trái ngược nhau nối bằng but."}],
+R2:{"t": "My week", "text": "Hello. My name is Linh. I'm nine years old. I'm from Viet Nam. I get up at six o'clock every day. I go to school from Monday to Friday. On Saturdays, I do housework with my mother. On Sundays, I listen to music. My birthday is in June. I can sing and dance, but I can't play the guitar.", "items": [["Linh is from Viet Nam.", 1], ["She gets up at six thirty.", 0], ["She goes to school on Saturdays.", 0], ["She listens to music on Sundays.", 1], ["She can play the guitar.", 0]]},
+R3:{"bank": ["on", "can", "from", "some", "in", "at"], "text": "My name is Tom. I'm {1} Britain. I get up {2} six thirty. I go to school {3} Mondays. My birthday is {4} April. I {5} ride a bike.", "a": ["from", "at", "on", "in", "can"]},
+W1:[{"p": "🎹", "q": "I can play the ___.", "a": "piano"},
+  {"p": "🚲", "q": "She can ride a ___.", "a": "bike"},
+  {"p": "🎸", "q": "He can't play the ___.", "a": "guitar"},
+  {"p": "🐎", "q": "Can you ride a ___?", "a": "horse"},
+  {"p": "🎂", "q": "My ___ is in May.", "a": "birthday"}],
+W2:[{"w": ["from", "you", "are", "Where"], "a": "Where are you from?"},
+  {"w": ["up", "six", "at", "I", "get", "thirty"], "a": "I get up at six thirty."},
+  {"w": ["birthday", "is", "October", "My", "in"], "a": "My birthday is in October."},
+  {"w": ["Sundays", "do", "What", "you", "on", "do"], "a": "What do you do on Sundays?"}],
+W3:{"q": "Write a short message (25–35 words) to a new friend about you. Include your name, where you are from, what time you get up, when your birthday is and what you can do.", "m": "Hi! My name is Mai. I'm from Viet Nam. I get up at six o'clock every day. My birthday is in July. I can sing and swim, but I can't ride a horse."},
+D:{"qs": ["What's your name? Where are you from?", "What time do you get up? What time do you go to school?", "What can you do? What can't you do?"], "models": ["My name is Minh. I'm from Viet Nam. I get up at six o'clock. I go to school at six forty-five. I can swim and ride a bike. I can't play the piano.", "My name is Lan. I'm from Viet Nam. I get up at five thirty. I go to school at seven o'clock. I can sing and dance. I can't ride a horse."]}},
+{id:"de7",n:"Đề 7",abcd:1,focus:"Trọng tâm Unit 4–8: trường học, thời khoá biểu, môn học yêu thích",
+L1:[{"q": "Where is Hoa's school?", "p": ["🏙️", "⛰️", "🏘️"], "a": 1, "s": ["A: Where's your school, Hoa?", "B: It's in the mountains."]},
+  {"q": "What is Nga's favourite subject?", "p": ["🎵", "🔬", "🎨"], "a": 2, "s": ["A: What's your favourite subject, Nga?", "B: It's art. I want to be a painter."]},
+  {"q": "What does Tom want to drink?", "p": ["💧", "🧃", "🍟"], "a": 0, "s": ["A: What do you want to drink, Tom?", "B: I want some water, please."]},
+  {"q": "What does Linh want to be?", "p": ["👩‍🏫", "🎤", "🎨"], "a": 1, "s": ["A: Why do you like music, Linh?", "B: Because I want to be a singer."]}],
+L2:[{"q": ["A: How many buildings are there at your school?", "B: There are ___."], "a": "three", "s": ["A: How many buildings are there at your school?", "B: There are three."]},
+  {"q": ["A: When do you have English?", "B: I have it on ___."], "a": "Mondays", "s": ["A: When do you have English?", "B: I have it on Mondays."]},
+  {"q": ["A: What's your favourite subject?", "B: It's ___."], "a": "science", "s": ["A: What's your favourite subject?", "B: It's science."]},
+  {"q": ["A: Where's your school?", "B: It's in the ___."], "a": "village", "s": ["A: Where's your school?", "B: It's in the village."]}],
+L3:{"p": ["💻", "🌳", "🎵", "🔢"], "a": [3, 2, 4, 1], "s": ["Number one.", "A: What subjects do you have today?", "B: I have maths.", "Number two.", "A: Is there a garden at your school?", "B: Yes, there is.", "Number three.", "A: How many computer rooms are there at your school?", "B: There are two.", "Number four.", "A: What's your favourite subject?", "B: It's music."]},
+R1:[{"q": "______ your school? – It's in the town.", "o": ["What's", "Where's", "When's"], "a": 1, "why": "Hỏi địa điểm dùng Where."},
+  {"q": "There ______ one playground at my school.", "o": ["is", "are", "am"], "a": 0, "why": "Một sân chơi (số ít) dùng There is."},
+  {"q": "When do you have science? – I have it ______ Tuesdays.", "o": ["on", "in", "at"], "a": 0, "why": "Trước thứ trong tuần dùng on."},
+  {"q": "Why do you like music? – ______ I want to be a singer.", "o": ["But", "And", "Because"], "a": 2, "why": "Trả lời câu hỏi Why bằng Because."}],
+R2:{"t": "My school", "text": "My name is Nam. My school is in a village. It is not big, but it is beautiful. There are two buildings and one playground at my school. There is one computer room, too. Today is Wednesday. I have Vietnamese, maths and IT. My favourite subject is IT because I like computers. I have IT on Wednesdays and Fridays.", "items": [["Nam's school is in a village.", 1], ["There are two playgrounds at his school.", 0], ["Today is Wednesday.", 1], ["There are two buildings at his school.", 1], ["He has IT on Mondays and Fridays.", 0]]},
+R3:{"bank": ["subject", "Tuesdays", "are", "painter", "village", "buildings"], "text": "My school is in a {1}. There {2} two {3} at my school. My favourite {4} is art because I want to be a {5}.", "a": ["village", "are", "buildings", "subject", "painter"]},
+W1:[{"p": "🎨", "q": "My favourite subject is ___.", "a": "art"},
+  {"p": "🎤", "q": "I want to be a ___.", "a": "singer"},
+  {"p": "💻", "q": "There is one ___ room at my school.", "a": "computer"},
+  {"p": "🏫", "q": "My ___ is in the village.", "a": "school"},
+  {"p": "🔬", "q": "I have ___ on Tuesdays.", "a": "science"}],
+W2:[{"w": ["school", "in", "the", "My", "city", "is"], "a": "My school is in the city."},
+  {"w": ["buildings", "There", "at", "three", "my", "school", "are"], "a": "There are three buildings at my school."},
+  {"w": ["on", "English", "have", "Mondays", "I"], "a": "I have English on Mondays."},
+  {"w": ["is", "your", "favourite", "subject", "What"], "a": "What is your favourite subject?"}],
+W3:{"q": "Write a short message (25–35 words) to a friend about your school. Include where your school is, how many buildings there are, what subjects you have today, your favourite subject and why you like it.", "m": "Hi Tom! My school is in the village. There are two buildings. Today I have maths, English and music. My favourite subject is music because I want to be a singer."},
+D:{"qs": ["Where's your school? How many buildings are there at your school?", "What subjects do you have today?", "What's your favourite subject? Why do you like it?"], "models": ["My school is in the town. There are three buildings at my school. Today I have maths, English and science. My favourite subject is English because I want to be an English teacher.", "My school is in the village. There are two buildings at my school. Today I have Vietnamese, art and music. My favourite subject is art because I want to be a painter."]}},
+{id:"de8",n:"Đề 8",abcd:1,focus:"Trọng tâm Unit 9–10: ngày hội thể thao, kì nghỉ hè (was / were)",
+L1:[{"q": "Where was Peter last summer?", "p": ["🏖️", "⛰️", "🏙️"], "a": 0, "s": ["A: Where were you last summer, Peter?", "B: I was at the beach. It was great."]},
+  {"q": "Where was Hoa last summer?", "p": ["🏙️", "⛺", "🌾"], "a": 2, "s": ["A: Were you in the city last summer, Hoa?", "B: No, I wasn't. I was in the countryside."]},
+  {"q": "What time is it?", "p": ["🕖", "🕢", "🕗"], "a": 1, "s": ["A: What time is it, Mum?", "B: It's seven thirty. Hurry up!"]},
+  {"q": "What can Linda do?", "p": ["⚽", "🏊", "🚲"], "a": 1, "s": ["A: Can you play football, Linda?", "B: No, I can't. But I can swim."]}],
+L2:[{"q": ["A: When's your sports day?", "B: It's in ___."], "a": "November", "s": ["A: When's your sports day?", "B: It's in November."]},
+  {"q": ["A: Where were you last summer?", "B: I was in ___."], "a": "London", "s": ["A: Where were you last summer?", "B: I was in London."]},
+  {"q": ["A: Is your sports day in June?", "B: No, it isn't. It's in ___."], "a": "October", "s": ["A: Is your sports day in June?", "B: No, it isn't. It's in October."]},
+  {"q": ["A: What day is it today?", "B: It's ___."], "a": "Thursday", "s": ["A: What day is it today?", "B: It's Thursday."]}],
+L3:{"p": ["🏖️", "⛰️", "🌾", "🏙️"], "a": [3, 1, 4, 2], "s": ["Number one.", "A: Where were you last summer, Nam?", "B: I was in the mountains.", "Number two.", "A: Where were you last summer, Mai?", "B: I was in the city.", "Number three.", "A: Where were you last summer, Ben?", "B: I was at the beach.", "Number four.", "A: Where were you last summer, Lucy?", "B: I was in the countryside."]},
+R1:[{"q": "______ your sports day in June? – No, it isn't.", "o": ["Is", "Are", "Do"], "a": 0, "why": "Câu trả lời dùng it isn't nên câu hỏi bắt đầu bằng Is."},
+  {"q": "Where ______ you last summer?", "o": ["was", "are", "were"], "a": 2, "why": "Quá khứ (last summer), chủ ngữ you đi với were."},
+  {"q": "Were you at the beach last summer? – Yes, I ______.", "o": ["were", "am", "was"], "a": 2, "why": "Trả lời ngắn: Yes, I was."},
+  {"q": "When's your sports day? – It's ______ April.", "o": ["on", "in", "at"], "a": 1, "why": "Trước tháng dùng in."}],
+R2:{"t": "My summer in Da Nang", "text": "Hi. I'm Mary. I'm from America. Our sports day is in October. I can run and swim, but I can't play football. Last summer, I was in Da Nang with my family. We were at the beach. It was sunny and beautiful. I like Da Nang very much.", "items": [["Mary is from Australia.", 0], ["Her sports day is in October.", 1], ["She can play football.", 0], ["She was in Da Nang last summer.", 1], ["Mary and her family were in the mountains.", 0]]},
+R3:{"bank": ["was", "beach", "on", "sports", "were", "October"], "text": "Our {1} day is in {2}. Where {3} you last summer? – I {4} at the {5}.", "a": ["sports", "October", "were", "was", "beach"]},
+W1:[{"p": "🏖️", "q": "I was at the ___ last summer.", "a": "beach"},
+  {"p": "⛰️", "q": "My school is in the ___.", "a": "mountains"},
+  {"p": "⚽", "q": "I can play ___.", "a": "football"},
+  {"p": "🏊", "q": "He can ___ very well.", "a": "swim"},
+  {"p": "☀️", "q": "Where were you last ___?", "a": "summer"}],
+W2:[{"w": ["May", "sports", "is", "Our", "day", "in"], "a": "Our sports day is in May."},
+  {"w": ["you", "summer", "were", "Where", "last"], "a": "Where were you last summer?"},
+  {"w": ["countryside", "the", "was", "I", "in"], "a": "I was in the countryside."},
+  {"w": ["December", "sports", "Is", "in", "day", "your"], "a": "Is your sports day in December?"}],
+W3:{"q": "Write a short message (25–35 words) to a friend about your summer. Include where you were last summer, who you were with, if it was fun, and when your sports day is.", "m": "Hi Lucy! Last summer, I was at the beach with my family. It was really fun! The sea was beautiful. Our sports day is in November. Write soon!"},
+D:{"qs": ["When's your sports day?", "Where were you last summer? Was it fun?", "What day is it today? What do you do on Saturdays?"], "models": ["Our sports day is in November. Last summer, I was at the beach with my family. Yes, it was great! Today is Tuesday. On Saturdays, I play football with my friends.", "Our sports day is in March. Last summer, I was in the countryside with my grandparents. Yes, it was fun! Today is Friday. On Saturdays, I help my mum with the housework."]}},
+{id:"de9",n:"Đề 9",abcd:1,focus:"Tổng hợp Unit 1–10, bài đọc về bạn bè",
+L1:[{"q": "What can Tony do?", "p": ["🎸", "🎹", "🐎"], "a": 1, "s": ["A: Can you play the guitar, Tony?", "B: No, I can't. But I can play the piano."]},
+  {"q": "What time does Lan go to bed?", "p": ["🕤", "🕘", "🕖"], "a": 0, "s": ["A: What time do you go to bed, Lan?", "B: I go to bed at nine thirty."]},
+  {"q": "What is Quan's favourite subject?", "p": ["🔢", "💻", "⚽"], "a": 2, "s": ["A: What's your favourite subject, Quan?", "B: It's PE. I like football."]},
+  {"q": "Where was Sam last summer?", "p": ["🏖️", "⛰️", "🌾"], "a": 1, "s": ["A: Were you at the beach last summer, Sam?", "B: No, I wasn't. I was in the mountains."]}],
+L2:[{"q": ["A: Where's he from?", "B: He's from ___."], "a": "America", "s": ["A: Where's he from?", "B: He's from America."]},
+  {"q": ["A: What do you want to drink?", "B: I want some ___."], "a": "juice", "s": ["A: What do you want to drink?", "B: I want some juice."]},
+  {"q": ["A: Why do you like art?", "B: Because I want to be a ___."], "a": "painter", "s": ["A: Why do you like art?", "B: Because I want to be a painter."]},
+  {"q": ["A: How many playgrounds are there at your school?", "B: There are ___."], "a": "two", "s": ["A: How many playgrounds are there at your school?", "B: There are two."]}],
+L3:{"p": ["🍟", "🧃", "🍇", "💧"], "a": [3, 4, 1, 2], "s": ["Number one.", "A: What do you want to eat?", "B: I want some grapes.", "Number two.", "A: What do you want to drink?", "B: I want some water.", "Number three.", "A: What do you want to eat?", "B: I want some chips.", "Number four.", "A: What do you want to drink?", "B: I want some juice."]},
+R1:[{"q": "My sister ______ cook, but she can swim.", "o": ["can't", "can", "is"], "a": 0, "why": "Có but nên vế trước trái nghĩa với can swim: can't cook."},
+  {"q": "How many ______ are there at your school?", "o": ["playground", "a playground", "playgrounds"], "a": 2, "why": "Sau How many là danh từ số nhiều."},
+  {"q": "______ do you like English? – Because I want to be an English teacher.", "o": ["What", "Why", "When"], "a": 1, "why": "Câu trả lời có Because nên hỏi bằng Why."},
+  {"q": "Where's he from? – ______ from Thailand.", "o": ["She's", "He's", "I'm"], "a": 1, "why": "Hỏi về he thì trả lời bằng He's."}],
+R2:{"t": "My friend Ben", "text": "This is my friend, Ben. He is from Britain. He is ten years old. He gets up at six thirty and goes to school at seven fifteen. His school is in the city. There are three buildings and two computer rooms at his school. His favourite subject is music because he wants to be a singer. He can sing and play the guitar. His birthday is in December.", "items": [["Ben is from Britain.", 1], ["He goes to school at seven thirty.", 0], ["His school is in the village.", 0], ["There are two computer rooms at his school.", 1], ["Ben wants to be a singer.", 1]]},
+R3:{"bank": ["because", "where", "have", "can't", "time", "favourite"], "text": "What {1} do you get up? – At six o'clock. I {2} breakfast at six thirty. My {3} subject is PE {4} I like sports. I can swim, but I {5} ride a horse.", "a": ["time", "have", "favourite", "because", "can't"]},
+W1:[{"p": "🍇", "q": "I want some ___.", "a": "grapes"},
+  {"p": "🍟", "q": "She wants some ___.", "a": "chips"},
+  {"p": "💧", "q": "I want some ___, please.", "a": "water"},
+  {"p": "🧃", "q": "He wants some ___.", "a": "juice"},
+  {"p": "🎵", "q": "My favourite subject is ___.", "a": "music"}],
+W2:[{"w": ["up", "you", "do", "get", "time", "What"], "a": "What time do you get up?"},
+  {"w": ["a", "ride", "can", "I", "bike"], "a": "I can ride a bike."},
+  {"w": ["What", "you", "do", "want", "eat", "to"], "a": "What do you want to eat?"},
+  {"w": ["Why", "do", "you", "music", "like"], "a": "Why do you like music?"}],
+W3:{"q": "Write a short message (25–35 words) to your teacher about your friend. Include his or her name, where he or she is from, what he or she can do, and his or her favourite subject.", "m": "Dear teacher, my best friend is Lan. She is from Viet Nam. She can sing and dance very well, but she can't swim. Her favourite subject is art because she wants to be a painter."},
+D:{"qs": ["When's your birthday? What do you want to eat and drink at your party?", "Can you swim? Can you play the piano?", "What's your favourite subject? Why?"], "models": ["My birthday is in August. At my party, I want to eat some chips and drink some juice. Yes, I can swim. No, I can't play the piano. My favourite subject is maths because I like numbers.", "My birthday is in January. I want some grapes and some water at my party. No, I can't swim. Yes, I can play the piano. My favourite subject is music because I want to be a singer."]}},
+{id:"de10",n:"Đề 10",abcd:1,focus:"Tổng hợp Unit 1–10, có câu chọn lời đáp và bài đọc dạng thư",
+L1:[{"q": "Which subject does Mai have today?", "p": ["🔬", "🎵", "🎨"], "a": 0, "s": ["A: What subjects do you have today, Mai?", "B: I have science today."]},
+  {"q": "What does Nick want to eat?", "p": ["🍇", "🍟", "💧"], "a": 1, "s": ["A: What do you want to eat, Nick?", "B: I want some chips, please."]},
+  {"q": "Where is Daisy's school?", "p": ["🏘️", "⛰️", "🏙️"], "a": 2, "s": ["A: Where's your school, Daisy?", "B: It's in the city. It's very big."]},
+  {"q": "What time does Anna have breakfast?", "p": ["🕕", "🕖", "🕗"], "a": 1, "s": ["A: What time do you have breakfast, Anna?", "B: I have breakfast at seven o'clock."]}],
+L2:[{"q": ["A: Where's she from?", "B: She's from ___."], "a": "Britain", "s": ["A: Where's she from?", "B: She's from Britain."]},
+  {"q": ["A: When's your birthday?", "B: It's in ___."], "a": "July", "s": ["A: When's your birthday?", "B: It's in July."]},
+  {"q": ["A: What do you do on Saturdays?", "B: I listen to ___."], "a": "music", "s": ["A: What do you do on Saturdays?", "B: I listen to music."]},
+  {"q": ["A: Why do you like English?", "B: Because I want to be an English ___."], "a": "teacher", "s": ["A: Why do you like English?", "B: Because I want to be an English teacher."]}],
+L3:{"p": ["🚲", "🎸", "🏊", "🐎"], "a": [3, 1, 4, 2], "s": ["Number one.", "A: Can you play the guitar?", "B: Yes, I can.", "Number two.", "A: Can she ride a horse?", "B: Yes, she can.", "Number three.", "A: Can he ride a bike?", "B: Yes, he can.", "Number four.", "A: Can they swim?", "B: Yes, they can."]},
+R1:[{"q": "Where are you from? – ______", "o": ["I'm nine years old.", "I'm from Viet Nam.", "It's in May."], "a": 1, "why": "Hỏi quê quán thì trả lời: I'm from + tên nước."},
+  {"q": "Can he roller skate? – ______", "o": ["Yes, he can.", "Yes, he is.", "Yes, he was."], "a": 0, "why": "Hỏi bằng Can thì trả lời bằng can."},
+  {"q": "There ______ three gardens at our school.", "o": ["is", "are", "am"], "a": 1, "why": "Ba khu vườn (số nhiều) dùng There are."},
+  {"q": "I ______ in Hue last summer. It was great.", "o": ["am", "were", "was"], "a": 2, "why": "Quá khứ, chủ ngữ I đi với was."}],
+R2:{"t": "A letter from Hung", "text": "Dear Lucy,\nMy name is Hung. I'm from Viet Nam. I'm in Class 4A. My school is in a town. Our sports day is in March. I go to school from Monday to Friday. I have English on Tuesdays and Thursdays. English is my favourite subject because I want to be an English teacher. Last summer, I was in the countryside with my grandparents.\nWrite to me soon,\nHung", "items": [["Hung's school is in a town.", 1], ["His sports day is in May.", 0], ["He has English on Tuesdays and Thursdays.", 1], ["Hung wants to be an English teacher.", 1], ["He was at the beach last summer.", 0]]},
+R3:{"bank": ["teacher", "was", "playground", "birthday", "Sundays", "juice"], "text": "My {1} is in May. I want some chips and some {2}. On {3}, I listen to music. I want to be a maths {4}. Last summer, I {5} in Da Lat.", "a": ["birthday", "juice", "Sundays", "teacher", "was"]},
+W1:[{"p": "👩‍🏫", "q": "I want to be a ___.", "a": "teacher"},
+  {"p": "🌳", "q": "There is one ___ at my school.", "a": "garden"},
+  {"p": "🏙️", "q": "My school is in the ___.", "a": "city"},
+  {"p": "🎸", "q": "I can play the ___.", "a": "guitar"},
+  {"p": "🚲", "q": "Can you ride a ___?", "a": "bike"}],
+W2:[{"w": ["is", "birthday", "When", "your"], "a": "When is your birthday?"},
+  {"w": ["is", "school", "at", "my", "garden", "There", "one"], "a": "There is one garden at my school."},
+  {"w": ["favourite", "art", "subject", "is", "My"], "a": "My favourite subject is art."},
+  {"w": ["the", "you", "guitar", "play", "Can"], "a": "Can you play the guitar?"}],
+W3:{"q": "Write a short message (25–35 words) to a cousin about your week. Include what day it is today, what subjects you have today, and what you do on Saturdays and Sundays.", "m": "Hi Nam! Today is Monday. I have Vietnamese, maths and English today. On Saturdays, I help my mum with the housework. On Sundays, I listen to music and play football with my friends."},
+D:{"qs": ["What do you do on Sundays?", "Where's your school? How many buildings are there at your school?", "Why do you like English?"], "models": ["On Sundays, I listen to music and play with my brother. My school is in the city. There are four buildings at my school. I like English because I want to be an English teacher.", "On Sundays, I help my mum and read books. My school is in the countryside. There are two buildings at my school. I like English because I love English songs."]}}
+]);
+
 /* =========== RENDER ENGINE =========== */
 var PART_NAMES={1:"Part 1: Listening",2:"Part 2: Reading and Writing",3:"Part 3: Speaking"};
 var PART_ICONS={1:"🎧",2:"📖",3:"🗣️"};
@@ -568,6 +773,9 @@ function loadExam(idx){
   /* nav highlight */
   var btns=nav.querySelectorAll("button");
   btns.forEach(function(b,i){b.setAttribute("aria-selected",i===idx?"true":"false")});
+  if(location.hash!=="#"+ex.id)location.hash=ex.id;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  if(ex.abcd){loadABCD(ex);view.scrollIntoView({behavior:"smooth",block:"start"});return}
 
   /* header */
   var hd=ce("div","exam-head",view);
@@ -975,6 +1183,229 @@ function updateTotal(eid){
   el.textContent="Điểm: "+s.got+" / "+s.total+" ("+Math.round(s.got/Math.max(s.total,1)*10)+" / 10)";
 }
 
+/* =========== ĐỀ 6–10: khuôn đề thi A Listening · B Reading · C Writing · D Speaking =========== */
+/* Làm hết rồi bấm 📮 Nộp bài: máy chấm 7,25 điểm (Listening 3, Reading 3, Writing 1,25), quy ra thang 10.
+   Tin nhắn (0,75) và Speaking (2) cô chấm. Mỗi đoạn nghe tự đọc 2 lần, A và B hai giọng. */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* Hình đồng hồ: emoji 🕐…🕧 quá nhỏ, bé không phân biệt 6:00 với 6:30 → tự vẽ mặt đồng hồ kim rõ */
+function pic(p){var c=p.codePointAt(0);if(c<0x1F550||c>0x1F567)return p;
+  var hr=(c-0x1F550)%12+1,mn=c>=0x1F55C?30:0,ha=((hr%12)+mn/60)*30,ma=mn*6,t="";
+  for(var i=0;i<12;i++){var a=i*30*Math.PI/180;t+='<line x1="'+(50+36*Math.sin(a)).toFixed(1)+'" y1="'+(50-36*Math.cos(a)).toFixed(1)+'" x2="'+(50+(i%3?40:33)*Math.sin(a)).toFixed(1)+'" y2="'+(50-(i%3?40:33)*Math.cos(a)).toFixed(1)+'" stroke="#3a4250" stroke-width="'+(i%3?3:5)+'" stroke-linecap="round"/>'}
+  return '<svg class="clk" viewBox="0 0 100 100" role="img" aria-label="clock"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#3a4250" stroke-width="6"/>'+t+
+    '<line x1="50" y1="50" x2="50" y2="25" stroke="#3a4250" stroke-width="8" stroke-linecap="round" transform="rotate('+ha+' 50 50)"/>'+
+    '<line x1="50" y1="50" x2="50" y2="14" stroke="#e0483e" stroke-width="5" stroke-linecap="round" transform="rotate('+ma+' 50 50)"/>'+
+    '<circle cx="50" cy="50" r="5" fill="#3a4250"/></svg>'}
+function nf(x){return String(Math.round(x*100)/100).replace(".",",")}
+var NUMW={one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10",eleven:"11",twelve:"12"};
+function normw(s){return String(s).trim().toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[.!?,]+$/,"").replace(/\s+/g," ")}
+function eqw(got,want){got=normw(got);want=normw(want);return got!==""&&(got===want||NUMW[want]===got)}
+var playTok=0;
+function enVoices(){var v=(window.speechSynthesis&&speechSynthesis.getVoices()||[]).filter(function(x){return /^en[-_](GB|US)/i.test(x.lang)});
+  v.sort(function(a,b){return (/GB/i.test(b.lang)?1:0)-(/GB/i.test(a.lang)?1:0)});return v}
+function sayLines(lines,cb){
+  speechSynthesis.cancel();
+  var tok=++playTok,v=enVoices(),i=0;
+  (function next(){
+    if(tok!==playTok)return;
+    if(i>=lines.length){if(cb)cb();return}
+    var t=lines[i++],b=/^B:/.test(t)?1:0;
+    var u=new SpeechSynthesisUtterance(t.replace(/^[AB]:\s*/,""));
+    u.lang="en-GB";u.rate=0.8;
+    if(v.length)u.voice=v[Math.min(b,v.length-1)];
+    if(b&&v.length<2)u.pitch=1.35;
+    u.onend=function(){setTimeout(next,/^Number/.test(t)?450:350)};
+    speechSynthesis.speak(u);
+  })();
+}
+function playTwice(lines,btn){
+  if(btn.classList.contains("playing"))return;
+  btn.classList.add("playing");
+  sayLines(lines,function(){var tok=playTok;setTimeout(function(){if(tok!==playTok){btn.classList.remove("playing");return}
+    sayLines(lines,function(){btn.classList.remove("playing")})},1300)});
+  setTimeout(function(){btn.classList.remove("playing")},60000);
+}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
+
+function loadABCD(ex){
+  var st={done:false,t0:Date.now()},CK=[];
+  var root=ce("div","ab",view);
+  var hd=ce("div","exam-head",root);
+  hd.innerHTML='<h2>'+ex.n+' — Ôn thi cuối Học kỳ 1</h2><p>Lớp 4 · '+esc(ex.focus)+'</p>'+
+    '<details class="ab-struct"><summary>📋 Cấu trúc đề: 39 câu · 10 điểm · 40 phút</summary><table>'+
+    '<tr><th>Phần thi</th><th>Số câu</th><th>Điểm</th></tr>'+
+    '<tr><td><b>A. Listening</b><small>Nghe chọn tranh · Nghe điền từ · Nghe đánh số</small></td><td>12</td><td>3</td></tr>'+
+    '<tr><td><b>B. Reading</b><small>Chọn A, B, C · True/False · Điền từ trong khung</small></td><td>14</td><td>3</td></tr>'+
+    '<tr><td><b>C. Writing</b><small>Nhìn tranh hoàn thành câu · Sắp xếp từ</small></td><td>9</td><td>1,25</td></tr>'+
+    '<tr><td><b>C. Viết tin nhắn</b><small>Cô chấm</small></td><td>1</td><td>0,75</td></tr>'+
+    '<tr><td><b>D. Speaking</b><small>Cô hỏi và chấm</small></td><td>3</td><td>2</td></tr>'+
+    '<tr class="tot"><td>Tổng</td><td>39</td><td>10</td></tr></table>'+
+    '<p>Máy chấm 7,25 điểm (Listening, Reading và hai bài Writing đầu) rồi quy ra thang 10. Mỗi đoạn nghe tự đọc 2 lần.</p></details>';
+  if(window.ExamTimer)ExamTimer.mount(hd,{id:ex.id,minutes:40});
+  var resBox=ce("div","ab-result",root);resBox.hidden=true;
+
+  function sec(title,meta){var s=ce("section","part ab-sec",root);var h=ce("div","ab-sh",s);h.innerHTML='<h3>'+title+'</h3><span>'+meta+'</span>';return s}
+  function part(s,t){var b=ce("div","ex-block",s);var h=ce("h4","",b);h.textContent=t;return b}
+  function note(p){return ce("div","ab-note",p)}
+  function mark(n,ok,txt){n.className="ab-note "+(ok?"ok":"bad");n.textContent=ok?"✅ Đúng"+(txt?" · "+txt:""):"❌ Chưa đúng. Đáp án: "+txt}
+  function scriptBox(p,lines){var d=ce("div","ab-script",p);d.innerHTML='<b>📜 Lời nghe</b>'+lines.map(function(l){return '<div>'+esc(l)+'</div>'}).join("");return d}
+  function gapLine(p,text,inp){var parts=text.split("___");p.appendChild(document.createTextNode(parts[0]));var g=ce("span","gap",p);g.appendChild(inp);p.appendChild(document.createTextNode(parts[1]||""));return g}
+  function mkInput(ph){var i=document.createElement("input");i.type="text";i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","off");if(ph)i.placeholder=ph;return i}
+
+  /* ---------- A. LISTENING ---------- */
+  var A=sec("A. Listening","12 câu · 3 điểm");
+  var b=part(A,"Part 1. Listen and tick the correct picture.");
+  ce("p","inst",b).textContent="Bấm 🔊 để nghe. Mỗi câu đọc 2 lần. Chọn tranh đúng.";
+  ex.L1.forEach(function(it,i){
+    var row=ce("div","ab-item",b);
+    var q=ce("div","ab-q",row);q.innerHTML='<b>'+(i+1)+'.</b> '+esc(it.q)+' ';
+    var lb=ce("button","listen-btn",q);lb.type="button";lb.textContent="🔊 Nghe câu "+(i+1);lb.onclick=function(){playTwice(it.s,lb)};
+    var opts=ce("div","pic-opts",row),sel=-1,bs=[];
+    it.p.forEach(function(p,j){var o=ce("button","pic-opt",opts);o.type="button";o.setAttribute("aria-label","Tranh "+"ABC"[j]);
+      o.innerHTML='<span class="pe" aria-hidden="true">'+pic(p)+'</span><span class="pl">'+"ABC"[j]+'</span>';
+      o.onclick=function(){if(st.done)return;sel=j;bs.forEach(function(x){x.classList.toggle("sel",x===o)})};bs.push(o)});
+    scriptBox(row,it.s);var n=note(row);
+    CK.push({s:"L",w:.25,ans:function(){return sel>=0},chk:function(){var ok=sel===it.a;
+      bs.forEach(function(x,j){if(j===it.a)x.classList.add("right");if(j===sel)x.classList.add(ok?"ok":"bad")});mark(n,ok,ok?"":"tranh "+"ABC"[it.a]);return ok}});
+  });
+  b=part(A,"Part 2. Listen and complete. Write ONE word or a number.");
+  ce("p","inst",b).textContent="Nghe rồi viết MỘT từ hoặc một số vào chỗ trống.";
+  ex.L2.forEach(function(it,i){
+    var row=ce("div","ab-item",b);
+    var q=ce("div","ab-q",row);q.innerHTML='<b>'+(i+1)+'.</b> ';
+    var lb=ce("button","listen-btn",q);lb.type="button";lb.textContent="🔊 Nghe câu "+(i+1);lb.onclick=function(){playTwice(it.s,lb)};
+    var d=ce("div","ab-dlg",row);ce("div","",d).textContent=it.q[0];var l2=ce("div","",d);
+    var inp=mkInput();var g=gapLine(l2,it.q[1],inp);
+    scriptBox(row,it.s);var n=note(row);
+    CK.push({s:"L",w:.25,ans:function(){return inp.value.trim()!==""},chk:function(){var ok=eqw(inp.value,it.a);g.classList.add(ok?"ok":"bad");mark(n,ok,ok?"":it.a);return ok}});
+  });
+  b=part(A,"Part 3. Listen and number. Write 1–4.");
+  ce("p","inst",b).textContent="Nghe 4 đoạn, chọn số 1–4 cho từng tranh.";
+  var lb3=ce("button","listen-btn",b);lb3.type="button";lb3.textContent="🔊 Nghe cả 4 đoạn";lb3.onclick=function(){playTwice(ex.L3.s,lb3)};
+  var ng=ce("div","num-grid",b);
+  ex.L3.p.forEach(function(p,j){
+    var c=ce("label","num-card",ng);c.innerHTML='<span class="pe" aria-hidden="true">'+pic(p)+'</span>';
+    var s=document.createElement("select");s.setAttribute("aria-label","Số của tranh "+"ABCD"[j]);
+    s.innerHTML='<option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option>';c.appendChild(s);
+    CK.push({s:"L",w:.25,ans:function(){return s.value!==""},chk:function(){var ok=+s.value===ex.L3.a[j];c.classList.add(ok?"ok":"bad");if(!ok)ce("span","num-want",c).textContent="→ "+ex.L3.a[j];return ok}});
+  });
+  scriptBox(b,ex.L3.s);
+
+  /* ---------- B. READING ---------- */
+  var B=sec("B. Reading","14 câu · 3 điểm");
+  b=part(B,"Part 1. Read and choose A, B or C.");
+  ex.R1.forEach(function(it,i){
+    var row=ce("div","ab-item",b);ce("div","ab-q",row).innerHTML='<b>'+(i+1)+'.</b> '+esc(it.q);
+    var opts=ce("div","mc-opts",row),sel=-1,bs=[];
+    it.o.forEach(function(o,j){var x=ce("button","mc-opt",opts);x.type="button";x.textContent="ABC"[j]+". "+o;
+      x.onclick=function(){if(st.done)return;sel=j;bs.forEach(function(y){y.classList.toggle("sel",y===x)})};bs.push(x)});
+    var n=note(row);
+    CK.push({s:"R",w:.25,ans:function(){return sel>=0},chk:function(){var ok=sel===it.a;
+      bs.forEach(function(x,j){if(j===it.a)x.classList.add("right");if(j===sel)x.classList.add(ok?"ok":"bad")});
+      mark(n,ok,ok?it.why:"ABC"[it.a]+". "+it.o[it.a]+" · "+it.why);return ok}});
+  });
+  b=part(B,"Part 2. Read the passage and tick True or False.");
+  var rp=ce("div","read-passage ab-read",b);rp.innerHTML='<b>'+esc(ex.R2.t)+'</b><div>'+esc(ex.R2.text)+'</div>';
+  ex.R2.items.forEach(function(it,i){
+    var row=ce("div","ab-item ab-tf",b);ce("div","ab-q",row).innerHTML='<b>'+(i+1)+'.</b> '+esc(it[0]);
+    var opts=ce("div","mc-opts",row),sel=-1,bs=[];
+    ["True","False"].forEach(function(o,j){var x=ce("button","mc-opt",opts);x.type="button";x.textContent=o;
+      x.onclick=function(){if(st.done)return;sel=j;bs.forEach(function(y){y.classList.toggle("sel",y===x)})};bs.push(x)});
+    var want=it[1]?0:1,n=note(row);
+    CK.push({s:"R",w:.2,ans:function(){return sel>=0},chk:function(){var ok=sel===want;
+      bs.forEach(function(x,j){if(j===want)x.classList.add("right");if(j===sel)x.classList.add(ok?"ok":"bad")});mark(n,ok,ok?"":(want?"False":"True"));return ok}});
+  });
+  b=part(B,"Part 3. Read and fill in the blanks with the words from the box.");
+  ce("p","inst",b).textContent="Chọn từ trong khung. Có 1 từ thừa.";
+  var wb=ce("div","fill-word-bank",b);ex.R3.bank.forEach(function(w){ce("span","",wb).textContent=w});
+  var fp=ce("div","fill-passage",b);
+  ex.R3.text.split(/\{(\d)\}/).forEach(function(seg,i){
+    if(i%2===0){fp.appendChild(document.createTextNode(seg));return}
+    var k=+seg-1,g=ce("span","gap sel-gap",fp),s=document.createElement("select");s.setAttribute("aria-label","Chỗ trống "+seg);
+    s.innerHTML='<option value="">('+seg+') ……</option>'+ex.R3.bank.map(function(w){return '<option>'+esc(w)+'</option>'}).join("");g.appendChild(s);
+    CK.push({s:"R",w:.2,ans:function(){return s.value!==""},chk:function(){var ok=s.value===ex.R3.a[k];g.classList.add(ok?"ok":"bad");if(!ok)ce("span","num-want",g).textContent="→ "+ex.R3.a[k];return ok}});
+  });
+
+  /* ---------- C. WRITING ---------- */
+  var C=sec("C. Writing","9 câu máy chấm · 1,25 điểm + tin nhắn 0,75 điểm");
+  b=part(C,"Part 1. Look and complete the sentences.");
+  ce("p","inst",b).textContent="Nhìn tranh, viết MỘT từ vào chỗ trống.";
+  ex.W1.forEach(function(it,i){
+    var row=ce("div","ab-item ab-look",b);
+    row.innerHTML='<b>'+(i+1)+'.</b><span class="pe" aria-hidden="true">'+pic(it.p)+'</span>';
+    var l=ce("div","ab-dlg",row),inp=mkInput(it.a.charAt(0)+"…");inp.title="Viết MỘT từ, bắt đầu bằng chữ "+it.a.charAt(0);
+    var g=gapLine(l,it.q,inp),n=note(row);
+    CK.push({s:"W",w:.15,ans:function(){return inp.value.trim()!==""},chk:function(){var ok=eqw(inp.value,it.a);g.classList.add(ok?"ok":"bad");mark(n,ok,ok?"":it.q.replace("___",it.a));return ok}});
+  });
+  b=part(C,"Part 2. Reorder the words to make correct sentences.");
+  ce("p","inst",b).textContent="Bấm vào các từ theo đúng thứ tự. Bấm vào câu để bỏ từ cuối ra.";
+  ex.W2.forEach(function(it,i){
+    var w=ce("div","reorder-item",b);ce("div","rq",w).textContent=(i+1)+".";
+    var sent=ce("div","reorder-sent",w),bank=ce("div","reorder-bank",w),chosen=[];
+    sent.textContent="";
+    var sh=it.w.slice();for(var j=sh.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=sh[j];sh[j]=sh[k];sh[k]=t}
+    sh.forEach(function(x){var bt=ce("button","reorder-word",bank);bt.type="button";bt.textContent=x;
+      bt.onclick=function(){if(st.done||bt.classList.contains("used"))return;bt.classList.add("used");chosen.push(bt);upd()}});
+    sent.onclick=function(){if(st.done||!chosen.length)return;chosen.pop().classList.remove("used");upd()};
+    function upd(){sent.textContent=chosen.map(function(c){return c.textContent}).join(" ")}
+    var n=note(w);
+    CK.push({s:"W",w:.125,ans:function(){return chosen.length===it.w.length},chk:function(){var got=chosen.map(function(c){return c.textContent}).join(" ");
+      var ok=norm(got).replace(/[.?!]+$/,"")===norm(it.a).replace(/[.?!]+$/,"");sent.classList.add(ok?"ok":"bad");mark(n,ok,ok?"":it.a);return ok}});
+  });
+  b=part(C,"Part 3. Write a short message. (cô chấm · 0,75 điểm)");
+  ce("p","ab-prompt",b).textContent=ex.W3.q;
+  var ta=document.createElement("textarea");ta.className="ab-msg";ta.rows=5;ta.spellcheck=false;ta.placeholder="Write here…";b.appendChild(ta);
+  var wc=ce("p","ab-wc",b);function wcnt(){var n=(ta.value.match(/[A-Za-z0-9']+/g)||[]).length;wc.textContent=n+" từ"+(n?(n<25?" · viết thêm cho đủ 25–35 từ":n>35?" · hơi dài, 25–35 từ là đủ":" · vừa đủ 👍"):"")}
+  ta.oninput=wcnt;wcnt();
+  var mm=ce("div","ab-model",b);mm.innerHTML='<b>✍️ Bài mẫu</b><div>'+esc(ex.W3.m)+'</div>';
+
+  /* ---------- D. SPEAKING ---------- */
+  var D=sec("D. Speaking","3 câu · 2 điểm · cô hỏi và chấm");
+  b=part(D,"Answer the questions.");
+  ce("p","inst",b).textContent="Cô hỏi, em trả lời thành câu đầy đủ. Bấm 👀 Xem mẫu để nghe bài mẫu.";
+  renderSpeaking(b,ex.D);
+
+  /* ---------- NỘP BÀI ---------- */
+  var sb=ce("div","ab-submit",root);
+  var conf=ce("div","ab-confirm",sb);conf.hidden=true;
+  var go=ce("button","check-btn ab-go",sb);go.type="button";go.textContent="📮 Nộp bài";
+  go.onclick=function(){
+    if(st.done)return;
+    var left=CK.filter(function(c){return !c.ans()}).length;
+    if(left&&conf.hidden){
+      conf.hidden=false;
+      conf.innerHTML='<p>Em còn <b>'+left+'</b> câu chưa làm xong. Em có muốn nộp bài luôn không?</p>';
+      var k1=ce("button","reveal-btn",conf);k1.type="button";k1.textContent="✏️ Làm tiếp";
+      k1.onclick=function(){conf.hidden=true};
+      var k2=ce("button","check-btn",conf);k2.type="button";k2.textContent="📮 Vẫn nộp bài";k2.onclick=finish;
+      return;
+    }
+    finish();
+  };
+  function finish(){
+    if(st.done)return;st.done=true;conf.hidden=true;speechSynthesis.cancel();playTok++;
+    var pts={L:0,R:0,W:0},nOk=0;
+    CK.forEach(function(c){if(c.chk()){pts[c.s]+=c.w;nOk++}});
+    root.classList.add("ab-done");
+    root.querySelectorAll("input,select").forEach(function(x){x.disabled=true});
+    var got=pts.L+pts.R+pts.W,s10=Math.round(got/7.25*10*4)/4;
+    var msg=s10>=9?"Xuất sắc! 🎉":s10>=7?"Giỏi lắm! 👏":s10>=5?"Khá rồi! Xem lại các câu sai nhé.":"Em cần ôn lại bài và làm lại đề này nhé.";
+    var sec_=Math.round((Date.now()-st.t0)/1000);
+    resBox.hidden=false;
+    resBox.innerHTML='<div class="ab-big">'+nf(s10)+' <small>/ 10</small></div><div class="ab-msgline"><b>'+msg+'</b><span>'+ex.n+' · Đúng '+nOk+'/'+CK.length+' câu · '+Math.floor(sec_/60)+' phút '+(sec_%60)+' giây</span></div>'+
+      '<div class="ab-bd"><span>🎧 Listening <b>'+nf(pts.L)+' / 3</b></span><span>📖 Reading <b>'+nf(pts.R)+' / 3</b></span><span>✏️ Writing <b>'+nf(pts.W)+' / 1,25</b></span></div>'+
+      '<p class="ab-fine">Điểm thang 10 quy từ '+nf(got)+' / 7,25 điểm máy chấm. Tin nhắn (0,75 điểm) và Speaking (2 điểm) cô chấm thêm. Kéo xuống để xem đáp án từng câu và lời nghe.</p>';
+    var again=ce("button","check-btn",resBox);again.type="button";again.textContent="🔁 Làm lại đề này";again.onclick=function(){loadExam(curExam)};
+    go.hidden=true;
+    setTimeout(function(){var bar=document.querySelector("nav.nav"),off=(bar?bar.offsetHeight:0)+12;window.scrollTo(0,resBox.getBoundingClientRect().top+window.pageYOffset-off)},50);
+  }
+
+  var gd=ce("details","guide-block",root);
+  gd.innerHTML='<summary>📋 Hướng dẫn làm đề</summary><div class="guide-body"><ul>'+
+    '<li><b>A. Listening:</b> bấm <b>🔊 Nghe</b>, máy đọc 2 lần (hai giọng A và B). Chọn tranh, viết từ hoặc chọn số.</li>'+
+    '<li><b>B. Reading, C. Writing:</b> làm hết rồi bấm <b>📮 Nộp bài</b> ở cuối đề. Máy chấm và hiện đáp án, lời nghe.</li>'+
+    '<li><b>Viết tin nhắn và Speaking:</b> cô đọc bài và hỏi, chấm thêm 2,75 điểm. Có bài mẫu để so.</li></ul></div>';
+}
+
 /* =========== INIT =========== */
 renderNav();
 /* auto-load from hash */
@@ -984,7 +1415,7 @@ if(idx>=0)loadExam(idx); else loadExam(0);
 window.addEventListener("hashchange",function(){
   var h=location.hash.replace("#","");
   var idx=EXAMS.findIndex(function(e){return e.id===h});
-  if(idx>=0)loadExam(idx);
+  if(idx>=0&&idx!==curExam)loadExam(idx);
 });
 
 })();
