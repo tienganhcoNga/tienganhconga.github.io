@@ -288,6 +288,23 @@
 
   /* thanh trên của bài (giống thanh ‹ Unit › … ☰ của web tiếng Anh) */
   var units = Z.units, unitById = function (id) { return units.filter(function (u) { return u.id === id; })[0]; };
+  /* 📦 Bài nói 🎤 Luyện nói mỗi Unit một file <khối>/bai-noi/<mã>.js (cho trang nhẹ, cô dặn 2026-12-16).
+     Trang ghi window.ZH_TF = { mã: phiên bản }; file gọi ZH_TASKS("mã", function (V) { V.tasks = [...]; V.tasks.unshift(...); }).
+     Mở Unit nào thì tải bài nói của Unit đó (và tải sẵn Unit kế tiếp). */
+  var ZTF = window.ZH_TF || {}, ZDIR = Z.taskDir || "bai-noi/", ZWAIT = {};
+  window.ZH_TASKS = function (k, fn) {
+    var V = (window.ZHV || {})[k]; if (!V || V._tf) return; V._tf = 1; fn(V);
+    units.forEach(function (u) { if (u.src === k) { u.tasks = V.tasks; u._tf = 1; } });
+  };
+  needZ.ok = function (u) { return !u.src || !ZTF[u.src] || !!u._tf; };
+  function needZ(u, cb) {
+    if (!u || !u.src || !ZTF[u.src] || u._tf) { cb(true); return; }
+    var w = ZWAIT[u.src]; if (w) { w.push(cb); return; }
+    w = ZWAIT[u.src] = [cb];
+    var sc = document.createElement("script"); sc.src = ZDIR + u.src + ".js?v=" + ZTF[u.src];
+    var done = function () { delete ZWAIT[u.src]; sc.remove(); w.forEach(function (f) { f(!!u._tf); }); };
+    sc.onload = done; sc.onerror = done; document.head.appendChild(sc);
+  }
 
   /* ---------- 🎨 Picture talk: mẫu câu của Unit (window.ZHPAT, vd mau-giao/pat.js), bấm hình để thay từ ----------
      Câu ví dụ của mỗi thẻ từ cũng lấy từ đây (mẫu đầu tiên có từ đó), để mọi Unit cùng một cách ví dụ. */
@@ -1251,7 +1268,15 @@
     if (!u) { id = "lo-trinh"; curUnit = null; onShowFn = null; }
     syncBar(u);
     $("#view").classList.toggle("is-unit", !!u);
-    if (u) unitView(u); else { $("#view").innerHTML = roadmap(); collapseRoadmap(); }
+    if (u && !needZ.ok(u)) {
+      $("#view").innerHTML = '<div class="block" style="text-align:center;padding:40px 16px"><div style="font-size:2.6rem" aria-hidden="true">' + u.ic + "</div><p><b>" + esc(u.n) + "</b> …</p></div>";
+      needZ(u, function (ok) {
+        if ((location.hash || "#lo-trinh").slice(1) !== id) return;
+        if (ok) route(); else $("#view").innerHTML = '<div class="block" style="text-align:center;padding:40px 16px"><div style="font-size:2.6rem" aria-hidden="true">📶</div><p><b>Không tải được bài.</b> Kiểm tra mạng rồi thử lại nhé.</p><button class="btn primary" type="button" onclick="location.reload()">🔄 Thử lại</button></div>';
+      });
+    }
+    else if (u) { unitView(u); var nu = units[units.indexOf(u) + 1]; if (nu) setTimeout(function () { needZ(nu, function () {}); }, 1500); }
+    else { $("#view").innerHTML = roadmap(); collapseRoadmap(); }
     document.title = (u ? u.n + " · " + u.zh : "Lộ trình") + " · Tiếng Trung";
     window.scrollTo(0, 0);
   }
