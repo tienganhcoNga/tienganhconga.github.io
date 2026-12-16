@@ -10,7 +10,7 @@
    📦 Từ 2026-12-16 (cho web nhẹ): bài nói MỖI UNIT MỘT FILE assets/lop4-unit-talks/<mã>.js (SPEAK_TASKS("u1", [...])).
    File này chỉ còn danh sách Unit có bài nói: { mã: phiên bản }. Sửa file của Unit thì đổi số của Unit đó ở đây. */
 window.L4_UNIT_TALK_IDS = {"s":"38df5e44",
- "u1":"6c78890b",
+ "u1":"l2a1216",
  "u2":"8279e209",
  "u3":"c661462d",
  "u4":"d2ba44fc",
