@@ -10,6 +10,8 @@
 (function () {
   var SEL = ".btn.primary, .sp-btn.go, .go-next, .sp-mode, .gtabs .chip, .sk-gtabs .chip";
   var SKIP = "#answers, #lo-trinh, .pin-box, .ans, .teach, #printCopy, .kn-pop";
+  /* hình khen bay (mưa sao, chùm sao, hình bay lên) thêm vào rồi tự xoá: không cần dò lại nút */
+  var FX = ".sk-confetti, .sp-confetti, .burst, .lg-fly";
   var cur = null, timer = null;
 
   function leaves(el) {
@@ -52,9 +54,9 @@
       for (var i = 0; i < ms.length; i++) {
         var t = ms[i].target;
         if (ms[i].type === "attributes" && ms[i].attributeName === "class" && t === cur) continue;
-        if (t.closest && t.closest(".sk-confetti, .sp-confetti")) continue;
-        if (ms[i].type === "childList" && Array.prototype.every.call(ms[i].addedNodes.length ? ms[i].addedNodes : ms[i].removedNodes, function (n) { return n.classList && (n.classList.contains("sk-confetti") || n.classList.contains("sp-confetti")); })) continue;
-        return later(150);
+        if (t.closest && t.closest(FX)) continue;
+        if (ms[i].type === "childList" && Array.prototype.every.call(ms[i].addedNodes.length ? ms[i].addedNodes : ms[i].removedNodes, function (n) { return n.nodeType !== 1 || n.matches(FX); })) continue;
+        return later(250);
       }
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "disabled", "aria-current"] });
   }

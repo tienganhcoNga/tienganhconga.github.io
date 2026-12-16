@@ -74,7 +74,7 @@
   function burst(el) {
     var r = el.getBoundingClientRect(), box = document.createElement("div"); box.className = "burst";
     box.style.left = (r.left + r.width / 2) + "px"; box.style.top = (r.top + r.height / 2) + "px";
-    box.innerHTML = "<span>⭐</span><span>✨</span><span>⭐</span><span>🎉</span><span>✨</span>";
+    box.innerHTML = "<span>⭐</span><span>✨</span><span>🎉</span>";
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 900);
   }
   var sayBtn = function (t, label) { return '<button class="say" type="button" data-say="' + esc(t) + '" aria-label="Nghe: ' + esc(label || t) + '">' + SPK + "</button>"; };
@@ -902,11 +902,13 @@
       src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
     } catch (e) {}
   }
-  /* mưa sao: n = số hình rơi (mặc định 70, cuối bài 110, sau mỗi câu nói 24); phần lớn là sao */
+  /* mưa sao: n = mức khen (70 thường, 110 cuối bài, 24 sau mỗi câu) đổi ra 4–12 hình */
   function confetti(n) {
-    var em = ["⭐", "🌟", "✨", "⭐", "🎉", "🌟", "👏", "⭐", "💖", "🌟"], box = document.createElement("div"); box.className = "sp-confetti";
-    for (var k = 0; k < (n || 70); k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
-    document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4600);
+    /* ít hình thôi (cô dặn 16/12): 4–12 hình, dựng một lần cho máy nhẹ */
+    var em = ["⭐", "🌟", "✨", "🎉"], box = document.createElement("div"), k, h = "", m = Math.max(4, Math.min(12, Math.round((n || 70) / 9)));
+    box.className = "sp-confetti";
+    for (k = 0; k < m; k++) h += '<span style="left:' + (5 + Math.random() * 90).toFixed(1) + "%;animation-delay:" + (Math.random() * 0.6).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.4).toFixed(2) + 's">' + em[k % em.length] + "</span>";
+    box.innerHTML = h; document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4200);
   }
   /* Ghi âm trên sân khấu.
      - Chọn định dạng mà chính máy này phát lại được (iPhone/iPad thường là mp4, máy khác webm).

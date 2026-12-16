@@ -804,9 +804,11 @@
     } catch (e) {}
   }
   function confetti(n) {
-    var em = ["⭐", "🌟", "✨", "🎉", "👏", "💖"], box = document.createElement("div"); box.className = "sk-confetti";
-    for (var k = 0; k < (n || 70); k++) box.innerHTML += '<span style="left:' + (Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.8).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.6).toFixed(2) + 's">' + em[k % em.length] + "</span>";
-    document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4600);
+    /* ít hình thôi (cô dặn 16/12): 4–12 hình, dựng một lần cho máy nhẹ */
+    var em = ["⭐", "🌟", "✨", "🎉"], box = document.createElement("div"), k, h = "", m = Math.max(4, Math.min(12, Math.round((n || 70) / 9)));
+    box.className = "sk-confetti";
+    for (k = 0; k < m; k++) h += '<span style="left:' + (5 + Math.random() * 90).toFixed(1) + "%;animation-delay:" + (Math.random() * 0.6).toFixed(2) + "s;animation-duration:" + (2 + Math.random() * 1.4).toFixed(2) + 's">' + em[k % em.length] + "</span>";
+    box.innerHTML = h; document.body.appendChild(box); setTimeout(function () { box.remove(); }, 4200);
   }
   /* ghi âm: chọn định dạng máy này phát lại được (iPhone/iPad: mp4), xong trả tiếng về loa ngoài, phát lỗi thì giải mã bằng Web Audio */
   function recType() {

@@ -385,7 +385,7 @@
   /* chùm hình bay lên từ phần tử el (như thả cảm xúc) */
   function flyUp(c, el, ic, n) {
     var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3;
-    for (var k = 0; k < (n || 7); k++) {
+    for (var k = 0; k < (n || 4); k++) {
       var s = document.createElement("span"); s.className = "lg-fly"; s.setAttribute("aria-hidden", "true");
       s.innerHTML = "<i>" + c.icon(ic) + "</i>";
       s.style.left = (x + (Math.random() - 0.5) * r.width * 0.5) + "px"; s.style.top = y + "px";
