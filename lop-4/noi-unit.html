@@ -28,17 +28,17 @@ main.wrap{padding:0}
 <main class="wrap" id="view"></main>
 
 <script src="../assets/lop4-words.js?v=20261205neg"></script>
-<script src="../assets/lop4-unit-talks.js?v=20261209all"></script>
+<script src="../assets/lop4-unit-talks.js?v=20261216idx"></script>
 <script>
 /* Mỗi Unit lớp 4 có bài nói trong assets/lop4-unit-talks.js thành một "bài" của speaking.js, chỉ có bước Speak (only:["talk"]). */
 (function(){
-  var U=window.L4.units, T=window.L4_UNIT_TALK||{};
+  var U=window.L4.units, T=window.L4_UNIT_TALK_IDS||{}; /* { mã Unit: phiên bản }: bài nói mỗi Unit một file assets/lop4-unit-talks/<mã>.js, speaking.js tải khi mở */
   window.SPEAK={
     pageName:'Speak lớp 4', title:'', lead:'', kid:'Minh', rate:0.9, waitWord:600, viUI:false, guideName:'Lộ trình',
     hello:'Good morning, everyone. My name is {name}. I\'m in grade four.',
-    units:U, only:['talk'],
-    reviews:Object.keys(T).filter(function(id){return U[id]&&T[id].length}).map(function(id){
-      return {id:id,n:U[id].n,ic:U[id].ic,title:U[id].en,span:U[id].n,when:'',units:[id],fresh:[id],tasks:T[id],auto:0,noHome:true,noGames:true,noCards:true};
+    units:U, only:['talk'], taskDir:'../assets/lop4-unit-talks/',
+    reviews:Object.keys(T).filter(function(id){return U[id]}).map(function(id){
+      return {id:id,n:U[id].n,ic:U[id].ic,title:U[id].en,span:U[id].n,when:'',units:[id],fresh:[id],tf:1,tv:T[id],auto:0,noHome:true,noGames:true,noCards:true};
     })
   };
 })();
