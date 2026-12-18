@@ -45,7 +45,7 @@ window.L4 = {
   u6:{n:"Unit 6",en:"Our school facilities",vi:"Cơ sở vật chất trường mình",ic:"🏫",w:[
    ["🏙️","city","thành phố"],["🏘️","town","thị trấn"],["🏘️","village","làng"],["⛰️","mountains","vùng núi"],
    ["🏢","building","tòa nhà"],["🌳","garden","vườn trường"],["🎠","playground","sân chơi"],["💻","computer room","phòng máy tính"],
-   ["📚","library","thư viện"],["🏫","classroom","phòng học"],["🤸","gym","phòng thể chất"]],
+   ["📚","library","thư viện"],["i:classroom.svg","classroom","phòng học"],["🤸","gym","phòng thể chất"]],
    p:[["Where's your school? – It's in the village.","Trường bạn ở đâu? – Ở trong làng."],["How many buildings are there at your school? – There are three.","Trường bạn có bao nhiêu tòa nhà? – Có ba tòa."],["There's one computer room. There are two gardens.","Có một phòng máy tính. Có hai khu vườn."],["Is your school in the city? – No, it isn't. It's in the village.","Trường bạn ở thành phố à? – Không phải. Ở trong làng."],["There isn't a swimming pool at my school.","Trường tớ không có bể bơi."]]},
 
   u7:{n:"Unit 7",en:"Our timetables",vi:"Thời khóa biểu của chúng mình",ic:"🗓️",w:[

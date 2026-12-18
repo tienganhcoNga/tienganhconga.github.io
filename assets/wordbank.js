@@ -146,7 +146,7 @@ window.WORDBANK = { sections: [
 
 { id: "school", ic: "🏫", en: "School", vi: "Trường học", topics: [
   { ic: "🏫", en: "At school", vi: "Ở trường", w:
-    "🏫 school=trường học; 🏫 classroom=lớp học; 👩‍🏫 teacher=cô giáo; 🧒 friend=bạn; 🎠 playground=sân chơi; 📚 library=thư viện; 🏀 gym=phòng thể dục; 🎨 art room=phòng mĩ thuật; 🎵 music room=phòng âm nhạc; 💻 computer room=phòng máy tính; 🍽️ canteen=nhà ăn; 🔔 bell=cái chuông; 🟩 board=cái bảng; 🗓️ timetable=thời khóa biểu^2; 📝 homework=bài tập về nhà; 🎌 flag=lá cờ" },
+    "🏫 school=trường học; i:classroom.svg classroom=lớp học; 👩‍🏫 teacher=cô giáo; 🧒 friend=bạn; 🎠 playground=sân chơi; 📚 library=thư viện; 🏀 gym=phòng thể dục; 🎨 art room=phòng mĩ thuật; 🎵 music room=phòng âm nhạc; 💻 computer room=phòng máy tính; 🍽️ canteen=nhà ăn; 🔔 bell=cái chuông; 🟩 board=cái bảng; 🗓️ timetable=thời khóa biểu^2; 📝 homework=bài tập về nhà; 🎌 flag=lá cờ" },
   { ic: "✏️", en: "School things", vi: "Đồ dùng học tập", w:
     "📖 book=quyển sách; 📓 notebook=quyển vở; 🖊️ pen=bút mực; ✏️ pencil=bút chì; ✏️ pencil case=hộp bút; 🖍️ crayon=bút sáp màu; 🧽 eraser=cục tẩy; 📏 ruler=cái thước; 🎒 school bag=cặp sách; 🎒 bag=cái cặp; ✂️ scissors=cái kéo; 🧴 glue=hồ dán^2; 📄 paper=giấy; 🖌️ paintbrush=cây bút lông^2; 🖍️ colour pencils=bút chì màu^2; 🖼️ drawing=bức vẽ; i:desk.svg desk=bàn học; 🪑 chair=cái ghế" },
   { ic: "📚", en: "School subjects", vi: "Các môn học", w:
