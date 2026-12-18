@@ -417,7 +417,7 @@
     var t = BK.shown[id] ? BK.shown[id].t : wbTopic(id), box = $("#wbGame"); if (!t || !box || !cur.r) return;
     GP = shownWords(cur.r, t).map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, ex: "", exVi: "", st: x.st }; });
     box.hidden = false;
-    box.innerHTML = '<div class="wb-gh"><span class="e" aria-hidden="true">' + t.ic + "</span><h4>🎮 " + esc(t.en) + vi(t.vi, true) + '</h4><button class="btn" type="button" data-wb="gclose">✕</button></div>' +
+    box.innerHTML = '<div class="wb-gh"><span class="e" aria-hidden="true">' + icon(t.ic) + "</span><h4>🎮 " + esc(t.en) + vi(t.vi, true) + '</h4><button class="btn" type="button" data-wb="gclose">✕</button></div>' +
       '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill" && (g[0].indexOf("wg-") !== 0 || (WG_YOUNG && g[0] !== "wg-metro")) && g[0].indexOf("mg-") !== 0; }).map(function (g) {
         return '<button class="chip gt" type="button" data-g="start" data-wbp="1" data-gt="' + g[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + g[1] + "</span><small>" + g[2] + "</small></button>";
       }).join("") + '</div><div class="sk-gbox" id="wbGameBox"></div>';
@@ -742,7 +742,7 @@
     R.forEach(function (r) { needTasks(r, function (y) { ok = ok && y; if (!--n) cb(ok); }); });
   }
   function loadingView(r, failed) {
-    return '<div class="block" style="text-align:center;padding:40px 16px"><div style="font-size:2.6rem" aria-hidden="true">' + (failed ? "📶" : r.ic) + "</div>" +
+    return '<div class="block" style="text-align:center;padding:40px 16px"><div style="font-size:2.6rem" aria-hidden="true">' + (failed ? "📶" : icon(r.ic)) + "</div>" +
       (failed ? "<p><b>Oops! Can't open this lesson.</b>" + vi("Không tải được bài. Kiểm tra mạng rồi thử lại nhé.", true) + '</p><button class="btn primary" type="button" data-sk="reload-tasks">🔄 Try again</button>'
         : "<p><b>" + esc(r.n) + "</b> …</p>") + "</div>";
   }
@@ -1082,7 +1082,7 @@
     document.body.appendChild(o); document.documentElement.classList.add("sk-lock");
     var c = $("#skCard"); c.className = "sk-scard c1 enter";
     var T = TYPES[t.type];
-    c.innerHTML = '<span class="sk-big" aria-hidden="true">' + (t.ic || T.ic) + '</span><p class="sk-sline">' + fill(t.title) + '</p><p class="sk-ssub">' + T.ic + " " + T.en +
+    c.innerHTML = '<span class="sk-big" aria-hidden="true">' + icon(t.ic || T.ic) + '</span><p class="sk-sline">' + fill(t.title) + '</p><p class="sk-ssub">' + T.ic + " " + T.en +
       (t.type === "talk" ? " · " + esc(roleName(t, "A")) + " & " + esc(roleName(t, "B")) : t.type === "compare" ? " · two friends, one side each" : "") + "</p>" +
       '<p class="sk-ssub">Stand tall. Look at your friends. Speak loud!</p>' +
       (canRec ? '<label class="sk-check"><input type="checkbox" id="skRecBox"> 🎙️ Record my voice</label>' : "");
