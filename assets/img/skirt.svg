@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="skirt">
+  <!-- Chân váy xếp ly xanh tím than, cạp quần có cúc vàng, dáng xòe. Khác "dress" (👗 váy liền) và "shorts" (🩳). Dùng: i:skirt.svg -->
+  <g stroke="#2a2a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M38 34 H90 L114 104 Q64 116 14 104 Z" fill="#2d4a8a"/>
+    <path d="M52 34 L40 108 M64 34 V112 M76 34 L88 108 M44 34 L24 106 M84 34 L104 106" fill="none" stroke="#1b2f5e" stroke-width="2.5"/>
+    <rect x="36" y="22" width="56" height="14" rx="4" fill="#3c5fa8"/>
+    <circle cx="78" cy="29" r="3.5" fill="#f2b632" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="jacket">
+  <!-- Áo khoác gió có mũ trùm, màu xanh lá, khóa kéo giữa, hai túi. Khác "coat" (🥼) và "put on" (🧥). Dùng: i:jacket.svg -->
+  <g stroke="#2a2a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 14 L22 24 L8 92 L24 96 L34 54 V116 H94 V54 L104 96 L120 92 L106 24 L88 14 Z" fill="#3fae6a"/>
+    <path d="M44 10 Q64 -2 84 10 L88 18 Q64 34 40 18 Z" fill="#2f8f55"/>
+    <path d="M64 26 V116" fill="none" stroke="#2a2a3a" stroke-width="3"/>
+    <path d="M64 30 v6 M64 44 v6 M64 58 v6 M64 72 v6 M64 86 v6 M64 100 v6" fill="none" stroke="#d9e6dc" stroke-width="2.5"/>
+    <path d="M40 84 h16 v14 h-16 z M72 84 h16 v14 h-16 z" fill="#2f8f55"/>
+    <path d="M8 92 L24 96 L22 104 L6 100 Z M120 92 L104 96 L106 104 L122 100 Z" fill="#f2b632"/>
+    <rect x="34" y="110" width="60" height="8" rx="2" fill="#f2b632"/>
+  </g>
+</svg>

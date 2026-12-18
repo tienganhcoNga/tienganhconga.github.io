@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="sandals">
+  <!-- Đôi dép xăng-đan trẻ em nhìn từ trên xuống: đế nâu, quai dán xanh ngang mu chân và quai hậu. Khác "shoes" (👟). Dùng: i:sandals.svg -->
+  <g stroke="#2a2a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 14 Q50 12 52 36 Q54 64 50 92 Q46 116 32 116 Q16 116 16 92 Q14 60 18 34 Q20 14 30 14 Z" fill="#b5793f"/>
+    <path d="M94 14 Q114 12 112 36 Q114 64 110 92 Q106 116 94 116 Q78 116 78 92 Q76 60 78 34 Q80 14 94 14 Z" fill="#b5793f"/>
+    <rect x="12" y="36" width="44" height="12" rx="5" fill="#2f9fd6"/>
+    <rect x="12" y="62" width="44" height="12" rx="5" fill="#2f9fd6"/>
+    <rect x="74" y="36" width="44" height="12" rx="5" fill="#2f9fd6"/>
+    <rect x="74" y="62" width="44" height="12" rx="5" fill="#2f9fd6"/>
+    <path d="M18 98 Q34 92 50 98 M80 98 Q96 92 110 98" fill="none" stroke="#2f9fd6" stroke-width="6"/>
+  </g>
+</svg>

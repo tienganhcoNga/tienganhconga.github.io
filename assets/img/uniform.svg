@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="school uniform">
+  <!-- Đồng phục học sinh Việt Nam: áo sơ mi trắng cộc tay có cổ, khăn quàng đỏ thắt nút, quần soóc xanh tím than, phù hiệu ở ngực. Khác "shirt" (👔) và "shorts" (🩳). Dùng: i:uniform.svg -->
+  <g stroke="#2a2a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M38 84 H90 L94 120 H70 L64 98 L58 120 H34 Z" fill="#26386b"/>
+    <path d="M44 10 L30 16 L10 34 L20 50 L32 42 V86 H96 V42 L108 50 L118 34 L98 16 L84 10 Q64 22 44 10 Z" fill="#ffffff"/>
+    <path d="M44 10 L52 26 L64 20 L76 26 L84 10" fill="#f1f1f1"/>
+    <path d="M64 20 V86" fill="none" stroke="#c9ced8" stroke-width="2.5"/>
+    <path d="M50 24 L64 34 L78 24 L70 30 L74 56 L64 44 L54 56 L58 30 Z" fill="#e5302f"/>
+    <circle cx="64" cy="34" r="5" fill="#c41f1f"/>
+    <rect x="76" y="48" width="12" height="9" rx="2" fill="#2f6f98" stroke-width="2"/>
+    <rect x="36" y="82" width="56" height="6" rx="2" fill="#1b2a52"/>
+  </g>
+</svg>

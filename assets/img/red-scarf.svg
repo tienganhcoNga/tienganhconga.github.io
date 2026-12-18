@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="red scarf">
+  <!-- Khăn quàng đỏ của học sinh Việt Nam: khăn tam giác đỏ quàng quanh cổ áo trắng, thắt nút, hai dải buông xuống. Khác "scarf" (🧣 khăn len mùa đông). Dùng: i:red-scarf.svg -->
+  <g stroke="#2a2a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 40 Q64 64 108 40 L100 70 Q64 88 28 70 Z" fill="#ffffff"/>
+    <path d="M14 30 Q64 58 114 30 L104 44 Q64 70 24 44 Z" fill="#e5302f"/>
+    <path d="M56 62 L44 118 L60 108 L64 70 Z" fill="#e5302f"/>
+    <path d="M72 62 L84 118 L68 108 L64 70 Z" fill="#d12626"/>
+    <ellipse cx="64" cy="62" rx="11" ry="9" fill="#c41f1f"/>
+  </g>
+</svg>

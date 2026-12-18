@@ -1,6 +1,6 @@
 /* Từ vựng Lớp 1. SỬA TỪ Ở ĐÂY, không sửa trong từng trang.
    g1–g16: 16 Unit giao tiếp (dùng ở lop-1/giao-an-lop-1.html và lop-1/on-tap-noi.html: Ôn tập nói, Bài tập về nhà, Word bank).
-   ma1–ma5 Math, sc1–sc6 Science, f1 truyện cổ tích, m6 ngày tháng, dr chỉ đường, op từ trái nghĩa, ta các vị, ws bốn mùa (Giáo án).
+   ma1–ma5 Math, sc1–sc6 Science, f1 truyện cổ tích, m6 ngày tháng, dr chỉ đường, op từ trái nghĩa, ta các vị, ws bốn mùa, cl quần áo hằng ngày (Giáo án).
    Mỗi từ: [hình, từ tiếng Anh, nghĩa, câu ví dụ (từ chính trong <b>…</b>), nghĩa câu ví dụ]
      hình: emoji (bản 12 trở xuống) · "n:12" ô số · "c:#hex" ô màu · "s:circle:#hex" hình khối · "i:file.svg" hình vẽ trong assets/img/
    Cách dùng chung: xem đầu file assets/vocab.js. */
@@ -715,5 +715,25 @@ LopHocVocab.add("lop-1", {
     ["🧣","scarf","khăn quàng","Don't forget your <b>scarf</b>. It's cold!","Đừng quên khăn quàng nhé. Lạnh lắm!"],
     ["i:fan.svg","fan","cái quạt","Turn on the <b>fan</b>. It's hot!","Bật quạt lên. Nóng quá!"],
     ["🌂","rainy season","mùa mưa","Don't forget your umbrella in the <b>rainy season</b>.","Mùa mưa đừng quên mang ô nhé."]
+  ]},
+  cl: { n:"Clothes", en:"Everyday clothes for school", ic:"👕", w:[
+    ["👚","clothes","quần áo","Where are my school <b>clothes</b>? On the chair!","Quần áo đi học của tớ đâu rồi? Trên ghế ấy!"],
+    ["i:uniform.svg","school uniform","đồng phục","I wear my <b>school uniform</b> on Monday.","Thứ Hai tớ mặc đồng phục."],
+    ["👔","shirt","áo sơ mi","My <b>shirt</b> is white and clean.","Áo sơ mi của tớ màu trắng và sạch sẽ."],
+    ["i:tshirt-purple.svg","T-shirt","áo phông","I wear my purple <b>T-shirt</b> for PE.","Giờ thể dục tớ mặc áo phông tím."],
+    ["👖","trousers","quần dài","Are your <b>trousers</b> blue? Yes, they are!","Quần của bạn màu xanh à? Đúng rồi!"],
+    ["🩳","shorts","quần soóc","My brother doesn't wear <b>shorts</b> in winter.","Mùa đông em trai tớ không mặc quần soóc."],
+    ["i:skirt.svg","skirt","chân váy","Lan's <b>skirt</b> isn't long. It's short.","Chân váy của Lan không dài. Nó ngắn."],
+    ["👗","dress","váy liền","Do you like my new <b>dress</b>? Yes, it's pretty!","Bạn có thích chiếc váy mới của tớ không? Có, đẹp lắm!"],
+    ["i:jacket.svg","jacket","áo khoác","It's cold. Put on your <b>jacket</b>!","Trời lạnh. Mặc áo khoác vào nhé!"],
+    ["🧢","cap","mũ lưỡi trai","Where's my <b>cap</b>? I can't find it!","Mũ lưỡi trai của tớ đâu rồi? Tớ không tìm thấy!"],
+    ["👒","hat","cái mũ","Wear a <b>hat</b>. It's sunny!","Đội mũ vào nhé. Trời nắng đấy!"],
+    ["🧦","socks","đôi tất","My <b>socks</b> aren't the same colour. Oops!","Tất của tớ không cùng màu. Ối!"],
+    ["👟","shoes","đôi giày","Can you tie your <b>shoes</b>? Yes, I can!","Bạn có tự buộc dây giày được không? Được chứ!"],
+    ["i:sandals.svg","sandals","dép xăng-đan","I don't wear <b>sandals</b> to school.","Tớ không đi dép xăng-đan đến trường."],
+    ["i:red-scarf.svg","red scarf","khăn quàng đỏ","Is your <b>red scarf</b> in your bag? Yes, it is.","Khăn quàng đỏ của bạn có trong cặp không? Có."],
+    ["⛑️","helmet","mũ bảo hiểm","Put on your <b>helmet</b>. We're going by motorbike.","Đội mũ bảo hiểm vào. Mình đi xe máy đấy."],
+    ["😷","mask","khẩu trang","Don't forget your <b>mask</b>. It's dusty outside.","Đừng quên khẩu trang nhé. Ngoài đường nhiều bụi lắm."],
+    ["🧒👕","wear","mặc, đội, đi","What do you <b>wear</b> to school? My uniform!","Bạn mặc gì đi học? Đồng phục!"]
   ]}
 });
