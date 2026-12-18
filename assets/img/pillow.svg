@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="pillow">
+  <!-- Cái gối: gối trắng xanh phồng, 4 góc nhọn, có đường may và vết lõm giữa. Khác "cloud" (☁️). Dùng: i:pillow.svg -->
+  <g stroke="#3a2a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12 36 Q64 22 116 36 Q106 64 116 92 Q64 106 12 92 Q22 64 12 36 Z" fill="#cfe8fb"/>
+    <path d="M24 44 Q64 34 104 44 Q96 64 104 84 Q64 94 24 84 Q32 64 24 44 Z" fill="none" stroke="#7fb3d9" stroke-dasharray="5 5" stroke-width="2.5"/>
+    <path d="M52 56 Q64 64 76 56" fill="none" stroke="#9cc4e4" stroke-width="3"/>
+  </g>
+</svg>

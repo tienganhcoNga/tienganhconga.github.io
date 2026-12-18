@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="blanket">
+  <!-- Cái chăn: chăn kẻ ô xanh vàng gấp đôi, mép viền, góc lật lên. Khác "bed" (🛏️) và "pillow" (pillow.svg). Dùng: i:blanket.svg -->
+  <g stroke="#3a2a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 40 Q64 28 118 40 L112 100 Q64 112 16 100 Z" fill="#5bb0e6"/>
+    <path d="M40 34 L42 106 M70 32 L70 108 M98 35 L96 104" fill="none" stroke="#f2b632" stroke-width="6"/>
+    <path d="M13 60 Q64 50 115 60 M15 82 Q64 74 114 82" fill="none" stroke="#f2b632" stroke-width="6"/>
+    <path d="M10 40 Q64 28 118 40 L112 100 Q64 112 16 100 Z" fill="none"/>
+    <path d="M112 100 L118 80 L96 104 Z" fill="#2f6f98"/>
+  </g>
+</svg>

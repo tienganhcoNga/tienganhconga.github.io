@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="python">
+  <!-- Con trăn: thân rất to, cuộn tròn nhiều vòng, da nâu vàng có đốm vằn sẫm, đầu ngẩng lên. Khác "snake" (🐍 rắn xanh mảnh). Dùng: i:python.svg -->
+  <g stroke="#3a2a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="64" cy="100" rx="52" ry="20" fill="#c9a25a"/>
+    <ellipse cx="64" cy="84" rx="40" ry="16" fill="#d8b46a"/>
+    <ellipse cx="64" cy="70" rx="28" ry="12" fill="#c9a25a"/>
+    <path d="M78 66 Q96 50 88 30" fill="none" stroke="#3a2a1a" stroke-width="20"/>
+    <path d="M78 66 Q96 50 88 30" fill="none" stroke="#d8b46a" stroke-width="14"/>
+    <ellipse cx="82" cy="24" rx="17" ry="12" fill="#d8b46a"/>
+  </g>
+  <g fill="#6b4a1f">
+    <ellipse cx="26" cy="100" rx="6" ry="4"/><ellipse cx="50" cy="110" rx="7" ry="4"/><ellipse cx="80" cy="110" rx="7" ry="4"/><ellipse cx="104" cy="100" rx="6" ry="4"/>
+    <ellipse cx="38" cy="84" rx="6" ry="4"/><ellipse cx="64" cy="94" rx="7" ry="4"/><ellipse cx="90" cy="84" rx="6" ry="4"/>
+    <ellipse cx="52" cy="70" rx="5" ry="3.5"/><ellipse cx="76" cy="72" rx="5" ry="3.5"/><ellipse cx="91" cy="46" rx="4" ry="3"/>
+  </g>
+  <circle cx="76" cy="20" r="3" fill="#3a2a1a"/>
+  <path d="M67 28 l-8 2 m8 -2 l-7 -3" stroke="#e5484d" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

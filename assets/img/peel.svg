@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="peel">
+  <!-- Bóc vỏ: quả cam đang bóc dở, một dải vỏ cam xoắn rủ xuống, lộ múi cam bên trong. Khác "banana" (🍌) và "orange" (🍊). Dùng: i:peel.svg -->
+  <g stroke="#3a2a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="60" cy="54" r="38" fill="#ffd8a8"/>
+    <path d="M60 16 A38 38 0 0 1 98 54 L60 54 Z" fill="#ff9a1f"/>
+    <path d="M22 54 A38 38 0 0 1 60 16 L60 54 Z" fill="#ff9a1f"/>
+    <path d="M60 54 L60 92 M60 54 L33 81 M60 54 L87 81 M60 54 L22 60 M60 54 L98 60" fill="none" stroke="#f0a35e" stroke-width="2.5"/>
+    <path d="M98 54 Q112 66 100 80 Q90 92 104 104 Q114 112 106 120" fill="none" stroke="#3a2a1a" stroke-width="14"/>
+    <path d="M98 54 Q112 66 100 80 Q90 92 104 104 Q114 112 106 120" fill="none" stroke="#ff9a1f" stroke-width="9"/>
+    <path d="M56 16 Q58 6 66 6" fill="none" stroke="#3a8c3a" stroke-width="4"/>
+  </g>
+</svg>

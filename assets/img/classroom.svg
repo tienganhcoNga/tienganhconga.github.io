@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="classroom">
+  <!-- Lớp học nhìn từ cuối lớp: tường vàng nhạt, bảng xanh viền gỗ (vẽ phấn mặt trời, tam giác, ngôi sao — không có chữ), đồng hồ treo tường, dãy bàn học, hai bạn nhỏ ngồi quay lưng nhìn lên bảng (bạn trai tóc đen áo xanh, bạn gái tóc nâu buộc nơ đỏ áo vàng), lưng ghế xanh. Khác "school" (🏫, toà nhà) và "teacher" (cô giáo). Dùng: i:classroom.svg -->
+  <g stroke="#3a2a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tường + sàn -->
+    <rect x="4" y="4" width="120" height="120" rx="10" fill="#fff1cc"/>
+    <path d="M4 100 H124 V114 a10 10 0 0 1 -10 10 H14 a10 10 0 0 1 -10 -10 Z" fill="#e7bf86"/>
+    <!-- bảng -->
+    <rect x="24" y="12" width="78" height="38" rx="3" fill="#2f7a57" stroke="#8a5527" stroke-width="5"/>
+    <g fill="none" stroke="#ffffff" stroke-width="2.5">
+      <circle cx="40" cy="28" r="5" fill="#ffffff"/>
+      <path d="M40 17 v3 M40 36 v3 M29 28 h3 M48 28 h3 M32.5 20.5 l2 2 M45.5 33.5 l2 2 M47.5 20.5 l-2 2 M32.5 35.5 l2 -2"/>
+      <path d="M56 40 l9 -15 l9 15 z"/>
+    </g>
+    <path d="M90 21 l2.6 5.4 l5.9 .8 l-4.3 4.1 l1 5.8 l-5.2 -2.8 l-5.2 2.8 l1 -5.8 l-4.3 -4.1 l5.9 -.8 z" fill="#ffe08a" stroke="#ffe08a" stroke-width="1.5"/>
+    <!-- đồng hồ -->
+    <circle cx="114" cy="22" r="7.5" fill="#ffffff"/>
+    <path d="M114 22 V17.5 M114 22 h3.5" fill="none" stroke-width="2"/>
+    <!-- bàn học -->
+    <rect x="10" y="62" width="50" height="8" rx="2" fill="#c98a4b"/>
+    <rect x="68" y="62" width="50" height="8" rx="2" fill="#c98a4b"/>
+    <path d="M15 70 V100 M55 70 V100 M73 70 V100 M113 70 V100" fill="none" stroke-width="4"/>
+    <!-- bạn trai (quay lưng) -->
+    <path d="M20 100 V92 a15 12 0 0 1 30 0 V100 Z" fill="#3f8de0"/>
+    <circle cx="23.5" cy="76" r="3.2" fill="#f2c39b"/>
+    <circle cx="46.5" cy="76" r="3.2" fill="#f2c39b"/>
+    <circle cx="35" cy="74" r="11" fill="#3a2a1a"/>
+    <!-- bạn gái (quay lưng), tóc buộc nơ -->
+    <path d="M78 100 V92 a15 12 0 0 1 30 0 V100 Z" fill="#f2b632"/>
+    <circle cx="81.5" cy="76" r="3.2" fill="#f2c39b"/>
+    <circle cx="104.5" cy="76" r="3.2" fill="#f2c39b"/>
+    <circle cx="93" cy="74" r="11" fill="#8a5527"/>
+    <path d="M93 83 q-3 6 0 11 q3 -5 0 -11 z" fill="#8a5527"/>
+    <path d="M93 66 l-7 -4 v8 z M93 66 l7 -4 v8 z" fill="#e5484d" stroke-width="2.5"/>
+    <!-- lưng ghế -->
+    <rect x="18" y="96" width="34" height="12" rx="3" fill="#2fa36b"/>
+    <rect x="76" y="96" width="34" height="12" rx="3" fill="#2fa36b"/>
+    <path d="M22 108 V118 M48 108 V118 M80 108 V118 M106 108 V118" fill="none" stroke-width="4"/>
+  </g>
+</svg>

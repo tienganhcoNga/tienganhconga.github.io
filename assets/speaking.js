@@ -105,6 +105,8 @@
     if (!t || /[<&a-z0-9]/i.test(t) || t.length > 16) return t;
     var cp = Array.from(t).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (x) { return x !== "fe0f"; });
     if (!cp.length || parseInt(cp[0], 16) < 0x2000) return t;
+    /* hai emoji ghép (🐶💬 = bark, 🦵⚽ = kick): không có bản động, giữ emoji tĩnh, khỏi tải ảnh lỗi */
+    if (cp.indexOf("200d") < 0 && cp.filter(function (x) { return !/^(1f3f[b-f]|20e3)$/.test(x); }).length > 1) return t;
     return '<img class="ani" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + cp.join("_") + '/512.webp" alt="' + t + '" decoding="async" draggable="false" onerror="this.outerHTML=this.alt">';
   }
 

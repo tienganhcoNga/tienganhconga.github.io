@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="mop">
+  <!-- Cây lau nhà: cán dài xanh, đầu lau bằng các sợi bông trắng xòe ra, vũng nước nhỏ. Khác "broom" (🧹). Dùng: i:mop.svg -->
+  <ellipse cx="70" cy="116" rx="40" ry="7" fill="#a9dcf5"/>
+  <g stroke="#3a2a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 8 V76" fill="none" stroke="#3a2a1a" stroke-width="10"/>
+    <path d="M64 8 V76" fill="none" stroke="#2f9fd6" stroke-width="5"/>
+    <rect x="50" y="74" width="28" height="12" rx="3" fill="#f2b632"/>
+    <path d="M52 86 Q40 100 34 114 M58 86 Q52 102 50 116 M64 86 V117 M70 86 Q76 102 78 116 M76 86 Q88 100 94 114" fill="none" stroke="#3a2a1a" stroke-width="9"/>
+    <path d="M52 86 Q40 100 34 114 M58 86 Q52 102 50 116 M64 86 V117 M70 86 Q76 102 78 116 M76 86 Q88 100 94 114" fill="none" stroke="#f4f4f4" stroke-width="5"/>
+  </g>
+</svg>
