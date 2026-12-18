@@ -1267,7 +1267,7 @@ SPEAK_TASKS("u5", [
     "\"Vậy hôm nay bà dạy!\" Bà nói. Bọn tớ vào bếp."
    ],
    [
-    "🥣",
+    "🔪",
     "First, Grandma shows me how to cut vegetables. It's not easy!",
     "Đầu tiên, bà chỉ cho tớ cách thái rau. Không dễ tí nào!"
    ],

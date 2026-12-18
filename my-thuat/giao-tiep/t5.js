@@ -75,7 +75,7 @@ SPEAK_TASKS("t5", [
       ["📝","Now I'm teaching these words to my kids, too.","Giờ mình đang dạy các bé những lời này nữa."],
       ["❓","What do you say when someone helps you?","Còn bạn, bạn nói gì khi được ai giúp?"]]},
     {type:"me",title:"A Slow Elevator",ic:"⌚",tip:"Kể lại một buổi sáng đi dạy muộn vì thang máy chậm: cảm ơn, xin lỗi người mình va phải, rồi xin lỗi học trò. Thay chi tiết bằng chuyện thật của bạn. Thành ngữ: feel like forever (lâu như cả thế kỷ), run like the wind (chạy như bay), laugh our heads off (cười lăn cười bò). Ngữ pháp: hiện tại hoàn thành (I've already set my alarm), hiện tại tiếp diễn (I'm still smiling about that snail).",
-     lines:[["🏢","This morning, the elevator was very slow.","Sáng nay, thang máy chạy rất chậm."],
+     lines:[["i:elevator.svg","This morning, the elevator was very slow.","Sáng nay, thang máy chạy rất chậm."],
       ["⏰","It stopped on every floor, from fifteen to one.","Nó dừng ở mọi tầng, từ tầng mười lăm xuống tầng một."],
       ["😅","It felt like forever. I watched the clock the whole time.","Lâu như cả thế kỷ. Mình nhìn đồng hồ suốt."],
       ["🐕","On the eighth floor, David got in with Mochi.","Đến tầng tám, bác David bước vào cùng Mochi."],

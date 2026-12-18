@@ -1558,7 +1558,7 @@ SPEAK_TASKS("u10", [
     "\"Ông bà bạn <b>có ở</b> đó không?\" \"Có! Ông bà vui lắm khi gặp tớ.\""
    ],
    [
-    "🌳",
+    "🚜",
     "\"We <b>were</b> in the <b>countryside</b> too, at Grandpa's old farm.\"",
     "\"Nhà tớ còn <b>về</b> <b>vùng quê</b> nữa, ở trang trại cũ của ông.\""
    ],

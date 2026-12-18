@@ -38,7 +38,7 @@ SPEAK_TASKS("u18", [
     "Ngân hàng ở <b>phía sau</b> khu ăn uống. Tớ luôn quên nó ở đâu!"
    ],
    [
-    "📚",
+    "🛒",
     "The supermarket is <b>near</b> the exit. Perfect for the last shop before going home!",
     "Siêu thị ở <b>gần</b> cửa ra. Hoàn hảo để mua sắm lần cuối trước khi về nhà!"
    ],

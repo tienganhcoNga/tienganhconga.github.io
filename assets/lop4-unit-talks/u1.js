@@ -304,7 +304,7 @@ SPEAK_TASKS("u1", [
     "Rồi Nam tìm thấy <b>Mỹ</b>. Đó là một <b>đất nước</b> rất rộng."
    ],
    [
-    "🎏",
+    "🚩",
     "The <b>flag</b> of <b>America</b> has red and white stripes and lots of stars.",
     "<b>Lá cờ</b> <b>Mỹ</b> có sọc đỏ trắng và rất nhiều ngôi sao."
    ],

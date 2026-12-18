@@ -33,7 +33,7 @@ SPEAK_TASKS("u13", [
     "Bà có <b>tóc dài</b> nữa. <b>Tóc</b> của bà màu trắng. Khuôn <b>mặt</b> của bà hiền dịu."
    ],
    [
-    "🪞",
+    "📏",
     "I am <b>short</b> now, but I want to be <b>tall</b> like Dad when I grow up!",
     "Bây giờ tớ <b>thấp</b>, nhưng tớ muốn <b>cao</b> như bố khi lớn lên!"
    ],

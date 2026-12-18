@@ -230,7 +230,7 @@ SPEAK_TASKS("t1", [
       ["👩","Just then, Sarah comes in with a bag of mangoes.","Đúng lúc đó, Sarah đi vào với một túi xoài."],
       ["🥭","She gives one to David and one to me.","Chị ấy đưa bác David một quả và mình một quả."],
       ["😋","\"I've just bought them at the market. Super sweet!\" she says.","“Chị vừa mới mua ở chợ đấy. Ngọt lắm!” chị ấy nói."],
-      ["🏢","We all catch up while we wait for the elevator.","Cả ba vừa đợi thang máy vừa hỏi han chuyện."],
+      ["i:elevator.svg","We all catch up while we wait for the elevator.","Cả ba vừa đợi thang máy vừa hỏi han chuyện."],
       ["🚪","David and Mochi get out on the eighth floor.","Bác David và Mochi ra ở tầng tám."],
       ["🍀","I say, \"<b>Good luck</b> with the bath, David!\"","Mình nói: “Chúc bác tắm cho nó suôn sẻ nhé!”"],
       ["👋","I wave and say, \"<b>See you later</b>, Mochi!\"","Mình vẫy tay: “Hẹn gặp lại nhé, Mochi!”"],

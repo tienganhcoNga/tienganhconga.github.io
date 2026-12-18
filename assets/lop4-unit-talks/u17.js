@@ -431,7 +431,7 @@ SPEAK_TASKS("u17", [
     "\"Cháu biết đường ạ!\" tớ nói. \"Nó ở gần <b>công viên</b>. Bà đi theo cháu nhé!\""
    ],
    [
-    "👟",
+    "👒",
     "Grandma puts on her hat, and we leave the house.",
     "Bà đội mũ, rồi hai bà cháu ra khỏi nhà."
    ],
@@ -1621,7 +1621,7 @@ SPEAK_TASKS("u17", [
     "Hình tròn đỏ: \"<b>Dừng lại</b>! Không đi!\" Tom nói. Bạn ấy nhớ <b>biển báo</b> ở nước Anh!"
    ],
    [
-    "🏛️",
+    "🗺️",
     "Miss Hoa gives us a map. \"How do you get from the school to the <b>post office</b>?\"",
     "Cô Hoa phát bản đồ cho bọn tớ. \"Đi từ trường đến <b>bưu điện</b> bằng cách nào?\""
    ],

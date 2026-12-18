@@ -244,7 +244,7 @@ SPEAK_TASKS("u8", [
     "<b>Cô giáo Tiếng Anh</b> của bọn tớ là cô Hoa. Cô hiền và vui tính."
    ],
    [
-    "🌸",
+    "👩",
     "She has long black hair and a big smile.",
     "Cô có mái tóc đen dài và nụ cười thật tươi."
    ],
@@ -726,7 +726,7 @@ SPEAK_TASKS("u8", [
     "Tớ không muốn trở thành <b>cầu thủ</b>. Mơ ước của tớ khác — tớ muốn trở thành <b>ca sĩ</b>!"
    ],
    [
-    "⚽",
+    "🎤",
     "\"<b>Why</b> a <b>singer</b>?\" Minh asks. \"<b>Because</b> I love music more than sports!\"",
     "\"<b>Tại sao</b> lại muốn làm <b>ca sĩ</b>?\" Minh hỏi. \"<b>Vì</b> tớ yêu âm nhạc hơn thể thao!\""
    ],

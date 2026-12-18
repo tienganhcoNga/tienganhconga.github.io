@@ -903,7 +903,7 @@ SPEAK_TASKS("u11", [
     "\"<b>Yên tĩnh</b>! Tìm con phố <b>nhỏ yên tĩnh</b> có nhiều cây.\""
    ],
    [
-    "🚗",
+    "🏡",
     "\"I see it! Is the <b>house</b> <b>big</b> or <b>small</b>?\" \"<b>Small</b>, with a red door!\"",
     "\"Tớ thấy rồi! <b>Nhà</b> <b>to</b> hay <b>nhỏ</b>?\" \"<b>Nhỏ</b>, có cửa đỏ!\""
    ],

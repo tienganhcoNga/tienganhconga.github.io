@@ -59,7 +59,7 @@ SPEAK_TASKS("m00", [
       ["🍳","The <b>kitchen</b> is <b>small</b>, but it's cozy.","Bếp nhỏ nhưng ấm cúng."],
       ["🍽️","We eat at a little round <b>table</b>.","Cả nhà ăn cơm ở một cái bàn tròn nhỏ."],
       ["🛏️","My <b>bedroom</b> has a big bed.","Phòng ngủ của mình có một cái giường to."],
-      ["🎨","I also have a desk and a <b>chair</b> there.","Trong phòng còn có một cái bàn và một cái ghế."],
+      ["i:desk.svg","I also have a desk and a <b>chair</b> there.","Trong phòng còn có một cái bàn và một cái ghế."],
       ["🖌️","I'm painting a picture of the city there these days.","Dạo này mình đang vẽ một bức tranh thành phố ở đó."],
       ["🛁","The <b>bathroom</b> is <b>new</b> and very <b>clean</b>.","Phòng tắm mới và rất sạch."],
       ["🌀","In summer, it's <b>hot</b>, so the <b>fan</b> is always on.","Mùa hè trời nóng nên quạt lúc nào cũng bật."],
