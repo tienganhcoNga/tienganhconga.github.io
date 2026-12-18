@@ -126,7 +126,7 @@ window.WORDBANK = { sections: [
   { ic: "🏠", en: "My house", vi: "Ngôi nhà của con", w:
     "🏠 house=ngôi nhà; 🏠 home=nhà; 🏢 flat=căn hộ; 🛌 bedroom=phòng ngủ; 🛁 bathroom=phòng tắm; 🍳 kitchen=nhà bếp; 🛋️ living room=phòng khách; 🍽️ dining room=phòng ăn; 🌷 garden=khu vườn; 🚪 door=cửa ra vào; 🔲 window=cửa sổ; 🚧 gate=cái cổng; 🧱 wall=bức tường^2" },
   { ic: "🛋️", en: "Things at home", vi: "Đồ vật trong nhà", w:
-    "🛏️ bed=cái giường; 🪑 chair=cái ghế; 🪑 table=cái bàn; 🪑 desk=bàn học; 💡 lamp=cái đèn; 🗄️ shelf=cái kệ; 🛋️ sofa=ghế sô-pha; 📺 TV=ti vi; 🕰️ clock=đồng hồ; 🛏️ pillow=cái gối; 🛏️ blanket=cái chăn; 📱 phone=điện thoại; 💻 computer=máy tính; 📦 box=cái hộp; 🔑 key=chìa khóa; 🔒 lock=ổ khóa; 🧹 mop=cây lau nhà; 🧹 broom=cái chổi; 🕯️ candle=cây nến; 🖼️ picture=bức tranh; 🎁 present=món quà; 🎈 balloon=bóng bay; ☂️ umbrella=cái ô" },
+    "🛏️ bed=cái giường; 🪑 chair=cái ghế; i:table.svg table=cái bàn; i:desk.svg desk=bàn học; 💡 lamp=cái đèn; 🗄️ shelf=cái kệ; 🛋️ sofa=ghế sô-pha; 📺 TV=ti vi; 🕰️ clock=đồng hồ; 🛏️ pillow=cái gối; 🛏️ blanket=cái chăn; 📱 phone=điện thoại; 💻 computer=máy tính; 📦 box=cái hộp; 🔑 key=chìa khóa; 🔒 lock=ổ khóa; 🧹 mop=cây lau nhà; 🧹 broom=cái chổi; 🕯️ candle=cây nến; 🖼️ picture=bức tranh; 🎁 present=món quà; 🎈 balloon=bóng bay; ☂️ umbrella=cái ô" },
   { ic: "🍽️", en: "In the kitchen", vi: "Đồ dùng nhà bếp", w:
     "☕ cup=cái cốc; 🥣 bowl=cái bát; 🍽️ plate=cái đĩa; 🥄 spoon=cái thìa; 🍴 fork=cái dĩa; 🔪 knife=con dao^2; 🥢 chopsticks=đôi đũa; 🍲 pot=cái nồi; 🍳 pan=cái chảo^2; 🥫 can=cái lon; 🍼 bottle=cái chai, bình sữa; 🧊 fridge=tủ lạnh" },
   { ic: "🛁", en: "In the bathroom", vi: "Trong phòng tắm", w:
@@ -148,7 +148,7 @@ window.WORDBANK = { sections: [
   { ic: "🏫", en: "At school", vi: "Ở trường", w:
     "🏫 school=trường học; 🏫 classroom=lớp học; 👩‍🏫 teacher=cô giáo; 🧒 friend=bạn; 🎠 playground=sân chơi; 📚 library=thư viện; 🏀 gym=phòng thể dục; 🎨 art room=phòng mĩ thuật; 🎵 music room=phòng âm nhạc; 💻 computer room=phòng máy tính; 🍽️ canteen=nhà ăn; 🔔 bell=cái chuông; 🟩 board=cái bảng; 🗓️ timetable=thời khóa biểu^2; 📝 homework=bài tập về nhà; 🎌 flag=lá cờ" },
   { ic: "✏️", en: "School things", vi: "Đồ dùng học tập", w:
-    "📖 book=quyển sách; 📓 notebook=quyển vở; 🖊️ pen=bút mực; ✏️ pencil=bút chì; ✏️ pencil case=hộp bút; 🖍️ crayon=bút sáp màu; 🧽 eraser=cục tẩy; 📏 ruler=cái thước; 🎒 school bag=cặp sách; 🎒 bag=cái cặp; ✂️ scissors=cái kéo; 🧴 glue=hồ dán^2; 📄 paper=giấy; 🖌️ paintbrush=cây bút lông^2; 🖍️ colour pencils=bút chì màu^2; 🖼️ drawing=bức vẽ; 🪑 desk=bàn học; 🪑 chair=cái ghế" },
+    "📖 book=quyển sách; 📓 notebook=quyển vở; 🖊️ pen=bút mực; ✏️ pencil=bút chì; ✏️ pencil case=hộp bút; 🖍️ crayon=bút sáp màu; 🧽 eraser=cục tẩy; 📏 ruler=cái thước; 🎒 school bag=cặp sách; 🎒 bag=cái cặp; ✂️ scissors=cái kéo; 🧴 glue=hồ dán^2; 📄 paper=giấy; 🖌️ paintbrush=cây bút lông^2; 🖍️ colour pencils=bút chì màu^2; 🖼️ drawing=bức vẽ; i:desk.svg desk=bàn học; 🪑 chair=cái ghế" },
   { ic: "📚", en: "School subjects", vi: "Các môn học", w:
     "📚 subject=môn học; 🔢 maths=môn Toán; 🇬🇧 English=môn Tiếng Anh; 🇻🇳 Vietnamese=môn Tiếng Việt; 🔬 science=môn Khoa học; 🎨 art=môn Mĩ thuật; 🎵 music=môn Âm nhạc; 🤸 PE=môn Giáo dục thể chất; 💻 IT=môn Tin học^2; 🌏 history and geography=môn Lịch sử và Địa lí^3; ⭐ favourite=yêu thích nhất" },
   { ic: "🙋", en: "In class", vi: "Trong giờ học", nm: 1, w:

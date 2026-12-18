@@ -91,7 +91,7 @@ LopHocVocab.add("lop-1", {
   g4: { n:"Unit 4", en:"In the bedroom", ic:"🛏️", w:[
     ["🛌","bedroom","phòng ngủ","This is my <b>bedroom</b>.","Đây là phòng ngủ của tớ."],
     ["🛏️","bed","cái giường","Is my cat on the <b>bed</b>? Yes, it is.","Mèo của tớ có ở trên giường không? Có."],
-    ["🪑","desk","bàn học","My books aren't on my <b>desk</b>.","Sách của tớ không có trên bàn học."],
+    ["i:desk.svg","desk","bàn học","My books aren't on my <b>desk</b>.","Sách của tớ không có trên bàn học."],
     ["🚪","door","cửa ra vào","Knock, knock! Open the <b>door</b>, please.","Cốc cốc! Mở cửa ra nhé."],
     ["💡","lamp","cái đèn","It's dark. Can you turn on the <b>lamp</b>?","Tối quá. Bạn bật đèn lên được không?"],
     ["🐶","dog","con chó","Do you have a <b>dog</b>? Yes, I do!","Bạn có nuôi chó không? Có!"],

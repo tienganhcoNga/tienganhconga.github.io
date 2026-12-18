@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="table">
+  <!-- Cái bàn: mặt bàn gỗ nhìn hơi chếch (thấy mặt trên), 4 chân, không ngăn kéo. Khác bàn học (desk.svg có ngăn kéo). Dùng: i:table.svg -->
+  <g stroke="#5a3415" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 2 chân sau -->
+    <rect x="30" y="58" width="8" height="40" rx="3" fill="#8a5527"/>
+    <rect x="90" y="58" width="8" height="40" rx="3" fill="#8a5527"/>
+    <!-- mặt trên -->
+    <path d="M26 38 H102 L120 56 H8 Z" fill="#d9a066"/>
+    <!-- cạnh mặt bàn -->
+    <rect x="8" y="56" width="112" height="10" rx="3" fill="#b77a3f"/>
+    <!-- 2 chân trước -->
+    <rect x="14" y="66" width="10" height="48" rx="3" fill="#a66b34"/>
+    <rect x="104" y="66" width="10" height="48" rx="3" fill="#a66b34"/>
+  </g>
+</svg>
