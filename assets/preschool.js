@@ -353,8 +353,34 @@
     if (!s || /[<&a-z0-9]/i.test(s) || s.length > 16) return s;
     var cp = Array.from(s).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (x) { return x !== "fe0f"; });
     if (!cp.length || parseInt(cp[0], 16) < 0x2000) return s;
-    return '<img class="ani" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + cp.join("_") + '/512.webp" alt="' + s + '" decoding="async" onerror="this.outerHTML=this.alt">';
+    /* hai emoji ghép (🐶💬): không có bản động, giữ emoji tĩnh */
+    if (cp.indexOf("200d") < 0 && cp.filter(function (x) { return !/^(1f3f[b-f]|20e3)$/.test(x); }).length > 1) return s;
+    /* Trang nhanh (2026-12-18): hiện emoji tĩnh ngay, LopHocAni đổi sang ảnh động (300–600 KB mỗi hình) khi hình lên màn hình và đủ to */
+    return '<span class="ani-e" data-ani="' + cp.join("_") + '">' + s + "</span>";
   }
+  /* Bộ đổi emoji tĩnh → ảnh động (dùng chung với preschool.js, ai nạp trước thì dựng; giữ hai bản giống nhau) */
+  if (!window.LopHocAni) window.LopHocAni = (function () {
+    var BASE = "https://fonts.gstatic.com/s/e/notoemoji/latest/", ok = {}, bad = {}, BIG = 56, PICK = ".sk-wic,.card .ic,.opt .ic,.ani-big";
+    function want(el) { var fs = parseFloat(getComputedStyle(el).fontSize) || 0; return fs >= BIG || !!el.closest(PICK); }
+    function swap(el, k) { if (!el.isConnected) return; var i = document.createElement("img"); i.className = "ani"; i.alt = el.textContent; i.draggable = false; i.src = BASE + k + "/512.webp"; el.replaceWith(i); }
+    function load(k, then) {
+      if (ok[k]) return then && then();
+      if (bad[k]) return;
+      var im = new Image(); im.onload = function () { ok[k] = 1; if (then) then(); }; im.onerror = function () { bad[k] = 1; }; im.src = BASE + k + "/512.webp";
+    }
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); if (want(el)) { var k = el.getAttribute("data-ani"); load(k, function () { swap(el, k); }); } });
+    }, { rootMargin: "150px" }) : null;
+    var queued = false;
+    function scan() { queued = false; if (!io) return; document.querySelectorAll("span.ani-e:not([data-w])").forEach(function (el) { el.setAttribute("data-w", "1"); io.observe(el); }); }
+    function later() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(scan); } }
+    var mo = new MutationObserver(later);
+    function start() { mo.observe(document.body, { childList: true, subtree: true }); later(); }
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    /* tải sẵn (câu kế tiếp trên sân khấu): nhận chuỗi HTML có span.ani-e */
+    function pre(html) { String(html || "").replace(/data-ani="([^"]+)"/g, function (m, k) { load(k); return m; }); }
+    return { pre: pre };
+  })();
 
   /* ---------- games ---------- */
   var G = null, cur = null;

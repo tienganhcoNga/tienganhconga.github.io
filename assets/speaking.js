@@ -107,8 +107,33 @@
     if (!cp.length || parseInt(cp[0], 16) < 0x2000) return t;
     /* hai emoji ghép (🐶💬 = bark, 🦵⚽ = kick): không có bản động, giữ emoji tĩnh, khỏi tải ảnh lỗi */
     if (cp.indexOf("200d") < 0 && cp.filter(function (x) { return !/^(1f3f[b-f]|20e3)$/.test(x); }).length > 1) return t;
-    return '<img class="ani" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + cp.join("_") + '/512.webp" alt="' + t + '" decoding="async" draggable="false" onerror="this.outerHTML=this.alt">';
+    /* Trang nhanh (cô báo Speak / On stage chậm, 2026-12-18): mỗi ảnh động nặng 300–600 KB. Hiện emoji tĩnh ngay,
+       LopHocAni chỉ đổi sang ảnh động khi hình đã lên màn hình VÀ đủ to (sân khấu, hình trò chơi, thẻ từ Listen) */
+    return '<span class="ani-e" data-ani="' + cp.join("_") + '">' + t + "</span>";
   }
+  /* Bộ đổi emoji tĩnh → ảnh động (dùng chung với preschool.js, ai nạp trước thì dựng; giữ hai bản giống nhau) */
+  if (!window.LopHocAni) window.LopHocAni = (function () {
+    var BASE = "https://fonts.gstatic.com/s/e/notoemoji/latest/", ok = {}, bad = {}, BIG = 56, PICK = ".sk-wic,.card .ic,.opt .ic,.ani-big";
+    function want(el) { var fs = parseFloat(getComputedStyle(el).fontSize) || 0; return fs >= BIG || !!el.closest(PICK); }
+    function swap(el, k) { if (!el.isConnected) return; var i = document.createElement("img"); i.className = "ani"; i.alt = el.textContent; i.draggable = false; i.src = BASE + k + "/512.webp"; el.replaceWith(i); }
+    function load(k, then) {
+      if (ok[k]) return then && then();
+      if (bad[k]) return;
+      var im = new Image(); im.onload = function () { ok[k] = 1; if (then) then(); }; im.onerror = function () { bad[k] = 1; }; im.src = BASE + k + "/512.webp";
+    }
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); if (want(el)) { var k = el.getAttribute("data-ani"); load(k, function () { swap(el, k); }); } });
+    }, { rootMargin: "150px" }) : null;
+    var queued = false;
+    function scan() { queued = false; if (!io) return; document.querySelectorAll("span.ani-e:not([data-w])").forEach(function (el) { el.setAttribute("data-w", "1"); io.observe(el); }); }
+    function later() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(scan); } }
+    var mo = new MutationObserver(later);
+    function start() { mo.observe(document.body, { childList: true, subtree: true }); later(); }
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    /* tải sẵn (câu kế tiếp trên sân khấu): nhận chuỗi HTML có span.ani-e */
+    function pre(html) { String(html || "").replace(/data-ani="([^"]+)"/g, function (m, k) { load(k); return m; }); }
+    return { pre: pre };
+  })();
 
   /* ---------- tên bé (dùng chung với mục "Bé thuyết trình" của trang mẫu giáo) ---------- */
   function kidName() { try { return (localStorage.getItem("lophoc-kid-name") || "").trim(); } catch (e) { return ""; } }
@@ -1087,6 +1112,7 @@
       '<p class="sk-ssub">Stand tall. Look at your friends. Speak loud!</p>' +
       (canRec ? '<label class="sk-check"><input type="checkbox" id="skRecBox"> 🎙️ Record my voice</label>' : "");
     $("#skCtl").innerHTML = '<button class="sp-btn go" type="button" data-sk="st-start">Start ▶</button>';
+    if (ST.L[0] && window.LopHocAni) LopHocAni.pre(icon(ST.L[0].ic || ""));
     speak("Ready? Let's go!");
     var s = $("#skCtl button"); if (s) s.focus();
   }
@@ -1124,6 +1150,7 @@
       '<button class="sp-btn" type="button" data-sk="st-hint">🔊 Help</button>' +
       '<button class="sp-btn" type="button" data-sk="st-text">' + (ST.text ? "🙈 Hide words" : "👀 Show words") + "</button>" +
       '<button class="sp-btn go" type="button" data-sk="st-next">' + (ST.i === ST.L.length - 1 ? "Finish! 🎉" : "Next ▶") + "</button>";
+    var nx = ST.L[ST.i + 1]; if (nx && window.LopHocAni) LopHocAni.pre(icon(nx.ic || (ST.t.type === "talk" ? ST.t.roles[nx.who][0] : "🎤")));
     chime(true);
   }
   /* TA chuyên ngành, TA Mỹ thuật, Học trò lấy gốc (người lớn; trang khác thì ghi quiet:true): On stage không có hiệu ứng chúc mừng (cô dặn 2026-12-14) */
