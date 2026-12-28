@@ -19,5 +19,25 @@ LopHocVocab.add("lop-3", {
     ["😳","shy","nhút nhát, ngại","Don't be <b>shy</b>! Come and say hello.","Đừng ngại! Lại đây chào đi."],
     ["🗣️","introduce","giới thiệu","Can you <b>introduce</b> me to your friends?","Cậu giới thiệu tớ với các bạn cậu được không?"],
     ["🙌","join","tham gia, cùng chơi","You can <b>join</b> our team if you like.","Nếu thích thì cậu vào đội bọn tớ nhé."]
+  ]},
+  /* 🌍 My World (Tự nhiên và Xã hội bằng tiếng Anh): mã n1–n16, danh sách chủ đề ở #lo-trinh */
+  n1: { n:"My World 1", en:"How we breathe", vi:"Chúng ta thở như thế nào", ic:"💨", w:[
+    ["i:lungs.svg","lungs","phổi","You have two <b>lungs</b> in your chest.","Trong ngực cậu có hai lá phổi."],
+    ["i:windpipe.svg","windpipe","khí quản","Air goes down the <b>windpipe</b> to the lungs.","Không khí đi xuống khí quản rồi vào phổi."],
+    ["i:chest.svg","chest","ngực, lồng ngực","Put your hand on your <b>chest</b>. Is it moving?","Đặt tay lên ngực đi. Nó có chuyển động không?"],
+    ["i:breathe-in.svg","breathe in","hít vào","<b>Breathe in</b> through your nose, not your mouth.","Hít vào bằng mũi, đừng hít bằng miệng."],
+    ["i:breathe-out.svg","breathe out","thở ra","My chest gets smaller when I <b>breathe out</b>.","Khi tớ thở ra, lồng ngực nhỏ lại."],
+    ["🧘","take a deep breath","hít một hơi thật sâu","Are you nervous? <b>Take a deep breath</b>.","Cậu hồi hộp à? Hít một hơi thật sâu nào."],
+    ["i:oxygen.svg","oxygen","khí ô-xi","We can't live without <b>oxygen</b>.","Chúng ta không thể sống nếu thiếu ô-xi."],
+    ["🌳","fresh air","không khí trong lành","Let's go to the park for some <b>fresh air</b>.","Mình ra công viên hít thở không khí trong lành đi."],
+    ["i:dust.svg","dust","bụi","There's a lot of <b>dust</b> under the bed.","Dưới gầm giường có nhiều bụi lắm."],
+    ["🏭","smoke","khói","<b>Smoke</b> isn't good for your lungs.","Khói không tốt cho phổi của cậu."],
+    ["🦠","germs","vi trùng","Can you see <b>germs</b>? No, they're too small!","Cậu có nhìn thấy vi trùng không? Không, chúng bé quá mà!"],
+    ["😷","mask","khẩu trang","Don't forget your <b>mask</b>! The road is dusty.","Đừng quên khẩu trang nhé! Đường bụi lắm."],
+    ["i:cough.svg","cough","ho","Why do you <b>cough</b> so much at night?","Sao ban đêm cậu ho nhiều thế?"],
+    ["🤧","sneeze","hắt hơi","Cover your nose when you <b>sneeze</b>.","Khi hắt hơi, cậu nhớ che mũi nhé."],
+    ["🧻","tissue","khăn giấy","Do you have a <b>tissue</b>? My nose is running.","Cậu có khăn giấy không? Tớ bị sổ mũi."],
+    ["🧣","keep warm","giữ ấm","Wear a scarf to <b>keep warm</b> in winter.","Mùa đông cậu quàng khăn để giữ ấm nhé."],
+    ["🧹","sweep","quét","We <b>sweep</b> the classroom after school.","Tan học, chúng tớ quét lớp."]
   ]}
 });

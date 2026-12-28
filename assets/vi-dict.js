@@ -6296,5 +6296,6 @@ Object.assign(window.LOPHOC_VI.dict, {
  "At my birthday party": "Ở tiệc sinh nhật của tớ", "The ___ is yummy.": "___ ngon lắm.",
  "Longer stories, new words and lots of talking.": "Chuyện dài hơn, thêm từ mới và nói thật nhiều.",
  "Talk about your day, your friends and your world.": "Kể về một ngày của em, bạn bè và thế giới quanh em.",
- "Year 2": "Năm 2", "Year 3": "Năm 3"
+ "Year 2": "Năm 2", "Year 3": "Năm 3",
+ "The air goes into my ___.": "Không khí đi vào ___ của tớ.", "My World 1": "Thế giới quanh em 1", "How we breathe": "Hô hấp", "How We Breathe": "Hô hấp", "Lungs, fresh air, healthy habits": "Phổi, không khí trong lành, thói quen tốt"
 });
