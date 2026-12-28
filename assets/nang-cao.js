@@ -130,6 +130,7 @@
   }
   function lifeView(d) {
     var x = d.life[LI], nx = d.life[LI + 1], go = function (i, p, t, v) { return '<div class="nc-go"><button class="btn primary big" type="button" data-nc="life" data-i="' + i + '" data-p="' + p + '">' + t + vi(v) + "</button></div>"; };
+    if (x.body) return x.body() + (nx ? go(LI + 1, 0, nx.ic + " " + esc(nx.t) + " ▶", nx.tv).replace("btn primary big", "btn primary big go-next") : "");
     var top = '<div class="nc-lv nc-pt" role="group" aria-label="Part">' + [["👂 Listen and learn", "Buổi 1: nghe và hiểu"], x.ask ? ["🧩 Solve and talk", "Buổi 2: giải quyết và nói"] : x.write ? ["🧩 Answer and write", "Phần 2: trả lời và viết"] : ["🧩 Your turn", "Phần 2: đến lượt con"]].map(function (y, p) { return '<button type="button" class="nc-lb nc-lt" data-nc="life" data-i="' + LI + '" data-p="' + p + '" aria-pressed="' + (p === LP) + '">' + y[0] + vi(y[1]) + "</button>"; }).join("") + "</div>";
     if (!LP) return top + '<div class="nc-story"><div class="nc-st"><h4>' + esc(x.t) + vi(x.tv) + '</h4><button class="btn primary" type="button" data-nc="all" data-playall>▶ Listen</button></div>' + x.scene.map(function (l) { return line(l[1], l[2], l[0]); }).join("") + "</div>" +
       (x.learn ? '<h3 class="nc-dt">💡 Think it through' + vi("Cùng tìm hiểu") + "</h3>" + learnBody(x) : "") + lifeWords(x) + go(LI, 1, x.ask ? "🧩 Solve and talk ▶" : "🧩 Your turn ▶", x.ask ? "Sang phần giải quyết" : "Đến lượt con");
