@@ -44,7 +44,7 @@ lop-hoc/
 │   ├── doc-nang-cao.html   ← 📖 Đọc và viết nâng cao (Reading 1–8, #t1…#t8, không bắt buộc): Listen, Play, 📖 Read, ✏️ Practice, 📝 Write (lưu trên máy), Speak. Bài đọc, câu hỏi: assets/nang-cao/doc.js; bài nói: doc-nang-cao/t1.js…. Từ của cả hai trang: assets/vocab/lop-4-nc.js; máy chạy chung: assets/nang-cao.js (gắn vào speaking.js qua SPEAK.extra)
 │   ├── on-tap-noi.html     ← Ôn tập nói lớp 4: sau Unit 3, rồi cứ 2 Unit một lần (5, 7, … 19), cuối năm Big Show; mỗi lần 5 kiểu bài nói · KHÔNG còn trên menu: mở với ?embed trong bước 🌟 Review cuối Unit 3, 5… 19, 20 của units-lop-4.html (REV, revFrame)
 │   ├── su-viet-ioe.html    ← Bài Sử Việt IOE lớp 4
-│   └── tieng-anh-ioe.html  ← Tiếng Anh IOE lớp 4 (từ vựng, ngữ pháp, hội thoại, luyện đề, tập chép)
+│   └── tieng-anh-ioe.html  ← Tiếng Anh IOE lớp 4 (từ vựng, ngữ pháp, hội thoại, luyện đề, tập chép). Cả 3 trang Ôn thi HK1, Tiếng Anh IOE, Sử Việt IOE: câu lệnh và nút viết tiếng Anh qua hàm T("English","nghĩa"), nghĩa chỉ hiện khi bật Song ngữ
 ├── lop-5/                 ← Lớp 5 (đang soạn, mới có Unit 1): giao-an-lop-5.html (cùng sườn Lớp 3, dữ liệu trong file; bước 🏠 Home chạy ngay trong trang), bài nói ở giao-an-lop-5/u1.js, từ vựng assets/vocab/lop-5.js (v1…), mẫu câu lop-5-pat.js. 📒 Words I know lấy từ Lớp 4 (lop4-words.js, thêm tiền tố p4). Danh sách 20 Unit và mẫu câu chính: #lo-trinh. Mức: ≈ 11 từ mỗi câu bài nói như Lớp 4 nhưng bài dài hơn (Level 1: 15–17 câu, Level 2: 22 câu)
 ├── chuyen-nganh/
 │   ├── giao-an.html        ← Tiếng Anh chuyên ngành: 🗺️ Lộ trình và Từ vựng theo Unit 0–24, 5 giai đoạn (u0–u24), sắp theo nền tảng, chung, nhánh vai trò, nâng cao, QC, mỗi Unit có Listen / Play / Talk

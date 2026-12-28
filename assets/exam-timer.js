@@ -61,22 +61,22 @@
     try { var m0 = parseInt(localStorage.getItem('lophoc.examMin'), 10); if (m0 > 0) min = m0; } catch (e) {}
     var left = min * 60, endAt = 0, tick = null, running = false, pinned = false;
 
-    var el = document.createElement('div'); el.className = 'xt'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Đồng hồ làm bài');
+    var el = document.createElement('div'); el.className = 'xt'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Test timer');
     box.appendChild(el);
     var fl = document.createElement('div'); fl.className = 'xt-float'; fl.hidden = true;
-    fl.innerHTML = '<span aria-hidden="true">⏱️</span><span class="xt-fc" aria-live="off"></span><button type="button" class="xt-fp"></button><button type="button" class="xt-fr" aria-label="Làm lại" title="Làm lại">↺</button>';
+    fl.innerHTML = '<span aria-hidden="true">⏱️</span><span class="xt-fc" aria-live="off"></span><button type="button" class="xt-fp"></button><button type="button" class="xt-fr" aria-label="Start again" title="Start again">↺</button>';
     document.body.appendChild(fl);
 
     function draw() {
       var warn = running || left < min * 60;
       el.innerHTML = '<span aria-hidden="true" style="font-size:1.4rem">⏱️</span>' +
         (running || left < min * 60 ? '' :
-          CHOICES.map(function (c) { return '<button type="button" class="xt-min" data-m="' + c + '" aria-pressed="' + (c === min) + '">' + c + ' phút</button>'; }).join('') +
-          '<button type="button" class="xt-dn" aria-label="Bớt 1 phút">−</button>') +
+          CHOICES.map(function (c) { return '<button type="button" class="xt-min" data-m="' + c + '" aria-pressed="' + (c === min) + '">' + c + ' min</button>'; }).join('') +
+          '<button type="button" class="xt-dn" aria-label="Take away 1 minute">−</button>') +
         '<span class="xt-clock" aria-live="polite">' + fmt(left) + '</span>' +
-        (running || left < min * 60 ? '' : '<button type="button" class="xt-up1" aria-label="Thêm 1 phút">+</button>') +
-        '<button type="button" class="xt-go">' + (running ? '⏸ Tạm dừng' : left < min * 60 && left > 0 ? '▶ Chạy tiếp' : left <= 0 ? '↺ Làm lại' : '▶ Bắt đầu') + '</button>' +
-        (warn && left > 0 ? '<button type="button" class="xt-rs">↺ Làm lại</button>' : '<button type="button" class="xt-bell" aria-label="Thử chuông" title="Thử chuông">🔔</button>');
+        (running || left < min * 60 ? '' : '<button type="button" class="xt-up1" aria-label="Add 1 minute">+</button>') +
+        '<button type="button" class="xt-go">' + (running ? '⏸ Pause<span class="vi-t in" lang="vi">Tạm dừng</span>' : left < min * 60 && left > 0 ? '▶ Go on<span class="vi-t in" lang="vi">Chạy tiếp</span>' : left <= 0 ? '↺ Start again<span class="vi-t in" lang="vi">Làm lại</span>' : '▶ Start<span class="vi-t in" lang="vi">Bắt đầu</span>') + '</button>' +
+        (warn && left > 0 ? '<button type="button" class="xt-rs">↺ Start again<span class="vi-t in" lang="vi">Làm lại</span></button>' : '<button type="button" class="xt-bell" aria-label="Test the bell" title="Test the bell">🔔</button>');
       paint();
     }
     function paint() {
@@ -99,7 +99,7 @@
     function timeUp() {
       beep();
       var up = document.createElement('div'); up.className = 'xt-up'; up.setAttribute('role', 'alertdialog');
-      up.innerHTML = '<div>⏰ Hết giờ!<br><span style="font-size:1rem;font-weight:600">Dừng bút và bấm ✅ Chấm điểm nhé.</span><br><button type="button">OK</button></div>';
+      up.innerHTML = '<div>⏰ Time\'s up!<br><span style="font-size:1rem;font-weight:600">Stop writing and check your answers.<span class="vi-t" lang="vi">Hết giờ! Dừng bút và bấm Check hoặc Submit nhé.</span></span><br><button type="button">OK</button></div>';
       document.body.appendChild(up);
       up.querySelector('button').onclick = function () { up.remove(); fl.hidden = true; };
       up.querySelector('button').focus();

@@ -299,9 +299,11 @@ footer{margin:48px 0 40px;color:var(--muted);font-size:.85rem}
   html.print-copy .line{break-inside:avoid;border-top:0}
   html.print-copy .write-lines{display:block;height:58px;background:repeating-linear-gradient(transparent 0 27px,#999 27px 28px)}
 }
+.vi-t{display:none}
+html.bi button .vi-t,html.bi a .vi-t{color:inherit;opacity:.8}html.bi .explain .vi-t{background:none;padding:0}
 </style>
 </head>
-<body>
+<body data-no-vi>
 <div class="wrap">
   <header class="hero">
     <div class="art" aria-hidden="true">
@@ -321,132 +323,136 @@ footer{margin:48px 0 40px;color:var(--muted);font-size:.85rem}
       </svg>
     </div>
     <div class="hero-text">
-      <h1>English <span class="red">IOE</span> Grade 4 <span class="hvi">Tiếng Anh IOE lớp 4</span></h1>
-      <p class="lead">Vocabulary, grammar, dialogues, practice tests &amp; copy sheets. <span class="hvi">Từ vựng có giọng đọc, ngữ pháp bằng tranh, hội thoại nghe được, luyện đề tự chấm, phiếu tập chép in được.</span></p>
+      <h1>English <span class="red">IOE</span> Grade 4 <span class="hvi vi-t in" lang="vi">Tiếng Anh IOE lớp 4</span></h1>
+      <p class="lead">Vocabulary, grammar, dialogues, practice tests &amp; copy sheets. <span class="hvi vi-t in" lang="vi">Từ vựng có giọng đọc, ngữ pháp bằng tranh, hội thoại nghe được, luyện đề tự chấm, phiếu tập chép in được.</span></p>
     </div>
     <div class="stats" id="stats"></div>
   </header>
 </div>
 
-<nav class="nav" aria-label="Sections · Các phần">
-  <div class="wrap">
-    <a class="home" href="../index.html">← Home <small>Trang chủ</small></a>
-    <a href="#vocab">Vocabulary <small>Từ vựng</small></a>
-    <a href="#grammar">Grammar <small>Ngữ pháp</small></a>
-    <a href="#dates">Dates <small>Ngày &amp; tháng</small></a>
-    <a href="#talk">Dialogues <small>Hội thoại</small></a>
-    <a href="#practice">Practice <small>Luyện đề</small></a>
-    <a href="#exam">Mock test <small>Đề thi thử</small></a>
-    <a href="#copy">Copy <small>Tập chép</small></a>
-    <a href="#games">Games <small>Trò chơi</small></a>
-    <a href="#answers" class="ans-link">🔒 Answers <small>Đáp án</small></a>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap" data-bi-slot="end">
+    <a class="home" href="../index.html">← Home<span class="vi-t in" lang="vi">Trang chủ</span></a>
+    <a href="#vocab">Vocabulary<span class="vi-t in" lang="vi">Từ vựng</span></a>
+    <a href="#grammar">Grammar<span class="vi-t in" lang="vi">Ngữ pháp</span></a>
+    <a href="#dates">Dates<span class="vi-t in" lang="vi">Ngày &amp; tháng</span></a>
+    <a href="#talk">Dialogues<span class="vi-t in" lang="vi">Hội thoại</span></a>
+    <a href="#practice">Practice<span class="vi-t in" lang="vi">Luyện đề</span></a>
+    <a href="#exam">Mock test<span class="vi-t in" lang="vi">Đề thi thử</span></a>
+    <a href="#copy">Copy<span class="vi-t in" lang="vi">Tập chép</span></a>
+    <a href="#games">Games<span class="vi-t in" lang="vi">Trò chơi</span></a>
+    <a href="#answers" class="ans-link">🔒 Answers<span class="vi-t in" lang="vi">Đáp án</span></a>
   </div>
 </nav>
 
 <main class="wrap">
   <section id="vocab">
-    <div class="sec-head"><h2>Từ vựng theo chủ đề</h2><span class="en">Vocabulary</span>
-      <p class="muted">Chọn chủ đề, bấm vào thẻ để nghe đọc. Bên dưới có câu mẫu và trò "Đố nhanh" để các em tự kiểm tra.</p></div>
-    <div class="chips" id="topicChips" role="group" aria-label="Chủ đề"></div>
+    <div class="sec-head"><h2>Vocabulary<span class="vi-t in" lang="vi">Từ vựng theo chủ đề</span></h2>
+      <p class="muted">Choose a topic and tap a card to listen. Then read the example sentences and play the quick quiz.<span class="vi-t" lang="vi">Chọn chủ đề, bấm vào thẻ để nghe đọc. Bên dưới có câu mẫu và trò "Đố nhanh" để các em tự kiểm tra.</span></p></div>
+    <div class="chips" id="topicChips" role="group" aria-label="Topics"></div>
     <div class="words" id="words"></div>
     <div class="sentences" id="topicSentences"></div>
     <div class="quiz-box" id="vQuiz" aria-live="polite"></div>
   </section>
 
   <section id="grammar">
-    <div class="sec-head"><h2>Ngữ pháp trọng tâm</h2><span class="en">Grammar</span>
-      <p class="muted">Giới từ vẽ thành tranh, 4 thì cần nhớ, bảng hỏi đáp và những bẫy IOE hay gặp.</p></div>
+    <div class="sec-head"><h2>Grammar<span class="vi-t in" lang="vi">Ngữ pháp trọng tâm</span></h2>
+      <p class="muted">Prepositions in pictures, four tenses, questions and answers, and common IOE traps.<span class="vi-t" lang="vi">Giới từ vẽ thành tranh, 4 thì cần nhớ, bảng hỏi đáp và những bẫy IOE hay gặp.</span></p></div>
 
-    <h3 class="sub">Giới từ chỉ vị trí: quả bóng ở đâu?</h3>
+    <h3 class="sub">Where is the ball?<span class="vi-t in" lang="vi">Giới từ chỉ vị trí: quả bóng ở đâu?</span></h3>
     <div class="preps" id="preps"></div>
 
-    <h3 class="sub">AT · ON · IN chỉ thời gian</h3>
+    <h3 class="sub">AT · ON · IN for time<span class="vi-t in" lang="vi">AT · ON · IN chỉ thời gian</span></h3>
     <div class="cols3" id="timePreps"></div>
 
-    <h3 class="sub">4 thì cần nhớ</h3>
+    <h3 class="sub">Four tenses to remember<span class="vi-t in" lang="vi">4 thì cần nhớ</span></h3>
     <div class="tenses" id="tenses"></div>
 
-    <h3 class="sub">Bảng hỏi – đáp hay ra thi</h3>
-    <div class="tbl-wrap"><table class="tbl" id="qaTable"><thead><tr><th>Chủ điểm</th><th>Hỏi</th><th>Đáp</th></tr></thead><tbody></tbody></table></div>
+    <h3 class="sub">Common questions and answers<span class="vi-t in" lang="vi">Bảng hỏi – đáp hay ra thi</span></h3>
+    <div class="tbl-wrap"><table class="tbl" id="qaTable"><thead><tr><th>Topic<span class="vi-t in" lang="vi">Chủ điểm</span></th><th>Question<span class="vi-t in" lang="vi">Hỏi</span></th><th>Answer<span class="vi-t in" lang="vi">Đáp</span></th></tr></thead><tbody></tbody></table></div>
 
-    <h3 class="sub">Bẫy IOE</h3>
+    <h3 class="sub">IOE traps<span class="vi-t in" lang="vi">Bẫy IOE</span></h3>
     <div class="traps" id="traps"></div>
   </section>
 
   <section id="dates">
-    <div class="sec-head"><h2>Ngày, tháng, số thứ tự</h2><span class="en">Days, Months &amp; Ordinal Numbers</span>
-      <p class="muted">Bấm vào thẻ để nghe đọc. Ô màu đỏ là chỗ các em hay viết sai.</p></div>
+    <div class="sec-head"><h2>Days, Months &amp; Ordinal Numbers<span class="vi-t in" lang="vi">Ngày, tháng, số thứ tự</span></h2>
+      <p class="muted">Tap a card to listen. Be careful with the red notes: many students get these wrong.<span class="vi-t" lang="vi">Bấm vào thẻ để nghe đọc. Ô màu đỏ là chỗ các em hay viết sai.</span></p></div>
 
-    <h3 class="sub">Thứ trong tuần</h3>
+    <h3 class="sub">Days of the week<span class="vi-t in" lang="vi">Thứ trong tuần</span></h3>
     <div class="days" id="days"></div>
 
-    <h3 class="sub">12 tháng trong năm</h3>
+    <h3 class="sub">Months of the year<span class="vi-t in" lang="vi">12 tháng trong năm</span></h3>
     <div class="legend" id="qLegend"></div>
     <div class="months" id="months"></div>
     <div class="fist">
-      <h3>✊ Mẹo nắm tay: tháng nào có 31 ngày?</h3>
-      <p class="muted">Nắm tay lại, đếm từ trái sang phải. Khớp xương nhô lên là tháng 31 ngày, chỗ lõm là tháng 30 ngày (riêng February chỉ 28 hoặc 29 ngày). Hết một vòng thì đếm lại từ khớp đầu tiên.</p>
+      <h3>✊ Knuckle trick: which months have 31 days?<span class="vi-t in" lang="vi">Mẹo nắm tay: tháng nào có 31 ngày?</span></h3>
+      <p class="muted">Make a fist and count from left to right. A knuckle is a month with 31 days. A dip is a month with 30 days, but February has only 28 or 29. When you run out of knuckles, go back to the first one.<span class="vi-t" lang="vi">Nắm tay lại, đếm từ trái sang phải. Khớp xương nhô lên là tháng 31 ngày, chỗ lõm là tháng 30 ngày (riêng February chỉ 28 hoặc 29 ngày). Hết một vòng thì đếm lại từ khớp đầu tiên.</span></p>
       <div class="rows" id="fist"></div>
     </div>
 
-    <h3 class="sub">Số thứ tự (dùng cho ngày)</h3>
-    <p class="muted" style="margin-bottom:10px">1st, 2nd, 3rd đặc biệt. Từ 4th trở đi thêm "-th". Ô đỏ là chữ hay viết sai.</p>
+    <h3 class="sub">Ordinal numbers (for dates)<span class="vi-t in" lang="vi">Số thứ tự (dùng cho ngày)</span></h3>
+    <p class="muted" style="margin-bottom:10px">1st, 2nd and 3rd are special. From 4th on, most numbers end in "-th". Be careful with the red ones.<span class="vi-t" lang="vi">1st, 2nd, 3rd đặc biệt. Từ 4th trở đi thêm "-th". Ô đỏ là chữ hay viết sai.</span></p>
     <div class="ordinals" id="ordinals"></div>
 
-    <h3 class="sub">Các dạng câu hỏi hay gặp</h3>
+    <h3 class="sub">Common questions about dates<span class="vi-t in" lang="vi">Các dạng câu hỏi hay gặp</span></h3>
     <div class="qa" id="dateQA"></div>
   </section>
 
   <section id="talk">
-    <div class="sec-head"><h2>Hội thoại &amp; đoạn văn</h2><span class="en">Dialogues</span>
-      <p class="muted">Bấm "Nghe cả bài" để nghe, hoặc bấm từng câu. Bấm "Xem nghĩa" khi cần. Gợi ý: chia vai cho hai bạn đọc to.</p></div>
+    <div class="sec-head"><h2>Dialogues<span class="vi-t in" lang="vi">Hội thoại &amp; đoạn văn</span></h2>
+      <p class="muted">Tap "Listen to all" or tap one line. Tap "Show meaning" if you need help. Then read it aloud with a friend.<span class="vi-t" lang="vi">Bấm "Nghe cả bài" để nghe, hoặc bấm từng câu. Bấm "Xem nghĩa" khi cần. Gợi ý: chia vai cho hai bạn đọc to.</span></p></div>
     <div class="dialogs" id="dialogs"></div>
   </section>
 
   <section id="practice">
-    <div class="sec-head"><h2>Luyện đề</h2><span class="en">Practice</span>
-      <p class="muted">Đủ 5 dạng bài hay gặp trong đề IOE cấp trường. Máy chấm ngay, sai thì làm lại được.</p></div>
+    <div class="sec-head"><h2>Practice<span class="vi-t in" lang="vi">Luyện đề</span></h2>
+      <p class="muted">Five kinds of questions from the IOE school round. Check your answers right away and try again.<span class="vi-t" lang="vi">Đủ 5 dạng bài hay gặp trong đề IOE cấp trường. Máy chấm ngay, sai thì làm lại được.</span></p></div>
     <div class="tabs" id="pTabs" role="tablist"></div>
     <div class="panel" id="pPanel"></div>
   </section>
 
   <section id="exam">
-    <div class="sec-head"><h2>Đề thi thử IOE</h2><span class="en">Practice tests · School round</span>
-      <p class="muted">Mỗi đề 30 câu, làm trong 30 phút, giống dạng đề IOE cấp trường: nghe, điền chữ cái, trắc nghiệm, điền từ, sắp xếp câu, đọc hiểu, chọn câu đáp. Làm hết rồi bấm "Nộp bài" để xem điểm.</p></div>
-    <div class="chips" id="examSets" role="group" aria-label="Chọn đề"></div>
+    <div class="sec-head"><h2>Practice tests · School round<span class="vi-t in" lang="vi">Đề thi thử IOE</span></h2>
+      <p class="muted">Each test has 30 questions and takes 30 minutes, like the IOE school round. Answer all the questions, then tap "Submit" to see your score.<span class="vi-t" lang="vi">Mỗi đề 30 câu, làm trong 30 phút, giống dạng đề IOE cấp trường: nghe, điền chữ cái, trắc nghiệm, điền từ, sắp xếp câu, đọc hiểu, chọn câu đáp. Làm hết rồi bấm "Nộp bài" để xem điểm.</span></p></div>
+    <div class="chips" id="examSets" role="group" aria-label="Tests"></div>
     <div class="panel exam" id="examBox"></div>
   </section>
 
   <section id="copy">
-    <div class="sec-head"><h2>Tập chép mẫu câu</h2><span class="en">Copy &amp; write</span>
-      <p class="muted">Mỗi câu chép 2–3 lần. Bấm "In phiếu tập chép" để in ra giấy, phiếu có sẵn dòng kẻ để viết.</p></div>
+    <div class="sec-head"><h2>Copy &amp; write<span class="vi-t in" lang="vi">Tập chép mẫu câu</span></h2>
+      <p class="muted">Copy each sentence two or three times. Tap "Print the worksheet" for a page with lines to write on.<span class="vi-t" lang="vi">Mỗi câu chép 2–3 lần. Bấm "In phiếu tập chép" để in ra giấy, phiếu có sẵn dòng kẻ để viết.</span></p></div>
     <div class="row-tools">
-      <button class="btn primary" id="printCopy">🖨️ In phiếu tập chép (khổ A4)</button>
-      <label class="muted"><input type="checkbox" id="copyVi" checked> Hiện nghĩa tiếng Việt</label>
+      <button class="btn primary" id="printCopy">🖨️ Print the worksheet (A4)<span class="vi-t in" lang="vi">In phiếu tập chép (khổ A4)</span></button>
+      <label class="muted"><input type="checkbox" id="copyVi" checked> Show Vietnamese meanings<span class="vi-t in" lang="vi">Hiện nghĩa tiếng Việt</span></label>
     </div>
     <div id="copyBody"></div>
   </section>
 
   <section id="games">
-    <div class="sec-head"><h2>Game ôn thêm</h2><span class="en">More games</span>
-      <p class="muted">Các trò chơi trên Wordwall và trang ôn 11 chủ đề, mở trong tab mới.</p></div>
+    <div class="sec-head"><h2>More games<span class="vi-t in" lang="vi">Game ôn thêm</span></h2>
+      <p class="muted">Games on Wordwall and other websites. They open in a new tab.<span class="vi-t" lang="vi">Các trò chơi trên Wordwall và trang ôn 11 chủ đề, mở trong tab mới.</span></p></div>
     <div class="games" id="gameLinks"></div>
   </section>
 
   <section id="answers">
-    <div class="sec-head"><h2>Đáp án</h2><span class="en">Answer key</span>
-      <p class="muted">Bảng đáp án toàn bộ phần Luyện đề, dành cho giáo viên và phụ huynh.</p></div>
+    <div class="sec-head"><h2>Answer key<span class="vi-t in" lang="vi">Đáp án</span></h2>
+      <p class="muted">All the answers, for teachers and parents.<span class="vi-t" lang="vi">Bảng đáp án toàn bộ phần Luyện đề, dành cho giáo viên và phụ huynh.</span></p></div>
     <div id="answerBox"></div>
   </section>
 
-  <footer>Tài liệu ôn thi IOE Tiếng Anh lớp 4. <a href="../index.html">← Về trang chủ</a></footer>
+  <footer>Tài liệu ôn thi IOE Tiếng Anh lớp 4. <a href="../index.html">← Home<span class="vi-t in" lang="vi">Về trang chủ</span></a></footer>
 </main>
 
+<script src="../assets/bilingual.js?v=20261229nc"></script>
 <script src="../assets/pin.js?v=20261127e"></script>
 <script>
 (function(){
 "use strict";
 const $=(s,r=document)=>r.querySelector(s);
+/* Câu lệnh, nút: tiếng Anh; nghĩa tiếng Việt chỉ hiện khi bật Song ngữ */
+function T(e,v,b){return e+'<span class="vi-t'+(b?'':' in')+'" lang="vi">'+v+'</span>'}
+function ask(e,v){return confirm(e+(window.LopHocBi&&LopHocBi.on()?'\n'+v:''))}
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
@@ -469,7 +475,7 @@ function speak(text,opt){
   if(opt.onend){u.onend=opt.onend;u.onerror=opt.onend;}
   speechSynthesis.speak(u);
 }
-const sayBtn=(text,label)=>`<button class="say" type="button" data-say="${esc(text)}" aria-label="Nghe: ${esc(label||text)}">${SPK}</button>`;
+const sayBtn=(text,label)=>`<button class="say" type="button" data-say="${esc(text)}" aria-label="Listen: ${esc(label||text)}">${SPK}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say);}});
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -583,16 +589,17 @@ const TOPICS=[
 ];
 
 let curTopic=TOPICS[0];
+const TOPIC_EN={family:'Family &amp; jobs',school:'School &amp; subjects',home:'Home &amp; objects',toys:'Toys',body:'My body',animals:'Animals',food:'Food &amp; drinks',clothes:'Clothes &amp; weather',actions:'Activities &amp; hobbies',countries:'Countries &amp; nationalities',places:'Places',adj:'Describing words'};
 function renderTopicChips(){
   const box=$('#topicChips');
-  box.innerHTML=TOPICS.map(t=>`<button class="chip" type="button" data-topic="${t.id}" aria-pressed="${t===curTopic}">${t.ic} ${esc(t.name)}</button>`).join('');
+  box.innerHTML=TOPICS.map(t=>`<button class="chip" type="button" data-topic="${t.id}" aria-pressed="${t===curTopic}">${t.ic} ${T(TOPIC_EN[t.id],esc(t.name))}</button>`).join('');
 }
 function renderWords(){
   const parse=s=>{const [ic,w,v]=s.split('|');return {ic,w,v}};
   $('#words').innerHTML=curTopic.words.map(parse).map(o=>`<button class="word" type="button" data-word="${esc(o.w)}"><span class="ic" aria-hidden="true">${o.ic}</span><span class="w">${esc(o.w)}</span><span class="v">${esc(o.v)}</span></button>`).join('');
   const s=curTopic.sentences||[];
   $('#topicSentences').hidden=!s.length;
-  $('#topicSentences').innerHTML='<h4>Câu mẫu</h4>'+s.map(([en,vi])=>`<div class="line">${sayBtn(en)}<div class="t">${esc(en)}<small>${esc(vi)}</small></div></div>`).join('');
+  $('#topicSentences').innerHTML='<h4>Example sentences<span class="vi-t in" lang="vi">Câu mẫu</span></h4>'+s.map(([en,vi])=>`<div class="line">${sayBtn(en)}<div class="t">${esc(en)}<small>${esc(vi)}</small></div></div>`).join('');
   newQuiz();
 }
 $('#topicChips').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(!b)return;curTopic=TOPICS.find(t=>t.id===b.dataset.topic);renderTopicChips();renderWords();});
@@ -601,22 +608,23 @@ $('#words').addEventListener('click',e=>{const b=e.target.closest('.word');if(!b
   speak(w,{onstart:()=>b.classList.add('speaking'),onend:()=>b.classList.remove('speaking')});});
 
 let qScore={ok:0,total:0};
+const qText=()=>T(`✅ ${qScore.ok}/${qScore.total} correct`,'câu đúng');
 function newQuiz(){
   const list=curTopic.words.map(s=>s.split('|'));
   const pick=list[Math.floor(Math.random()*list.length)];
   const others=shuffle(list.filter(x=>x[1]!==pick[1]&&x[2]!==pick[2])).slice(0,3);
   const opts=shuffle([pick,...others]);
   const box=$('#vQuiz');
-  box.innerHTML=`<div class="q"><span class="ic" aria-hidden="true">${pick[0]}</span><div><small class="muted">Đố nhanh: tiếng Anh là gì?</small><br><b>${esc(pick[2])}</b></div></div>
+  box.innerHTML=`<div class="q"><span class="ic" aria-hidden="true">${pick[0]}</span><div><small class="muted">Quick quiz: what is it in English?<span class="vi-t in" lang="vi">Đố nhanh: tiếng Anh là gì?</span></small><br><b>${esc(pick[2])}</b></div></div>
     <div class="opts">${opts.map(o=>`<button class="opt" type="button" data-ans="${esc(o[1])}">${esc(o[1])}</button>`).join('')}</div>
-    <span class="score">Đúng ${qScore.ok}/${qScore.total}</span>`;
+    <span class="score">${qText()}</span>`;
   box.dataset.answer=pick[1]; box.dataset.done='';
 }
 $('#vQuiz').addEventListener('click',e=>{
   const b=e.target.closest('.opt');const box=$('#vQuiz');if(!b||box.dataset.done)return;
   const right=b.dataset.ans===box.dataset.answer;
   if(right){b.classList.add('right');box.dataset.done='1';qScore.total++;qScore.ok+=box.dataset.missed?0:1;box.dataset.missed='';
-    speak(b.dataset.ans);$('.score',box).textContent=`Đúng ${qScore.ok}/${qScore.total}`;setTimeout(newQuiz,1300);}
+    speak(b.dataset.ans);$('.score',box).innerHTML=qText();setTimeout(newQuiz,1300);}
   else{b.classList.add('wrong');box.dataset.missed='1';}
 });
 
@@ -744,7 +752,7 @@ const SPC=['--sky','--lacquer','--jade','--gold'];
 $('#dialogs').innerHTML=DLG.map((d,i)=>{
   const who=[...new Set(d.lines.map(l=>l[0]).filter(Boolean))];
   return `<article class="dlg" data-i="${i}"><header><div><h3>${i+1}. ${esc(d.t)}</h3><span class="muted">${esc(d.vi)}</span><p class="goal">🎯 ${esc(d.goal)}</p></div><span class="ic" aria-hidden="true">${d.ic}</span></header>
-  <div class="tools"><button class="btn primary" type="button" data-play>▶ Nghe cả bài</button><button class="btn" type="button" data-vi aria-pressed="false">Xem nghĩa</button></div>
+  <div class="tools"><button class="btn primary" type="button" data-play>▶ Listen to all<span class="vi-t in" lang="vi">Nghe cả bài</span></button><button class="btn" type="button" data-vi aria-pressed="false">Show meaning<span class="vi-t in" lang="vi">Xem nghĩa</span></button></div>
   <div>${d.lines.map((l,j)=>{const w=who.indexOf(l[0]);return `<div class="turn${l[0]?'':' narr'}" data-j="${j}" style="--c:var(${SPC[Math.max(w,0)%4]})" role="button" tabindex="0"><span class="who">${esc(l[0]||'📖')}</span><span>${esc(l[1])}</span><span class="vi">${esc(l[2])}</span></div>`}).join('')}</div></article>`;}).join('');
 function playLine(card,j,queue){
   const d=DLG[card.dataset.i];const l=d.lines[j];const who=[...new Set(d.lines.map(x=>x[0]).filter(Boolean))];
@@ -753,7 +761,7 @@ function playLine(card,j,queue){
 }
 $('#dialogs').addEventListener('click',e=>{
   const card=e.target.closest('.dlg');if(!card)return;
-  if(e.target.closest('[data-vi]')){const b=e.target.closest('[data-vi]');const on=card.classList.toggle('show-vi');b.setAttribute('aria-pressed',on);b.textContent=on?'Ẩn nghĩa':'Xem nghĩa';return;}
+  if(e.target.closest('[data-vi]')){const b=e.target.closest('[data-vi]');const on=card.classList.toggle('show-vi');b.setAttribute('aria-pressed',on);b.innerHTML=on?T('Hide meaning','Ẩn nghĩa'):T('Show meaning','Xem nghĩa');return;}
   if(e.target.closest('[data-play]')){if(hasSpeech)speechSynthesis.cancel();DLG[card.dataset.i].lines.forEach((_,j)=>playLine(card,j,true));return;}
   const t=e.target.closest('.turn');if(t)playLine(card,+t.dataset.j,false);
 });
@@ -854,25 +862,25 @@ const ERR=[
 
 /* ---------- Practice UI ---------- */
 const MODES=[
- {id:'fill',name:'✏️ Điền chữ cái',n:FILL.length,tip:'Gõ một chữ cái còn thiếu vào ô.'},
- {id:'order',name:'🧩 Sắp xếp câu',n:ORDER.length,tip:'Bấm lần lượt các từ để ghép thành câu. Bấm vào từ đã chọn để trả lại.'},
- {id:'mcq',name:'🔘 Trắc nghiệm',n:MCQ.length,tip:'Chọn đáp án đúng.'},
- {id:'verb',name:'🔁 Chia động từ',n:VERB.length,tip:'Gõ dạng đúng của động từ trong ngoặc rồi bấm Kiểm tra (hoặc Enter).'},
- {id:'err',name:'🔍 Tìm lỗi sai',n:ERR.length,tip:'Bấm vào từ bị sai trong câu.'}];
+ {id:'fill',name:T('✏️ Missing letters','Điền chữ cái'),n:FILL.length,tip:T('Type the missing letter in the box.','Gõ một chữ cái còn thiếu vào ô.',1)},
+ {id:'order',name:T('🧩 Word order','Sắp xếp câu'),n:ORDER.length,tip:T('Tap the words in the right order to make a sentence. Tap a word again to put it back.','Bấm lần lượt các từ để ghép thành câu. Bấm vào từ đã chọn để trả lại.',1)},
+ {id:'mcq',name:T('🔘 Multiple choice','Trắc nghiệm'),n:MCQ.length,tip:T('Choose the correct answer.','Chọn đáp án đúng.',1)},
+ {id:'verb',name:T('🔁 Verb forms','Chia động từ'),n:VERB.length,tip:T('Type the correct form of the verb in brackets, then tap Check (or press Enter).','Gõ dạng đúng của động từ trong ngoặc rồi bấm Check (hoặc Enter).',1)},
+ {id:'err',name:T('🔍 Find the mistake','Tìm lỗi sai'),n:ERR.length,tip:T('Tap the wrong word in the sentence.','Bấm vào từ bị sai trong câu.',1)}];
 let mode='fill'; const done={};
 function renderTabs(){ $('#pTabs').innerHTML=MODES.map(m=>`<button class="chip" type="button" role="tab" data-mode="${m.id}" aria-selected="${m.id===mode}" aria-pressed="${m.id===mode}">${m.name} <small>(${m.n})</small></button>`).join(''); }
 $('#pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;renderTabs();renderPanel();});
-function scoreText(){const m=MODES.find(x=>x.id===mode);const s=done[mode]||{};const ok=Object.values(s).filter(v=>v==='ok').length;return `Đúng ngay lần đầu: ${ok}/${m.n}`;}
-function mark(i,first){done[mode]=done[mode]||{};if(!(i in done[mode]))done[mode][i]=first?'ok':'retry';else if(done[mode][i]==='miss'&&first===true){done[mode][i]='retry';}$('#pScore').textContent=scoreText();}
+function scoreText(){const m=MODES.find(x=>x.id===mode);const s=done[mode]||{};const ok=Object.values(s).filter(v=>v==='ok').length;return T(`Right first time: ${ok}/${m.n}`,'đúng ngay lần đầu');}
+function mark(i,first){done[mode]=done[mode]||{};if(!(i in done[mode]))done[mode][i]=first?'ok':'retry';else if(done[mode][i]==='miss'&&first===true){done[mode][i]='retry';}$('#pScore').innerHTML=scoreText();}
 function miss(i){done[mode]=done[mode]||{};if(!(i in done[mode]))done[mode][i]='miss';}
 function explainHTML(text,bad){return `<div class="explain ${bad?'bad':''}"><span>${text}</span></div>`;}
 function renderPanel(){
   const m=MODES.find(x=>x.id===mode); done[mode]={};
-  let html=`<div class="head"><p class="muted">${m.tip}</p><div class="row-tools" style="margin:0"><span class="score" id="pScore">${scoreText()}</span><button class="btn" type="button" id="pReset">↺ Làm lại</button></div></div><ol class="items">`;
-  if(mode==='fill') html+=FILL.map(([s],i)=>`<li class="item" data-i="${i}"><div class="stem"><span>${esc(s).replace(/(\S*)_(\S*)/,'<span style="white-space:nowrap">$1<input class="blank" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chữ cái còn thiếu">$2</span>')}</span></div></li>`).join('');
-  if(mode==='order') html+=ORDER.map(([w],i)=>{let sh=shuffle(w.map((x,k)=>k));return `<li class="item" data-i="${i}"><div class="stem"><span class="muted">${esc(w.join(' / '))}</span></div><div class="row"><div class="built" aria-label="Câu của em"></div></div><div class="row"><div class="tray">${sh.map(k=>`<button class="tile" type="button" data-k="${k}">${esc(w[k])}</button>`).join('')}</div><button class="btn check" type="button" data-check>Kiểm tra</button></div></li>`}).join('');
+  let html=`<div class="head"><p class="muted">${m.tip}</p><div class="row-tools" style="margin:0"><span class="score" id="pScore">${scoreText()}</span><button class="btn" type="button" id="pReset">↺ Start again<span class="vi-t in" lang="vi">Làm lại</span></button></div></div><ol class="items">`;
+  if(mode==='fill') html+=FILL.map(([s],i)=>`<li class="item" data-i="${i}"><div class="stem"><span>${esc(s).replace(/(\S*)_(\S*)/,'<span style="white-space:nowrap">$1<input class="blank" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing letter">$2</span>')}</span></div></li>`).join('');
+  if(mode==='order') html+=ORDER.map(([w],i)=>{let sh=shuffle(w.map((x,k)=>k));return `<li class="item" data-i="${i}"><div class="stem"><span class="muted">${esc(w.join(' / '))}</span></div><div class="row"><div class="built" aria-label="Your sentence"></div></div><div class="row"><div class="tray">${sh.map(k=>`<button class="tile" type="button" data-k="${k}">${esc(w[k])}</button>`).join('')}</div><button class="btn check" type="button" data-check>Check<span class="vi-t in" lang="vi">Kiểm tra</span></button></div></li>`}).join('');
   if(mode==='mcq') html+=MCQ.map(([q,o],i)=>`<li class="item" data-i="${i}"><div class="stem"><span>${esc(q)}</span>${sayBtn(q.replace('___','blank'),'câu hỏi')}</div><div class="row">${o.map((x,k)=>`<button class="opt" type="button" data-k="${k}">${String.fromCharCode(65+k)}. ${esc(x)}</button>`).join('')}</div></li>`).join('');
-  if(mode==='verb') html+=VERB.map(([q,a],i)=>{let n=0;const s=esc(q).replace(/___/g,()=>`<input class="vin" data-b="${n++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${n}">`);return `<li class="item" data-i="${i}"><div class="stem"><span>${s}</span></div><div class="row"><button class="btn check" type="button" data-check>Kiểm tra</button></div></li>`}).join('');
+  if(mode==='verb') html+=VERB.map(([q,a],i)=>{let n=0;const s=esc(q).replace(/___/g,()=>`<input class="vin" data-b="${n++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${n}">`);return `<li class="item" data-i="${i}"><div class="stem"><span>${s}</span></div><div class="row"><button class="btn check" type="button" data-check>Check<span class="vi-t in" lang="vi">Kiểm tra</span></button></div></li>`}).join('');
   if(mode==='err') html+=ERR.map(([s],i)=>`<li class="item" data-i="${i}"><div class="stem"><span>${s.split(' ').map((t,k)=>`<button class="tok" type="button" data-k="${k}">${esc(t)}</button>`).join(' ')}</span></div></li>`).join('');
   html+='</ol>';
   $('#pPanel').innerHTML=html;
@@ -903,7 +911,7 @@ $('#pPanel').addEventListener('click',e=>{
   if(mode==='verb'&&e.target.closest('[data-check]')) checkVerb(item,i);
   if(mode==='err'){
     const t=e.target.closest('.tok');if(!t)return;const q=ERR[i];
-    if(q[1].includes(+t.dataset.k)){q[1].forEach(k=>item.querySelector(`.tok[data-k="${k}"]`).classList.add('right'));item.dataset.solved=1;mark(i,!item.dataset.missed);item.insertAdjacentHTML('beforeend',explainHTML(`✔ Sửa: <b>${esc(q[2])}</b> · ${esc(q[3])}`));}
+    if(q[1].includes(+t.dataset.k)){q[1].forEach(k=>item.querySelector(`.tok[data-k="${k}"]`).classList.add('right'));item.dataset.solved=1;mark(i,!item.dataset.missed);item.insertAdjacentHTML('beforeend',explainHTML(`✔ Correct: <b>${esc(q[2])}</b> · ${esc(q[3])}`));}
     else{t.classList.add('wrong');item.dataset.missed=1;miss(i);shakeIt(t);}
   }
 });
@@ -912,7 +920,7 @@ function checkVerb(item,i){
   ins.forEach((inp,k)=>{const ok=q[1][k].some(a=>norm(a)===norm(inp.value));inp.classList.toggle('right',ok);inp.classList.toggle('wrong',!ok);if(!ok)all=false;});
   if(all){item.dataset.solved=1;ins.forEach(x=>x.readOnly=true);mark(i,!item.dataset.missed);item.querySelector('[data-check]').remove();item.insertAdjacentHTML('beforeend',explainHTML('✔ '+esc(q[2])));}
   else{item.dataset.missed=1;miss(i);
-    if(!item.querySelector('.explain')) item.insertAdjacentHTML('beforeend',`<div class="explain bad"><span>Chưa đúng, thử lại nhé. <button class="btn" type="button" data-show style="padding:0 8px">🔒 Xem đáp án</button></span></div>`);}
+    if(!item.querySelector('.explain')) item.insertAdjacentHTML('beforeend',`<div class="explain bad"><span>Not quite. Try again!<span class="vi-t in" lang="vi">Chưa đúng, thử lại nhé.</span> <button class="btn" type="button" data-show style="padding:0 8px">🔒 Show answer<span class="vi-t in" lang="vi">Xem đáp án</span></button></span></div>`);}
 }
 $('#pPanel').addEventListener('click',e=>{
   const b=e.target.closest('[data-show]');if(!b)return;
@@ -920,7 +928,7 @@ $('#pPanel').addEventListener('click',e=>{
   const item=b.closest('.item');const i=+item.dataset.i;const q=VERB[i];
   item.querySelectorAll('.vin').forEach((inp,k)=>{inp.value=q[1][k][0];inp.classList.remove('wrong');inp.classList.add('right');inp.readOnly=true;});
   item.dataset.solved=1;const c=item.querySelector('[data-check]');if(c)c.remove();
-  b.closest('.explain').outerHTML=explainHTML('Đáp án: '+q[1].map(a=>'<b>'+esc(a[0])+'</b>').join(' / ')+' · '+esc(q[2]),true);
+  b.closest('.explain').outerHTML=explainHTML('Answer: '+q[1].map(a=>'<b>'+esc(a[0])+'</b>').join(' / ')+' · '+esc(q[2]),true);
 });
 $('#pPanel').addEventListener('keydown',e=>{
   if(mode==='verb'&&e.key==='Enter'&&e.target.classList.contains('vin')){e.preventDefault();const item=e.target.closest('.item');if(!item.dataset.solved)checkVerb(item,+item.dataset.i);}
@@ -989,10 +997,10 @@ const PATTERNS=[
  ['Lend … to …',[['Can you lend me your pencil?','Bạn cho mình mượn bút chì được không?'],['She lends her pen to Linda.','Cô ấy cho Linda mượn bút.']]]];
 const copyLine=(en,vi,tag)=>`<div class="line">${sayBtn(en)}<div class="t">${tag||''}${esc(en)}<small class="cvi">${esc(vi)}</small><div class="write-lines"></div></div></div>`;
 $('#copyBody').innerHTML=
- `<h3 class="sub" style="margin-top:0">Phần 1: Mẫu câu 3 thì theo 11 chủ đề</h3>`+
+ `<h3 class="sub" style="margin-top:0">Part 1: Three tenses in 11 topics<span class="vi-t in" lang="vi">Phần 1: Mẫu câu 3 thì theo 11 chủ đề</span></h3>`+
  COPY_TOPICS.map(([h,list],i)=>`<div class="copy-group"><h4>${i+1}. ${esc(h)}</h4><div class="copy-list">${list.map((x,k)=>copyLine(x[0],x[1],TENSE_TAG[k])).join('')}</div></div>`).join('')+
- `<h3 class="sub">Phần 2: 37 dạng câu hay ra thi</h3>`+
- PATTERNS.map(([h,list],i)=>`<div class="copy-group"><h4>Dạng ${i+1}: ${esc(h)}</h4><div class="copy-list">${list.map(x=>copyLine(x[0],x[1])).join('')}</div></div>`).join('');
+ `<h3 class="sub">Part 2: 37 common sentence patterns<span class="vi-t in" lang="vi">Phần 2: 37 dạng câu hay ra thi</span></h3>`+
+ PATTERNS.map(([h,list],i)=>`<div class="copy-group"><h4>Pattern ${i+1}: ${esc(h)}</h4><div class="copy-list">${list.map(x=>copyLine(x[0],x[1])).join('')}</div></div>`).join('');
 $('#copyVi').addEventListener('change',e=>{document.querySelectorAll('.cvi').forEach(s=>s.hidden=!e.target.checked);});
 /* Phiếu tập chép khổ A4: mở trang riêng dùng phông chữ có sẵn trong máy (Times New Roman) để in không lỗi font */
 function sheetHTML(){
@@ -1082,14 +1090,14 @@ $('#gameLinks').innerHTML=GAMES.map(([ic,t,d,u])=>`<a class="game" href="${u}" t
 /* ---------- Stats + init ---------- */
 const nWords=TOPICS.reduce((a,t)=>a+t.words.length,0);
 const nPractice=FILL.length+ORDER.length+MCQ.length+VERB.length+ERR.length;
-$('#stats').innerHTML=`<span class="stat"><b>${nWords}</b>words <small>từ vựng</small></span><span class="stat"><b>${DLG.length}</b>dialogues <small>hội thoại</small></span><span class="stat"><b>${nPractice}</b>questions <small>câu luyện</small></span><span class="stat"><b>${PATTERNS.length}</b>patterns <small>dạng câu</small></span>`;
+$('#stats').innerHTML=`<span class="stat"><b>${nWords}</b>words <span class="vi-t in" lang="vi">từ vựng</span></span><span class="stat"><b>${DLG.length}</b>dialogues <span class="vi-t in" lang="vi">hội thoại</span></span><span class="stat"><b>${nPractice}</b>questions <span class="vi-t in" lang="vi">câu luyện</span></span><span class="stat"><b>${PATTERNS.length}</b>patterns <span class="vi-t in" lang="vi">dạng câu</span></span>`;
 renderTopicChips();renderWords();renderTabs();renderPanel();
 
 /* ---------- Practice tests (original questions in IOE school-round format) ---------- */
 const PART={listen:'Part 1 · Listen and choose',letter:'Part 2 · Choose the missing letter',mc:'Part 3 · Choose the correct answer',fill:'Part 4 · Fill in the blank with ONE word',order:'Part 5 · Put the parts in the correct order',read:'Part 6 · Read and choose',talk:'Part 7 · What do you say?'};
 const LQ='Listen and choose the word you hear.', LA='Listen and choose the correct answer.';
 const EXAMS=[
- {name:'Đề 1',theme:'Trường lớp, quốc gia, ngày tháng',
+ {name:'Test 1',theme:'School, countries, dates',themeV:'Trường lớp, quốc gia, ngày tháng',
   passage:"Hi, my name is Akiko. I'm from Tokyo, Japan. I'm nine years old and I'm in Class 4B. My birthday is on the fifth of March. I go to school from Monday to Friday. I have English on Tuesdays and Thursdays. My favourite subject is Music because I like singing.",
   qs:[
   {t:'listen',say:'nationality',q:LQ,o:['national','nationality','nature'],a:1},
@@ -1122,7 +1130,7 @@ const EXAMS=[
   {t:'read',q:'Why does she like Music?',o:['Because she likes singing.','Because she likes dancing.','Because she likes drawing.'],a:0},
   {t:'talk',q:'A: Nice to meet you.\nB: ______',o:['Nice to meet you, too.',"I'm fine, thank you.",'Goodbye.'],a:0},
   {t:'talk',q:'A: Can I borrow your pen?\nB: ______',o:['Sure. Here you are.','Yes, I do.',"No, I don't."],a:0}]},
- {name:'Đề 2',theme:'Gia đình, nghề nghiệp, đồ ăn, ngôi nhà',
+ {name:'Test 2',theme:'Family, jobs, food, home',themeV:'Gia đình, nghề nghiệp, đồ ăn, ngôi nhà',
   passage:'My name is Minh. There are four people in my family: my father, my mother, my sister and me. My father is a farmer. He works on a farm near our house. My mother is a teacher at a primary school. My sister is a student. We usually have dinner together at seven o\'clock in the evening.',
   qs:[
   {t:'listen',say:'kitchen',q:LQ,o:['kitchen','chicken','kitten'],a:0},
@@ -1155,7 +1163,7 @@ const EXAMS=[
   {t:'read',q:'What time do they usually have dinner?',o:["At six o'clock.","At seven o'clock.","At eight o'clock."],a:1},
   {t:'talk',q:"A: What's the matter with you?\nB: ______",o:['I have a headache.',"It's a book.","I'm nine."],a:0},
   {t:'talk',q:'A: Thank you very much.\nB: ______',o:["You're welcome.",'Yes, please.',"I'm fine."],a:0}]},
- {name:'Đề 3',theme:'Động vật, địa điểm, quần áo, quá khứ, dự định',
+ {name:'Test 3',theme:'Animals, places, clothes, the past, plans',themeV:'Động vật, địa điểm, quần áo, quá khứ, dự định',
   passage:"Last Sunday, Nam and his family went to the zoo. They went there by bus. Nam saw many animals. The monkeys were very funny. They were jumping and swinging. The elephants were big and strong. Nam's sister liked the peacocks because they were beautiful. At noon, they had lunch near the lake. They were tired but very happy.",
   qs:[
   {t:'listen',say:'giraffe',q:LQ,o:['gorilla','giraffe','goldfish'],a:1},
@@ -1198,7 +1206,7 @@ function examCorrect(q,v){
   return v===q.a;
 }
 function examShowAnswer(q,v){
-  if(v==null||v===''||(Array.isArray(v)&&!v.length))return '(chưa làm)';
+  if(v==null||v===''||(Array.isArray(v)&&!v.length))return '(no answer)';
   if(q.t==='fill')return v;
   if(q.t==='order')return v.map(k=>q.parts[k]).join(' ');
   return q.o[v];
@@ -1214,48 +1222,48 @@ function startExam(i){
 function tick(){if(!ex||ex.done||ex.retry)return;ex.left--;const t=$('#examBox .timer');if(t){t.textContent=fmt(ex.left);t.classList.toggle('low',ex.left<=120);}if(ex.left<=0)submitExam(true);}
 const fmt=s=>`${String(Math.floor(Math.max(s,0)/60)).padStart(2,'0')}:${String(Math.max(s,0)%60).padStart(2,'0')}`;
 function renderExamSets(){
-  $('#examSets').innerHTML=EXAMS.map((E,i)=>`<button class="chip" type="button" data-set="${i}" aria-pressed="${!!ex&&ex.i===i}">📝 ${E.name}: ${esc(E.theme)}</button>`).join('');
+  $('#examSets').innerHTML=EXAMS.map((E,i)=>`<button class="chip" type="button" data-set="${i}" aria-pressed="${!!ex&&ex.i===i}">📝 ${T(E.name+': '+esc(E.theme),esc(E.themeV))}</button>`).join('');
 }
 function renderExam(){
   const box=$('#examBox');
-  if(!ex){box.innerHTML='<p class="muted">Chọn một đề ở trên để bắt đầu. Đồng hồ 30 phút chạy ngay khi mở đề.</p>';return;}
+  if(!ex){box.innerHTML='<p class="muted">Choose a test above to start. The 30-minute clock starts right away.<span class="vi-t" lang="vi">Chọn một đề ở trên để bắt đầu. Đồng hồ 30 phút chạy ngay khi mở đề.</span></p>';return;}
   const E=EXAMS[ex.i];
   if(ex.done){
     const right=E.qs.filter((q,k)=>examCorrect(q,ex.ans[k])).length;
-    box.innerHTML=`<div class="result"><div class="big">${right}/${E.qs.length}</div><p style="font-size:1.1rem;margin-top:6px">${right*10} / ${E.qs.length*10} điểm · ${right===E.qs.length?'Xuất sắc!':right>=24?'Rất giỏi!':right>=15?'Khá lắm, ôn lại câu sai nhé.':'Cố lên! Làm lại câu sai để nhớ lâu hơn.'}</p>
-      <div class="enav" style="justify-content:center">${right<E.qs.length?'<button class="btn check" type="button" data-ex="retry">Làm lại câu sai</button>':''}<button class="btn" type="button" data-ex="restart">↺ Làm lại cả đề</button></div></div>
-      <p class="muted" style="margin-top:10px">Đáp án đúng xem ở mục <a href="#answers">Đáp án</a> (cần mã PIN).</p>
-      <ul class="rev">${E.qs.map((q,k)=>{const ok=examCorrect(q,ex.ans[k]);return `<li><span class="mk ${ok?'r':'w'}">${ok?'✔':'✘'}</span><span><b>${k+1}.</b> ${esc(q.t==='order'?'Sắp xếp: '+q.parts.join(' / '):q.t==='listen'?'(Nghe) '+q.q:q.q.replace(/\n/g,' '))}<br><small class="muted">Em chọn: ${esc(examShowAnswer(q,ex.ans[k]))}</small></span></li>`}).join('')}</ul>`;
+    box.innerHTML=`<div class="result"><div class="big">${right}/${E.qs.length}</div><p style="font-size:1.1rem;margin-top:6px">${T(right*10+' / '+E.qs.length*10+' points','điểm')} · ${right===E.qs.length?T('Excellent!','Xuất sắc!'):right>=24?T('Great job!','Rất giỏi!'):right>=15?T('Good work! Look at your mistakes again.','Khá lắm, ôn lại câu sai nhé.'):T('Good try! Do the wrong ones again to remember them.','Cố lên! Làm lại câu sai để nhớ lâu hơn.')}</p>
+      <div class="enav" style="justify-content:center">${right<E.qs.length?'<button class="btn check" type="button" data-ex="retry">Try the wrong ones again<span class="vi-t in" lang="vi">Làm lại câu sai</span></button>':''}<button class="btn" type="button" data-ex="restart">↺ Do the whole test again<span class="vi-t in" lang="vi">Làm lại cả đề</span></button></div></div>
+      <p class="muted" style="margin-top:10px">The answers are in <a href="#answers">Answers</a> (PIN needed).<span class="vi-t" lang="vi">Đáp án đúng xem ở mục Answers (cần mã PIN).</span></p>
+      <ul class="rev">${E.qs.map((q,k)=>{const ok=examCorrect(q,ex.ans[k]);return `<li><span class="mk ${ok?'r':'w'}">${ok?'✔':'✘'}</span><span><b>${k+1}.</b> ${esc(q.t==='order'?'Put in order: '+q.parts.join(' / '):q.t==='listen'?'(Listen) '+q.q:q.q.replace(/\n/g,' '))}<br><small class="muted">${T('Your answer:','em chọn')} ${esc(examShowAnswer(q,ex.ans[k]))}</small></span></li>`}).join('')}</ul>`;
     return;
   }
   const k=ex.pos,q=E.qs[k],v=ex.ans[k];
   let body='';
   if(q.t==='read')body+=`<div class="passage">${esc(E.passage)}</div>`;
-  if(q.t==='listen')body+=`<button class="btn primary listen" type="button" data-ex="play">🔊 Nghe</button>`;
-  if(q.t==='order')body+=`<div class="qtext">Sắp xếp các phần thành câu đúng:</div><div class="built" id="exBuilt">${(v||[]).map(p=>`<button class="tile" type="button" data-back="${p}">${esc(q.parts[p])}</button>`).join('')}</div>
+  if(q.t==='listen')body+=`<button class="btn primary listen" type="button" data-ex="play">🔊 Listen<span class="vi-t in" lang="vi">Nghe</span></button>`;
+  if(q.t==='order')body+=`<div class="qtext">Put the parts in the correct order:<span class="vi-t in" lang="vi">Sắp xếp các phần thành câu đúng:</span></div><div class="built" id="exBuilt">${(v||[]).map(p=>`<button class="tile" type="button" data-back="${p}">${esc(q.parts[p])}</button>`).join('')}</div>
      <div class="tray" style="margin-top:8px">${ex.mixed[k].filter(p=>!(v||[]).includes(p)).map(p=>`<button class="tile" type="button" data-take="${p}">${esc(q.parts[p])}</button>`).join('')}</div>`;
-  else if(q.t==='fill')body+=`<div class="qtext">${esc(q.q).replace('___','<input class="vin" id="exFill" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Từ cần điền">')}</div>`;
+  else if(q.t==='fill')body+=`<div class="qtext">${esc(q.q).replace('___','<input class="vin" id="exFill" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your word">')}</div>`;
   else{
     const qt=q.t==='letter'?`Choose the missing letter: <b style="font-size:1.4rem;letter-spacing:.06em">${esc(q.q)}</b>`:esc(q.q).replace(/\n/g,'<br>');
     body+=`<div class="qtext">${qt}</div><div class="eopts">${q.o.map((o,j)=>`<button class="eopt" type="button" data-opt="${j}" aria-pressed="${v===j}"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
   }
   const answered=ex.ans.filter((a,j)=>a!=null&&a!==''&&!(Array.isArray(a)&&!a.length)).length;
-  box.innerHTML=`<div class="ehead"><span><b>${E.name}</b> · Câu ${k+1}/${E.qs.length} · <span class="part">${PART[q.t]}</span></span>${ex.retry?'<span class="muted">Đang làm lại câu sai</span>':`<span class="timer ${ex.left<=120?'low':''}" aria-label="Thời gian còn lại">${fmt(ex.left)}</span>`}</div>
+  box.innerHTML=`<div class="ehead"><span><b>${E.name}</b> · Question ${k+1}/${E.qs.length} · <span class="part">${PART[q.t]}</span></span>${ex.retry?'<span class="muted">Trying the wrong ones again<span class="vi-t in" lang="vi">Đang làm lại câu sai</span></span>':`<span class="timer ${ex.left<=120?'low':''}" aria-label="Time left">${fmt(ex.left)}</span>`}</div>
     ${body}
-    <div class="enav"><button class="btn" type="button" data-ex="prev" ${k===0?'disabled':''}>← Câu trước</button><button class="btn primary" type="button" data-ex="next" ${k===E.qs.length-1?'disabled':''}>Câu tiếp →</button>
-      <span class="muted">Đã làm ${answered}/${E.qs.length}</span><button class="btn check" type="button" data-ex="submit" style="margin-left:auto">Nộp bài</button></div>
-    <div class="edots">${E.qs.map((qq,j)=>{const a=ex.ans[j];const d=a!=null&&a!==''&&!(Array.isArray(a)&&!a.length);return `<button class="edot ${d?'done':''} ${j===k?'cur':''}" type="button" data-go="${j}" aria-label="Câu ${j+1}">${j+1}</button>`}).join('')}</div>`;
+    <div class="enav"><button class="btn" type="button" data-ex="prev" ${k===0?'disabled':''}>← Back<span class="vi-t in" lang="vi">Câu trước</span></button><button class="btn primary" type="button" data-ex="next" ${k===E.qs.length-1?'disabled':''}>Next →<span class="vi-t in" lang="vi">Câu tiếp</span></button>
+      <span class="muted">${T(`${answered}/${E.qs.length} answered`,'đã làm')}</span><button class="btn check" type="button" data-ex="submit" style="margin-left:auto">Submit<span class="vi-t in" lang="vi">Nộp bài</span></button></div>
+    <div class="edots">${E.qs.map((qq,j)=>{const a=ex.ans[j];const d=a!=null&&a!==''&&!(Array.isArray(a)&&!a.length);return `<button class="edot ${d?'done':''} ${j===k?'cur':''}" type="button" data-go="${j}" aria-label="Question ${j+1}">${j+1}</button>`}).join('')}</div>`;
   const f=$('#exFill');if(f){f.value=v||'';}
   /* Không tự phát câu nghe: chỉ đọc khi bấm nút nghe. */
 }
 function submitExam(auto){
   const E=EXAMS[ex.i];const left=ex.ans.filter(a=>a==null||a===''||(Array.isArray(a)&&!a.length)).length;
-  if(!auto&&left&&!confirm(`Còn ${left} câu chưa làm. Em có muốn nộp bài luôn không?`))return;
+  if(!auto&&left&&!ask(`You still have ${left} to answer. Submit anyway?`,`Còn ${left} câu chưa làm. Em có muốn nộp bài luôn không?`))return;
   ex.done=true;ex.retry=false;clearInterval(ex.timer);renderExam();
   $('#exam').scrollIntoView({block:'start'});
 }
 $('#examSets').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;
-  if(ex&&!ex.done&&ex.i!==+b.dataset.set&&!confirm('Đổi sang đề khác? Bài đang làm sẽ bị xóa.'))return;
+  if(ex&&!ex.done&&ex.i!==+b.dataset.set&&!ask('Start another test? You will lose your answers.','Đổi sang đề khác? Bài đang làm sẽ bị xóa.'))return;
   startExam(+b.dataset.set);});
 $('#examBox').addEventListener('click',e=>{
   if(!ex)return;const E=EXAMS[ex.i];const k=ex.pos,q=E.qs[k];
@@ -1290,7 +1298,7 @@ if(window.LopHocPIN){
       ol('🔍 Tìm lỗi sai',ERR.map(([s,k,fix])=>`<b>${esc(fix)}</b>`))+
       EXAMS.map(E=>ol(`📝 Đề thi thử: ${E.name}`,E.qs.map(q=>q.t==='fill'?`<b>${esc(q.a[0])}</b>`:q.t==='order'?`<b>${esc(examOrderAnswer(q))}</b>`:`<b>${'ABCD'[q.a]}. ${esc(q.o[q.a])}</b>${q.t==='listen'&&q.o.length&&q.say.length>15?` <small class="muted">(${esc(q.say)})</small>`:''}`))).join('')+`</div>`;
   });
-  LopHocPIN.onChange(u=>document.querySelectorAll('.ans-link').forEach(a=>a.innerHTML=(u?'🔓':'🔒')+' Answers <small>Đáp án</small>'));
+  LopHocPIN.onChange(u=>document.querySelectorAll('.ans-link').forEach(a=>a.innerHTML=(u?'🔓':'🔒')+' Answers<span class="vi-t in" lang="vi">Đáp án</span>'));
 }
 })();
 </script>

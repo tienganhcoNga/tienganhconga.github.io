@@ -215,78 +215,80 @@ footer{padding-block:40px 32px;color:var(--muted);font-size:.88rem}
 
 @media (max-width:900px){ .months{grid-template-columns:repeat(2,1fr)} .quiz{grid-template-columns:1fr} }
 @media (max-width:640px){ .drum{width:52px}.opts{grid-template-columns:1fr} .months{grid-template-columns:1fr} .ord{grid-template-columns:1fr 1fr} }
+.vi-t{display:none}
+html.bi button .vi-t,html.bi a .vi-t{color:inherit;opacity:.8}html.bi .explain .vi-t{background:none;padding:0}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.nav a.home{background:var(--jade);border-color:var(--jade);color:var(--surface)}</style>
 </head>
-<body>
+<body data-no-vi>
 
 <div class="wrap">
   <header class="hero">
     <div class="drum" aria-label="Mặt trống đồng Đông Sơn"><svg id="drum" viewBox="0 0 300 300" role="img"></svg></div>
     <div class="hero-text">
-      <h1>Vietnamese History <span class="red">IOE</span> Grade 4 <span class="hvi">Sử Việt cho IOE lớp 4</span></h1>
-      <p class="lead">Who, what, when and where, with an English sentence for every event. <span class="hvi">Học theo câu chuyện: ai làm gì, năm nào, ở đâu; mỗi mốc có câu tiếng Anh để đọc to.</span></p>
+      <h1>Vietnamese History <span class="red">IOE</span> Grade 4 <span class="hvi vi-t in" lang="vi">Sử Việt cho IOE lớp 4</span></h1>
+      <p class="lead">Who, what, when and where, with an English sentence for every event. <span class="hvi vi-t in" lang="vi">Học theo câu chuyện: ai làm gì, năm nào, ở đâu; mỗi mốc có câu tiếng Anh để đọc to.</span></p>
     </div>
     <div class="stats" id="stats"></div>
   </header>
 </div>
 
-<nav class="nav" aria-label="Sections · Các phần">
-  <div class="wrap">
-    <a class="home" href="../index.html">← Home <small>Trang chủ</small></a>
-    <a href="#timeline">1. Timeline <small>Dòng thời gian</small></a>
-    <a href="#heroes">2. Who am I? <small>Đoán nhân vật</small></a>
-    <a href="#places">3. Landmarks <small>Địa danh</small></a>
-    <a href="#days">4. Holidays <small>Ngày lễ</small></a>
-    <a href="#tips">5. Tips &amp; words <small>Mẹo nhớ &amp; từ vựng</small></a>
-    <a href="#quiz">6. Practice <small>Luyện đề 45 câu</small></a>
-    <a href="#answers" class="ans-link">🔒 Answers <small>Đáp án</small></a>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap" data-bi-slot="end">
+    <a class="home" href="../index.html">← Home<span class="vi-t in" lang="vi">Trang chủ</span></a>
+    <a href="#timeline">1. Timeline<span class="vi-t in" lang="vi">Dòng thời gian</span></a>
+    <a href="#heroes">2. Who am I?<span class="vi-t in" lang="vi">Đoán nhân vật</span></a>
+    <a href="#places">3. Landmarks<span class="vi-t in" lang="vi">Địa danh</span></a>
+    <a href="#days">4. Holidays<span class="vi-t in" lang="vi">Ngày lễ</span></a>
+    <a href="#tips">5. Tips &amp; words<span class="vi-t in" lang="vi">Mẹo nhớ &amp; từ vựng</span></a>
+    <a href="#quiz">6. Practice<span class="vi-t in" lang="vi">Luyện đề 45 câu</span></a>
+    <a href="#answers" class="ans-link">🔒 Answers<span class="vi-t in" lang="vi">Đáp án</span></a>
   </div>
 </nav>
 
 <main class="wrap">
   <section id="timeline">
     <div class="sec-head">
-      <h2>Dòng thời gian</h2><span class="en">Timeline of Vietnamese history</span>
-      <p class="muted">Đi từ thời các vua Hùng đến ngày nay. Bấm nút loa để nghe câu tiếng Anh (nếu trình duyệt hỗ trợ).</p>
+      <h2>Timeline of Vietnamese history<span class="vi-t in" lang="vi">Dòng thời gian</span></h2>
+      <p class="muted">From the Hung Kings to today. Tap the speaker to listen to the English sentence.<span class="vi-t" lang="vi">Đi từ thời các vua Hùng đến ngày nay. Bấm nút loa để nghe câu tiếng Anh (nếu trình duyệt hỗ trợ).</span></p>
     </div>
     <div id="eras"></div>
   </section>
 
   <section id="heroes">
     <div class="sec-head">
-      <h2>Đoán nhân vật</h2><span class="en">Who am I?</span>
-      <p class="muted">Đọc gợi ý cho cả lớp, cho các em đoán, rồi bấm vào thẻ để lật xem đáp án.</p>
+      <h2>Who am I?<span class="vi-t in" lang="vi">Đoán nhân vật</span></h2>
+      <p class="muted">Read the clue and guess who it is. Then tap the card to check.<span class="vi-t" lang="vi">Đọc gợi ý cho cả lớp, cho các em đoán, rồi bấm vào thẻ để lật xem đáp án.</span></p>
     </div>
     <div class="row-tools">
-      <button class="btn" id="openAll" type="button">Lật tất cả</button>
-      <button class="btn" id="closeAll" type="button">Úp tất cả</button>
+      <button class="btn" id="openAll" type="button">Turn all over<span class="vi-t in" lang="vi">Lật tất cả</span></button>
+      <button class="btn" id="closeAll" type="button">Turn all back<span class="vi-t in" lang="vi">Úp tất cả</span></button>
     </div>
     <div class="cards" id="cards"></div>
   </section>
 
   <section id="places">
     <div class="sec-head">
-      <h2>Địa danh từ Bắc vào Nam</h2><span class="en">Famous landmarks</span>
-      <p class="muted">Mỗi địa danh có câu hỏi IOE hay gặp ở cuối thẻ.</p>
+      <h2>Famous landmarks<span class="vi-t in" lang="vi">Địa danh từ Bắc vào Nam</span></h2>
+      <p class="muted">There is a common IOE question at the bottom of each card.<span class="vi-t" lang="vi">Mỗi địa danh có câu hỏi IOE hay gặp ở cuối thẻ.</span></p>
     </div>
     <div id="regions"></div>
-    <h3 style="margin-top:8px">Di sản được UNESCO ghi danh <span class="en" style="font-family:var(--f-body);font-weight:400;font-size:.95rem">UNESCO heritage</span></h3>
+    <h3 style="margin-top:8px">UNESCO heritage in Vietnam<span class="vi-t in" lang="vi">Di sản được UNESCO ghi danh</span></h3>
     <div class="unesco" id="unesco"></div>
   </section>
 
   <section id="days">
     <div class="sec-head">
-      <h2>Lịch ngày lễ</h2><span class="en">Special days in a year</span>
-      <p class="muted">Đề IOE hay hỏi ngày lễ bằng tiếng Anh, ví dụ: <i>National Day is on September 2nd</i> (đọc là <i>September the second</i>).</p>
+      <h2>Special days in a year<span class="vi-t in" lang="vi">Lịch ngày lễ</span></h2>
+      <p class="muted">IOE tests often ask about holidays. For example: <i>National Day is on September 2nd</i> (say: <i>September the second</i>).<span class="vi-t" lang="vi">Đề IOE hay hỏi ngày lễ bằng tiếng Anh. Chú ý cách đọc ngày.</span></p>
     </div>
     <div class="months" id="months"></div>
   </section>
 
   <section id="tips">
     <div class="sec-head">
-      <h2>Mẹo nhớ nhanh</h2><span class="en">Memory tricks</span>
-      <p class="muted">Những chỗ đề hay gài bẫy, gom lại cho dễ nhớ.</p>
+      <h2>Memory tricks<span class="vi-t in" lang="vi">Mẹo nhớ nhanh</span></h2>
+      <p class="muted">Easy ways to remember the tricky questions.<span class="vi-t in" lang="vi">Những chỗ đề hay gài bẫy, gom lại cho dễ nhớ.</span></p>
     </div>
     <div class="tips">
       <div class="tip"><h3>Hà Nội thích số 10</h3>
@@ -326,40 +328,41 @@ footer{padding-block:40px 32px;color:var(--muted);font-size:.88rem}
         <p>Văn Miếu, Chùa Một Cột, Lăng Bác, Ba Đình, Hồ Hoàn Kiếm: <b>Hà Nội</b>.<br>Đền Hùng: <b>Phú Thọ</b>. Quê Bác: <b>Nghệ An</b>.<br>Kinh đô nhà Nguyễn: <b>Huế</b>. Hội An: <b>TP Đà Nẵng</b>.<br>Dinh Độc Lập: <b>TP Hồ Chí Minh</b>.</p></div>
     </div>
 
-    <h3 style="margin-top:32px">Từ vựng hay gặp <span class="en" style="font-family:var(--f-body);font-weight:400;font-size:.95rem">Key words</span></h3>
+    <h3 style="margin-top:32px">Key words<span class="vi-t in" lang="vi">Từ vựng hay gặp</span></h3>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>Tiếng Anh</th><th>Nghĩa</th><th>Câu ví dụ</th></tr></thead>
+      <thead><tr><th>English<span class="vi-t in" lang="vi">Tiếng Anh</span></th><th>Meaning<span class="vi-t in" lang="vi">Nghĩa</span></th><th>Example<span class="vi-t in" lang="vi">Câu ví dụ</span></th></tr></thead>
       <tbody id="vocab"></tbody>
     </table></div>
   </section>
 
   <section id="quiz">
     <div class="sec-head">
-      <h2>Luyện đề 45 câu</h2><span class="en">Choose the correct answer A, B, C or D</span>
-      <p class="muted">Bấm đáp án (hoặc phím A, B, C, D). Trả lời xong sẽ hiện lời giải ngắn. Có thể trộn câu hoặc chỉ làm lại câu sai.</p>
+      <h2>Choose the correct answer A, B, C or D<span class="vi-t in" lang="vi">Luyện đề 45 câu</span></h2>
+      <p class="muted">Tap an answer or press A, B, C or D. You will see a short note after each question. You can also shuffle the questions or try the wrong ones again.<span class="vi-t" lang="vi">Bấm đáp án (hoặc phím A, B, C, D). Trả lời xong sẽ hiện lời giải ngắn. Có thể trộn câu hoặc chỉ làm lại câu sai.</span></p>
     </div>
     <div class="quiz">
       <div class="qcard" id="qcard"></div>
       <aside class="side">
-        <div class="score"><b id="score" class="num">0</b><span class="muted num" id="scoreOf">/ 45 câu đúng</span></div>
+        <div class="score"><b id="score" class="num">0</b><span class="muted num" id="scoreOf">/ 45 correct</span></div>
         <div class="dots" id="dots"></div>
-        <button class="btn" id="shuffle" type="button">Trộn thứ tự câu hỏi</button>
-        <button class="btn" id="retryWrong" type="button">Chỉ làm lại câu sai</button>
-        <button class="btn" id="reset" type="button">Làm lại từ đầu</button>
-        <a class="btn" href="#answers" style="text-decoration:none;text-align:center">🔒 Bảng đáp án (cho giáo viên)</a>
+        <button class="btn" id="shuffle" type="button">Shuffle the questions<span class="vi-t in" lang="vi">Trộn thứ tự câu hỏi</span></button>
+        <button class="btn" id="retryWrong" type="button">Try the wrong ones again<span class="vi-t in" lang="vi">Chỉ làm lại câu sai</span></button>
+        <button class="btn" id="reset" type="button">Start again<span class="vi-t in" lang="vi">Làm lại từ đầu</span></button>
+        <a class="btn" href="#answers" style="text-decoration:none;text-align:center">🔒 Answer key (for teachers)<span class="vi-t in" lang="vi">Bảng đáp án (cho giáo viên)</span></a>
       </aside>
     </div>
   </section>
 
   <section id="answers">
-    <div class="sec-head"><h2>Đáp án 45 câu</h2><span class="en">Answer key</span>
-      <p class="muted">Dành cho giáo viên và phụ huynh.</p></div>
+    <div class="sec-head"><h2>Answer key<span class="vi-t in" lang="vi">Đáp án 45 câu</span></h2>
+      <p class="muted">For teachers and parents.<span class="vi-t in" lang="vi">Dành cho giáo viên và phụ huynh.</span></p></div>
     <div id="answerBox"></div>
   </section>
 
   <footer>Nội dung theo tài liệu “IOE Grade 4 – Vietnamese History and Landmarks”. Câu 41: từ 1/7/2025 tỉnh Quảng Nam hợp nhất vào TP Đà Nẵng, nên Hội An thuộc TP Đà Nẵng.</footer>
 </main>
 
+<script src="../assets/bilingual.js?v=20261229nc"></script>
 <script src="../assets/pin.js?v=20261127e"></script>
 <script>
 (function(){
@@ -670,13 +673,15 @@ const Q=[
  ["Where is the Independence Palace?",["Ho Chi Minh City","Hanoi","Da Nang","Hue"],0,"Dinh Độc Lập ở TP Hồ Chí Minh."],
  ["Which lake is associated with the legend of King Le Loi?",["West Lake","Hoan Kiem Lake","Ba Be Lake","Xuan Huong Lake"],1,"Hồ Hoàn Kiếm, nơi vua Lê Lợi trả gươm cho Rùa Vàng."]
 ];
+/* Câu lệnh, nút: tiếng Anh; nghĩa tiếng Việt chỉ hiện khi bật Song ngữ */
+function T(e,v,b){return e+'<span class="vi-t'+(b?'':' in')+'" lang="vi">'+v+'</span>'}
 const L='ABCD';
 let order=Q.map((_,i)=>i), pos=0, picks={};
 const total=()=>order.length;
 function renderDots(){
-  $('#dots').innerHTML=order.map((qi,i)=>{const p=picks[qi];const cls=p===undefined?'':(p===Q[qi][2]?'r':'w');return `<button type="button" class="dot num ${cls} ${i===pos?'cur':''}" data-p="${i}" aria-label="Câu ${qi+1}">${qi+1}</button>`}).join('');
+  $('#dots').innerHTML=order.map((qi,i)=>{const p=picks[qi];const cls=p===undefined?'':(p===Q[qi][2]?'r':'w');return `<button type="button" class="dot num ${cls} ${i===pos?'cur':''}" data-p="${i}" aria-label="Question ${qi+1}">${qi+1}</button>`}).join('');
   const right=order.filter(qi=>picks[qi]===Q[qi][2]).length;
-  $('#score').textContent=right; $('#scoreOf').textContent=`/ ${total()} câu đúng`;
+  $('#score').textContent=right; $('#scoreOf').innerHTML=T(`/ ${total()} correct`,'câu đúng');
 }
 function render(){
   renderDots();
@@ -685,18 +690,18 @@ function render(){
     const right=order.filter(qi=>picks[qi]===Q[qi][2]).length;
     const wrong=total()-right;
     $('#qcard').innerHTML=`<div class="done"><div class="big num">${right}/${total()}</div>
-      <p style="font-size:1.15rem;margin-top:6px">${right===total()?'Xuất sắc! Đúng hết rồi.':right>=total()*0.8?'Rất giỏi! Xem lại vài câu sai nhé.':'Cố lên! Làm lại các câu sai để nhớ lâu hơn.'}</p>
-      <div class="qnav" style="justify-content:center"><button class="btn" type="button" id="back1">Xem lại câu cuối</button>${wrong?'<button class="btn primary" type="button" id="again">Làm lại câu sai</button>':''}</div></div>`;
+      <p style="font-size:1.15rem;margin-top:6px">${right===total()?T('Excellent! All correct!','Xuất sắc! Đúng hết rồi.'):right>=total()*0.8?T('Great job! Just look at a few mistakes.','Rất giỏi! Xem lại vài câu sai nhé.'):T('Good try! Do the wrong ones again to remember them.','Cố lên! Làm lại các câu sai để nhớ lâu hơn.')}</p>
+      <div class="qnav" style="justify-content:center"><button class="btn" type="button" id="back1">Back to the last question<span class="vi-t in" lang="vi">Xem lại câu cuối</span></button>${wrong?'<button class="btn primary" type="button" id="again">Try the wrong ones again<span class="vi-t in" lang="vi">Làm lại câu sai</span></button>':''}</div></div>`;
     $('#back1').onclick=()=>{pos=total()-1;render()};
     if(wrong) $('#again').onclick=retryWrong;
     return;
   }
   const qi=order[pos], q=Q[qi], p=picks[qi];
-  $('#qcard').innerHTML=`<div class="qmeta"><span class="num">Câu ${pos+1} / ${total()}</span><span class="num">Đã làm ${answered}</span></div>
+  $('#qcard').innerHTML=`<div class="qmeta"><span class="num">Question ${pos+1} / ${total()}</span><span class="num">${T(answered+' answered','đã làm')}</span></div>
    <div class="qtext"><span>Question ${qi+1}. ${esc(q[0])}</span>${sayBtn(q[0].replace(/_+/g,'blank'))}</div>
    <div class="opts">${q[1].map((o,i)=>{let c='';if(p!==undefined){if(i===q[2])c='right';else if(i===p)c='wrong'}return `<button type="button" class="opt ${c}" data-o="${i}" ${p!==undefined?'disabled':''}><span class="k">${L[i]}</span><span>${esc(o)}</span></button>`}).join('')}</div>
-   ${p!==undefined?`<div class="feedback ${p===q[2]?'good':'bad'}"><b>${p===q[2]?'Đúng rồi!':'Chưa đúng. Đáp án: '+L[q[2]]+'. '+esc(q[1][q[2]])}</b><br>${q[3]}</div>`:''}
-   <div class="qnav"><button class="btn" type="button" id="prev" ${pos===0?'disabled':''}>← Câu trước</button><button class="btn primary" type="button" id="next">${pos===total()-1?'Xem kết quả':'Câu tiếp →'}</button></div>`;
+   ${p!==undefined?`<div class="feedback ${p===q[2]?'good':'bad'}"><b>${p===q[2]?T('Correct!','Đúng rồi!'):T('Not quite. The answer is','Chưa đúng, đáp án là')+' '+L[q[2]]+'. '+esc(q[1][q[2]])}</b><br>${q[3]}</div>`:''}
+   <div class="qnav"><button class="btn" type="button" id="prev" ${pos===0?'disabled':''}>← Back<span class="vi-t in" lang="vi">Câu trước</span></button><button class="btn primary" type="button" id="next">${pos===total()-1?T('See my score','Xem kết quả'):T('Next →','Câu tiếp')}</button></div>`;
   $('#prev').onclick=()=>{if(pos>0){pos--;render()}};
   $('#next').onclick=()=>{pos++;render()};
 }
@@ -719,11 +724,11 @@ if(window.LopHocPIN){
       <div class="tbl-wrap"><table><thead><tr><th>Câu</th><th>Câu hỏi</th><th>Đáp án</th></tr></thead><tbody>${
       Q.map((q,i)=>`<tr><td class="num">${i+1}</td><td>${esc(q[0])}</td><td><b>${L[q[2]]}. ${esc(q[1][q[2]])}</b><br><small class="muted">${q[3]}</small></td></tr>`).join('')}</tbody></table></div>`;
   });
-  LopHocPIN.onChange(u=>document.querySelectorAll('.ans-link').forEach(a=>a.innerHTML=(u?'🔓':'🔒')+' Answers <small>Đáp án</small>'));
+  LopHocPIN.onChange(u=>document.querySelectorAll('.ans-link').forEach(a=>a.innerHTML=(u?'🔓':'🔒')+' Answers<span class="vi-t in" lang="vi">Đáp án</span>'));
 }
 render();
 
-$('#stats').innerHTML=[[evCount,'events','mốc lịch sử'],[HEROES.length,'heroes','nhân vật'],[placeCount,'landmarks','địa danh'],[Q.length,'questions','câu luyện đề']].map(([n,t,v])=>`<span class="stat num"><b>${n}</b>${t} <small>${v}</small></span>`).join('');
+$('#stats').innerHTML=[[evCount,'events','mốc lịch sử'],[HEROES.length,'heroes','nhân vật'],[placeCount,'landmarks','địa danh'],[Q.length,'questions','câu luyện đề']].map(([n,t,v])=>`<span class="stat num"><b>${n}</b>${T(t,v)}</span>`).join('');
 })();
 </script>
 <script src="../assets/flags.js?v=20261205a"></script>
