@@ -1,0 +1,2 @@
+<!-- Hang động: núi đá xám có cửa hang tối đen, dưới là cỏ. Dùng: "i:cave.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="cave"><g stroke="#3E2F25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 112C8 60 30 18 62 16S120 62 122 112Z" fill="#9AA3AD"/><path d="M34 112C34 76 46 56 64 56S96 76 96 112Z" fill="#241F2B"/><path d="M52 60L56 74L62 57M72 58L77 72L82 64" fill="#9AA3AD"/><path d="M24 70L34 62M92 40L102 52" fill="none"/><path d="M4 112H124" stroke="#4E9A4B" stroke-width="9"/></g></svg>

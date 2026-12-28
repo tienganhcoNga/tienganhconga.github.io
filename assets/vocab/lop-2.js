@@ -1,5 +1,6 @@
 /* Từ vựng Lớp 2. SỬA TỪ Ở ĐÂY, không sửa trong trang. Dùng ở lop-2/giao-an-lop-2.html.
    h1–h16: 16 Unit (mã h… để không trùng g… của Lớp 1). Mức: khó hơn Lớp 1, dễ hơn Lớp 3. Mỗi Unit khoảng 20 từ, nhiều cụm động từ, câu ví dụ dài hơn, có thì quá khứ.
+   w1–w16: 🌍 My World (Tự nhiên và Xã hội bằng tiếng Anh), mỗi bài 12 từ, đi kèm Unit cùng số.
    Mỗi từ: [hình, từ tiếng Anh, nghĩa, câu ví dụ (từ chính trong <b>…</b>), nghĩa câu]. Cách ghi hình: xem đầu file assets/vocab.js. */
 LopHocVocab.add("lop-2", {
   h1: { n:"Unit 1", en:"At my birthday party", vi:"Ở tiệc sinh nhật của tớ", ic:"🥳", w:[
@@ -336,5 +337,117 @@ LopHocVocab.add("lop-2", {
     ["🧺","picnic","bữa ăn dã ngoại","Let's have a <b>picnic</b> under that tree.","Mình ăn dã ngoại dưới gốc cây kia đi."],
     ["i:stick.svg","stick","cái que, cành cây","Can you find me a long <b>stick</b>?","Cậu tìm cho tớ một cái que dài được không?"],
     ["👤","shadow","cái bóng","Look! My <b>shadow</b> is taller than me!","Nhìn kìa! Bóng của tớ cao hơn cả tớ!"]
+  ]},
+  w1: { n:"My World 1", en:"My family tree", vi:"Các thế hệ trong gia đình", ic:"🌳", w:[
+    ["i:family-tree.svg","family tree","cây gia đình","I drew my <b>family tree</b> on a big paper.","Tớ vẽ cây gia đình lên một tờ giấy to."],
+    ["i:generations.svg","generation","thế hệ","There are three <b>generations</b> in my house.","Nhà tớ có ba thế hệ."],
+    ["👵","grandparents","ông bà","Do you live with your <b>grandparents</b>?","Cậu có sống cùng ông bà không?"],
+    ["👫","parents","bố mẹ","My <b>parents</b> are at work now.","Bố mẹ tớ đang đi làm."],
+    ["🧒","grandchild","cháu (của ông bà)","I'm not the only <b>grandchild</b>. There are five of us!","Tớ không phải đứa cháu duy nhất. Có tận năm đứa!"],
+    ["👴","oldest","lớn tuổi nhất","Who is the <b>oldest</b> person in your family?","Ai lớn tuổi nhất nhà cậu?"],
+    ["👶","youngest","nhỏ tuổi nhất","My baby sister is the <b>youngest</b>.","Em gái tớ nhỏ tuổi nhất nhà."],
+    ["🏠","live together","sống cùng nhau","We all <b>live together</b> in one house.","Cả nhà tớ sống cùng nhau trong một ngôi nhà."],
+    ["💕","take care of","chăm sóc","Can you <b>take care of</b> your little brother?","Con trông em giúp mẹ được không?"],
+    ["i:help-each-other.svg","help each other","giúp đỡ nhau","Families <b>help each other</b> every day.","Người trong nhà giúp đỡ nhau mỗi ngày."],
+    ["🤗","hug","ôm","Grandma gives me a big <b>hug</b>.","Bà ôm tớ thật chặt."],
+    ["📖","tell stories","kể chuyện","Grandpa doesn't sing, but he <b>tells stories</b>.","Ông không hát, nhưng ông hay kể chuyện."]
+  ]},
+  w2: { n:"My World 2", en:"Plants around me", vi:"Thực vật sống ở đâu, cây quanh em", ic:"🌱", w:[
+    ["🌻","garden","khu vườn","We have a small <b>garden</b> behind the house.","Nhà tớ có một khu vườn nhỏ phía sau."],
+    ["i:garden-soil.svg","soil","đất","Most plants grow in <b>soil</b>.","Hầu hết cây mọc trong đất."],
+    ["i:seeds.svg","seeds","hạt giống","Did you put the <b>seeds</b> in the pot?","Cậu đã bỏ hạt giống vào chậu chưa?"],
+    ["🌱","grow","mọc, lớn lên","Plants don't <b>grow</b> without water.","Cây không lớn được nếu thiếu nước."],
+    ["i:plant-roots.svg","roots","rễ","The <b>roots</b> are under the ground.","Rễ nằm dưới mặt đất."],
+    ["🍃","leaves","lá","Why are the <b>leaves</b> yellow?","Sao lá lại vàng thế nhỉ?"],
+    ["☀️","sunlight","ánh nắng","This plant needs more <b>sunlight</b>.","Cây này cần thêm ánh nắng."],
+    ["i:flowerpot.svg","flowerpot","chậu hoa","Don't kick the <b>flowerpot</b>!","Đừng đá vào chậu hoa!"],
+    ["i:lotus.svg","lotus","hoa sen","The <b>lotus</b> grows in the pond.","Hoa sen mọc dưới ao."],
+    ["🌵","cactus","cây xương rồng","A <b>cactus</b> doesn't need much water.","Cây xương rồng không cần nhiều nước."],
+    ["🏜️","desert","sa mạc","Is it hot in the <b>desert</b>?","Sa mạc có nóng không?"],
+    ["i:climbing-vine.svg","vine","cây leo","The <b>vine</b> climbs up our fence.","Cây leo bò lên hàng rào nhà tớ."]
+  ]},
+  w3: { n:"My World 3", en:"Animal homes", vi:"Động vật sống ở đâu", ic:"🐢", w:[
+    ["🏞️","land","đất liền, trên cạn","Elephants live on <b>land</b>.","Voi sống trên cạn."],
+    ["🌊","ocean","đại dương","Is the <b>ocean</b> very deep?","Đại dương có sâu lắm không?"],
+    ["🌲","forest","khu rừng","Many monkeys live in the <b>forest</b>.","Nhiều chú khỉ sống trong rừng."],
+    ["i:nest.svg","nest","tổ chim","Don't touch the bird's <b>nest</b>!","Đừng chạm vào tổ chim!"],
+    ["i:cave.svg","cave","hang động","It's dark inside the <b>cave</b>.","Trong hang tối om."],
+    ["i:hive.svg","hive","tổ ong","The bees go home to their <b>hive</b>.","Đàn ong bay về tổ."],
+    ["🐫","camel","lạc đà","A <b>camel</b> can walk for days without water.","Lạc đà có thể đi nhiều ngày mà không cần uống nước."],
+    ["🐳","whale","cá voi","The <b>whale</b> isn't a fish.","Cá voi không phải là cá."],
+    ["🐢","turtle","con rùa","Can a <b>turtle</b> live on land and in water?","Rùa có sống được cả trên cạn và dưới nước không?"],
+    ["🦇","bat","con dơi","<b>Bats</b> don't sleep at night.","Dơi không ngủ ban đêm."],
+    ["i:wings.svg","wings","đôi cánh","Birds have two <b>wings</b>.","Chim có hai cánh."],
+    ["i:fins.svg","fins","vây","Fish swim with their <b>fins</b>.","Cá bơi bằng vây."]
+  ]},
+  w4: { n:"My World 4", en:"Breathe in, breathe out", vi:"Cơ quan hô hấp", ic:"💨", w:[
+    ["👃","nose","cái mũi","We breathe through the <b>nose</b>.","Chúng ta thở bằng mũi."],
+    ["i:lungs.svg","lungs","phổi","Where are your <b>lungs</b>? In your chest!","Phổi của cậu ở đâu? Ở trong ngực!"],
+    ["i:chest.svg","chest","lồng ngực","My <b>chest</b> goes up and down.","Lồng ngực tớ phồng lên xẹp xuống."],
+    ["i:breathe-in.svg","breathe in","hít vào","<b>Breathe in</b> and smell the flowers.","Hít vào và ngửi mùi hoa nào."],
+    ["i:breathe-out.svg","breathe out","thở ra","<b>Breathe out</b> and blow the candle.","Thở ra và thổi nến nào."],
+    ["🧘","deep breath","hơi thở sâu","Take a <b>deep breath</b>. Don't be nervous!","Hít một hơi thật sâu. Đừng hồi hộp!"],
+    ["🌳","clean air","không khí sạch","Trees give us <b>clean air</b>.","Cây cho chúng ta không khí sạch."],
+    ["i:dust.svg","dust","bụi","There's <b>dust</b> on the old books.","Có bụi trên mấy quyển sách cũ."],
+    ["🏭","smoke","khói","<b>Smoke</b> isn't good for us.","Khói không tốt cho chúng ta."],
+    ["😷","mask","khẩu trang","Where is my <b>mask</b>?","Khẩu trang của con đâu rồi?"],
+    ["i:cough.svg","cough","ho","Why does he <b>cough</b> at night?","Sao ban đêm em ấy hay ho?"],
+    ["🧻","tissue","khăn giấy","Do you need a <b>tissue</b>?","Cậu có cần khăn giấy không?"]
+  ]},
+  w5: { n:"My World 5", en:"Big days at school", vi:"Ngày khai giảng, ngày hội đọc sách", ic:"🏫", w:[
+    ["🎉","opening ceremony","lễ khai giảng","The <b>opening ceremony</b> is on September 5.","Lễ khai giảng vào ngày 5 tháng 9."],
+    ["i:uniform.svg","uniform","đồng phục","Is your <b>uniform</b> clean?","Đồng phục của con sạch chưa?"],
+    ["i:raise-flag.svg","flag","lá cờ","We stand still and look at the <b>flag</b>.","Chúng tớ đứng nghiêm và nhìn lên lá cờ."],
+    ["🥁","school drum","trống trường","Boom! The <b>school drum</b> is so loud!","Tùng! Trống trường kêu to quá!"],
+    ["👩‍🏫","principal","cô hiệu trưởng, thầy hiệu trưởng","The <b>principal</b> says hello to everyone.","Cô hiệu trưởng chào tất cả mọi người."],
+    ["💐","welcome","chào đón","We <b>welcome</b> the first graders with flowers.","Chúng tớ cầm hoa chào đón các em lớp Một."],
+    ["📖","reading day","ngày hội đọc sách","Do we have a <b>reading day</b> this month?","Tháng này mình có ngày hội đọc sách không?"],
+    ["📚","library","thư viện","Don't run in the <b>library</b>.","Đừng chạy trong thư viện."],
+    ["🦸","character","nhân vật","Who is your favorite <b>character</b>?","Cậu thích nhân vật nào nhất?"],
+    ["🔖","bookmark","cái đánh dấu sách","I made a <b>bookmark</b> from red paper.","Tớ làm cái đánh dấu sách bằng giấy đỏ."],
+    ["🤝","share","chia sẻ, dùng chung","Can we <b>share</b> this book?","Mình đọc chung quyển này được không?"],
+    ["🤫","quiet","yên lặng","The room isn't <b>quiet</b> today.","Hôm nay phòng không yên lặng chút nào."]
+  ]},
+  w6: { n:"My World 6", en:"Jobs in my family", vi:"Nghề nghiệp của người lớn", ic:"💼", w:[
+    ["💼","job","nghề, công việc","What's your mom's <b>job</b>?","Mẹ cậu làm nghề gì?"],
+    ["👩‍🌾","farmer","nông dân","The <b>farmer</b> grows rice for us.","Bác nông dân trồng lúa cho chúng ta."],
+    ["👩‍⚕️","doctor","bác sĩ","Don't be afraid of the <b>doctor</b>.","Đừng sợ bác sĩ."],
+    ["👨‍🍳","cook","đầu bếp","My uncle is a <b>cook</b> at a hotel.","Chú tớ là đầu bếp ở khách sạn."],
+    ["🚕","driver","tài xế","Is your dad a taxi <b>driver</b>?","Bố cậu là tài xế taxi à?"],
+    ["👷","builder","thợ xây","The <b>builders</b> are making a new school.","Các chú thợ xây đang xây một ngôi trường mới."],
+    ["👨‍🚒","firefighter","lính cứu hỏa","<b>Firefighters</b> aren't slow. They're super fast!","Lính cứu hỏa không chậm đâu. Họ nhanh lắm!"],
+    ["🧵","tailor","thợ may","The <b>tailor</b> made my mom's ao dai.","Cô thợ may đã may áo dài cho mẹ tớ."],
+    ["🎣","fisherman","người đánh cá","The <b>fisherman</b> goes out to sea at night.","Bác đánh cá ra khơi vào ban đêm."],
+    ["i:street-cleaner.svg","street cleaner","cô lao công quét đường","The <b>street cleaner</b> works when we sleep.","Cô lao công làm việc khi chúng ta ngủ."],
+    ["💰","earn money","kiếm tiền","My parents work to <b>earn money</b>.","Bố mẹ tớ đi làm để kiếm tiền."],
+    ["🙌","help people","giúp đỡ mọi người","Which jobs <b>help people</b>?","Những nghề nào giúp đỡ mọi người?"]
+  ]},
+  w7: { n:"My World 7", en:"A safe kitchen", vi:"Phòng tránh ngộ độc khi ở nhà", ic:"⚠️", w:[
+    ["✅","safe","an toàn","Is this <b>safe</b> to eat?","Cái này ăn có an toàn không ạ?"],
+    ["⚠️","dangerous","nguy hiểm","The bottle under the sink is <b>dangerous</b>.","Cái chai dưới bồn rửa rất nguy hiểm."],
+    ["☠️","poison","chất độc","This picture means <b>poison</b>!","Hình này nghĩa là chất độc!"],
+    ["💊","pill","viên thuốc","A <b>pill</b> isn't candy.","Viên thuốc không phải là kẹo."],
+    ["🧴","cleaning liquid","nước tẩy rửa","Never drink <b>cleaning liquid</b>.","Tuyệt đối không uống nước tẩy rửa."],
+    ["i:mouldy-bread.svg","moldy bread","bánh mì mốc","Don't eat the <b>moldy bread</b>!","Đừng ăn bánh mì mốc!"],
+    ["🏷️","label","nhãn","Can you read the <b>label</b>?","Con đọc được cái nhãn không?"],
+    ["🔒","lock","khóa lại","We <b>lock</b> the medicine box.","Nhà tớ khóa tủ thuốc lại."],
+    ["🤢","feel sick","thấy buồn nôn, khó chịu","I <b>feel sick</b>. My tummy hurts.","Con thấy khó chịu. Bụng con đau."],
+    ["👃","smell bad","có mùi khó chịu","Does the milk <b>smell bad</b>?","Sữa có mùi lạ không?"],
+    ["🙋","ask an adult","hỏi người lớn","Not sure? <b>Ask an adult</b> first.","Không chắc à? Hỏi người lớn trước đã."],
+    ["📞","call for help","gọi người giúp","<b>Call for help</b> at 115.","Gọi 115 để được giúp."]
+  ]},
+  w8: { n:"My World 8", en:"On the road", vi:"Hoạt động giao thông, tham gia giao thông", ic:"🚦", w:[
+    ["🚆","train","tàu hỏa","The <b>train</b> is long and fast.","Tàu hỏa vừa dài vừa nhanh."],
+    ["✈️","airplane","máy bay","Did you go by <b>airplane</b>?","Cậu đi bằng máy bay à?"],
+    ["⛴️","ferry","phà","We took a <b>ferry</b> across the river.","Nhà tớ đi phà qua sông."],
+    ["🚌","bus","xe buýt","Don't stand up on the <b>bus</b>.","Đừng đứng dậy trên xe buýt."],
+    ["🚦","traffic light","đèn giao thông","The <b>traffic light</b> is red. Stop!","Đèn giao thông đang đỏ. Dừng lại!"],
+    ["🛑","stop sign","biển báo dừng","What does a <b>stop sign</b> look like?","Biển báo dừng trông thế nào?"],
+    ["i:crosswalk.svg","crosswalk","vạch qua đường","Cross the street at the <b>crosswalk</b>.","Qua đường ở chỗ có vạch."],
+    ["i:sidewalk.svg","sidewalk","vỉa hè","Walk on the <b>sidewalk</b>, not on the road.","Đi trên vỉa hè, đừng đi dưới lòng đường."],
+    ["i:bike-helmet.svg","helmet","mũ bảo hiểm","Where is your <b>helmet</b>?","Mũ bảo hiểm của con đâu?"],
+    ["i:seat-belt.svg","seat belt","dây an toàn","Put on your <b>seat belt</b>, please.","Con thắt dây an toàn vào nhé."],
+    ["🦺","life jacket","áo phao","I always wear a <b>life jacket</b> on a boat.","Đi thuyền tớ luôn mặc áo phao."],
+    ["👀","look both ways","nhìn cả hai bên","<b>Look both ways</b> before you cross.","Nhìn cả hai bên trước khi qua đường."]
   ]}
 });
