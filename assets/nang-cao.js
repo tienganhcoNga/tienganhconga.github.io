@@ -1,5 +1,6 @@
 /* Lớp 4 nâng cao: các bước riêng của 2 trang lop-4/toan-nang-cao.html (Toán) và lop-4/doc-nang-cao.html (Đọc – viết).
    speaking.js lo Listen, Play, Speak; file này thêm (qua SPEAK.extra = NangCao.steps):
+     💬 Say       mẫu câu của Unit (Lớp 3)         data.say:   [[câu, nghĩa]…]
      💡 Learn     bài giảng từng bước              data.learn: [{ t, tv, pic?, s:[[câu, nghĩa]…] }]
      📖 Read      bài đọc                          data.read:  { t, tv, l:[[hình, câu, nghĩa]…] }
      ✏️ Practice  10 câu tự chấm. Toán: đề do máy sinh, bấm "New questions" là có đề mới (data.gen: [[hàm Level 1…],[hàm Level 2…]]);
@@ -19,8 +20,8 @@
   /* ---------- giọng đọc: đổi ký hiệu toán thành lời ---------- */
   function words(t) {
     return String(t).replace(/<[^>]+>/g, "").replace(/(\d),(?=\d{3})/g, "$1").replace(/_{2,}/g, " what ").replace(/×/g, " times ").replace(/÷/g, " divided by ")
-      .replace(/\s[−–]\s/g, " minus ").replace(/\+/g, " plus ").replace(/=/g, " equals ").replace(/cm²/g, "square centimetres").replace(/(\d) cm\b/g, "$1 centimetres")
-      .replace(/(\d) mm\b/g, "$1 millimetres").replace(/(\d) km\b/g, "$1 kilometres").replace(/(\d) kg\b/g, "$1 kilograms").replace(/(\d) g\b/g, "$1 grams").replace(/(\d) m\b/g, "$1 metres")
+      .replace(/\s[−–]\s/g, " minus ").replace(/\+/g, " plus ").replace(/=/g, " equals ").replace(/cm²/g, "square centimeters").replace(/(\d) cm\b/g, "$1 centimeters")
+      .replace(/(\d) mm\b/g, "$1 millimeters").replace(/(\d) km\b/g, "$1 kilometers").replace(/(\d) kg\b/g, "$1 kilograms").replace(/(\d) g\b/g, "$1 grams").replace(/(\d) m\b/g, "$1 meters")
       .replace(/ > /g, " is greater than ").replace(/ < /g, " is less than ").replace(/1\/2/g, "one half").replace(/1\/3/g, "one third").replace(/1\/4/g, "one quarter").replace(/1\/(\d)/g, "one over $1");
   }
   var TOK = 0;
@@ -57,6 +58,12 @@
   function readBody(d) {
     return '<div class="nc-story"><div class="nc-st"><h4>' + esc(d.read.t) + vi(d.read.tv) + '</h4><button class="btn primary" type="button" data-nc="all" data-playall>▶ Listen to the story</button></div>' +
       d.read.l.map(function (x) { return line(x[1], x[2], x[0]); }).join("") + "</div>";
+  }
+
+  /* 💬 Say: mẫu câu, bấm để nghe */
+  function sayBody(d) {
+    return '<div class="nc-story"><div class="nc-st"><h4>🎯 After this unit, I can say:' + vi("Học xong bài này con nói được:") + '</h4><button class="btn primary" type="button" data-nc="all" data-playall>🔊 All</button></div>' +
+      d.say.map(function (x) { return line(x[0], x[1], "💬"); }).join("") + "</div>";
   }
 
   /* ---------- ✏️ Practice ---------- */
@@ -168,6 +175,7 @@
     steps: function (r) {
       var d = DATA()[r.id]; CUR = r.id; if (!d) return [];
       var out = [];
+      if (d.say) out.push({ k: "say", ic: "💬", t: "Say", say: "Tap a sentence. Listen and say it.", vi: "Bấm vào từng câu, nghe rồi nói theo", body: sayBody(d) });
       if (d.learn) out.push({ k: "learn", ic: "💡", t: "Learn", say: "Let's learn how to do it.", vi: "Xem cách làm từng bước, bấm vào câu để nghe", body: learnBody(d) });
       if (d.read) out.push({ k: "read", ic: "📖", t: "Read", say: "Listen and read the story.", vi: "Nghe và đọc bài, bấm vào câu để nghe lại", body: readBody(d) });
       if (d.gen || d.sets) out.push({ k: "prac", ic: "✏️", t: "Practice", say: "Now it's your turn. Take your time!", vi: "Đến lượt con làm bài, cứ từ từ nhé", body: pracBody(d) });

@@ -20,8 +20,8 @@ LopHocVocab.add("lop-3", {
     ["🗣️","introduce","giới thiệu","Can you <b>introduce</b> me to your friends?","Cậu giới thiệu tớ với các bạn cậu được không?"],
     ["🙌","join","tham gia, cùng chơi","You can <b>join</b> our team if you like.","Nếu thích thì cậu vào đội bọn tớ nhé."]
   ]},
-  /* 🌍 My World (Tự nhiên và Xã hội bằng tiếng Anh): mã n1–n16, danh sách chủ đề ở #lo-trinh */
-  n1: { n:"My World 1", en:"How we breathe", vi:"Chúng ta thở như thế nào", ic:"💨", w:[
+  /* 🌍 My World (Tự nhiên và Xã hội bằng tiếng Anh): mã n1–n16 */
+  n1: { n:"My World 1", en:"How we breathe", vi:"Hô hấp", ic:"💨", w:[
     ["i:lungs.svg","lungs","phổi","You have two <b>lungs</b> in your chest.","Trong ngực cậu có hai lá phổi."],
     ["i:windpipe.svg","windpipe","khí quản","Air goes down the <b>windpipe</b> to the lungs.","Không khí đi xuống khí quản rồi vào phổi."],
     ["i:chest.svg","chest","ngực, lồng ngực","Put your hand on your <b>chest</b>. Is it moving?","Đặt tay lên ngực đi. Nó có chuyển động không?"],

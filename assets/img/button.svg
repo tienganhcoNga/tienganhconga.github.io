@@ -1,0 +1,2 @@
+<!-- Cúc áo tròn bốn lỗ có chỉ. Dùng: "i:button.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="button"><g stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#3A2F45"><circle cx="64" cy="64" r="52" fill="#F2A03D"/><circle cx="64" cy="64" r="37" fill="#FFC56B"/><path d="M50 50l28 28M78 50L50 78" fill="none" stroke="#D64545" stroke-width="6"/><g fill="#3A2F45"><circle cx="50" cy="50" r="5"/><circle cx="78" cy="50" r="5"/><circle cx="50" cy="78" r="5"/><circle cx="78" cy="78" r="5"/></g></g></svg>

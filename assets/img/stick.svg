@@ -1,0 +1,2 @@
+<!-- Cành cây khô có hai nhánh. Dùng: "i:stick.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="stick"><g stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#3A2F45"><path d="M18 112L104 22M56 72l2-32M74 54l32 4" fill="none" stroke-width="18"/><path d="M18 112L104 22M56 72l2-32M74 54l32 4" fill="none" stroke="#A9713F" stroke-width="10"/><path d="M28 100l14-15M66 60l14-15" fill="none" stroke="#D9A066"/><path d="M58 38c-16-2-18-16-14-24 12 2 18 12 14 24z" fill="#5BBF5B"/></g></svg>

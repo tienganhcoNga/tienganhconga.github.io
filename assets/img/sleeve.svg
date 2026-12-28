@@ -1,0 +1,2 @@
+<!-- Áo trắng, ống tay áo tô cam nổi bật. Dùng: "i:sleeve.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="sleeve"><g stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#3A2F45"><path d="M44 20c10 10 30 10 40 0l12 6v88H32V26z" fill="#FFF"/><path d="M44 20c10 10 30 10 40 0" fill="none" stroke-width="6"/><path d="M32 26C18 34 10 70 6 100l20 6 6-34z" fill="#F28C28"/><path d="M96 26c14 8 22 44 26 74l-20 6-6-34z" fill="#F28C28"/><path d="M7 92l21 6M121 92l-21 6" fill="none"/></g></svg>

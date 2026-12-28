@@ -1,0 +1,2 @@
+<!-- Cái xô đựng cát. Dùng: "i:bucket.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="bucket"><g stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D4E7A"><path d="M26 44C26 0 102 0 102 44" fill="none"/><path d="M22 46h84l-12 70H34z" fill="#3FA7F0"/><path d="M34 44c6-14 18-16 30-16s24 2 30 16z" fill="#F2CF87"/><path d="M18 42h92v14H18z" fill="#7CC8FA"/><path d="M64 68l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="#FFD23F"/></g></svg>
