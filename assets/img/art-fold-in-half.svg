@@ -1,0 +1,2 @@
+<!-- Tờ giấy gấp đôi, mũi tên cong. Dùng: i:art-fold-in-half.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="fold in half"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M64 40l50 10v66L64 106z" fill="#81D4FA"/><path d="M64 40L18 56v64l46-14z" fill="#E1F5FE"/><path d="M64 40v66" stroke-dasharray="8 8"/><path d="M22 40Q50 2 96 28M100 10l-2 20-20-2" stroke="#E53935" stroke-width="7"/></g></svg>

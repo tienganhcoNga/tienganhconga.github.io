@@ -1,0 +1,2 @@
+<!-- Chiếc lá dài và hẹp, hai mũi tên ép vào. Dùng: i:art-narrow-leaf.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="narrow"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M64 4Q82 40 78 76 74 104 64 112 54 104 50 76 46 40 64 4z" fill="#66BB6A"/><path d="M64 20v104" stroke="#2E7D32"/><path d="M6 60h28M24 48l12 12-12 12M122 60H94M104 48L92 60l12 12" stroke="#E53935" stroke-width="7"/></g></svg>

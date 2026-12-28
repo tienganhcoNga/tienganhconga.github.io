@@ -1,0 +1,2 @@
+<!-- Đường chân trời đỏ nơi trời gặp cánh đồng. Dùng: "i:art-horizon.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="horizon"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 14h112v54H8z" fill="#BFE6F7"/><path d="M8 68h112v46H8z" fill="#8BC34A"/><path d="M38 66a26 26 0 0 1 52 0z" fill="#FDD835"/><path d="M8 14h112v100H8z"/><path d="M4 68h120" stroke="#E53935" stroke-width="9"/><path d="M64 78L46 114M64 78l18 36" stroke="#5E8F2E"/></g></svg>

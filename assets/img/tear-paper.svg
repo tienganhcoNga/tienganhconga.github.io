@@ -1,0 +1,2 @@
+<!-- Tờ giấy đang bị xé làm hai. Dùng: i:tear-paper.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="tear paper"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 22l44-6-6 16 10 12-10 14 8 14-10 14 4 20-36 6z" fill="#FFB74D"/><path d="M118 22l-44-6-4 16 8 14-10 12 10 14-8 14 6 20 38 6z" fill="#FFB74D"/><path d="M64 10v10M54 8l4 8M74 8l-4 8" stroke="#E53935"/></g></svg>

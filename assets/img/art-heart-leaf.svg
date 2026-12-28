@@ -1,0 +1,2 @@
+<!-- Chiếc lá hình trái tim. Dùng: i:art-heart-leaf.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="heart-shaped leaf"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M64 34Q52 6 28 16 4 28 16 60 28 88 64 116 100 88 112 60 124 28 100 16 76 6 64 34z" fill="#66BB6A"/><path d="M64 36v66M64 56L38 38M64 56l26-18M64 80L36 62M64 80l28-18" stroke="#2E7D32"/><path d="M64 34Q64 16 74 6" stroke="#5D4037" stroke-width="6"/></g></svg>

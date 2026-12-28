@@ -1,0 +1,2 @@
+<!-- Khung vải trắng để vẽ và cây cọ. Dùng: "i:art-canvas.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="canvas"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 26l12-12h84v84l-12 12z" fill="#C58B4E"/><path d="M12 26h92v90H12z" fill="#FFFBF0"/><path d="M104 26l12-12"/><path d="M28 60q16-20 28-2" stroke="#E53935" stroke-width="9"/><path d="M62 74l40 34" stroke="#1E6FD9" stroke-width="9"/><path d="M50 58q-2 12 10 18l6-7q-4-10-16-11z" fill="#E53935"/></g></svg>

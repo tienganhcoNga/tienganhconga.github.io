@@ -1,0 +1,2 @@
+<!-- Một con mắt to có hàng mi dài. Dùng: "i:art-eyelashes.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="eyelashes"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 76Q64 24 118 76 64 118 10 76z" fill="#fff"/><circle cx="64" cy="76" r="20" fill="#8B5A2B"/><circle cx="64" cy="76" r="9" fill="#3B2F2A"/><path d="M10 76Q64 24 118 76" stroke-width="7"/><path d="M22 62L10 44M40 52L32 28M64 48V20M88 52l8-24M106 62l12-18" stroke="#FF7043" stroke-width="7"/></g></svg>

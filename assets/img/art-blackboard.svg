@@ -1,0 +1,2 @@
+<!-- Bảng đen khung gỗ có hình vẽ phấn. Dùng: "i:art-blackboard.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="blackboard"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18h116v82H6z" fill="#C58B4E"/><path d="M16 28h96v62H16z" fill="#2E5D4B"/><g stroke="#fff"><circle cx="42" cy="50" r="10"/><path d="M42 60v20M42 72l10-8M66 46h34M66 60h34M66 74h20"/></g><path d="M34 100h60v8H34z" fill="#8B5A2B"/></g></svg>

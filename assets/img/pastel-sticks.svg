@@ -1,0 +1,2 @@
+<!-- Các viên phấn màu trong hộp. Dùng: i:pastel-sticks.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="pastels"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="52" width="112" height="64" rx="8" fill="#D7A86E"/><path d="M18 26h18v72H18z" fill="#E53935"/><path d="M42 14h18v84H42z" fill="#FDD835"/><path d="M66 26h18v72H66z" fill="#43A047"/><path d="M90 14h18v84H90z" fill="#42A5F5"/><path d="M8 80h112v28q0 8-8 8H16q-8 0-8-8z" fill="#EBC690"/></g></svg>

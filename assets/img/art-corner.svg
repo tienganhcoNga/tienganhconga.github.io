@@ -1,0 +1,2 @@
+<!-- Tờ giấy vuông, bốn góc tô đỏ. Dùng: i:art-corner.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="corners"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="12" y="12" width="104" height="104" fill="#FFF3D6"/><path d="M12 12h34L12 46zM116 12v34L82 12zM12 116V82l34 34zM116 116H82l34-34z" fill="#E53935"/></g></svg>

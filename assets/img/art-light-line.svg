@@ -1,0 +1,2 @@
+<!-- Nét chì đậm phía trên, nét chì nhạt vẽ nhẹ phía dưới. Dùng: "i:art-light-line.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="lightly"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 14h112v100H8z" fill="#fff"/><path d="M22 36q14-14 28 0t28 0" stroke="#3B2F2A" stroke-width="9"/><path d="M22 92q14-14 28 0t26-6" stroke="#B8C0C7" stroke-width="3"/><path d="M80 84l24-34 12 8-24 34-14 7z" fill="#FDD835"/><path d="M80 84l12 8-14 7z" fill="#FFD9B3"/></g></svg>

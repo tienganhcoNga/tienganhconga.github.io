@@ -1,0 +1,2 @@
+<!-- Chiếc lá, mép lá tô đỏ nổi bật. Dùng: i:art-leaf-edge.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="edge of a leaf"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M64 106v18" stroke="#5D4037" stroke-width="6"/><path d="M64 12Q112 44 98 84Q86 108 64 108Q42 108 30 84Q16 44 64 12z" fill="#A5D6A7" stroke="#E53935" stroke-width="9"/><path d="M64 34v66" stroke="#66BB6A"/></g></svg>

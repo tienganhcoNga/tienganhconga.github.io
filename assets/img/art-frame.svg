@@ -1,0 +1,2 @@
+<!-- Khung tranh vàng còn trống. Dùng: "i:art-frame.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="frame"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 8h112v112H8zM32 32h64v64H32z" fill="#F2B632" fill-rule="evenodd"/><path d="M8 8l24 24M120 8L96 32M8 120l24-24M120 120L96 96"/><path d="M52 20h24M52 108h24M20 52v24M108 52v24" stroke="#A8661B"/></g></svg>

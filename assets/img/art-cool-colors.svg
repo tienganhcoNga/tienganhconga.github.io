@@ -1,0 +1,2 @@
+<!-- Bảng màu lạnh: xanh dương, xanh lá, tím. Dùng: "i:art-cool-colors.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="cool colors"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M64 10C30 10 8 34 8 64s22 54 52 54c12 0 14-8 10-16-4-9 2-16 12-16h16c14 0 22-10 22-24 0-30-24-52-56-52z" fill="#E3F1FA"/><circle cx="36" cy="58" r="13" fill="#1E6FD9"/><circle cx="60" cy="34" r="13" fill="#43A047"/><circle cx="92" cy="50" r="13" fill="#7E57C2"/></g></svg>

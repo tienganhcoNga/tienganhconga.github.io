@@ -1,0 +1,2 @@
+<!-- Tờ giấy đang gập đôi, có mũi tên. Dùng: i:fold-paper.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="fold"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 62l44-22 64 22-44 28z" fill="#FFF3E0"/><path d="M10 62l64 28v26L10 88z" fill="#FFB74D"/><path d="M54 40l12-30 56 20-4 32z" fill="#FB8C00"/><path d="M98 18C70-2 34 4 24 34M14 24l10 12 12-8" stroke="#1E6FD9" stroke-width="5"/></g></svg>

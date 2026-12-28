@@ -1,0 +1,2 @@
+<!-- Bút chì kẻ đường thẳng dọc theo thước. Dùng: i:art-straight-line.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="straight line"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 74h116v34H6z" fill="#FFD54F"/><path d="M20 74v14M36 74v9M52 74v14M68 74v9M84 74v14M100 74v9"/><path d="M8 60h70" stroke="#E53935" stroke-width="6"/><path d="M78 60l6-18 12 10z" fill="#F3D3A6"/><path d="M84 42l22-32 14 10-24 32z" fill="#43A047"/></g></svg>

@@ -1,0 +1,2 @@
+<!-- Màu vàng và màu xanh tán vào nhau thành xanh lá. Dùng: i:blend-colors.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="blend colors"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="44" cy="52" r="36" fill="#FDD835"/><circle cx="84" cy="52" r="36" fill="#42A5F5"/><path d="M64 22a36 36 0 0 1 0 60a36 36 0 0 1 0-60z" fill="#43A047"/><path d="M54 118V72c0-12 18-12 18 0v20l16 4c8 2 10 6 8 14l-2 10" fill="#F6C79B"/></g></svg>

@@ -1,0 +1,2 @@
+<!-- Ba quả bóng, quả ở giữa màu đỏ có mũi tên chỉ. Dùng: i:art-in-the-middle.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="middle"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="88" r="16" fill="#CFD8DC"/><circle cx="108" cy="88" r="16" fill="#CFD8DC"/><circle cx="64" cy="88" r="20" fill="#E53935"/><path d="M54 12h20v24h14L64 58 40 36h14z" fill="#FFC107"/></g></svg>

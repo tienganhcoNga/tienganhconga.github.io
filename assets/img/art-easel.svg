@@ -1,0 +1,2 @@
+<!-- Giá vẽ ba chân có bức tranh. Dùng: "i:art-easel.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="easel"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M64 6v18M40 88L24 122M88 88l16 34M64 88v28" stroke="#8B5A2B" stroke-width="8"/><path d="M22 20h84v62H22z" fill="#fff"/><path d="M24 80l24-32 18 20 14-14 24 26z" fill="#43A047"/><circle cx="84" cy="36" r="8" fill="#FDD835"/><path d="M16 84h96v9H16z" fill="#C58B4E"/></g></svg>
