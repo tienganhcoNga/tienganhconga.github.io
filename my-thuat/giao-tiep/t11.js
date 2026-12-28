@@ -26,7 +26,7 @@ SPEAK_TASKS("t11", [
       ["B","Great. Saturday at three, then.","Tuyệt. Vậy chốt ba giờ chiều thứ Bảy nhé."],
       ["A","Perfect. Oops, my six o'clock class is here. See you then!","Được. Ối, học sinh lớp sáu giờ đến rồi. Hẹn gặp em nhé!"]]},
     {type:"talk",title:"I Can't Make It",ic:"🍵",roles:{"A":["👩","Sarah"],"B":["🎨","{name}"]},tip:"Gặp Sarah trong thang máy, chị mời bạn sang uống trà Chủ nhật nhưng giờ đó bạn có lớp. Từ chối khéo: cảm ơn, nói lý do, rồi nhận lời giờ khác. Thành ngữ: a handful (trẻ hiếu động, khó trông), better late than never (muộn còn hơn không). Ngữ pháp: hiện tại hoàn thành (you've bought so many flowers), hiện tại tiếp diễn (I'm having a few friends over).",
-     lines:[["A","{name}! Hold the lift, please!","{name} ơi! Giữ thang máy giúp chị với!"],
+     lines:[["A","{name}! Hold the elevator, please!","{name} ơi! Giữ thang máy giúp chị với!"],
       ["B","Got it! Morning, Sarah. Wow, you've bought so many flowers!","Em giữ rồi! Chào chị Sarah. Ồ, chị mua nhiều hoa thế!"],
       ["A","Thanks! Twelfth floor, please. They're for Sunday.","Cảm ơn em! Bấm giúp chị tầng mười hai. Hoa cho Chủ nhật đấy."],
       ["B","What's happening on Sunday?","Chủ nhật có gì vậy chị?"],

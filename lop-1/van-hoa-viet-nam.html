@@ -141,7 +141,7 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
 <div class="wrap"><footer><a href="../index.html">← Trang chủ</a></footer></div>
 
 <script src="../assets/pin.js?v=20261127e"></script>
-<script src="../assets/bilingual.js?v=20261202nat"></script>
+<script src="../assets/bilingual.js?v=20261229us"></script>
 <script src="../assets/voice.js?v=20261127stop"></script>
 <script>
 (function(){
@@ -161,7 +161,7 @@ const PARTS=[
   {q:'What is the capital city of Vietnam?',qv:'Thủ đô của nước Việt Nam là thành phố nào?',
    o:[['🏙️','Ho Chi Minh City','Thành phố Hồ Chí Minh'],['🐢','Hà Nội','Thủ đô Hà Nội'],['🌉','Đà Nẵng','Thành phố Đà Nẵng']],a:1,
    f:'Hà Nội is the capital of Vietnam.',fv:'Hà Nội là Thủ đô của Việt Nam.'},
-  {q:'What colour is the flag of Vietnam?',qv:'Lá cờ Việt Nam có màu gì?',
+  {q:'What color is the flag of Vietnam?',qv:'Lá cờ Việt Nam có màu gì?',
    o:[['f:vn','Red, with a yellow star','Nền đỏ, ngôi sao vàng'],['f:blue','Blue, with a white star','Nền xanh, ngôi sao trắng'],['f:yellow','Yellow, with a red sun','Nền vàng, mặt trời đỏ']],a:0,
    f:'Our flag is red, with a big yellow star.',fv:'Lá cờ của chúng ta nền đỏ, có ngôi sao vàng năm cánh.'},
   {q:'In the old story, Vietnamese people are the children of…',qv:'Theo truyền thuyết, người Việt Nam là con cháu của ai?',
@@ -187,20 +187,20 @@ const PARTS=[
    o:[['🏝️','Phú Quốc Island','Đảo Phú Quốc'],['🐒','Cát Bà Island','Đảo Cát Bà'],['🧄','Lý Sơn Island','Đảo Lý Sơn']],a:0,
    f:'Phú Quốc is the “Pearl Island” of Vietnam.',fv:'Phú Quốc là “Đảo Ngọc” của Việt Nam.'},
   {q:'Mountains, rivers, caves and seas made by nature are called…',qv:'Núi non, sông ngòi, hang động, biển cả do tự nhiên tạo ra gọi là gì?',
-   o:[['🎠','A playground','Khu vui chơi'],['🏞️','Natural scenery','Quang cảnh thiên nhiên'],['🏬','A shopping centre','Trung tâm thương mại']],a:1,
+   o:[['🎠','A playground','Khu vui chơi'],['🏞️','Natural scenery','Quang cảnh thiên nhiên'],['🏬','A shopping center','Trung tâm thương mại']],a:1,
    f:'People did not make them. Nature made them!',fv:'Con người không làm ra chúng, thiên nhiên tạo ra chúng.'}]},
  {id:'weather',ic:'🌦️',en:'Weather in Vietnam',vi:'Thời tiết Việt Nam',
   cardsT:['One country, many kinds of weather','Một đất nước, nhiều kiểu thời tiết'],cards:[
-   ['🍂','The north: four seasons','Miền Bắc: bốn mùa','Spring, summer, autumn and winter. Winter is cold, so put on your coat!','Xuân, hạ, thu, đông. Mùa đông lạnh, con mặc áo khoác vào nhé!'],
-   ['🌀','The middle: sun and storms','Miền Trung: nắng và bão','Summer is very hot. In autumn, there are big storms. Make a wind sound: whoosh!','Mùa hè rất nóng, mùa thu hay có bão. Con làm tiếng gió nào: vù vù!'],
+   ['🍂','The north: four seasons','Miền Bắc: bốn mùa','Spring, summer, fall and winter. Winter is cold, so put on your coat!','Xuân, hạ, thu, đông. Mùa đông lạnh, con mặc áo khoác vào nhé!'],
+   ['🌀','The middle: sun and storms','Miền Trung: nắng và bão','Summer is very hot. In the fall, there are big storms. Make a wind sound: whoosh!','Mùa hè rất nóng, mùa thu hay có bão. Con làm tiếng gió nào: vù vù!'],
    ['☀️','The south: two seasons','Miền Nam: hai mùa','There is a rainy season and a dry season. It is warm all year!','Có mùa mưa và mùa khô. Quanh năm ấm áp!'],
    ['⛰️','The high mountains','Vùng núi cao','It is cool up there, even in summer. Rub your hands and say “Brrr!”','Trên đó mát, cả vào mùa hè. Con xoa tay và nói “Brrr!”'],
    ['🎤','Be a weather reporter!','Làm người dẫn bản tin thời tiết!','Look outside. Say “Good morning! Today it’s sunny.” or “Today it’s rainy.”','Con nhìn ra ngoài và nói “Good morning! Today it’s sunny.” hoặc “Today it’s rainy.”']],qs:[
   {q:'How many seasons are there in Hà Nội?',qv:'Hà Nội có mấy mùa?',
    o:[['t:2','Two','Hai mùa'],['t:3','Three','Ba mùa'],['t:4','Four','Bốn mùa']],a:2,
-   f:'Hà Nội has spring, summer, autumn and winter.',fv:'Hà Nội có xuân, hạ, thu, đông.'},
+   f:'Hà Nội has spring, summer, fall and winter.',fv:'Hà Nội có xuân, hạ, thu, đông.'},
   {q:'Ho Chi Minh City has two seasons. What are they?',qv:'Thành phố Hồ Chí Minh có hai mùa. Đó là những mùa nào?',
-   o:[['🌧️','The rainy season and the dry season','Mùa mưa và mùa khô'],['🌸','Spring and autumn','Mùa xuân và mùa thu'],['⛄','Winter and spring','Mùa đông và mùa xuân']],a:0,
+   o:[['🌧️','The rainy season and the dry season','Mùa mưa và mùa khô'],['🌸','Spring and fall','Mùa xuân và mùa thu'],['⛄','Winter and spring','Mùa đông và mùa xuân']],a:0,
    f:'The rainy season is from about May to November.',fv:'Mùa mưa kéo dài khoảng từ tháng 5 đến tháng 11.'},
   {q:'It’s January in Hà Nội. What do you wear?',qv:'Đang là tháng Một ở Hà Nội. Con mặc gì?',
    o:[['👙','A swimsuit','Đồ bơi'],['🧥','A warm coat','Áo khoác ấm'],['🕶️','Shorts and sunglasses','Quần đùi và kính râm']],a:1,
@@ -210,7 +210,7 @@ const PARTS=[
    f:'Sa Pa is high in the mountains, so winter is very cold there.',fv:'Sa Pa ở trên núi cao nên mùa đông rất lạnh.'},
   {q:'Which part of Vietnam gets the most storms?',qv:'Miền nào ở Việt Nam có nhiều bão nhất?',
    o:[['🌀','The middle, by the sea','Miền Trung, ven biển'],['🌾','The south','Miền Nam'],['☕','The Central Highlands','Tây Nguyên']],a:0,
-   f:'Big storms often come in from the sea in autumn.',fv:'Vào mùa thu, bão lớn thường từ biển vào.'},
+   f:'Big storms often come in from the sea in the fall.',fv:'Vào mùa thu, bão lớn thường từ biển vào.'},
   {q:'A big storm is coming! What do you do?',qv:'Bão lớn sắp về! Con làm gì?',
    o:[['🏖️','Go to the beach','Ra biển chơi'],['🏠','Stay inside with my family','Ở trong nhà với gia đình'],['🌳','Stand under a tree','Đứng dưới gốc cây']],a:1,
    f:'Stay inside, away from the windows. Never stand under a tree!',fv:'Con ở trong nhà, tránh xa cửa sổ. Không bao giờ đứng dưới gốc cây!'},
@@ -263,7 +263,7 @@ const PARTS=[
    f:'Bến Thành Market has a big clock on the front.',fv:'Chợ Bến Thành có tháp đồng hồ lớn ở cửa chính.'},
   {q:'Which old town has yellow walls and lots of lanterns at night?',qv:'Khu phố cổ có tường vàng và nhiều đèn lồng lung linh buổi tối ở đâu?',
    o:[['🏮','Hội An Old Town','Phố cổ Hội An'],['🚶','Nguyễn Huệ Walking Street','Phố đi bộ Nguyễn Huệ'],['🛶','Cái Bè Floating Market','Chợ nổi Cái Bè']],a:0,
-   f:'Hội An has yellow houses and lots of colourful lanterns.',fv:'Hội An có những ngôi nhà tường vàng và đèn lồng đủ màu.'},
+   f:'Hội An has yellow houses and lots of colorful lanterns.',fv:'Hội An có những ngôi nhà tường vàng và đèn lồng đủ màu.'},
   {q:'Vietnam’s first university is in Hà Nội. What is it?',qv:'Trường đại học đầu tiên của nước Việt Nam ở Hà Nội tên là gì?',
    o:[['🎭','The Opera House','Nhà hát Lớn'],['🎓','The Temple of Literature','Văn Miếu – Quốc Tử Giám'],['🏺','The History Museum','Bảo tàng Lịch sử']],a:1,
    f:'The Temple of Literature (Văn Miếu – Quốc Tử Giám) is about 1,000 years old.',fv:'Văn Miếu – Quốc Tử Giám đã gần 1.000 năm tuổi.'},
@@ -279,7 +279,7 @@ const PARTS=[
    f:'Lucky money brings good luck for the new year.',fv:'Lì xì là lời chúc may mắn cho năm mới.'},
   {q:'Old folk paintings of a pig eating plants or a mouse wedding are called…',qv:'Loại tranh dân gian Việt Nam vẽ chú lợn ăn ráy hay đám cưới chuột gọi là gì?',
    o:[['🖌️','Oil paintings','Tranh sơn dầu'],['🐷','Đông Hồ paintings','Tranh Đông Hồ'],['🧵','Embroidered pictures','Tranh thêu']],a:1,
-   f:'Đông Hồ paintings are printed on special paper with colours from nature.',fv:'Tranh Đông Hồ được in trên giấy điệp, màu lấy từ cây lá, đất đá.'},
+   f:'Đông Hồ paintings are printed on special paper with colors from nature.',fv:'Tranh Đông Hồ được in trên giấy điệp, màu lấy từ cây lá, đất đá.'},
   {q:'Which instrument has many bamboo tubes? You hit it, and you can hear it all over the Central Highlands.',qv:'Nhạc cụ làm bằng nhiều ống tre xếp lại, gõ lên vang khắp núi rừng Tây Nguyên là gì?',
    o:[['🎋','The T’rưng','Đàn T’rưng'],['🎸','The guitar','Đàn Guitar'],['🎹','The piano','Đàn Piano']],a:0,
    f:'The T’rưng is made of bamboo. Tap, tap, it sings!',fv:'Đàn T’rưng làm bằng ống tre, gõ vào là vang lên tiếng nhạc.'},
@@ -287,7 +287,7 @@ const PARTS=[
    o:[['🎵','The bamboo flute','Sáo trúc'],['🎻','The đàn bầu','Đàn bầu'],['🔔','Central Highlands gongs','Cồng chiêng Tây Nguyên']],a:2,
    f:'Gongs are made of bronze. Bong, bong!',fv:'Cồng chiêng làm bằng đồng, đánh lên vang “boong boong”.'},
   {q:'In which folk singing do men and women sing to each other? The women wear four-panel dresses.',qv:'Điệu hát đối đáp truyền thống của các liền anh, liền chị mặc áo tứ thân là gì?',
-   o:[['👒','Quan họ Bắc Ninh folk songs','Dân ca Quan họ Bắc Ninh'],['🎸','Đờn ca tài tử music','Đờn ca tài tử Nam Bộ'],['🎭','Chèo theatre','Hát Chèo']],a:0,
+   o:[['👒','Quan họ Bắc Ninh folk songs','Dân ca Quan họ Bắc Ninh'],['🎸','Đờn ca tài tử music','Đờn ca tài tử Nam Bộ'],['🎭','Chèo theater','Hát Chèo']],a:0,
    f:'In Quan họ, the men and the women take turns to sing.',fv:'Hát Quan họ: liền anh, liền chị thay nhau hát đối đáp.'}]},
  {id:'festivals',ic:'🏮',en:'Festivals',vi:'Lễ hội & Di sản văn hóa',fest:true,qs:[
   {q:'At which festival do men and women sing to each other on boats, with the women in four-panel dresses and quai thao hats?',qv:'Lễ hội nào có các liền anh, liền chị mặc áo tứ thân, đội nón quai thao hát đối đáp trên thuyền?',
@@ -303,7 +303,7 @@ const PARTS=[
    o:[['🧧','The 1st day of Tết','Mùng 1 Tết'],['👑','The 10th day of the 3rd lunar month','Mùng 10 tháng 3 Âm lịch'],['🌕','The Mid-Autumn full moon','Rằm tháng Tám']],a:1,
    f:'People bring bánh chưng and bánh giầy to remember the Hùng Kings.',fv:'Mọi người dâng bánh chưng, bánh giầy để nhớ ơn các Vua Hùng.'},
   {q:'Which old music was played in the king’s palace in Huế?',qv:'Nghệ thuật âm nhạc cổ truyền nào từng được biểu diễn trong cung vua tại Cố đô Huế?',
-   o:[['🏯','Huế royal music (Nhã nhạc)','Nhã nhạc cung đình Huế'],['🎸','Đờn ca tài tử music','Đờn ca tài tử'],['🎭','Chèo theatre','Hát Chèo']],a:0,
+   o:[['🏯','Huế royal music (Nhã nhạc)','Nhã nhạc cung đình Huế'],['🎸','Đờn ca tài tử music','Đờn ca tài tử'],['🎭','Chèo theater','Hát Chèo']],a:0,
    f:'Nhã nhạc was the music of the kings in Huế.',fv:'Nhã nhạc là âm nhạc của cung vua ở Huế.'}]},
  /* Hội thoại điền câu (talk:true): các bạn nhỏ nước ngoài (Ben, Lucy, Tom) sang Việt Nam giao lưu với Mai, Nam, Linh.
     d = các lượt nói [tên, câu tiếng Anh, nghĩa]; lượt có câu null là chỗ trống. o = 4 lựa chọn [hình hoặc '', tiếng Anh, tiếng Việt]. */
@@ -321,7 +321,7 @@ const PARTS=[
    o:[['','We say “Cảm ơn”.','Chúng mình nói “Cảm ơn”.'],['','We say “Tạm biệt”.','Chúng mình nói “Tạm biệt”.'],['','We say “Xin chào”.','Chúng mình nói “Xin chào”.'],['','We say “Ngon quá”.','Chúng mình nói “Ngon quá”.']],a:2,
    f:'“Xin chào” means “hello”. “Cảm ơn” means “thank you”.',fv:'“Xin chào” là “hello”. “Cảm ơn” là “thank you”.'},
   {pic:'🛵',d:[['Tom','How do you get to school?','Bạn đi học bằng gì?'],['Nam',null]],
-   o:[['','At seven o’clock.','Lúc bảy giờ.'],['','By motorbike, with my dad.','Bằng xe máy, bố chở mình.'],['','I like Maths.','Mình thích môn Toán.'],['','It’s big and new.','Trường to và mới.']],a:1,
+   o:[['','At seven o’clock.','Lúc bảy giờ.'],['','By motorbike, with my dad.','Bằng xe máy, bố chở mình.'],['','I like Math.','Mình thích môn Toán.'],['','It’s big and new.','Trường to và mới.']],a:1,
    f:'There are lots and lots of motorbikes in Vietnam!',fv:'Ở Việt Nam có rất, rất nhiều xe máy!'},
   {pic:'☀️',d:[['Ben','It’s so hot today!','Hôm nay nóng quá!'],['Mai',null],['Ben','Good idea! I love ice cream.','Ý hay đấy! Mình thích kem lắm.']],
    o:[['','Let’s make a snowman!','Mình làm người tuyết đi!'],['','Let’s put on our coats.','Mình mặc áo khoác vào đi.'],['','Let’s get some ice cream!','Mình đi ăn kem đi!'],['','Let’s go to bed.','Mình đi ngủ thôi.']],a:2},
@@ -334,7 +334,7 @@ const PARTS=[
    o:[['','Yes, I can.','Có, mình làm được.'],['','Yes, I do. It’s yummy!','Có, mình thích. Ngon lắm!'],['','Yes, it is.','Đúng rồi, nó là vậy.'],['','Yes, I am.','Đúng, mình là vậy.']],a:1,
    f:'Bánh mì is a crunchy bread roll with meat and vegetables inside.',fv:'Bánh mì giòn rụm, bên trong có thịt và rau.'},
   {pic:'🍜',d:[['Ben','What’s in your bowl?','Trong bát của bạn có gì thế?'],['Mai',null]],
-   o:[['','It’s phở, noodle soup with beef.','Phở đấy, bánh phở nước với thịt bò.'],['','It’s on the table.','Nó ở trên bàn.'],['','It’s hot today.','Hôm nay trời nóng.'],['','It’s Mum’s.','Của mẹ mình.']],a:0,
+   o:[['','It’s phở, noodle soup with beef.','Phở đấy, bánh phở nước với thịt bò.'],['','It’s on the table.','Nó ở trên bàn.'],['','It’s hot today.','Hôm nay trời nóng.'],['','It’s Mom’s.','Của mẹ mình.']],a:0,
    f:'Phở is noodle soup. Lots of Vietnamese people eat it for breakfast.',fv:'Phở là món bánh phở nước. Nhiều người Việt Nam ăn phở vào bữa sáng.'},
   {pic:'🌯',d:[['Nam',null],['Lucy','Yes, please! I’m hungry.','Có ạ! Mình đói rồi.']],
    o:[['','Where are the spring rolls?','Nem rán ở đâu?'],['','Would you like some spring rolls?','Bạn ăn nem rán không?'],['','Are you full?','Bạn no chưa?'],['','Do you like spring rolls?','Bạn có thích nem rán không?']],a:1},
@@ -361,10 +361,10 @@ const PARTS=[
    o:[['','Thank you! It looks yummy.','Cảm ơn bạn! Trông ngon quá.'],['','Happy birthday!','Chúc mừng sinh nhật!'],['','I’m sorry.','Mình xin lỗi.'],['','Goodbye!','Tạm biệt!']],a:0,
    f:'At Mid-Autumn, children carry star lanterns and look at the full moon.',fv:'Tết Trung thu, các bạn nhỏ rước đèn ông sao và ngắm trăng rằm.'},
   {pic:'🛍️',d:[['Lucy',null],['Seller','It’s fifty thousand đồng.','Năm mươi nghìn đồng cháu ạ.']],
-   o:[['','What colour is this hat?','Cái mũ này màu gì ạ?'],['','Whose hat is this?','Cái mũ này của ai ạ?'],['','How much is this hat?','Cái mũ này bao nhiêu tiền ạ?'],['','Where’s the hat?','Cái mũ ở đâu ạ?']],a:2,
+   o:[['','What color is this hat?','Cái mũ này màu gì ạ?'],['','Whose hat is this?','Cái mũ này của ai ạ?'],['','How much is this hat?','Cái mũ này bao nhiêu tiền ạ?'],['','Where’s the hat?','Cái mũ ở đâu ạ?']],a:2,
    f:'Money in Vietnam is called “đồng”.',fv:'Tiền Việt Nam gọi là “đồng”.'},
   {pic:'🚲',d:[['Tom','I’m tired. My legs hurt!','Mình mệt quá. Chân mình đau!'],['Linh',null],['Tom','Good idea! We can sit and look at the city.','Ý hay đấy! Mình ngồi ngắm thành phố luôn.']],
-   o:[['','Let’s run to the lake!','Mình chạy ra hồ đi!'],['','Let’s climb the mountain!','Mình leo núi đi!'],['','Let’s play football!','Mình đá bóng đi!'],['','Let’s ride in a cyclo!','Mình đi xích lô đi!']],a:3,
+   o:[['','Let’s run to the lake!','Mình chạy ra hồ đi!'],['','Let’s climb the mountain!','Mình leo núi đi!'],['','Let’s play soccer!','Mình đá bóng đi!'],['','Let’s ride in a cyclo!','Mình đi xích lô đi!']],a:3,
    f:'A cyclo is a bike with a seat at the front. You sit and the driver pedals.',fv:'Xích lô có ghế ngồi phía trước, bác xích lô ngồi sau đạp.'},
   {pic:'❤️',d:[['Nam','Do you like Vietnam?','Bạn có thích Việt Nam không?'],['Lucy',null]],
    o:[['','Yes, I can.','Có, mình làm được.'],['','No, thanks.','Không, cảm ơn.'],['','Yes, I love it! The people are so kind.','Có, mình rất thích! Mọi người tốt bụng lắm.'],['','It’s in Asia.','Nó ở châu Á.']],a:2}]},
@@ -375,13 +375,13 @@ const PARTS=[
    o:[['','Yes, I can.','Có, mình làm được.'],['','No, it isn’t.','Không, không phải.'],['','Yes, I do. I have a goldfish.','Có. Mình nuôi một con cá vàng.'],['','I like apples.','Mình thích táo.']],a:2},
   {pic:'🏫',d:[['Tom',null],['Linh','Yes, she is. She’s my teacher, Miss Lan.','Đúng rồi. Đó là cô giáo của mình, cô Lan.']],
    o:[['','Is this your pencil?','Đây là bút chì của bạn à?'],['','Do you like your school?','Bạn có thích trường không?'],['','Is she your teacher?','Cô ấy là cô giáo của bạn à?'],['','Can she sing?','Cô ấy hát được không?']],a:2},
-  {pic:'🐾',d:[['Ben','Look! It’s big and grey. It has a long nose.','Nhìn kìa! Nó to và màu xám. Nó có cái mũi dài.'],['Mai',null]],
+  {pic:'🐾',d:[['Ben','Look! It’s big and gray. It has a long nose.','Nhìn kìa! Nó to và màu xám. Nó có cái mũi dài.'],['Mai',null]],
    o:[['','It’s a giraffe!','Đó là con hươu cao cổ!'],['','It’s an elephant!','Đó là con voi!'],['','It’s a monkey!','Đó là con khỉ!'],['','It’s a zebra!','Đó là con ngựa vằn!']],a:1},
   {pic:'🍊',d:[['Seller','Hello! Can I help you?','Chào cháu! Cháu mua gì nào?'],['Tom',null],['Seller','Here you are.','Của cháu đây.']],
    o:[['','Yes, please. Three oranges, please.','Dạ, cho cháu ba quả cam ạ.'],['','No, I can’t.','Không, cháu không làm được.'],['','I’m six.','Cháu sáu tuổi.'],['','Here you are.','Của cô đây ạ.']],a:0},
   {pic:'🤖',d:[['Mai','Which toy do you want?','Bạn muốn đồ chơi nào?'],['Ben',null]],
    o:[['','Yes, I do.','Có, mình có.'],['','It’s on the shelf.','Nó ở trên giá.'],['','I want the robot, please.','Mình muốn con rô-bốt.'],['','Here you are.','Của bạn đây.']],a:2},
-  {pic:'⚽',d:[['Ben','Let’s play football!','Mình đá bóng đi!'],['Nam',null],['Ben','Yay! Kick the ball to me!','A! Đá bóng sang mình nào!']],
+  {pic:'⚽',d:[['Ben','Let’s play soccer!','Mình đá bóng đi!'],['Nam',null],['Ben','Yay! Kick the ball to me!','A! Đá bóng sang mình nào!']],
    o:[['','No, I’m sleepy.','Thôi, mình buồn ngủ.'],['','OK! Let’s play!','Được! Chơi thôi!'],['','Sorry, I’m full.','Xin lỗi, mình no rồi.'],['','It’s my bike.','Đó là xe đạp của mình.']],a:1},
   {pic:'☔',d:[['Tom','Oh no, it’s raining!','Ôi không, trời mưa rồi!'],['Linh',null],['Tom','Thanks! Now I’m not wet.','Cảm ơn bạn! Giờ mình không bị ướt nữa.']],
    o:[['','Let’s swim in the lake!','Mình bơi ở hồ đi!'],['','Here, have an ice cream.','Đây, bạn ăn kem đi.'],['','Put on your shoes.','Bạn đi giày vào đi.'],['','Here’s an umbrella.','Ô của bạn đây.']],a:3}]},
@@ -390,7 +390,7 @@ const PARTS=[
  {id:'proud',ic:'🌾',en:'Proud of Vietnam',vi:'Tự hào quê hương',talk:true,
   cardsT:['Let’s make and show!','Cùng làm và giới thiệu!'],cards:[
    ['🐦','Make tò he','Nặn tò he','Use play dough. Roll it and make a bird, a fish or a buffalo.','Dùng đất nặn, lăn tròn rồi nặn con chim, con cá hay con trâu.'],
-   ['💌','Draw a postcard','Vẽ bưu thiếp','Draw your favourite place in Vietnam. Give it to a new friend.','Vẽ nơi con thích nhất ở Việt Nam, tặng một người bạn mới.'],
+   ['💌','Draw a postcard','Vẽ bưu thiếp','Draw your favorite place in Vietnam. Give it to a new friend.','Vẽ nơi con thích nhất ở Việt Nam, tặng một người bạn mới.'],
    ['🎶','Sing a folk song','Hát dân ca','Sing “Bắc Kim Thang” together and clap your hands.','Cùng hát “Bắc Kim Thang” và vỗ tay theo nhịp.'],
    ['🥢','Roll a spring roll','Cuốn gỏi cuốn','With a grown-up, put rice noodles, vegetables and shrimp on rice paper. Roll it up!','Cùng người lớn đặt bún, rau, tôm lên bánh tráng rồi cuộn lại.'],
    ['🎤','Show and tell','Giới thiệu đồ vật','Bring a nón lá or an áo dài. Say: “This is my … It’s from Vietnam.”','Mang nón lá hoặc áo dài đến lớp và nói: “This is my … It’s from Vietnam.”']],qs:[
@@ -400,10 +400,10 @@ const PARTS=[
   {pic:'oanquan',d:[['Ben',null],['Nam','It’s ô ăn quan. We play it with little stones.','Đó là ô ăn quan. Bọn mình chơi bằng những viên sỏi nhỏ.']],
    o:[['','Where’s your school?','Trường bạn ở đâu?'],['','What game is this?','Đây là trò chơi gì?'],['','What’s your name?','Bạn tên là gì?'],['','How old is he?','Bạn ấy bao nhiêu tuổi?']],a:1},
   {pic:'💪',d:[['Linh','Let’s play tug of war!','Mình chơi kéo co đi!'],['Tom',null],['Linh','We hold the rope and pull. Pull, pull, pull!','Bọn mình cầm dây rồi kéo. Kéo, kéo, kéo!']],
-   o:[['','How do we play?','Chơi thế nào hả bạn?'],['','What colour is it?','Nó màu gì?'],['','Who’s that?','Kia là ai?'],['','Are you hungry?','Bạn đói không?']],a:0},
+   o:[['','How do we play?','Chơi thế nào hả bạn?'],['','What color is it?','Nó màu gì?'],['','Who’s that?','Kia là ai?'],['','Are you hungry?','Bạn đói không?']],a:0},
   {pic:'🐦',d:[['Lucy','Wow! What’s this little bird?','Ồ! Con chim nhỏ này là gì vậy?'],['Nam',null],['Lucy','You can eat it? Cool!','Ăn được à? Hay quá!']],
    o:[['','It’s a real bird.','Đó là con chim thật.'],['','It’s a robot.','Đó là rô-bốt.'],['','It’s a teddy bear.','Đó là gấu bông.'],['','It’s a tò he toy. It’s made of rice flour.','Đó là tò he, làm bằng bột gạo.']],a:3,
-   f:'Tò he toys are made of colourful rice dough.',fv:'Tò he được nặn từ bột gạo nhuộm nhiều màu.'},
+   f:'Tò he toys are made of colorful rice dough.',fv:'Tò he được nặn từ bột gạo nhuộm nhiều màu.'},
   {pic:'🌸',d:[['Ben','What do you do at Tết?','Tết bạn làm gì?'],['Mai',null]],
    o:[['','We make a snowman.','Bọn mình làm người tuyết.'],['','We visit our grandparents and get lucky money.','Bọn mình đi thăm ông bà và được lì xì.'],['','We go to school.','Bọn mình đi học.'],['','We eat mooncakes.','Bọn mình ăn bánh Trung thu.']],a:1},
   {pic:'⭐',d:[['Linh','At Mid-Autumn, we carry star lanterns.','Trung thu, bọn mình rước đèn ông sao.'],['Tom',null],['Linh','Yes, you can! Here’s one for you.','Được chứ! Cái này cho bạn.']],
@@ -481,7 +481,7 @@ const PARTS=[
    o:[['','Ha ha!','Ha ha!'],['','I like pencils.','Mình thích bút chì.'],['','Here you are. You can use mine.','Đây, bạn dùng bút của mình nhé.'],['','No, it’s my pencil!','Không, bút của tớ!']],a:2},
   {pic:'🤕',d:[['Ben','Ouch! Sorry, Nam. I bumped into you.','Ối! Xin lỗi Nam, mình va vào bạn.'],['Nam',null]],
    o:[['','Happy birthday!','Chúc mừng sinh nhật!'],['','That’s OK.','Không sao đâu.'],['','Thank you!','Cảm ơn bạn!'],['','Me too!','Mình cũng vậy!']],a:1},
-  {pic:'📱',d:[['Tom','Mum, can I play on the tablet?','Mẹ ơi, con chơi máy tính bảng được không?'],['Mum',null],['Tom','OK! Then I’ll go outside and play.','Vâng ạ! Xong con ra ngoài chơi.']],
+  {pic:'📱',d:[['Tom','Mom, can I play on the tablet?','Mẹ ơi, con chơi máy tính bảng được không?'],['Mom',null],['Tom','OK! Then I’ll go outside and play.','Vâng ạ! Xong con ra ngoài chơi.']],
    o:[['','Yes, all day and all night!','Được, chơi cả ngày cả đêm!'],['','Yes, for a little while. Then put it away.','Được, chơi một lúc thôi rồi cất đi nhé.'],['','No, it’s a dog.','Không, đó là con chó.'],['','It’s raining.','Trời mưa.']],a:1},
   {pic:'😟',d:[['Lucy','Someone sent a mean message to my friend.','Có người gửi tin nhắn xấu cho bạn mình.'],['Nam',null]],
    o:[['','Let’s send a mean message too!','Mình cũng gửi tin xấu lại đi!'],['','Let’s laugh!','Mình cười đi!'],['','Let’s tell a grown-up.','Mình nói với người lớn nhé.'],['','It’s my phone.','Đó là điện thoại của mình.']],a:2,
@@ -492,7 +492,7 @@ const PARTS=[
   cardsT:['My Earth promises','Lời hứa với Trái Đất'],cards:[
    ['💡','I turn off the lights.','Con tắt đèn khi ra khỏi phòng.','Leave the room? Click! Lights off.','Ra khỏi phòng là tắt đèn.'],
    ['🚰','I turn off the tap.','Con khóa vòi nước.','Turn off the tap when you brush your teeth.','Khóa vòi khi đánh răng.'],
-   ['♻️','I sort my rubbish.','Con phân loại rác.','Paper and bottles go in the recycling bin. Food goes in the food bin.','Giấy, chai lọ cho vào thùng tái chế, thức ăn thừa cho vào thùng riêng.'],
+   ['♻️','I sort my trash.','Con phân loại rác.','Paper and bottles go in the recycling bin. Food goes in the food bin.','Giấy, chai lọ cho vào thùng tái chế, thức ăn thừa cho vào thùng riêng.'],
    ['👜','I bring a cloth bag.','Con mang túi vải.','Take a cloth bag to the market. Say no to plastic bags.','Mang túi vải đi chợ, nói không với túi ni lông.'],
    ['🌳','I plant a tree.','Con trồng cây.','Plant a seed in a pot. Water it every day and watch it grow.','Gieo hạt vào chậu, tưới mỗi ngày và xem cây lớn.']],qs:[
   {q:'You leave your room. What do you do with the lights?',qv:'Con ra khỏi phòng. Con làm gì với đèn?',
@@ -514,7 +514,7 @@ const PARTS=[
    o:[['👜','A cloth bag','Túi vải'],['🛍️','Lots of plastic bags','Thật nhiều túi ni lông'],['🎈','Balloons','Bóng bay']],a:0,
    f:'We can use a cloth bag again and again.',fv:'Túi vải dùng được nhiều lần.'},
   {q:'What can we do to help the Earth?',qv:'Mình làm gì để giúp Trái Đất?',
-   o:[['🗑️','Drop rubbish on the ground','Vứt rác ra đất'],['🌱','Plant a tree','Trồng cây'],['🔥','Burn rubbish','Đốt rác']],a:1,
+   o:[['🗑️','Drop trash on the ground','Vứt rác ra đất'],['🌱','Plant a tree','Trồng cây'],['🔥','Burn trash','Đốt rác']],a:1,
    f:'Trees give us clean air and shade.',fv:'Cây cho chúng mình không khí sạch và bóng mát.'},
   {q:'Who can help the Earth?',qv:'Ai có thể giúp Trái Đất?',
    o:[['👑','Only kings','Chỉ có vua'],['🦸','Only superheroes','Chỉ có siêu anh hùng'],['🌍','You and me, everyone!','Bạn và mình, tất cả mọi người!']],a:2,
@@ -690,7 +690,7 @@ function festCards(){
 }
 function dots(){return `<span class="q-dots" aria-hidden="true">${S.qs.map((q,k)=>`<i class="${k<S.i?(S.first[k]?'ok':'no'):''}${k===S.i?' now':''}"></i>`).join('')}</span>`;}
 /* tên người nói (tiếng Việt khi bật Song ngữ) */
-const WHO={'Seller':'Cô bán hàng','Mrs Hoa':'Cô Hoa','Teacher':'Cô giáo','Mum':'Mẹ'};
+const WHO={'Seller':'Cô bán hàng','Mrs Hoa':'Cô Hoa','Teacher':'Cô giáo','Mom':'Mẹ'};
 function dlgText(q,ans){return q.d.map(l=>l[0]+': '+(l[1]===null?(ans||'...'):l[1])).join(' ');}
 function readQ(q){if(q.d)return dlgText(q)+' '+q.o.map((o,k)=>KEYS[k]+'. '+o[1]).join(' ');return q.q+' '+q.o.map((o,k)=>KEYS[k]+'. '+o[1]+'.').join(' ');}
 function show(){

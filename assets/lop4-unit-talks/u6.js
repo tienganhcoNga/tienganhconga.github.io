@@ -98,7 +98,7 @@ SPEAK_TASKS("u6", [
    ],
    [
     "🎨",
-    "My <b>classroom</b> has big windows and colourful pictures on the walls.",
+    "My <b>classroom</b> has big windows and colorful pictures on the walls.",
     "<b>Phòng học</b> của tớ có cửa sổ to và tranh nhiều màu trên tường."
    ],
    [
@@ -138,7 +138,7 @@ SPEAK_TASKS("u6", [
    ],
    [
     "⚽",
-    "We play football and skip on the <b>playground</b>.",
+    "We play soccer and skip on the <b>playground</b>.",
     "Bọn tớ đá bóng và nhảy dây trên <b>sân chơi</b>."
    ],
    [
@@ -163,7 +163,7 @@ SPEAK_TASKS("u6", [
    ],
    [
     "👩",
-    "At dinner, I tell Mum about my day at <b>school</b>.",
+    "At dinner, I tell Mom about my day at <b>school</b>.",
     "Bữa tối, tớ kể cho mẹ nghe một ngày ở <b>trường</b>."
    ],
    [

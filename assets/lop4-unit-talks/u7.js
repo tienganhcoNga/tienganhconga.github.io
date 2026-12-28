@@ -5,16 +5,16 @@ SPEAK_TASKS("u7", [
   "type": "show",
   "title": "My Happy Monday",
   "ic": "📋",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school facilities (u6). Unit 7: English, maths, music, art, timetable, subject.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school facilities (u6). Unit 7: English, math, music, art, schedule, subject.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my favourite school day.",
+    "Today, I'm going to tell you about my favorite school day.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về ngày học yêu thích của tớ."
    ],
    [
     "📋",
-    "On Monday mornings, I check my <b>timetable</b>. I love Mondays!",
+    "On Monday mornings, I check my <b>schedule</b>. I love Mondays!",
     "Sáng thứ Hai, tớ kiểm tra <b>thời khóa biểu</b>. Tớ yêu thứ Hai lắm!"
    ],
    [
@@ -24,7 +24,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "➗",
-    "Then I have <b>maths</b>. Numbers are my friends!",
+    "Then I have <b>math</b>. Numbers are my friends!",
     "Rồi đến tiết <b>Toán</b>. Số là bạn tốt của tớ!"
    ],
    [
@@ -39,12 +39,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Monday has four great <b>subjects</b>. My <b>timetable</b> is perfect!",
+    "Monday has four great <b>subjects</b>. My <b>schedule</b> is perfect!",
     "Thứ Hai có bốn <b>môn học</b> tuyệt vời. <b>Thời khóa biểu</b> của tớ hoàn hảo!"
    ],
    [
     "😊",
-    "I always look at my <b>timetable</b> on Sunday night. Happy Monday tomorrow!",
+    "I always look at my <b>schedule</b> on Sunday night. Happy Monday tomorrow!",
     "Tớ luôn xem <b>thời khóa biểu</b> tối Chủ nhật. Ngày mai là thứ Hai vui rồi!"
    ]
   ],
@@ -59,16 +59,16 @@ SPEAK_TASKS("u7", [
   "group": "u7-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school facilities (u6). Unit 7: English, maths, music, art, timetable, subject.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school facilities (u6). Unit 7: English, math, music, art, schedule, subject.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my favourite school day.",
+    "Today, I'm going to tell you about my favorite school day.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về ngày học yêu thích của tớ."
    ],
    [
     "🌙",
-    "On Sunday night, I always look at my <b>timetable</b>.",
+    "On Sunday night, I always look at my <b>schedule</b>.",
     "Tối Chủ nhật nào tớ cũng xem <b>thời khóa biểu</b>."
    ],
    [
@@ -78,7 +78,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🎒",
-    "I put my books in my bag: <b>English</b>, <b>maths</b>, <b>music</b> and <b>art</b>.",
+    "I put my books in my bag: <b>English</b>, <b>math</b>, <b>music</b> and <b>art</b>.",
     "Tớ xếp sách vào cặp: <b>Tiếng Anh</b>, <b>Toán</b>, <b>Âm nhạc</b> và <b>Mĩ thuật</b>."
    ],
    [
@@ -88,7 +88,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🏫",
-    "At school, I check the <b>timetable</b> on the classroom wall.",
+    "At school, I check the <b>schedule</b> on the classroom wall.",
     "Đến trường, tớ xem <b>thời khóa biểu</b> dán trên tường lớp."
    ],
    [
@@ -103,7 +103,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "➗",
-    "Then I have <b>maths</b>. Numbers are my friends!",
+    "Then I have <b>math</b>. Numbers are my friends!",
     "Rồi đến tiết <b>Toán</b>. Các con số là bạn của tớ!"
    ],
    [
@@ -153,45 +153,45 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Monday has four great <b>subjects</b>. My <b>timetable</b> is perfect!",
+    "Monday has four great <b>subjects</b>. My <b>schedule</b> is perfect!",
     "Thứ Hai có bốn <b>môn học</b> tuyệt vời. <b>Thời khóa biểu</b> của tớ thật hoàn hảo!"
    ],
    [
     "🏠",
-    "After school, I tell Mum all about my day.",
+    "After school, I tell Mom all about my day.",
     "Tan học, tớ kể cho mẹ nghe hết mọi chuyện trong ngày."
    ],
    [
     "😊",
-    "Then I look at my <b>timetable</b> for Tuesday. Tuesday is fun too!",
+    "Then I look at my <b>schedule</b> for Tuesday. Tuesday is fun too!",
     "Rồi tớ xem <b>thời khóa biểu</b> thứ Ba. Thứ Ba cũng vui!"
    ],
    [
     "🌟",
-    "But Monday is still my favourite day. Happy Monday!",
+    "But Monday is still my favorite day. Happy Monday!",
     "Nhưng thứ Hai vẫn là ngày tớ thích nhất. Thứ Hai vui vẻ!"
    ]
   ]
  },
  {
   "type": "show",
-  "title": "Tom's British Timetable",
+  "title": "Tom's British Schedule",
   "ic": "🇬🇧",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), days (u3). Unit 7: English, maths, science, art, music, history and geography, timetable, subject.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), days (u3). Unit 7: English, math, science, art, music, history and geography, schedule, subject.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Tom's timetable in Britain.",
+    "Today, I'm going to tell you about Tom's schedule in Britain.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về thời khóa biểu của Tom ở nước Anh."
    ],
    [
     "🇬🇧",
-    "Tom comes from Britain. He tells us about his old school <b>timetable</b>.",
+    "Tom comes from Britain. He tells us about his old school <b>schedule</b>.",
     "Tom đến từ nước Anh. Bạn ấy kể cho bọn tớ về <b>thời khóa biểu</b> cũ."
    ],
    [
     "🔤",
-    "On Mondays, Tom had <b>English</b>, <b>maths</b> and <b>science</b>.",
+    "On Mondays, Tom had <b>English</b>, <b>math</b> and <b>science</b>.",
     "Thứ Hai, Tom có <b>Tiếng Anh</b>, <b>Toán</b> và <b>Khoa học</b>."
    ],
    [
@@ -201,7 +201,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🎨",
-    "On Fridays, he had <b>art</b> and <b>music</b>. Friday was his favourite day.",
+    "On Fridays, he had <b>art</b> and <b>music</b>. Friday was his favorite day.",
     "Thứ Sáu, bạn ấy có <b>Mĩ thuật</b> và <b>Âm nhạc</b>. Thứ Sáu là ngày bạn ấy thích nhất."
    ],
    [
@@ -211,12 +211,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "😄",
-    "His <b>timetable</b> in Viet Nam is different, but he loves it.",
+    "His <b>schedule</b> in Viet Nam is different, but he loves it.",
     "<b>Thời khóa biểu</b> ở Việt Nam khác hơn, nhưng bạn ấy thích lắm."
    ],
    [
     "📋",
-    "Tom says every school has a great <b>timetable</b>. I agree with him!",
+    "Tom says every school has a great <b>schedule</b>. I agree with him!",
     "Tom nói trường nào cũng có <b>thời khóa biểu</b> tuyệt vời. Tớ đồng ý với bạn ấy!"
    ]
   ],
@@ -226,16 +226,16 @@ SPEAK_TASKS("u7", [
  },
  {
   "type": "show",
-  "title": "Tom's British Timetable",
+  "title": "Tom's British Schedule",
   "ic": "🇬🇧",
   "group": "u7-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), days (u3). Unit 7: English, maths, science, art, music, history and geography, timetable, subject.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), days (u3). Unit 7: English, math, science, art, music, history and geography, schedule, subject.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Tom's timetable in Britain.",
+    "Today, I'm going to tell you about Tom's schedule in Britain.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về thời khóa biểu của Tom ở nước Anh."
    ],
    [
@@ -245,12 +245,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "👩‍🏫",
-    "In our English lesson, Miss Hoa asks Tom to talk about his old school <b>timetable</b>.",
+    "In our English lesson, Miss Hoa asks Tom to talk about his old school <b>schedule</b>.",
     "Trong giờ Tiếng Anh, cô Hoa bảo Tom kể về <b>thời khóa biểu</b> ở trường cũ."
    ],
    [
     "📷",
-    "Tom stands up and shows us a photo of his old <b>timetable</b>.",
+    "Tom stands up and shows us a photo of his old <b>schedule</b>.",
     "Tom đứng lên và cho cả lớp xem ảnh <b>thời khóa biểu</b> cũ của bạn ấy."
    ],
    [
@@ -260,7 +260,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🔤",
-    "On Mondays, Tom had <b>English</b>, <b>maths</b> and <b>science</b>.",
+    "On Mondays, Tom had <b>English</b>, <b>math</b> and <b>science</b>.",
     "Thứ Hai, Tom học <b>Tiếng Anh</b>, <b>Toán</b> và <b>Khoa học</b>."
    ],
    [
@@ -280,7 +280,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🎨",
-    "On Fridays, he had <b>art</b> and <b>music</b>. Friday was his favourite day.",
+    "On Fridays, he had <b>art</b> and <b>music</b>. Friday was his favorite day.",
     "Thứ Sáu, bạn ấy học <b>Mĩ thuật</b> và <b>Âm nhạc</b>. Thứ Sáu là ngày bạn ấy thích nhất."
    ],
    [
@@ -295,7 +295,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "😮",
-    "We think his <b>timetable</b> is very interesting.",
+    "We think his <b>schedule</b> is very interesting.",
     "Bọn tớ thấy <b>thời khóa biểu</b> của bạn ấy thú vị lắm."
    ],
    [
@@ -310,7 +310,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "😅",
-    "It's difficult, but he practises every day.",
+    "It's difficult, but he practices every day.",
     "Khó lắm, nhưng ngày nào bạn ấy cũng luyện."
    ],
    [
@@ -325,17 +325,17 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "His <b>timetable</b> in Viet Nam is different, but he loves it.",
+    "His <b>schedule</b> in Viet Nam is different, but he loves it.",
     "<b>Thời khóa biểu</b> ở Việt Nam khác hẳn, nhưng bạn ấy rất thích."
    ],
    [
     "⚽",
-    "His favourite part of the day is football with us at break time!",
+    "His favorite part of the day is soccer with us at break time!",
     "Phần bạn ấy thích nhất trong ngày là đá bóng với bọn tớ giờ ra chơi!"
    ],
    [
     "📋",
-    "Tom says every school has a great <b>timetable</b>.",
+    "Tom says every school has a great <b>schedule</b>.",
     "Tom nói trường nào cũng có <b>thời khóa biểu</b> tuyệt vời."
    ],
    [
@@ -347,18 +347,18 @@ SPEAK_TASKS("u7", [
  },
  {
   "type": "show",
-  "title": "The New Timetable",
+  "title": "The New Schedule",
   "ic": "🆕",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school (u6). Unit 7: English, Vietnamese, maths, science, art, music, history and geography, timetable, subject.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school (u6). Unit 7: English, Vietnamese, math, science, art, music, history and geography, schedule, subject.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about getting our new timetable.",
+    "Today, I'm going to tell you about getting our new schedule.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc nhận thời khóa biểu mới."
    ],
    [
     "📋",
-    "On the first day of school, Miss Hoa gives us our new <b>timetable</b>.",
+    "On the first day of school, Miss Hoa gives us our new <b>schedule</b>.",
     "Ngày đầu tiên đi học, cô Hoa phát <b>thời khóa biểu</b> mới cho bọn tớ."
    ],
    [
@@ -368,7 +368,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "➗",
-    "There's also <b>maths</b> four times a week and <b>science</b> twice.",
+    "There's also <b>math</b> four times a week and <b>science</b> twice.",
     "Còn có <b>Toán</b> bốn buổi mỗi tuần và <b>Khoa học</b> hai buổi."
    ],
    [
@@ -388,7 +388,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "I put my <b>timetable</b> on my bedroom wall. Now I never forget my <b>subjects</b>!",
+    "I put my <b>schedule</b> on my bedroom wall. Now I never forget my <b>subjects</b>!",
     "Tớ dán <b>thời khóa biểu</b> lên tường phòng ngủ. Giờ tớ không bao giờ quên <b>môn học</b> rồi!"
    ]
   ],
@@ -398,16 +398,16 @@ SPEAK_TASKS("u7", [
  },
  {
   "type": "show",
-  "title": "The New Timetable",
+  "title": "The New Schedule",
   "ic": "🆕",
   "group": "u7-2",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school (u6). Unit 7: English, Vietnamese, maths, science, art, music, history and geography, timetable, subject.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: days (u3), school (u6). Unit 7: English, Vietnamese, math, science, art, music, history and geography, schedule, subject.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about getting our new timetable.",
+    "Today, I'm going to tell you about getting our new schedule.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc nhận thời khóa biểu mới."
    ],
    [
@@ -417,7 +417,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "👩‍🏫",
-    "Miss Hoa gives us our new <b>timetable</b>.",
+    "Miss Hoa gives us our new <b>schedule</b>.",
     "Cô Hoa phát <b>thời khóa biểu</b> mới cho cả lớp."
    ],
    [
@@ -432,7 +432,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "➗",
-    "There's also <b>maths</b> four times a week.",
+    "There's also <b>math</b> four times a week.",
     "Còn có <b>Toán</b> bốn buổi một tuần."
    ],
    [
@@ -467,32 +467,32 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📝",
-    "Miss Hoa says, \"Please copy the <b>timetable</b> into your notebooks.\"",
+    "Miss Hoa says, \"Please copy the <b>schedule</b> into your notebooks.\"",
     "Cô Hoa nói: \"Các em chép <b>thời khóa biểu</b> vào vở nhé.\""
    ],
    [
     "🖍️",
-    "I copy it and give each <b>subject</b> a colour.",
+    "I copy it and give each <b>subject</b> a color.",
     "Tớ chép lại và tô mỗi <b>môn học</b> một màu."
    ],
    [
     "🌈",
-    "<b>Maths</b> is blue, <b>English</b> is red, and <b>art</b> is yellow.",
+    "<b>Math</b> is blue, <b>English</b> is red, and <b>art</b> is yellow.",
     "<b>Toán</b> màu xanh, <b>Tiếng Anh</b> màu đỏ, còn <b>Mĩ thuật</b> màu vàng."
    ],
    [
     "😄",
-    "My <b>timetable</b> looks like a rainbow!",
+    "My <b>schedule</b> looks like a rainbow!",
     "<b>Thời khóa biểu</b> của tớ trông như cầu vồng!"
    ],
    [
     "🏠",
-    "At home, I show it to Mum. She says, \"It's very colourful!\"",
+    "At home, I show it to Mom. She says, \"It's very colorful!\"",
     "Về nhà, tớ khoe với mẹ. Mẹ nói: \"Nhiều màu quá!\""
    ],
    [
     "📌",
-    "Then I put my <b>timetable</b> on my bedroom wall.",
+    "Then I put my <b>schedule</b> on my bedroom wall.",
     "Rồi tớ dán <b>thời khóa biểu</b> lên tường phòng ngủ."
    ],
    [
@@ -512,7 +512,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🌟",
-    "I love my new <b>timetable</b>. Now I remember all my <b>subjects</b>!",
+    "I love my new <b>schedule</b>. Now I remember all my <b>subjects</b>!",
     "Tớ thích <b>thời khóa biểu</b> mới lắm. Giờ tớ nhớ hết các <b>môn học</b> rồi!"
    ]
   ]
@@ -521,16 +521,16 @@ SPEAK_TASKS("u7", [
   "type": "show",
   "title": "No Science Today!",
   "ic": "🔬",
-  "tip": "Từ cũ: days (u3), time (u2). Unit 7: science, maths, English, art, timetable, subject. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: days (u3), time (u2). Unit 7: science, math, English, art, schedule, subject. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a mix-up with my timetable.",
+    "Today, I'm going to tell you about a mix-up with my schedule.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về lần nhầm thời khóa biểu."
    ],
    [
     "📋",
-    "On Tuesday morning, I check my <b>timetable</b>. It says <b>science</b> first.",
+    "On Tuesday morning, I check my <b>schedule</b>. It says <b>science</b> first.",
     "Sáng thứ Ba, tớ kiểm tra <b>thời khóa biểu</b>. Thấy ghi <b>Khoa học</b> tiết đầu."
    ],
    [
@@ -540,12 +540,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Wait — I'm looking at last week's <b>timetable</b>! That's the wrong one!",
+    "Wait — I'm looking at last week's <b>schedule</b>! That's the wrong one!",
     "Khoan — Tớ đang nhìn <b>thời khóa biểu</b> tuần trước! Nhầm rồi!"
    ],
    [
     "📋",
-    "The new <b>timetable</b> says Tuesday starts with <b>English</b>, not <b>science</b>.",
+    "The new <b>schedule</b> says Tuesday starts with <b>English</b>, not <b>science</b>.",
     "<b>Thời khóa biểu</b> mới ghi thứ Ba bắt đầu bằng <b>Tiếng Anh</b>, không phải <b>Khoa học</b>."
    ],
    [
@@ -555,12 +555,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "😄",
-    "Great! Today's <b>subjects</b> are <b>English</b>, <b>maths</b> and <b>art</b>. Much better!",
+    "Great! Today's <b>subjects</b> are <b>English</b>, <b>math</b> and <b>art</b>. Much better!",
     "Tuyệt! Các <b>môn học</b> hôm nay là <b>Tiếng Anh</b>, <b>Toán</b> và <b>Mĩ thuật</b>. Tốt hơn nhiều!"
    ],
    [
     "😄",
-    "I need to check my <b>timetable</b> more carefully! Lesson learned.",
+    "I need to check my <b>schedule</b> more carefully! Lesson learned.",
     "Tớ cần kiểm tra <b>thời khóa biểu</b> cẩn thận hơn! Bài học nhớ đời."
    ]
   ],
@@ -575,16 +575,16 @@ SPEAK_TASKS("u7", [
   "group": "u7-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: days (u3), time (u2). Unit 7: science, maths, English, art, timetable, subject. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: days (u3), time (u2). Unit 7: science, math, English, art, schedule, subject. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a mix-up with my timetable.",
+    "Today, I'm going to tell you about a mix-up with my schedule.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về lần nhầm thời khóa biểu."
    ],
    [
     "⏰",
-    "On Tuesday morning, I wake up and check my <b>timetable</b>.",
+    "On Tuesday morning, I wake up and check my <b>schedule</b>.",
     "Sáng thứ Ba, tớ thức dậy và xem <b>thời khóa biểu</b>."
    ],
    [
@@ -604,7 +604,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🍞",
-    "At breakfast, I don't want to eat. \"Are you OK?\" asks Mum.",
+    "At breakfast, I don't want to eat. \"Are you OK?\" asks Mom.",
     "Bữa sáng, tớ chẳng muốn ăn. \"Con có sao không?\" mẹ hỏi."
    ],
    [
@@ -619,7 +619,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🏫",
-    "In the classroom, I look at the <b>timetable</b> on the wall.",
+    "In the classroom, I look at the <b>schedule</b> on the wall.",
     "Vào lớp, tớ nhìn <b>thời khóa biểu</b> trên tường."
    ],
    [
@@ -629,7 +629,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "I look at my <b>timetable</b> again. It's last week's! That's the wrong one!",
+    "I look at my <b>schedule</b> again. It's last week's! That's the wrong one!",
     "Tớ xem lại <b>thời khóa biểu</b> của mình. Là của tuần trước! Nhầm rồi!"
    ],
    [
@@ -639,7 +639,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "👧",
-    "\"We have a new <b>timetable</b> this week. Didn't you get one?\"",
+    "\"We have a new <b>schedule</b> this week. Didn't you get one?\"",
     "\"Tuần này có <b>thời khóa biểu</b> mới mà. Bạn không nhận được à?\""
    ],
    [
@@ -649,7 +649,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "😄",
-    "Great! Today's <b>subjects</b> are <b>English</b>, <b>maths</b> and <b>art</b>. Much better!",
+    "Great! Today's <b>subjects</b> are <b>English</b>, <b>math</b> and <b>art</b>. Much better!",
     "Tuyệt! Các <b>môn học</b> hôm nay là <b>Tiếng Anh</b>, <b>Toán</b> và <b>Mĩ thuật</b>. Thích hơn nhiều!"
    ],
    [
@@ -664,7 +664,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🎨",
-    "In <b>art</b>, we draw our favourite animals. I draw a cat.",
+    "In <b>art</b>, we draw our favorite animals. I draw a cat.",
     "Trong giờ <b>Mĩ thuật</b>, bọn tớ vẽ con vật mình thích. Tớ vẽ một con mèo."
    ],
    [
@@ -679,12 +679,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🗑️",
-    "At home, I throw away last week's <b>timetable</b>.",
+    "At home, I throw away last week's <b>schedule</b>.",
     "Về nhà, tớ vứt <b>thời khóa biểu</b> tuần trước đi."
    ],
    [
     "😄",
-    "I need to check my <b>timetable</b> more carefully! Lesson learned.",
+    "I need to check my <b>schedule</b> more carefully! Lesson learned.",
     "Tớ cần xem <b>thời khóa biểu</b> cẩn thận hơn! Nhớ đời luôn."
    ]
   ]
@@ -693,7 +693,7 @@ SPEAK_TASKS("u7", [
   "type": "show",
   "title": "The Wrong Classroom",
   "ic": "🚪",
-  "tip": "Từ cũ: school facilities (u6), days (u3). Unit 7: music, art, subject, timetable. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: school facilities (u6), days (u3). Unit 7: music, art, subject, schedule. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -702,7 +702,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🎵",
-    "Wednesday morning. My <b>timetable</b> says <b>music</b> at nine o'clock.",
+    "Wednesday morning. My <b>schedule</b> says <b>music</b> at nine o'clock.",
     "Sáng thứ Tư. <b>Thời khóa biểu</b> ghi <b>Âm nhạc</b> lúc chín giờ."
    ],
    [
@@ -717,7 +717,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "I look at my <b>timetable</b> again. <b>Music</b> is in Room 5, not Room 3!",
+    "I look at my <b>schedule</b> again. <b>Music</b> is in Room 5, not Room 3!",
     "Tớ nhìn lại <b>thời khóa biểu</b>. <b>Âm nhạc</b> ở Phòng 5, không phải Phòng 3!"
    ],
    [
@@ -732,7 +732,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Now I always check my <b>timetable</b> AND the room number. No more mistakes!",
+    "Now I always check my <b>schedule</b> AND the room number. No more mistakes!",
     "Giờ tớ luôn kiểm tra <b>thời khóa biểu</b> VÀ số phòng. Không nhầm nữa!"
    ]
   ],
@@ -747,7 +747,7 @@ SPEAK_TASKS("u7", [
   "group": "u7-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: school facilities (u6), days (u3). Unit 7: music, art, subject, timetable. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: school facilities (u6), days (u3). Unit 7: music, art, subject, schedule. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -756,7 +756,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "⏰",
-    "It's Wednesday morning. My <b>timetable</b> says <b>music</b> at nine o'clock.",
+    "It's Wednesday morning. My <b>schedule</b> says <b>music</b> at nine o'clock.",
     "Sáng thứ Tư. <b>Thời khóa biểu</b> ghi chín giờ học <b>Âm nhạc</b>."
    ],
    [
@@ -791,7 +791,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "I look at my <b>timetable</b> again. <b>Music</b> is in Room 5, not Room 3!",
+    "I look at my <b>schedule</b> again. <b>Music</b> is in Room 5, not Room 3!",
     "Tớ xem lại <b>thời khóa biểu</b>. <b>Âm nhạc</b> ở Phòng 5, không phải Phòng 3!"
    ],
    [
@@ -846,12 +846,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📝",
-    "At home, I write the room number next to each <b>subject</b> on my <b>timetable</b>.",
+    "At home, I write the room number next to each <b>subject</b> on my <b>schedule</b>.",
     "Về nhà, tớ ghi số phòng cạnh từng <b>môn học</b> trên <b>thời khóa biểu</b>."
    ],
    [
     "📋",
-    "Now I always check my <b>timetable</b> AND the room number. No more mistakes!",
+    "Now I always check my <b>schedule</b> AND the room number. No more mistakes!",
     "Giờ tớ luôn xem <b>thời khóa biểu</b> VÀ số phòng. Không nhầm nữa!"
    ],
    [
@@ -865,7 +865,7 @@ SPEAK_TASKS("u7", [
   "type": "show",
   "title": "History and Geography Day",
   "ic": "🗺️",
-  "tip": "Từ cũ: countries (u1), Vietnam/Britain. Unit 7: history and geography, timetable, English, subject. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: countries (u1), Vietnam/Britain. Unit 7: history and geography, schedule, English, subject. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -879,7 +879,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🌏",
-    "Today in <b>history and geography</b>, we learn about Viet Nam and its neighbours.",
+    "Today in <b>history and geography</b>, we learn about Viet Nam and its neighbors.",
     "Hôm nay trong tiết <b>Lịch sử và Địa lí</b>, bọn tớ học về Việt Nam và các nước láng giềng."
    ],
    [
@@ -899,7 +899,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "I write \"<b>history and geography</b>\" on my <b>timetable</b> in big letters. Important!",
+    "I write \"<b>history and geography</b>\" on my <b>schedule</b> in big letters. Important!",
     "Tớ viết \"<b>Lịch sử và Địa lí</b>\" vào <b>thời khóa biểu</b> bằng chữ to. Quan trọng!"
    ],
    [
@@ -919,7 +919,7 @@ SPEAK_TASKS("u7", [
   "group": "u7-5",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: countries (u1), Vietnam/Britain. Unit 7: history and geography, timetable, English, subject. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: countries (u1), Vietnam/Britain. Unit 7: history and geography, schedule, English, subject. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -933,7 +933,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Tom is new, so he looks at his <b>timetable</b> carefully.",
+    "Tom is new, so he looks at his <b>schedule</b> carefully.",
     "Tom mới đến nên bạn ấy xem <b>thời khóa biểu</b> rất kĩ."
    ],
    [
@@ -958,7 +958,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🌏",
-    "\"Today, we're learning about Viet Nam and its neighbours,\" he says.",
+    "\"Today, we're learning about Viet Nam and its neighbors,\" he says.",
     "\"Hôm nay chúng ta học về Việt Nam và các nước láng giềng,\" thầy nói."
    ],
    [
@@ -1018,7 +1018,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "✏️",
-    "I write \"<b>history and geography</b>\" on my <b>timetable</b> in big letters. It's important!",
+    "I write \"<b>history and geography</b>\" on my <b>schedule</b> in big letters. It's important!",
     "Tớ viết chữ \"<b>Lịch sử và Địa lí</b>\" thật to trên <b>thời khóa biểu</b>. Quan trọng mà!"
    ],
    [
@@ -1028,40 +1028,40 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🌟",
-    "Now <b>history and geography</b> is Tom's favourite <b>subject</b> too!",
+    "Now <b>history and geography</b> is Tom's favorite <b>subject</b> too!",
     "Giờ <b>Lịch sử và Địa lí</b> cũng là <b>môn học</b> Tom thích nhất rồi!"
    ]
   ]
  },
  {
   "type": "show",
-  "title": "My Favourite Day",
+  "title": "My Favorite Day",
   "ic": "📅",
-  "tip": "Từ cũ: days (u3), can/can't (u5). Unit 7: maths, English, art, music, science, subject, timetable. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: days (u3), can/can't (u5). Unit 7: math, English, art, music, science, subject, schedule. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my favourite day of the school week.",
+    "Today, I'm going to tell you about my favorite day of the school week.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về ngày học yêu thích nhất của tớ."
    ],
    [
     "📅",
-    "\"What's your favourite day?\" Minh asks me one morning.",
+    "\"What's your favorite day?\" Minh asks me one morning.",
     "\"Ngày nào bạn thích nhất?\" Minh hỏi tớ một buổi sáng."
    ],
    [
     "📅",
-    "\"Thursday!\" I say. \"Why Thursday?\" he asks. \"Look at the <b>timetable</b>!\"",
+    "\"Thursday!\" I say. \"Why Thursday?\" he asks. \"Look at the <b>schedule</b>!\"",
     "\"Thứ Năm!\" Tớ nói. \"Sao lại thứ Năm?\" bạn ấy hỏi. \"Nhìn vào <b>thời khóa biểu</b> đi!\""
    ],
    [
     "📋",
-    "On Thursdays, I don't have <b>maths</b>. No <b>maths</b> means a happy day!",
+    "On Thursdays, I don't have <b>math</b>. No <b>math</b> means a happy day!",
     "Thứ Năm, tớ không có <b>Toán</b>. Không có <b>Toán</b> nghĩa là ngày vui!"
    ],
    [
     "🔤",
-    "Thursday has <b>English</b>, <b>art</b> and <b>music</b>. These are my favourite <b>subjects</b>!",
+    "Thursday has <b>English</b>, <b>art</b> and <b>music</b>. These are my favorite <b>subjects</b>!",
     "Thứ Năm có <b>Tiếng Anh</b>, <b>Mĩ thuật</b> và <b>Âm nhạc</b>. Đây là các <b>môn học</b> tớ thích nhất!"
    ],
    [
@@ -1071,12 +1071,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📅",
-    "\"Then what's your LEAST favourite day?\" \"Monday. It has <b>maths</b> AND <b>science</b>!\"",
+    "\"Then what's your LEAST favorite day?\" \"Monday. It has <b>math</b> AND <b>science</b>!\"",
     "\"Vậy ngày nào bạn KHÔNG thích nhất?\" \"Thứ Hai. Có cả <b>Toán</b> VÀ <b>Khoa học</b>!\""
    ],
    [
     "📋",
-    "Minh laughs. \"I like Monday!\" We look at the same <b>timetable</b> so differently!",
+    "Minh laughs. \"I like Monday!\" We look at the same <b>schedule</b> so differently!",
     "Minh cười. \"Tớ thích thứ Hai!\" Bọn tớ nhìn cùng một <b>thời khóa biểu</b> mà khác hẳn nhau!"
    ]
   ],
@@ -1086,16 +1086,16 @@ SPEAK_TASKS("u7", [
  },
  {
   "type": "show",
-  "title": "My Favourite Day",
+  "title": "My Favorite Day",
   "ic": "📅",
   "group": "u7-6",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: days (u3), can/can't (u5). Unit 7: maths, English, art, music, science, subject, timetable. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: days (u3), can/can't (u5). Unit 7: math, English, art, music, science, subject, schedule. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my favourite day of the school week.",
+    "Today, I'm going to tell you about my favorite day of the school week.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về ngày học yêu thích nhất của tớ."
    ],
    [
@@ -1110,22 +1110,22 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📅",
-    "\"It's Thursday! It's my favourite day,\" I say.",
+    "\"It's Thursday! It's my favorite day,\" I say.",
     "\"Thứ Năm mà! Ngày tớ thích nhất đấy,\" tớ nói."
    ],
    [
     "🤔",
-    "\"Why Thursday?\" he asks. \"Look at the <b>timetable</b>!\"",
+    "\"Why Thursday?\" he asks. \"Look at the <b>schedule</b>!\"",
     "\"Sao lại là thứ Năm?\" bạn ấy hỏi. \"Nhìn <b>thời khóa biểu</b> đi!\""
    ],
    [
     "📋",
-    "On Thursdays, I don't have <b>maths</b>. No <b>maths</b> means a happy day!",
+    "On Thursdays, I don't have <b>math</b>. No <b>math</b> means a happy day!",
     "Thứ Năm tớ không có <b>Toán</b>. Không có <b>Toán</b> là ngày vui!"
    ],
    [
     "🔤",
-    "Thursday has <b>English</b>, <b>art</b> and <b>music</b>. These are my favourite <b>subjects</b>!",
+    "Thursday has <b>English</b>, <b>art</b> and <b>music</b>. These are my favorite <b>subjects</b>!",
     "Thứ Năm có <b>Tiếng Anh</b>, <b>Mĩ thuật</b> và <b>Âm nhạc</b>. Đều là những <b>môn học</b> tớ thích nhất!"
    ],
    [
@@ -1155,12 +1155,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "😄",
-    "At lunch, Minh says, \"OK, Thursday is good. But what's your least favourite day?\"",
+    "At lunch, Minh says, \"OK, Thursday is good. But what's your least favorite day?\"",
     "Giờ ăn trưa, Minh nói: \"Ừ, thứ Năm vui thật. Thế ngày nào bạn ghét nhất?\""
    ],
    [
     "😩",
-    "\"Monday. It has <b>maths</b> AND <b>science</b>!\" I say.",
+    "\"Monday. It has <b>math</b> AND <b>science</b>!\" I say.",
     "\"Thứ Hai. Có cả <b>Toán</b> VÀ <b>Khoa học</b>!\" tớ nói."
    ],
    [
@@ -1170,17 +1170,17 @@ SPEAK_TASKS("u7", [
    ],
    [
     "➗",
-    "\"I love <b>maths</b>,\" he says. \"Numbers are easy for me.\"",
+    "\"I love <b>math</b>,\" he says. \"Numbers are easy for me.\"",
     "\"Tớ thích <b>Toán</b> lắm,\" bạn ấy nói. \"Các con số dễ ợt.\""
    ],
    [
     "🙁",
-    "\"Really? <b>Maths</b> isn't easy for me at all,\" I say.",
+    "\"Really? <b>Math</b> isn't easy for me at all,\" I say.",
     "\"Thật à? <b>Toán</b> chẳng dễ chút nào với tớ,\" tớ nói."
    ],
    [
     "💡",
-    "\"Then I can help you with <b>maths</b> on Mondays,\" says Minh.",
+    "\"Then I can help you with <b>math</b> on Mondays,\" says Minh.",
     "\"Vậy thứ Hai tớ giúp bạn học <b>Toán</b> nhé,\" Minh nói."
    ],
    [
@@ -1195,7 +1195,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "We look at the same <b>timetable</b> so differently!",
+    "We look at the same <b>schedule</b> so differently!",
     "Cùng một <b>thời khóa biểu</b> mà hai đứa nhìn khác hẳn nhau!"
    ],
    [
@@ -1219,7 +1219,7 @@ SPEAK_TASKS("u7", [
     "Minh"
    ]
   },
-  "tip": "Hội thoại Mai và Minh. Từ cũ: days (u3), time (u2). Unit 7: English, maths, science, art, music, subject, timetable. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Mai và Minh. Từ cũ: days (u3), time (u2). Unit 7: English, math, science, art, music, subject, schedule. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1228,7 +1228,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "Let me check my <b>timetable</b>. I have <b>maths</b>, <b>English</b> and <b>science</b>. How about you?",
+    "Let me check my <b>schedule</b>. I have <b>math</b>, <b>English</b> and <b>science</b>. How about you?",
     "Để tớ xem <b>thời khóa biểu</b>. Tớ có <b>Toán</b>, <b>Tiếng Anh</b> và <b>Khoa học</b>. Còn bạn?"
    ],
    [
@@ -1253,12 +1253,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "A",
-    "I don't have it on Thursdays. I have it on Tuesdays. Our <b>timetables</b> are different!",
+    "I don't have it on Thursdays. I have it on Tuesdays. Our <b>schedules</b> are different!",
     "Tớ không có vào thứ Năm. Tớ có vào thứ Ba. <b>Thời khóa biểu</b> của bọn mình khác nhau!"
    ],
    [
     "B",
-    "Let's swap! I want your <b>timetable</b> — no <b>maths</b> on Thursdays!",
+    "Let's swap! I want your <b>schedule</b> — no <b>math</b> on Thursdays!",
     "Bọn mình đổi cho nhau đi! Tớ muốn <b>thời khóa biểu</b> của bạn — không có <b>Toán</b> thứ Năm!"
    ]
   ],
@@ -1283,7 +1283,7 @@ SPEAK_TASKS("u7", [
   "group": "u7-7",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Mai và Minh. Từ cũ: days (u3), time (u2). Unit 7: English, maths, science, art, music, subject, timetable. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Mai và Minh. Từ cũ: days (u3), time (u2). Unit 7: English, math, science, art, music, subject, schedule. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1292,7 +1292,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "Let me check my <b>timetable</b>. I have <b>maths</b>, <b>English</b> and <b>science</b>.",
+    "Let me check my <b>schedule</b>. I have <b>math</b>, <b>English</b> and <b>science</b>.",
     "Để tớ xem <b>thời khóa biểu</b>. Tớ có <b>Toán</b>, <b>Tiếng Anh</b> và <b>Khoa học</b>."
    ],
    [
@@ -1352,7 +1352,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "Really? Can I see your <b>timetable</b>?",
+    "Really? Can I see your <b>schedule</b>?",
     "Thật à? Cho tớ xem <b>thời khóa biểu</b> của bạn được không?"
    ],
    [
@@ -1362,7 +1362,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "Our <b>timetables</b> are different because we're in different classes!",
+    "Our <b>schedules</b> are different because we're in different classes!",
     "<b>Thời khóa biểu</b> của bọn mình khác nhau vì mình học khác lớp mà!"
    ],
    [
@@ -1372,7 +1372,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "Hmm. Do you have <b>maths</b> on Thursdays?",
+    "Hmm. Do you have <b>math</b> on Thursdays?",
     "Hmm. Thứ Năm bạn có <b>Toán</b> không?"
    ],
    [
@@ -1382,24 +1382,24 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "No <b>maths</b> on Thursdays? Lucky you!",
+    "No <b>math</b> on Thursdays? Lucky you!",
     "Thứ Năm không có <b>Toán</b> á? Sướng thế!"
    ],
    [
     "A",
-    "Do you want to swap <b>timetables</b>?",
+    "Do you want to swap <b>schedules</b>?",
     "Bạn có muốn đổi <b>thời khóa biểu</b> với tớ không?"
    ],
    [
     "B",
-    "Yes, please! I want your <b>timetable</b>! Ha ha!",
+    "Yes, please! I want your <b>schedule</b>! Ha ha!",
     "Có chứ! Tớ muốn <b>thời khóa biểu</b> của bạn! Ha ha!"
    ]
   ]
  },
  {
   "type": "talk",
-  "title": "The Timetable Quiz",
+  "title": "The Schedule Quiz",
   "ic": "❓",
   "roles": {
    "A": [
@@ -1411,11 +1411,11 @@ SPEAK_TASKS("u7", [
     "Tom"
    ]
   },
-  "tip": "Hội thoại Lan và Tom. Từ cũ: days (u3), school (u6). Unit 7: English, maths, science, art, music, history and geography, Vietnamese, timetable, subject. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Lan và Tom. Từ cũ: days (u3), school (u6). Unit 7: English, math, science, art, music, history and geography, Vietnamese, schedule, subject. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Tom, let's quiz each other about the <b>timetable</b>!",
+    "Tom, let's quiz each other about the <b>schedule</b>!",
     "Tom, bọn mình đố nhau về <b>thời khóa biểu</b> nhé!"
    ],
    [
@@ -1450,7 +1450,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "We need our <b>timetables</b>! I don't remember all the <b>subjects</b> yet.",
+    "We need our <b>schedules</b>! I don't remember all the <b>subjects</b> yet.",
     "Bọn mình cần xem <b>thời khóa biểu</b>! Tớ chưa nhớ hết các <b>môn học</b>."
    ]
   ],
@@ -1460,7 +1460,7 @@ SPEAK_TASKS("u7", [
  },
  {
   "type": "talk",
-  "title": "The Timetable Quiz",
+  "title": "The Schedule Quiz",
   "ic": "❓",
   "roles": {
    "A": [
@@ -1475,16 +1475,16 @@ SPEAK_TASKS("u7", [
   "group": "u7-8",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (24 câu). Hội thoại Lan và Tom. Từ cũ: days (u3), school (u6). Unit 7: English, maths, science, art, music, history and geography, Vietnamese, timetable, subject. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (24 câu). Hội thoại Lan và Tom. Từ cũ: days (u3), school (u6). Unit 7: English, math, science, art, music, history and geography, Vietnamese, schedule, subject. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Tom, let's quiz each other about the <b>timetable</b>!",
+    "Tom, let's quiz each other about the <b>schedule</b>!",
     "Tom ơi, bọn mình đố nhau về <b>thời khóa biểu</b> nhé!"
    ],
    [
     "B",
-    "OK! But no looking at the <b>timetable</b>!",
+    "OK! But no looking at the <b>schedule</b>!",
     "OK! Nhưng không được nhìn <b>thời khóa biểu</b> đâu đấy!"
    ],
    [
@@ -1574,7 +1574,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "Last one. How many times a week do we have <b>maths</b>?",
+    "Last one. How many times a week do we have <b>math</b>?",
     "Câu cuối. Một tuần bọn mình học <b>Toán</b> mấy buổi?"
    ],
    [
@@ -1584,7 +1584,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "B",
-    "Me neither. Let's look at our <b>timetables</b>!",
+    "Me neither. Let's look at our <b>schedules</b>!",
     "Tớ cũng không chắc. Mình xem <b>thời khóa biểu</b> đi!"
    ],
    [
@@ -1601,23 +1601,23 @@ SPEAK_TASKS("u7", [
  },
  {
   "type": "show",
-  "title": "The Lost Timetable",
+  "title": "The Lost Schedule",
   "ic": "😱",
-  "tip": "Bài tổng hợp. Từ cũ: days (u3), time (u2), home. Unit 7: English, maths, science, art, Vietnamese, timetable, subject. Có câu phủ định và câu hỏi.",
+  "tip": "Bài tổng hợp. Từ cũ: days (u3), time (u2), home. Unit 7: English, math, science, art, Vietnamese, schedule, subject. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about losing my timetable at school.",
+    "Today, I'm going to tell you about losing my schedule at school.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về lần mất thời khóa biểu."
    ],
    [
     "📋",
-    "On Friday morning, I can't find my <b>timetable</b>! It's not in my bag.",
+    "On Friday morning, I can't find my <b>schedule</b>! It's not in my bag.",
     "Sáng thứ Sáu, tớ không tìm được <b>thời khóa biểu</b>! Nó không ở trong cặp."
    ],
    [
     "🤔",
-    "\"What <b>subjects</b> do we have today?\" I ask Lan. \"I don't know. Where's your <b>timetable</b>?\"",
+    "\"What <b>subjects</b> do we have today?\" I ask Lan. \"I don't know. Where's your <b>schedule</b>?\"",
     "\"Hôm nay bọn mình có những <b>môn học</b> gì?\" Tớ hỏi Lan. \"Tớ không biết. <b>Thời khóa biểu</b> của bạn đâu?\""
    ],
    [
@@ -1627,12 +1627,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📱",
-    "I call Mum. \"Mum, is my <b>timetable</b> on the desk?\" \"Yes! I see it here!\"",
+    "I call Mom. \"Mom, is my <b>schedule</b> on the desk?\" \"Yes! I see it here!\"",
     "Tớ gọi cho mẹ. \"Mẹ ơi, <b>thời khóa biểu</b> của con có trên bàn không?\" \"Có! Mẹ thấy rồi!\""
    ],
    [
     "📋",
-    "Lan remembers: today is <b>English</b>, <b>Vietnamese</b>, <b>maths</b> and <b>art</b>.",
+    "Lan remembers: today is <b>English</b>, <b>Vietnamese</b>, <b>math</b> and <b>art</b>.",
     "Lan nhớ ra: hôm nay có <b>Tiếng Anh</b>, <b>Tiếng Việt</b>, <b>Toán</b> và <b>Mĩ thuật</b>."
    ],
    [
@@ -1642,7 +1642,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "That evening, I stick my <b>timetable</b> inside my bag. Never losing it again!",
+    "That evening, I stick my <b>schedule</b> inside my bag. Never losing it again!",
     "Tối đó, tớ dán <b>thời khóa biểu</b> vào bên trong cặp. Không để mất nữa!"
    ]
   ],
@@ -1652,16 +1652,16 @@ SPEAK_TASKS("u7", [
  },
  {
   "type": "show",
-  "title": "The Lost Timetable",
+  "title": "The Lost Schedule",
   "ic": "😱",
   "group": "u7-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: days (u3), time (u2), home. Unit 7: English, maths, science, art, Vietnamese, timetable, subject. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: days (u3), time (u2), home. Unit 7: English, math, science, art, Vietnamese, schedule, subject. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about losing my timetable at school.",
+    "Today, I'm going to tell you about losing my schedule at school.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về lần mất thời khóa biểu."
    ],
    [
@@ -1671,7 +1671,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Oh no! I can't find my <b>timetable</b>! It's not in my bag.",
+    "Oh no! I can't find my <b>schedule</b>! It's not in my bag.",
     "Ôi không! Tớ không tìm thấy <b>thời khóa biểu</b>! Nó không có trong cặp."
    ],
    [
@@ -1686,7 +1686,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "👧",
-    "\"Hmm, I don't remember. Where's your <b>timetable</b>?\" she asks.",
+    "\"Hmm, I don't remember. Where's your <b>schedule</b>?\" she asks.",
     "\"Ừm, tớ không nhớ. <b>Thời khóa biểu</b> của bạn đâu?\" Lan hỏi."
    ],
    [
@@ -1701,17 +1701,17 @@ SPEAK_TASKS("u7", [
    ],
    [
     "👩‍🏫",
-    "I ask Miss Hoa, \"Can I call my mum, please?\" \"Of course,\" she says.",
+    "I ask Miss Hoa, \"Can I call my mom, please?\" \"Of course,\" she says.",
     "Tớ hỏi cô Hoa: \"Con gọi cho mẹ được không ạ?\" \"Được chứ,\" cô nói."
    ],
    [
     "📱",
-    "I call Mum. \"Mum, is my <b>timetable</b> on my desk?\"",
+    "I call Mom. \"Mom, is my <b>schedule</b> on my desk?\"",
     "Tớ gọi cho mẹ. \"Mẹ ơi, <b>thời khóa biểu</b> của con có trên bàn không ạ?\""
    ],
    [
     "👩",
-    "\"Yes! I can see it here,\" says Mum. \"It's under your <b>English</b> book.\"",
+    "\"Yes! I can see it here,\" says Mom. \"It's under your <b>English</b> book.\"",
     "\"Có! Mẹ thấy rồi,\" mẹ nói. \"Nó nằm dưới quyển sách <b>Tiếng Anh</b> của con.\""
    ],
    [
@@ -1721,12 +1721,12 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Mum reads it to me on the phone: <b>English</b>, <b>Vietnamese</b>, <b>maths</b> and <b>art</b>.",
+    "Mom reads it to me on the phone: <b>English</b>, <b>Vietnamese</b>, <b>math</b> and <b>art</b>.",
     "Mẹ đọc qua điện thoại cho tớ: <b>Tiếng Anh</b>, <b>Tiếng Việt</b>, <b>Toán</b> và <b>Mĩ thuật</b>."
    ],
    [
     "😮",
-    "\"No <b>science</b> today?\" I ask. \"No, <b>science</b> isn't on Fridays,\" says Mum.",
+    "\"No <b>science</b> today?\" I ask. \"No, <b>science</b> isn't on Fridays,\" says Mom.",
     "\"Hôm nay không có <b>Khoa học</b> ạ?\" tớ hỏi. \"Không, thứ Sáu không có <b>Khoa học</b>,\" mẹ nói."
    ],
    [
@@ -1736,7 +1736,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🖍️",
-    "But wait. I don't have my coloured pencils for <b>art</b>!",
+    "But wait. I don't have my colored pencils for <b>art</b>!",
     "Nhưng khoan. Tớ không mang bút chì màu cho giờ <b>Mĩ thuật</b>!"
    ],
    [
@@ -1751,7 +1751,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🏠",
-    "After school, I run home and find my <b>timetable</b> on my desk.",
+    "After school, I run home and find my <b>schedule</b> on my desk.",
     "Tan học, tớ chạy về nhà và thấy <b>thời khóa biểu</b> nằm trên bàn."
    ],
    [
@@ -1761,7 +1761,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "📋",
-    "Then I stick my <b>timetable</b> inside my bag.",
+    "Then I stick my <b>schedule</b> inside my bag.",
     "Rồi tớ dán <b>thời khóa biểu</b> vào bên trong cặp."
    ],
    [

@@ -158,7 +158,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "⚽",
-    "After school, we play football together in the yard.",
+    "After school, we play soccer together in the yard.",
     "Tan học, chúng tớ cùng chơi bóng đá ở sân trường."
    ],
    [
@@ -255,7 +255,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🌍",
-    "It's very big and very colourful.",
+    "It's very big and very colorful.",
     "Nó rất to và nhiều màu sắc."
    ],
    [
@@ -340,7 +340,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🌟",
-    "I love our world <b>map</b>. It's my favourite thing in the classroom!",
+    "I love our world <b>map</b>. It's my favorite thing in the classroom!",
     "Tớ yêu tấm <b>bản đồ</b> thế giới của lớp. Đó là thứ tớ thích nhất trong lớp học!"
    ]
   ]
@@ -388,7 +388,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "💌",
-    "Having <b>friends</b> in many <b>countries</b> makes the world feel small and cosy!",
+    "Having <b>friends</b> in many <b>countries</b> makes the world feel small and cozy!",
     "Có <b>bạn</b> ở nhiều <b>đất nước</b> làm cho thế giới như nhỏ lại và ấm áp hơn!"
    ]
   ],
@@ -442,7 +442,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🍜",
-    "I tell her about pho. It's my favourite food.",
+    "I tell her about pho. It's my favorite food.",
     "Tớ kể về món phở. Đó là món tớ thích nhất."
    ],
    [
@@ -457,7 +457,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "⚽",
-    "He likes football, and I like football too!",
+    "He likes soccer, and I like soccer too!",
     "Bạn ấy thích bóng đá, và tớ cũng thích bóng đá!"
    ],
    [
@@ -512,7 +512,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "💖",
-    "Having <b>friends</b> in many <b>countries</b> makes the world feel small and cosy!",
+    "Having <b>friends</b> in many <b>countries</b> makes the world feel small and cozy!",
     "Có <b>bạn</b> ở nhiều <b>đất nước</b> làm cho thế giới như nhỏ lại và ấm áp hơn!"
    ]
   ]
@@ -1018,7 +1018,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "A",
-    "Are you hungry? My mum is making spring rolls at home.",
+    "Are you hungry? My mom is making spring rolls at home.",
     "Bạn có đói không? Mẹ tớ đang làm chả giò ở nhà đấy."
    ],
    [
@@ -1260,7 +1260,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🍬",
-    "Miss Hoa gives us some sweets as a prize.",
+    "Miss Hoa gives us some candy as a prize.",
     "Cô Hoa thưởng cho chúng tớ ít kẹo."
    ],
    [
@@ -1283,7 +1283,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "👦🏼",
-    "Tom arrives with his mum. He holds a small <b>flag</b> of <b>Britain</b>.",
+    "Tom arrives with his mom. He holds a small <b>flag</b> of <b>Britain</b>.",
     "Tom đến cùng mẹ. Bạn ấy cầm một <b>lá cờ</b> nhỏ của <b>nước Anh</b>."
    ],
    [
@@ -1342,7 +1342,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "👦",
-    "A new boy arrives with his mum. He's holding a small <b>flag</b> of <b>Britain</b>.",
+    "A new boy arrives with his mom. He's holding a small <b>flag</b> of <b>Britain</b>.",
     "Một bạn trai mới đến cùng mẹ. Bạn ấy đang cầm một <b>lá cờ</b> <b>nước Anh</b> nhỏ."
    ],
    [
@@ -1402,7 +1402,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "📏",
-    "In Maths, Tom doesn't have a ruler, so I give him mine.",
+    "In Math, Tom doesn't have a ruler, so I give him mine.",
     "Giờ Toán, Tom không có thước, nên tớ cho bạn ấy mượn thước của tớ."
    ],
    [
@@ -1417,7 +1417,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "⚽",
-    "At break time, the boys ask, \"Can you play football, Tom?\"",
+    "At break time, the boys ask, \"Can you play soccer, Tom?\"",
     "Giờ ra chơi, các bạn trai hỏi: \"Bạn có biết đá bóng không, Tom?\""
    ],
    [
@@ -1427,7 +1427,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "👩",
-    "After school, his mum asks, \"Do you like your new school?\"",
+    "After school, his mom asks, \"Do you like your new school?\"",
     "Tan học, mẹ bạn ấy hỏi: \"Con có thích trường mới không?\""
    ],
    [
@@ -1599,7 +1599,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🏳️",
-    "The <b>flags</b> are colourful. The <b>map</b> looks beautiful!",
+    "The <b>flags</b> are colorful. The <b>map</b> looks beautiful!",
     "Những <b>lá cờ</b> thật nhiều màu. Tấm <b>bản đồ</b> trông đẹp quá!"
    ],
    [

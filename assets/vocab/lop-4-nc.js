@@ -1,7 +1,7 @@
 /* Từ vựng Lớp 4 nâng cao: m1–m10 = Toán bằng tiếng Anh, t1–t8 = Đọc và viết. SỬA TỪ Ở ĐÂY, không sửa trong trang.
    Mỗi từ: [hình, từ, nghĩa, câu ví dụ (từ chính trong <b>…</b>), nghĩa câu]. Cách ghi hình: xem đầu file assets/vocab.js. */
 LopHocVocab.add("lop-4-nc", {
-  m1: { n:"Maths 1", en:"Numbers to 1,000", vi:"Các số đến 1 000", ic:"🔢", w:[
+  m1: { n:"Math 1", en:"Numbers to 1,000", vi:"Các số đến 1 000", ic:"🔢", w:[
     ["n:100","hundred","trăm","There are ten tens in one <b>hundred</b>.","Một trăm có mười chục."],
     ["n:70","tens","hàng chục","Does 372 have seven <b>tens</b>?","Số 372 có bảy chục phải không?"],
     ["n:5","ones","hàng đơn vị","The number 215 has five <b>ones</b>.","Số 215 có năm đơn vị."],
@@ -13,7 +13,7 @@ LopHocVocab.add("lop-4-nc", {
     ["🔢","in order","theo thứ tự","Please put these numbers <b>in order</b>.","Hãy xếp các số này theo thứ tự."],
     ["❓","missing number","số còn thiếu","I can't find the <b>missing number</b>.","Tớ không tìm ra số còn thiếu."]
   ]},
-  m2: { n:"Maths 2", en:"Times Tables and Division", vi:"Bảng nhân, bảng chia", ic:"✖️", w:[
+  m2: { n:"Math 2", en:"Times Tables and Division", vi:"Bảng nhân, bảng chia", ic:"✖️", w:[
     ["✖️","times","nhân (lần)","Six <b>times</b> four is twenty-four.","Sáu nhân bốn bằng hai mươi tư."],
     ["n:56","product","tích","What is the <b>product</b> of 7 and 8?","Tích của 7 và 8 là bao nhiêu?"],
     ["n:6×4","multiply","nhân","If you <b>multiply</b> a number by one, it doesn't change.","Nếu cậu nhân một số với một, số đó không thay đổi."],
@@ -21,23 +21,23 @@ LopHocVocab.add("lop-4-nc", {
     ["💺","row","hàng","There are six seats in every <b>row</b>.","Mỗi hàng có sáu ghế."],
     ["🧒","each","mỗi","<b>Each</b> child gets three stickers.","Mỗi bạn được ba nhãn dán."],
     ["n:=","equal","bằng nhau","These two groups aren't <b>equal</b>.","Hai nhóm này không bằng nhau."],
-    ["🍪","share","chia nhau","Shall we <b>share</b> these biscuits?","Mình chia nhau chỗ bánh quy này nhé?"],
+    ["🍪","share","chia nhau","Shall we <b>share</b> these cookies?","Mình chia nhau chỗ bánh quy này nhé?"],
     ["n:×7","times table","bảng nhân","I don't know my seven <b>times table</b> yet.","Tớ chưa thuộc bảng nhân 7."],
     ["✅","check","kiểm tra lại","I always <b>check</b> my answer at the end.","Tớ luôn kiểm tra lại đáp số ở cuối bài."]
   ]},
-  m3: { n:"Maths 3", en:"Fractions and Leftovers", vi:"Một phần mấy, chia có dư", ic:"🍕", w:[
+  m3: { n:"Math 3", en:"Fractions and Leftovers", vi:"Một phần mấy, chia có dư", ic:"🍕", w:[
     ["n:1/2","half","một nửa","I ate <b>half</b> of the orange.","Tớ đã ăn một nửa quả cam."],
     ["n:1/3","one third","một phần ba","What is <b>one third</b> of twelve?","Một phần ba của mười hai là bao nhiêu?"],
     ["n:1/4","a quarter","một phần tư","<b>A quarter</b> isn't bigger than a half.","Một phần tư không lớn hơn một nửa."],
     ["🍕","fraction","phân số","Which <b>fraction</b> is bigger, 1/2 or 1/3?","Phân số nào lớn hơn, 1/2 hay 1/3?"],
     ["n:×3","times as many","gấp mấy lần","Lan has three <b>times as many</b> stickers as me.","Lan có số nhãn dán gấp ba lần tớ."],
     ["➕","more","nhiều hơn, thêm","Nam has five <b>more</b> cards than Lan.","Nam có nhiều hơn Lan năm tấm thẻ."],
-    ["🍪","left over","còn thừa","There aren't any biscuits <b>left over</b>.","Không còn thừa cái bánh quy nào."],
+    ["🍪","left over","còn thừa","There aren't any cookies <b>left over</b>.","Không còn thừa cái bánh quy nào."],
     ["n:r 2","remainder","số dư","17 divided by 5 is 3, <b>remainder</b> 2.","17 chia 5 được 3, dư 2."],
     ["🍫","share equally","chia đều","Can we <b>share</b> this chocolate <b>equally</b>?","Mình chia đều thanh sô-cô-la này được không?"],
     ["👥","group","nhóm","My <b>group</b> doesn't have four children yet.","Nhóm tớ chưa đủ bốn bạn."]
   ]},
-  m4: { n:"Maths 4", en:"Two-Step Problems", vi:"Bài toán hai phép tính", ic:"🧩", w:[
+  m4: { n:"Math 4", en:"Two-Step Problems", vi:"Bài toán hai phép tính", ic:"🧩", w:[
     ["🥇","first","trước tiên","What do you do <b>first</b>?","Cậu làm gì trước tiên?"],
     ["⏭️","then","sau đó","I multiply first, and <b>then</b> I add.","Tớ nhân trước, sau đó tớ cộng."],
     ["n:( )","brackets","dấu ngoặc","Don't forget to do the <b>brackets</b> first.","Đừng quên làm trong ngoặc trước."],
@@ -45,23 +45,23 @@ LopHocVocab.add("lop-4-nc", {
     ["👣","step","bước","This problem has two <b>steps</b>.","Bài toán này có hai bước."],
     ["🤔","problem","bài toán","The <b>problem</b> isn't hard if you draw a picture.","Bài toán không khó nếu cậu vẽ hình."],
     ["🧩","solve","giải","Can you <b>solve</b> it in two steps?","Cậu giải bài này bằng hai bước được không?"],
-    ["🧾","total","tổng số","Mum looked at the <b>total</b> and paid.","Mẹ nhìn tổng số tiền rồi trả."],
+    ["🧾","total","tổng số","Mom looked at the <b>total</b> and paid.","Mẹ nhìn tổng số tiền rồi trả."],
     ["💡","answer","đáp số","I wrote my <b>answer</b> under the picture.","Tớ viết đáp số bên dưới hình vẽ."],
     ["🍎","left","còn lại","There aren't any apples <b>left</b>.","Không còn quả táo nào."]
   ]},
-  m5: { n:"Maths 5", en:"Shapes and Perimeter", vi:"Hình học và chu vi", ic:"📐", w:[
+  m5: { n:"Math 5", en:"Shapes and Perimeter", vi:"Hình học và chu vi", ic:"📐", w:[
     ["📐","right angle","góc vuông","This corner isn't a <b>right angle</b>.","Góc này không phải góc vuông."],
     ["s:rectangle:#2A7A67","rectangle","hình chữ nhật","Our classroom door is a <b>rectangle</b>.","Cửa lớp tớ là hình chữ nhật."],
     ["s:square:#D98324","square","hình vuông","Are all four sides of a <b>square</b> equal?","Bốn cạnh của hình vuông có bằng nhau không?"],
     ["s:triangle:#3B6FB6","side","cạnh","A triangle has three <b>sides</b>.","Hình tam giác có ba cạnh."],
     ["📏","length","chiều dài","What is the <b>length</b> of your desk?","Chiều dài bàn học của cậu là bao nhiêu?"],
-    ["↔️","width","chiều rộng","The <b>width</b> of the room isn't 5 metres. It's 3 metres.","Chiều rộng căn phòng không phải 5 mét. Nó là 3 mét."],
+    ["↔️","width","chiều rộng","The <b>width</b> of the room isn't 5 meters. It's 3 meters.","Chiều rộng căn phòng không phải 5 mét. Nó là 3 mét."],
     ["🖼️","perimeter","chu vi","How do you find the <b>perimeter</b> of this picture?","Tính chu vi bức tranh này thế nào?"],
     ["s:circle:#B5476B","circle","hình tròn","A <b>circle</b> doesn't have any corners.","Hình tròn không có góc nào."],
-    ["n:r","radius","bán kính","The <b>radius</b> of my circle is 4 centimetres.","Bán kính hình tròn của tớ là 4 xăng-ti-mét."],
+    ["n:r","radius","bán kính","The <b>radius</b> of my circle is 4 centimeters.","Bán kính hình tròn của tớ là 4 xăng-ti-mét."],
     ["n:d","diameter","đường kính","The <b>diameter</b> is twice as long as the radius.","Đường kính dài gấp hai lần bán kính."]
   ]},
-  m6: { n:"Maths 6", en:"Time and Calendar", vi:"Thời gian, số La Mã", ic:"⏰", w:[
+  m6: { n:"Math 6", en:"Time and Calendar", vi:"Thời gian, số La Mã", ic:"⏰", w:[
     ["⏰","clock","đồng hồ","The <b>clock</b> on the wall is five minutes slow.","Đồng hồ treo tường chạy chậm năm phút."],
     ["🕟","half past","rưỡi (giờ rưỡi)","I get home at <b>half past</b> four.","Tớ về đến nhà lúc bốn giờ rưỡi."],
     ["n:6:15","quarter past","hơn 15 phút (giờ mười lăm)","Do you get up at <b>quarter past</b> six?","Cậu dậy lúc sáu giờ mười lăm à?"],
@@ -73,11 +73,11 @@ LopHocVocab.add("lop-4-nc", {
     ["n:XII","Roman numeral","chữ số La Mã","Which <b>Roman numeral</b> means twelve?","Chữ số La Mã nào có nghĩa là mười hai?"],
     ["⏳","last","kéo dài (bao lâu)","Break time doesn't <b>last</b> long enough!","Giờ ra chơi kéo dài chẳng đủ gì cả!"]
   ]},
-  m7: { n:"Maths 7", en:"Measuring and Money", vi:"Đo lường và tiền", ic:"⚖️", w:[
-    ["🛣️","kilometre","ki-lô-mét","The beach is one <b>kilometre</b> from our hotel.","Bãi biển cách khách sạn nhà tớ một ki-lô-mét."],
-    ["n:1 m","metre","mét","Is the door two <b>metres</b> high?","Cửa ra vào cao hai mét phải không?"],
-    ["📏","centimetre","xăng-ti-mét","My pencil isn't ten <b>centimetres</b> long any more.","Bút chì của tớ không còn dài mười xăng-ti-mét nữa."],
-    ["n:1 kg","kilogram","ki-lô-gam","Mum bought a <b>kilogram</b> of rice.","Mẹ mua một ki-lô-gam gạo."],
+  m7: { n:"Math 7", en:"Measuring and Money", vi:"Đo lường và tiền", ic:"⚖️", w:[
+    ["🛣️","kilometer","ki-lô-mét","The beach is one <b>kilometer</b> from our hotel.","Bãi biển cách khách sạn nhà tớ một ki-lô-mét."],
+    ["n:1 m","meter","mét","Is the door two <b>meters</b> high?","Cửa ra vào cao hai mét phải không?"],
+    ["📏","centimeter","xăng-ti-mét","My pencil isn't ten <b>centimeters</b> long any more.","Bút chì của tớ không còn dài mười xăng-ti-mét nữa."],
+    ["n:1 kg","kilogram","ki-lô-gam","Mom bought a <b>kilogram</b> of rice.","Mẹ mua một ki-lô-gam gạo."],
     ["n:200 g","gram","gam","We don't need 500 <b>grams</b> of sugar. We need 200.","Mình không cần 500 gam đường. Mình cần 200 gam thôi."],
     ["🎒","heavy","nặng","My school bag is really <b>heavy</b> today.","Hôm nay cặp sách của tớ nặng ơi là nặng."],
     ["⚖️","weigh","cân, cân nặng","How much does your cat <b>weigh</b>?","Con mèo của cậu nặng bao nhiêu?"],
@@ -85,22 +85,22 @@ LopHocVocab.add("lop-4-nc", {
     ["💵","note","tờ tiền","I found an old <b>note</b> in my pocket.","Tớ tìm thấy một tờ tiền cũ trong túi áo."],
     ["🏷️","cost","có giá là","How much does this kite <b>cost</b>?","Cái diều này giá bao nhiêu?"]
   ]},
-  m8: { n:"Maths 8", en:"Numbers to 100,000", vi:"Các số đến 100 000", ic:"💯", w:[
+  m8: { n:"Math 8", en:"Numbers to 100,000", vi:"Các số đến 100 000", ic:"💯", w:[
     ["n:1,000","thousand","nghìn","A <b>thousand</b> is ten hundreds.","Một nghìn là mười trăm."],
     ["🔢","digit","chữ số","How many <b>digits</b> are there in 45,210?","Số 45 210 có mấy chữ số?"],
     ["n:4,500","place","hàng (hàng nghìn, hàng trăm…)","In 4,500, the 4 is in the thousands <b>place</b>.","Trong số 4 500, chữ số 4 ở hàng nghìn."],
     ["n:3,200","worth","có giá trị là","What is the 3 <b>worth</b> in 3,200?","Trong số 3 200, chữ số 3 có giá trị là bao nhiêu?"],
     ["n:,","comma","dấu phẩy","In English, don't forget the <b>comma</b> in 25,000.","Khi viết số 25,000 trong tiếng Anh, đừng quên dấu phẩy."],
-    ["🤔","estimate","ước lượng","Can you <b>estimate</b> how many sweets are in the jar?","Cậu ước lượng được trong lọ có bao nhiêu cái kẹo không?"],
+    ["🤔","estimate","ước lượng","Can you <b>estimate</b> how many candies are in the jar?","Cậu ước lượng được trong lọ có bao nhiêu cái kẹo không?"],
     ["n:≈","about","khoảng","My book has <b>about</b> 200 pages.","Quyển sách của tớ có khoảng 200 trang."],
     ["🏘️","population","dân số","The <b>population</b> of our village isn't very big.","Dân số làng tớ không đông lắm."],
     ["n:0","zero","số không","There isn't a <b>zero</b> in 12,345.","Trong số 12 345 không có chữ số 0."],
     ["📏","number line","tia số","I drew a <b>number line</b> from 0 to 10,000.","Tớ vẽ một tia số từ 0 đến 10 000."]
   ]},
-  m9: { n:"Maths 9", en:"Area", vi:"Diện tích", ic:"🟩", w:[
+  m9: { n:"Math 9", en:"Area", vi:"Diện tích", ic:"🟩", w:[
     ["s:square:#2A7A67","area","diện tích","How do you find the <b>area</b> of a square?","Muốn tìm diện tích hình vuông thì làm thế nào?"],
-    ["n:cm²","square centimetre","xăng-ti-mét vuông","This stamp is six <b>square centimetres</b>.","Con tem này rộng sáu xăng-ti-mét vuông."],
-    ["n:m²","square metre","mét vuông","My bedroom isn't ten <b>square metres</b>. It's twelve.","Phòng ngủ của tớ không phải mười mét vuông. Phòng rộng mười hai mét vuông."],
+    ["n:cm²","square centimeter","xăng-ti-mét vuông","This stamp is six <b>square centimeters</b>.","Con tem này rộng sáu xăng-ti-mét vuông."],
+    ["n:m²","square meter","mét vuông","My bedroom isn't ten <b>square meters</b>. It's twelve.","Phòng ngủ của tớ không phải mười mét vuông. Phòng rộng mười hai mét vuông."],
     ["🛏️","cover","che phủ, phủ kín","This blanket doesn't <b>cover</b> my feet!","Cái chăn này không che kín chân tớ!"],
     ["🧹","floor","sàn nhà","Did you sweep the <b>floor</b>?","Cậu quét sàn nhà chưa?"],
     ["🛋️","carpet","tấm thảm","Our cat sleeps on the <b>carpet</b> near the sofa.","Con mèo nhà tớ ngủ trên tấm thảm gần ghế sofa."],
@@ -109,22 +109,22 @@ LopHocVocab.add("lop-4-nc", {
     ["🏃","around","xung quanh","We ran <b>around</b> the playground twice.","Bọn tớ chạy hai vòng quanh sân chơi."],
     ["🎨","paint","sơn, màu vẽ","I need more blue <b>paint</b> for the sky.","Tớ cần thêm màu xanh da trời để tô bầu trời."]
   ]},
-  m10: { n:"Maths 10", en:"Charts and Finding One", vi:"Biểu đồ, rút về đơn vị", ic:"📊", w:[
-    ["📊","chart","biểu đồ","This <b>chart</b> shows our favourite sports.","Biểu đồ này cho thấy các môn thể thao bọn tớ thích nhất."],
+  m10: { n:"Math 10", en:"Charts and Finding One", vi:"Biểu đồ, rút về đơn vị", ic:"📊", w:[
+    ["📊","chart","biểu đồ","This <b>chart</b> shows our favorite sports.","Biểu đồ này cho thấy các môn thể thao bọn tớ thích nhất."],
     ["s:rectangle:#D9822B","bar","cột (trong biểu đồ)","Which <b>bar</b> is the tallest?","Cột nào cao nhất?"],
     ["📋","table","bảng số liệu","Write the numbers in the <b>table</b> first.","Trước tiên hãy viết các số vào bảng."],
     ["🥇","most","nhiều nhất","Who read the <b>most</b> books this month?","Tháng này ai đọc nhiều sách nhất?"],
     ["📉","fewest","ít nhất","Our team didn't get the <b>fewest</b> points.","Đội tớ không phải đội ít điểm nhất."],
     ["n:1","one","một (tìm giá trị của một cái)","Find the price of <b>one</b> pen first.","Trước tiên hãy tìm giá của một cái bút."],
     ["🏷️","cost","giá tiền; có giá là","Three pens don't <b>cost</b> 20,000 dong. They cost 15,000.","Ba cái bút không phải giá 20 000 đồng. Giá là 15 000 đồng."],
-    ["🥛","litre","lít","My family drinks one <b>litre</b> of milk a day.","Nhà tớ uống một lít sữa mỗi ngày."],
+    ["🥛","liter","lít","My family drinks one <b>liter</b> of milk a day.","Nhà tớ uống một lít sữa mỗi ngày."],
     ["📝","survey","cuộc khảo sát","Can I ask you a question for my <b>survey</b>?","Tớ hỏi cậu một câu cho bài khảo sát của tớ được không?"],
     ["⚖️","compare","so sánh","You can't <b>compare</b> them without the numbers.","Không có số liệu thì cậu không so sánh được đâu."]
   ]},
   t1: { n:"Reading 1", en:"Growing Up", vi:"Lớn lên mỗi ngày", ic:"🌱", w:[
     ["⛈️","storm","cơn bão, cơn giông","There was a big <b>storm</b> last night.","Tối qua có một cơn giông lớn."],
     ["🌑","dark","tối","Is it <b>dark</b> outside now?","Bên ngoài trời tối chưa?"],
-    ["🔦","torch","đèn pin","We keep a <b>torch</b> in the kitchen.","Nhà tớ để một cái đèn pin trong bếp."],
+    ["🔦","flashlight","đèn pin","We keep a <b>flashlight</b> in the kitchen.","Nhà tớ để một cái đèn pin trong bếp."],
     ["🦵","sore","đau, nhức","My knee isn't <b>sore</b> any more.","Đầu gối tớ hết đau rồi."],
     ["😨","afraid","sợ","Are you <b>afraid</b> of spiders?","Cậu có sợ nhện không?"],
     ["🍃","shake","run, rung","The leaves <b>shake</b> when the wind blows.","Lá cây rung lên khi gió thổi."],
@@ -139,7 +139,7 @@ LopHocVocab.add("lop-4-nc", {
     ["😪","tired","mệt","Dad is <b>tired</b> after a long day.","Bố mệt sau một ngày dài."],
     ["💬","meeting","cuộc họp","Our family has a <b>meeting</b> every Sunday.","Nhà tớ họp gia đình vào mỗi Chủ nhật."],
     ["🚌","driver","tài xế","The bus <b>driver</b> didn't see us.","Bác tài xế xe buýt không nhìn thấy chúng tớ."],
-    ["🌱","gardener","người làm vườn","My grandad is a <b>gardener</b>.","Ông tớ là người làm vườn."],
+    ["🌱","gardener","người làm vườn","My grandpa is a <b>gardener</b>.","Ông tớ là người làm vườn."],
     ["🥄","spoon","cái thìa","Can you pass me a <b>spoon</b>, please?","Cậu đưa giúp tớ cái thìa được không?"],
     ["🛏️","blanket","cái chăn","This <b>blanket</b> isn't warm enough.","Cái chăn này không đủ ấm."],
     ["🍲","lid","cái nắp, cái vung","Put the <b>lid</b> on the pot.","Hãy đậy vung nồi lại."],
@@ -157,16 +157,16 @@ LopHocVocab.add("lop-4-nc", {
     ["➕","extra","thêm, dư","I don't have an <b>extra</b> pen today.","Hôm nay tớ không có bút dư."],
     ["👩‍🎓","pupil","học sinh","There are thirty <b>pupils</b> in my class.","Lớp tớ có ba mươi học sinh."]
   ]},
-  t4: { n:"Reading 4", en:"Our Neighbourhood", vi:"Xóm giềng", ic:"🤝", w:[
+  t4: { n:"Reading 4", en:"Our Neighborhood", vi:"Xóm giềng", ic:"🤝", w:[
     ["🏘️","alley","ngõ, hẻm","Our <b>alley</b> is narrow, but it is full of friends.","Ngõ nhà tớ hẹp nhưng có rất nhiều bạn bè."],
-    ["👋","neighbour","hàng xóm","Do you know your <b>neighbours</b>?","Bạn có quen hàng xóm của mình không?"],
+    ["👋","neighbor","hàng xóm","Do you know your <b>neighbors</b>?","Bạn có quen hàng xóm của mình không?"],
     ["🔌","power cut","sự mất điện","We couldn't watch TV because there was a <b>power cut</b>.","Nhà tớ không xem được ti vi vì bị mất điện."],
-    ["🔦","torch","đèn pin","Where did you put the <b>torch</b>?","Bạn để đèn pin ở đâu rồi?"],
+    ["🔦","flashlight","đèn pin","Where did you put the <b>flashlight</b>?","Bạn để đèn pin ở đâu rồi?"],
     ["❄️","freezer","tủ đông, ngăn đá","The ice cream is in the <b>freezer</b>.","Kem ở trong tủ đông."],
     ["🍦","melt","tan chảy","Eat it quickly, or it will <b>melt</b>!","Ăn nhanh lên, không thì kem chảy mất!"],
     ["🚪","knock","gõ (cửa)","He didn't <b>knock</b> on the door.","Cậu ấy không gõ cửa."],
     ["🍰","share","chia sẻ, chia nhau","Shall we <b>share</b> this cake?","Bọn mình chia nhau cái bánh này nhé?"],
-    ["😟","worried","lo lắng","Mum was <b>worried</b> because I was late.","Mẹ lo lắng vì tớ về muộn."],
+    ["😟","worried","lo lắng","Mom was <b>worried</b> because I was late.","Mẹ lo lắng vì tớ về muộn."],
     ["🦺","safe","an toàn","It isn't <b>safe</b> to play in the road.","Chơi dưới lòng đường thì không an toàn."]
   ]},
   t5: { n:"Reading 5", en:"My Hometown", vi:"Quê hương", ic:"🌾", w:[
@@ -178,7 +178,7 @@ LopHocVocab.add("lop-4-nc", {
     ["✉️","envelope","phong bì","I can't find an <b>envelope</b> for my card.","Tớ không tìm thấy phong bì cho tấm thiệp."],
     ["📮","postbox","hòm thư","Is there a <b>postbox</b> near your school?","Gần trường bạn có hòm thư không?"],
     ["📍","address","địa chỉ","She didn't write the <b>address</b> clearly.","Bạn ấy không viết địa chỉ rõ ràng."],
-    ["📬","postman","người đưa thư","The <b>postman</b> comes in the morning.","Bác đưa thư đến vào buổi sáng."],
+    ["📬","mailman","người đưa thư","The <b>mailman</b> comes in the morning.","Bác đưa thư đến vào buổi sáng."],
     ["🌾","harvest","mùa gặt, vụ thu hoạch","Everyone in the village is busy at <b>harvest</b> time.","Đến mùa gặt, cả làng ai cũng bận."]
   ]},
   t6: { n:"Reading 6", en:"North, Central, South", vi:"Bắc, Trung, Nam", ic:"🗺️", w:[
@@ -190,8 +190,8 @@ LopHocVocab.add("lop-4-nc", {
     ["🧣","scarf","khăn quàng cổ","I don't need a <b>scarf</b> today. It's warm.","Hôm nay tớ không cần khăn quàng. Trời ấm mà."],
     ["🛶","floating market","chợ nổi","People sell fruit from boats at the <b>floating market</b>.","Người ta bán trái cây trên thuyền ở chợ nổi."],
     ["💡","understand","hiểu","Sorry, I don't <b>understand</b> this word.","Xin lỗi, tớ không hiểu từ này."],
-    ["🍍","fruit","trái cây, hoa quả","What is your favourite <b>fruit</b>?","Bạn thích loại quả nào nhất?"],
-    ["📦","parcel","bưu kiện, gói hàng","Mum opened the <b>parcel</b> carefully.","Mẹ mở gói hàng thật cẩn thận."]
+    ["🍍","fruit","trái cây, hoa quả","What is your favorite <b>fruit</b>?","Bạn thích loại quả nào nhất?"],
+    ["📦","parcel","bưu kiện, gói hàng","Mom opened the <b>parcel</b> carefully.","Mẹ mở gói hàng thật cẩn thận."]
   ]},
   t7: { n:"Reading 7", en:"One Big Family", vi:"Anh em một nhà", ic:"🏘️", w:[
     ["🏘️","village","ngôi làng","There are about sixty houses in this <b>village</b>.","Trong ngôi làng này có khoảng sáu mươi ngôi nhà."],
@@ -203,15 +203,15 @@ LopHocVocab.add("lop-4-nc", {
     ["👴","elder","già làng, người lớn tuổi được kính trọng","The <b>elder</b> told us a story about the forest.","Già làng kể cho chúng tớ nghe một câu chuyện về rừng."],
     ["🔔","gong","cái cồng, cái chiêng","Don't hit the <b>gong</b> too hard.","Đừng đánh chiêng mạnh quá."],
     ["💧","leak","dột, rò nước","Does your roof <b>leak</b> when it rains?","Khi trời mưa, mái nhà bạn có bị dột không?"],
-    ["🤗","welcome","được chào đón","Our neighbours made us feel <b>welcome</b>.","Hàng xóm làm chúng tớ cảm thấy được chào đón."]
+    ["🤗","welcome","được chào đón","Our neighbors made us feel <b>welcome</b>.","Hàng xóm làm chúng tớ cảm thấy được chào đón."]
   ]},
   t8: { n:"Reading 8", en:"City and Countryside", vi:"Thành phố và làng quê", ic:"🏙️", w:[
-    ["🏢","building","toà nhà","My flat is in that tall <b>building</b>.","Căn hộ của tớ ở trong toà nhà cao kia."],
+    ["🏢","building","toà nhà","My apartment is in that tall <b>building</b>.","Căn hộ của tớ ở trong toà nhà cao kia."],
     ["🏞️","countryside","vùng quê, nông thôn","Do you like going to the <b>countryside</b>?","Bạn có thích về quê không?"],
-    ["🌾","field","cánh đồng","The rice <b>fields</b> are yellow in autumn.","Mùa thu, những cánh đồng lúa vàng óng."],
+    ["🌾","field","cánh đồng","The rice <b>fields</b> are yellow in the fall.","Mùa thu, những cánh đồng lúa vàng óng."],
     ["👥","crowded","đông người","The beach isn't <b>crowded</b> in winter.","Mùa đông, bãi biển không đông người."],
     ["📢","noisy","ồn ào","Why is your class so <b>noisy</b> today?","Sao hôm nay lớp bạn ồn thế?"],
-    ["n:↕","lift","thang máy","Don't use the <b>lift</b> if there is a fire.","Nếu có cháy, đừng dùng thang máy."],
+    ["n:↕","elevator","thang máy","Don't use the <b>elevator</b> if there is a fire.","Nếu có cháy, đừng dùng thang máy."],
     ["😢","miss","nhớ (ai, nơi nào)","I <b>miss</b> my grandparents when I'm far away.","Khi ở xa, tớ nhớ ông bà."],
     ["🤫","whisper","nói thầm","We <b>whisper</b> in the library.","Chúng tớ nói thầm trong thư viện."],
     ["🐸","frog","con ếch","This <b>frog</b> isn't afraid of people.","Con ếch này không sợ người."],

@@ -5,7 +5,7 @@ SPEAK_TASKS("u4", [
   "type": "show",
   "title": "My Birthday Cake",
   "ic": "🎂",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Mum, chocolate, sing, happy. Ngữ pháp cũ: There are…, My family sings… Unit 4: birthday, March, candle, present.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Mom, chocolate, sing, happy. Ngữ pháp cũ: There are…, My family sings… Unit 4: birthday, March, candle, present.",
   "lines": [
    [
     "📢",
@@ -19,7 +19,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🎂",
-    "Mum makes a big chocolate cake for me.",
+    "Mom makes a big chocolate cake for me.",
     "Mẹ làm cho tớ một chiếc bánh sô-cô-la thật to."
    ],
    [
@@ -59,7 +59,7 @@ SPEAK_TASKS("u4", [
   "group": "u4-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Mum, chocolate, sing, happy. Ngữ pháp cũ: There are…, My family sings… Unit 4: birthday, March, candle, present.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Mom, chocolate, sing, happy. Ngữ pháp cũ: There are…, My family sings… Unit 4: birthday, March, candle, present.",
   "lines": [
    [
     "📢",
@@ -83,12 +83,12 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🤗",
-    "Mum and Dad give me a big hug. \"Happy <b>birthday</b>!\"",
+    "Mom and Dad give me a big hug. \"Happy <b>birthday</b>!\"",
     "Bố mẹ ôm tớ thật chặt. \"Chúc mừng <b>sinh nhật</b> con!\""
    ],
    [
     "👩‍🍳",
-    "In the afternoon, Mum makes a big chocolate cake for me.",
+    "In the afternoon, Mom makes a big chocolate cake for me.",
     "Buổi chiều, mẹ làm cho tớ một chiếc bánh sô-cô-la thật to."
    ],
    [
@@ -108,7 +108,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🕯️",
-    "Mum puts the <b>candles</b> on the cake. There are ten <b>candles</b>.",
+    "Mom puts the <b>candles</b> on the cake. There are ten <b>candles</b>.",
     "Mẹ cắm <b>nến</b> lên bánh. Có mười cây <b>nến</b>."
    ],
    [
@@ -118,7 +118,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "💡",
-    "Dad turns off the lights. Mum lights the <b>candles</b>.",
+    "Dad turns off the lights. Mom lights the <b>candles</b>.",
     "Bố tắt đèn. Mẹ thắp <b>nến</b>."
    ],
    [
@@ -177,7 +177,7 @@ SPEAK_TASKS("u4", [
   "type": "show",
   "title": "Shopping for My Party",
   "ic": "🛒",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: supermarket, balloons, colours. Unit 3: Saturday. Unit 4: party, chips, grapes, lemonade, juice, I want some…",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: supermarket, balloons, colors. Unit 3: Saturday. Unit 4: party, chips, grapes, lemonade, juice, I want some…",
   "lines": [
    [
     "📢",
@@ -186,7 +186,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🛒",
-    "It's <b>Saturday</b>. Mum and I go to the supermarket.",
+    "It's <b>Saturday</b>. Mom and I go to the supermarket.",
     "Hôm nay là thứ Bảy. Mẹ và tớ đi siêu thị."
    ],
    [
@@ -206,7 +206,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🎈",
-    "Mum buys some balloons: red, yellow and blue.",
+    "Mom buys some balloons: red, yellow and blue.",
     "Mẹ mua bóng bay: đỏ, vàng và xanh."
    ],
    [
@@ -231,7 +231,7 @@ SPEAK_TASKS("u4", [
   "group": "u4-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: supermarket, balloons, colours. Unit 3: Saturday. Unit 4: party, chips, grapes, lemonade, juice, I want some…",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: supermarket, balloons, colors. Unit 3: Saturday. Unit 4: party, chips, grapes, lemonade, juice, I want some…",
   "lines": [
    [
     "📢",
@@ -250,12 +250,12 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🛒",
-    "It's <b>Saturday</b> morning. Mum and I go to the supermarket.",
+    "It's <b>Saturday</b> morning. Mom and I go to the supermarket.",
     "Sáng <b>thứ Bảy</b>. Mẹ và tớ đi siêu thị."
    ],
    [
     "📝",
-    "I have a shopping list. I read it to Mum.",
+    "I have a shopping list. I read it to Mom.",
     "Tớ có một tờ danh sách mua sắm. Tớ đọc cho mẹ nghe."
    ],
    [
@@ -265,7 +265,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🛍️",
-    "We put two big bags of <b>chips</b> in the trolley.",
+    "We put two big bags of <b>chips</b> in the cart.",
     "Hai mẹ con cho hai túi <b>khoai tây chiên</b> to vào xe đẩy."
    ],
    [
@@ -280,7 +280,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "😋",
-    "Mum gives me one grape to try. It's sweet and juicy.",
+    "Mom gives me one grape to try. It's sweet and juicy.",
     "Mẹ cho tớ ăn thử một quả nho. Ngọt và mọng nước lắm."
    ],
    [
@@ -295,7 +295,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🛒",
-    "The trolley is very heavy now. Mum pushes it, and I help.",
+    "The cart is very heavy now. Mom pushes it, and I help.",
     "Xe đẩy giờ nặng lắm. Mẹ đẩy, tớ phụ một tay."
    ],
    [
@@ -305,7 +305,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🌈",
-    "Mum buys some balloons: red, yellow and blue. They're my favourite colours.",
+    "Mom buys some balloons: red, yellow and blue. They're my favorite colors.",
     "Mẹ mua bóng bay: đỏ, vàng và xanh. Đó là những màu tớ thích nhất."
    ],
    [
@@ -325,7 +325,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🧊",
-    "Mum puts the <b>lemonade</b> and <b>juice</b> in the fridge.",
+    "Mom puts the <b>lemonade</b> and <b>juice</b> in the fridge.",
     "Mẹ cho <b>nước chanh</b> và <b>nước cam</b> vào tủ lạnh."
    ],
    [
@@ -432,7 +432,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "💜",
-    "It's purple. Purple is Grandma's favourite colour.",
+    "It's purple. Purple is Grandma's favorite color.",
     "Khăn màu tím. Màu tím là màu bà thích nhất."
    ],
    [
@@ -477,7 +477,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🍰",
-    "Mum brings out a cake. It's a coconut cake, Grandma's favourite.",
+    "Mom brings out a cake. It's a coconut cake, Grandma's favorite.",
     "Mẹ mang bánh ra. Đó là bánh dừa, món bà thích nhất."
    ],
    [
@@ -565,7 +565,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "B",
-    "My mum makes a cake with lots of <b>candle</b>s!",
+    "My mom makes a cake with lots of <b>candle</b>s!",
     "Mẹ tớ làm bánh có thật nhiều nến!"
    ],
    [
@@ -669,7 +669,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "B",
-    "That's nice. My mum makes a cake with lots of <b>candles</b>!",
+    "That's nice. My mom makes a cake with lots of <b>candles</b>!",
     "Hay đấy. Mẹ tớ làm bánh có thật nhiều <b>nến</b>!"
    ],
    [
@@ -721,14 +721,14 @@ SPEAK_TASKS("u4", [
   "roles": {
    "A": [
     "👩",
-    "Mum"
+    "Mom"
    ],
    "B": [
     "🧒",
     "Minh"
    ]
   },
-  "tip": "Hội thoại mẹ và con. Từ cũ: pizza, sweet, favourite fruit, Let's… Unit 3: Saturday. Unit 4: What do you want to eat/drink? I want some… I don't want any… chips, lemonade, water, grapes.",
+  "tip": "Hội thoại mẹ và con. Từ cũ: pizza, sweet, favorite fruit, Let's… Unit 3: Saturday. Unit 4: What do you want to eat/drink? I want some… I don't want any… chips, lemonade, water, grapes.",
   "lines": [
    [
     "A",
@@ -767,7 +767,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "B",
-    "Yes, please! Grapes are my favourite fruit.",
+    "Yes, please! Grapes are my favorite fruit.",
     "Có ạ! Nho là quả con thích nhất."
    ],
    [
@@ -787,7 +787,7 @@ SPEAK_TASKS("u4", [
   "roles": {
    "A": [
     "👩",
-    "Mum"
+    "Mom"
    ],
    "B": [
     "🧒",
@@ -797,7 +797,7 @@ SPEAK_TASKS("u4", [
   "group": "u4-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại mẹ và con. Từ cũ: pizza, sweet, favourite fruit, Let's… Unit 3: Saturday. Unit 4: What do you want to eat/drink? I want some… I don't want any… chips, lemonade, water, grapes.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại mẹ và con. Từ cũ: pizza, sweet, favorite fruit, Let's… Unit 3: Saturday. Unit 4: What do you want to eat/drink? I want some… I don't want any… chips, lemonade, water, grapes.",
   "lines": [
    [
     "A",
@@ -866,7 +866,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "B",
-    "Yes, please! <b>Grapes</b> are my favourite fruit.",
+    "Yes, please! <b>Grapes</b> are my favorite fruit.",
     "Có ạ! <b>Nho</b> là quả con thích nhất."
    ],
    [
@@ -896,7 +896,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "B",
-    "Don't forget the balloons, Mum!",
+    "Don't forget the balloons, Mom!",
     "Mẹ đừng quên bóng bay nhé!"
    ],
    [
@@ -906,7 +906,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "B",
-    "Yay! Thank you, Mum. You're the best!",
+    "Yay! Thank you, Mom. You're the best!",
     "Hoan hô! Con cảm ơn mẹ. Mẹ tuyệt nhất!"
    ]
   ]
@@ -1155,7 +1155,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🎈",
-    "In the afternoon, Mum and I put balloons in the living room.",
+    "In the afternoon, Mom and I put balloons in the living room.",
     "Buổi chiều, mẹ và tớ treo bóng bay trong phòng khách."
    ],
    [
@@ -1175,7 +1175,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "👩",
-    "Mum says, \"Time for the cake! Where are the <b>candles</b>?\"",
+    "Mom says, \"Time for the cake! Where are the <b>candles</b>?\"",
     "Mẹ nói: \"Đến giờ cắt bánh rồi! <b>Nến</b> đâu nhỉ?\""
    ],
    [
@@ -1190,7 +1190,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🛍️",
-    "Are they in Mum's shopping bag? No, they aren't there either.",
+    "Are they in Mom's shopping bag? No, they aren't there either.",
     "Có ở trong túi đi chợ của mẹ không? Cũng không có ở đó."
    ],
    [
@@ -1225,7 +1225,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🕯️",
-    "Mum puts five <b>candles</b> on the cake.",
+    "Mom puts five <b>candles</b> on the cake.",
     "Mẹ cắm năm cây <b>nến</b> lên bánh."
    ],
    [
@@ -1245,7 +1245,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🤭",
-    "Later, Mum finds the old <b>candles</b>. They're in her coat pocket!",
+    "Later, Mom finds the old <b>candles</b>. They're in her coat pocket!",
     "Lúc sau, mẹ tìm thấy hộp <b>nến</b> cũ. Nó nằm trong túi áo khoác của mẹ!"
    ],
    [
@@ -1259,7 +1259,7 @@ SPEAK_TASKS("u4", [
   "type": "show",
   "title": "Jam on My New Shirt",
   "ic": "🍓",
-  "tip": "Từ cũ: bread, white shirt, blue, put on, Mum. Ngữ pháp cũ: Don't worry, What can I do? Unit 4: birthday, jam, party, present. Bé làm động tác phết mứt và lau áo.",
+  "tip": "Từ cũ: bread, white shirt, blue, put on, Mom. Ngữ pháp cũ: Don't worry, What can I do? Unit 4: birthday, jam, party, present. Bé làm động tác phết mứt và lau áo.",
   "lines": [
    [
     "📢",
@@ -1283,7 +1283,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "👩",
-    "Mum says, \"Don't worry! You have a blue shirt too.\"",
+    "Mom says, \"Don't worry! You have a blue shirt too.\"",
     "Mẹ nói: \"Đừng lo! Con còn cái áo xanh mà.\""
    ],
    [
@@ -1313,7 +1313,7 @@ SPEAK_TASKS("u4", [
   "group": "u4-7",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: bread, white shirt, blue, put on, Mum. Ngữ pháp cũ: Don't worry, What can I do? Unit 4: birthday, jam, party, present. Bé làm động tác phết mứt và lau áo.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: bread, white shirt, blue, put on, Mom. Ngữ pháp cũ: Don't worry, What can I do? Unit 4: birthday, jam, party, present. Bé làm động tác phết mứt và lau áo.",
   "lines": [
    [
     "📢",
@@ -1372,7 +1372,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "👩",
-    "Mum comes in. \"Don't worry! You have a blue shirt too.\"",
+    "Mom comes in. \"Don't worry! You have a blue shirt too.\"",
     "Mẹ đi vào. \"Đừng lo! Con còn cái áo xanh mà.\""
    ],
    [
@@ -1382,7 +1382,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "👔",
-    "\"Yes, it is,\" says Mum. I put on my blue shirt.",
+    "\"Yes, it is,\" says Mom. I put on my blue shirt.",
     "\"Sạch chứ,\" mẹ nói. Tớ mặc áo xanh vào."
    ],
    [
@@ -1412,7 +1412,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "👩",
-    "Mum laughs too. \"Now you have two white shirts!\"",
+    "Mom laughs too. \"Now you have two white shirts!\"",
     "Mẹ cũng cười. \"Giờ con có hai cái áo trắng rồi!\""
    ],
    [
@@ -1514,7 +1514,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "👩",
-    "I ask Mum. \"What does Akiko like?\" she asks me.",
+    "I ask Mom. \"What does Akiko like?\" she asks me.",
     "Tớ hỏi mẹ. \"Akiko thích gì?\" mẹ hỏi lại tớ."
    ],
    [
@@ -1524,7 +1524,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "📗",
-    "So we go to the bookshop. I find a picture book about <b>Viet Nam</b>.",
+    "So we go to the bookstore. I find a picture book about <b>Viet Nam</b>.",
     "Thế là hai mẹ con ra hiệu sách. Tớ tìm được một cuốn sách tranh về <b>Việt Nam</b>."
    ],
    [
@@ -1539,7 +1539,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "📮",
-    "Then Mum and I send it at the post office.",
+    "Then Mom and I send it at the post office.",
     "Rồi mẹ và tớ gửi nó ở bưu điện."
    ],
    [
@@ -1579,7 +1579,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "😋",
-    "\"It's pho. It's my favourite food!\" I say.",
+    "\"It's pho. It's my favorite food!\" I say.",
     "\"Đó là phở. Món tớ thích nhất!\" tớ nói."
    ],
    [
@@ -1741,7 +1741,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🎂",
-    "Then Mum brings out the cake with ten <b>candles</b>.",
+    "Then Mom brings out the cake with ten <b>candles</b>.",
     "Rồi mẹ mang bánh có mười cây <b>nến</b> ra."
    ],
    [

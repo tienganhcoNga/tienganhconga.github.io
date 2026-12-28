@@ -175,7 +175,7 @@ h3.sub{margin:28px 0 12px;font-size:1.35rem;color:var(--sky)}
 .mg-pic{font-size:4rem;line-height:1}
 .mg-q{flex-basis:100%;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:1.25rem}
 .mg-count{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;font-size:2.3rem;max-width:440px;line-height:1.2}
-.mg-colour .mg-svg{width:120px;height:120px}
+.mg-color .mg-svg{width:120px;height:120px}
 .mg-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto}
 .mg-opt{aspect-ratio:1;border:3px solid var(--line);background:var(--surface);border-radius:18px;font-size:3rem;cursor:pointer;display:grid;place-items:center;padding:0;color:var(--ink)}
 .mg-opts.txt{grid-template-columns:repeat(2,1fr)}
@@ -634,7 +634,7 @@ const TABLE=svgI(`<rect x="6" y="32" width="88" height="12" rx="3" fill="#A8744A
 
 const SCHOOL=[['✏️','pencil','bút chì'],['🖊️','pen','bút bi'],['📏','ruler','thước kẻ'],['🧽','eraser','cục tẩy'],['📕','book','quyển sách'],['📓','notebook','quyển vở'],['🎒','school bag','cặp sách'],['🖍️','crayon','bút sáp màu'],['✂️','scissors','cái kéo'],['🧴','glue','hồ dán'],['👝','pencil case','hộp bút'],['📄','paper','tờ giấy'],['🖌️','paintbrush','cọ vẽ']];
 const SHAPES=[['circle','#E53935','hình tròn'],['square','#1E88E5','hình vuông'],['triangle','#43A047','hình tam giác'],['rectangle','#FB8C00','hình chữ nhật'],['oval','#8E24AA','hình bầu dục'],['star','#FDD835','ngôi sao'],['heart','#F06292','trái tim'],['diamond','#26A69A','hình thoi']].map(([n,c,vi])=>[svgI(SHAPE[n](c)),n,vi]);
-const HOME=[['🛋️','sofa','ghế sofa'],['💺','armchair','ghế bành'],['🪑','chair','cái ghế'],[TABLE,'table','cái bàn'],['🛏️','bed','cái giường'],['💡','lamp','cái đèn'],['📺','TV','ti vi'],['🕰️','clock','đồng hồ'],['🗄️','cupboard','cái tủ'],['📚','bookcase','tủ sách'],['👗','wardrobe','tủ quần áo'],['🖼️','picture','bức tranh'],['🚪','door','cửa ra vào'],['🔲','window','cửa sổ'],['🧊','fridge','tủ lạnh']];
+const HOME=[['🛋️','sofa','ghế sofa'],['💺','armchair','ghế bành'],['🪑','chair','cái ghế'],[TABLE,'table','cái bàn'],['🛏️','bed','cái giường'],['💡','lamp','cái đèn'],['📺','TV','ti vi'],['🕰️','clock','đồng hồ'],['🗄️','cupboard','cái tủ'],['📚','bookcase','tủ sách'],['👗','closet','tủ quần áo'],['🖼️','picture','bức tranh'],['🚪','door','cửa ra vào'],['🔲','window','cửa sổ'],['🧊','fridge','tủ lạnh']];
 const ROOMS=[['🏠','house','ngôi nhà'],['🛋️','living room','phòng khách'],['🛏️','bedroom','phòng ngủ'],['🛁','bathroom','phòng tắm'],['🍳','kitchen','nhà bếp'],['🍽️','dining room','phòng ăn'],['🌳','garden','khu vườn'],['🚗','garage','nhà để xe']];
 const ROUTINE=[['⏰','wake up','thức dậy','Wake up!'],['🙆','stretch','vươn vai','Stretch!'],['🧼','wash face','rửa mặt','Wash your face!'],['👐','wash hands','rửa tay','Wash your hands!'],['🦷','brush teeth','đánh răng','Brush your teeth!'],['💇','comb hair','chải đầu','Comb your hair!'],['🚿','take a shower','tắm vòi sen','Take a shower!'],['🛁','take a bath','tắm bồn','Take a bath!'],['💨','dry hair','sấy tóc','Dry your hair!'],['👚','put on pajamas','mặc đồ ngủ','Put on your pajamas!'],['🛏️','make the bed','dọn giường','Make the bed!'],['💡','turn off the light','tắt đèn','Turn off the light!'],['😴','go to sleep','đi ngủ','Go to sleep!']];
 const CLASSROOM=[['🧍','stand up','đứng lên','Stand up!'],['🪑','sit down','ngồi xuống','Sit down!'],['🙋','hands up','giơ tay lên','Hands up!'],['👇','hands down','bỏ tay xuống','Hands down!'],['🤫','be quiet','trật tự','Be quiet!'],['🚶','make a line','xếp hàng','Make a line!']];
@@ -662,8 +662,8 @@ const M={
    const near=[1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n).sort((a,b)=>Math.abs(a-n)-Math.abs(b-n)).slice(0,5);
    return{prompt:`<div class="mg-count" aria-hidden="true">${Array(n).fill(`<span>${it[0]}</span>`).join('')}</div><div class="mg-q">${esc(q)} ${sayBtn(q)}</div>`,say:q,txt:true,
      opts:shuffle([n,...pick(near,3)]).map(x=>({html:`<b>${x}</b> ${NUM[x]}`,label:NUM[x],ok:x===n})),praise:`${NUM[n][0].toUpperCase()+NUM[n].slice(1)} ${n===1?it[1]:it[2]}!`};})}),
- colour:items=>({label:'🎨 What colour?',rounds:()=>Array.from({length:8},()=>{
-   const it=rnd(items),c=rnd(COL),q=`What colour is the ${it[0]}?`;
+ color:items=>({label:'🎨 What color?',rounds:()=>Array.from({length:8},()=>{
+   const it=rnd(items),c=rnd(COL),q=`What color is the ${it[0]}?`;
    return{prompt:`<span class="mg-colour" aria-hidden="true">${svgI(it[1](c[1]))}</span><div class="mg-q">${esc(q)} ${sayBtn(q)}</div>`,say:q,txt:true,
      opts:shuffle([c,...pick(COL.filter(x=>x!==c),3)]).map(x=>({html:`<span class="mg-sw" style="background:${x[1]}"></span>${x[0]}`,label:x[0],ok:x===c})),praise:`It's ${c[0]}!`};})}),
  quiz:(label,list,choices)=>({label,rounds:()=>pick(list,8).map(([p,q,a,s])=>({
@@ -748,12 +748,12 @@ topic('classroom',{words:CLASSROOM,patterns:[
 topic('school',{words:SCHOOL,patterns:[
   ["What is this? – It's a ruler.",'Đây là cái gì? – Đó là cái thước.'],['I have a book.','Mình có một quyển sách.'],
   ['Do you have a pencil? – Yes, I do.','Bạn có bút chì không? – Có.'],['How many books do you have? – I have two books.','Bạn có mấy quyển sách? – Mình có hai quyển.'],
-  ["What colour is it? – It's blue.",'Nó màu gì? – Màu xanh dương.'],['I have two green books.','Mình có hai quyển sách màu xanh lá.'],
+  ["What color is it? – It's blue.",'Nó màu gì? – Màu xanh dương.'],['I have two green books.','Mình có hai quyển sách màu xanh lá.'],
   ['Open your notebook, please.','Con mở vở ra nào.'],['Draw a circle with your crayon.','Lấy bút sáp vẽ một hình tròn nào.'],
   ['Time to clean up! Put your things in the bag.','Đến giờ dọn dẹp rồi! Cất đồ dùng vào cặp nhé.']],
  modes:[M.listen(SCHOOL),M.plane(SCHOOL),
   M.count([['✏️','pencil','pencils'],['🖊️','pen','pens'],['📏','ruler','rulers'],['🧽','eraser','erasers'],['📕','book','books'],['🖍️','crayon','crayons'],['🎒','bag','bags'],['📓','notebook','notebooks']]),
-  M.colour([['book',THING.book],['pencil',THING.pencil],['ruler',THING.ruler],['bag',THING.bag],['eraser',THING.eraser]])]});
+  M.color([['book',THING.book],['pencil',THING.pencil],['ruler',THING.ruler],['bag',THING.bag],['eraser',THING.eraser]])]});
 
 topic('shapes',{words:SHAPES,patterns:[
   ["What shape is it? – It's a circle.",'Đây là hình gì? – Hình tròn.'],["It's a red circle.",'Đó là một hình tròn màu đỏ.'],
@@ -764,14 +764,14 @@ topic('shapes',{words:SHAPES,patterns:[
 topic('home',{words:HOME,patterns:[
   ["What's this? – It's a sofa.",'Đây là gì? – Đó là ghế sofa.'],['There is a lamp in my room.','Trong phòng mình có một cái đèn.'],
   ['How many chairs are there? – There are four chairs.','Có bao nhiêu cái ghế? – Có bốn cái ghế.'],["Is there a TV? – Yes, there is.",'Có ti vi không? – Có.'],
-  ['What colour is the door? – It is white.','Cửa ra vào màu gì? – Màu trắng.'],['Go to the door!','Đi ra cửa nào!'],
+  ['What color is the door? – It is white.','Cửa ra vào màu gì? – Màu trắng.'],['Go to the door!','Đi ra cửa nào!'],
   ['Open the window!','Mở cửa sổ ra!'],['Point to the clock!','Chỉ vào đồng hồ đi!']],
  modes:[M.listen(HOME),M.timed(HOME),
   M.count([['🪑','chair','chairs'],['💡','lamp','lamps'],['🕰️','clock','clocks'],['🖼️','picture','pictures'],['🛏️','bed','beds'],['📺','TV','TVs'],['🛋️','sofa','sofas'],['🚪','door','doors']])]});
 
 const REVIEW=[...SCHOOL,...SHAPES,...HOME].filter((w,i,a)=>a.findIndex(x=>x[0]===w[0])===i);
 topic('review',{patterns:[
-  ["What is this? – It's a pencil case.",'Đây là cái gì? – Đó là hộp bút.'],["What colour is it? – It's yellow.",'Nó màu gì? – Màu vàng.'],
+  ["What is this? – It's a pencil case.",'Đây là cái gì? – Đó là hộp bút.'],["What color is it? – It's yellow.",'Nó màu gì? – Màu vàng.'],
   ["What shape is it? – It's a triangle.",'Nó hình gì? – Hình tam giác.'],['How many crayons do you have? – I have six crayons.','Bạn có mấy bút sáp? – Mình có sáu cây.'],
   ['Where is the ball? – It is under the table.','Quả bóng ở đâu? – Nó ở dưới cái bàn.'],['Is there a clock? – Yes, there is.','Có đồng hồ không? – Có.']],
  modes:[M.listen(REVIEW),M.plane(REVIEW),M.timed(REVIEW)]});
@@ -804,7 +804,7 @@ const TIPS=[
  ['Things at home','Trò “60 seconds” là thi 60 giây: làm đúng càng nhiều càng giỏi. Ở nhà, nói lệnh để con chạy đến chạm vào đồ vật thật: Run to the door! Point to the clock!'],
  ['Rooms in the house','Hỏi con đồ vật này ở phòng nào, con làm gì ở phòng đó: Where are you now? – I’m in the kitchen. I’m eating.'],
  ['Bathroom & bedroom','Nghe lệnh và làm động tác thật to. Trò Simon says: chỉ làm theo (“Do it”) khi nghe “Simon says”, nếu không thì đứng yên (“Stand still”). Phụ huynh nói các câu mẫu cùng con mỗi sáng và tối, 5–10 phút mỗi ngày.'],
- ['Tên trò chơi','🎧 Listen and choose = nghe rồi chọn hình · ✈️ Word planes = máy bay chữ, bấm máy bay chở hình đúng · ⏱️ 60 seconds = thi 60 giây · 🔢 How many? = đếm đồ vật · 🎨 What colour? = đoán màu · 🔍 What shape? = hình gì · 🏠 Which room? = ở phòng nào · “Play again” = chơi lại.']];
+ ['Tên trò chơi','🎧 Listen and choose = nghe rồi chọn hình · ✈️ Word planes = máy bay chữ, bấm máy bay chở hình đúng · ⏱️ 60 seconds = thi 60 giây · 🔢 How many? = đếm đồ vật · 🎨 What color? = đoán màu · 🔍 What shape? = hình gì · 🏠 Which room? = ở phòng nào · “Play again” = chơi lại.']];
 const viCard=(t,words,pats)=>`<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--sky)">${esc(t)}</summary>`+
   (words.length?`<ul style="margin:8px 0 0;padding-left:1.3em">${words.map(w=>w.length>2?`<li><b>${esc(w[1])}</b> – ${esc(w[2])}</li>`:`<li><b>${esc(w[0])}</b> – ${esc(w[1])}</li>`).join('')}</ul>`:'')+
   (pats.length?`<ul style="margin:8px 0 0;padding-left:1.3em">${pats.map(p=>`<li><span class="en">${esc(p[0])}</span><br>${esc(p[1])}</li>`).join('')}</ul>`:'')+`</details>`;

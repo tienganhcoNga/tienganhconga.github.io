@@ -3,13 +3,13 @@
 SPEAK_TASKS("u10", [
  {
   "type": "show",
-  "title": "My Perfect Beach Holiday",
+  "title": "My Perfect Beach Vacation",
   "ic": "🏖️",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: swim (u5), summer. Unit 10: beach, holiday, last summer, yesterday.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: swim (u5), summer. Unit 10: beach, vacation, last summer, yesterday.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my beach holiday last summer.",
+    "Today, I'm going to tell you about my beach vacation last summer.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ biển mùa hè năm ngoái của tớ."
    ],
    [
@@ -34,17 +34,17 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🍦",
-    "We ate ice cream every afternoon. My favourite was mango ice cream!",
+    "We ate ice cream every afternoon. My favorite was mango ice cream!",
     "Bọn tớ ăn kem mỗi chiều. Kem xoài là loại tớ thích nhất!"
    ],
    [
     "🌙",
-    "<b>Yesterday</b> I found an old photo from that <b>holiday</b>. I miss the <b>beach</b>!",
+    "<b>Yesterday</b> I found an old photo from that <b>vacation</b>. I miss the <b>beach</b>!",
     "<b>Hôm qua</b> tớ tìm thấy một tấm ảnh cũ từ kỳ <b>nghỉ</b> đó. Tớ nhớ <b>bãi biển</b> lắm!"
    ],
    [
     "🌟",
-    "My beach <b>holiday</b> <b>last summer</b> was the best <b>holiday</b> I ever had!",
+    "My beach <b>vacation</b> <b>last summer</b> was the best <b>vacation</b> I ever had!",
     "Kỳ <b>nghỉ</b> biển <b>mùa hè năm ngoái</b> là kỳ <b>nghỉ</b> tuyệt vời nhất tớ từng có!"
    ]
   ],
@@ -54,16 +54,16 @@ SPEAK_TASKS("u10", [
  },
  {
   "type": "show",
-  "title": "My Perfect Beach Holiday",
+  "title": "My Perfect Beach Vacation",
   "ic": "🏖️",
   "group": "u10-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: swim (u5), summer. Unit 10: beach, holiday, last summer, yesterday.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: swim (u5), summer. Unit 10: beach, vacation, last summer, yesterday.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my beach holiday last summer.",
+    "Today, I'm going to tell you about my beach vacation last summer.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ biển mùa hè năm ngoái của tớ."
    ],
    [
@@ -123,7 +123,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🍦",
-    "We ate ice cream every afternoon. My favourite was mango ice cream!",
+    "We ate ice cream every afternoon. My favorite was mango ice cream!",
     "Chiều nào cả nhà cũng ăn kem. Tớ thích nhất là kem xoài!"
    ],
    [
@@ -138,7 +138,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "📸",
-    "Mum took lots of photos of us.",
+    "Mom took lots of photos of us.",
     "Mẹ chụp rất nhiều ảnh cho cả nhà."
    ],
    [
@@ -153,7 +153,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🗓️",
-    "<b>Yesterday</b>, I found an old photo from that <b>holiday</b>.",
+    "<b>Yesterday</b>, I found an old photo from that <b>vacation</b>.",
     "<b>Hôm qua</b>, tớ tìm thấy một tấm ảnh cũ của kỳ <b>nghỉ</b> đó."
    ],
    [
@@ -168,7 +168,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🌟",
-    "My beach <b>holiday</b> <b>last summer</b> was the best <b>holiday</b> ever!",
+    "My beach <b>vacation</b> <b>last summer</b> was the best <b>vacation</b> ever!",
     "Kỳ <b>nghỉ</b> biển <b>mùa hè năm ngoái</b> là kỳ <b>nghỉ</b> tuyệt nhất của tớ!"
    ]
   ]
@@ -177,11 +177,11 @@ SPEAK_TASKS("u10", [
   "type": "show",
   "title": "Tom in London",
   "ic": "🇬🇧",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big. Unit 10: London, holiday, last summer, yesterday.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big. Unit 10: London, vacation, last summer, yesterday.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Tom's holiday in London.",
+    "Today, I'm going to tell you about Tom's vacation in London.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ của Tom ở Luân Đôn."
    ],
    [
@@ -206,12 +206,12 @@ SPEAK_TASKS("u10", [
    ],
    [
     "👵",
-    "Tom's grandparents were happy to see him. They cooked his favourite meals.",
+    "Tom's grandparents were happy to see him. They cooked his favorite meals.",
     "Ông bà của Tom vui khi gặp bạn ấy. Ông bà nấu những món ăn bạn ấy thích nhất."
    ],
    [
     "📸",
-    "Tom showed us photos of his <b>London</b> <b>holiday</b> at school <b>yesterday</b>.",
+    "Tom showed us photos of his <b>London</b> <b>vacation</b> at school <b>yesterday</b>.",
     "Tom cho bọn tớ xem ảnh kỳ <b>nghỉ</b> ở <b>Luân Đôn</b> của bạn ấy ở trường <b>hôm qua</b>."
    ],
    [
@@ -231,11 +231,11 @@ SPEAK_TASKS("u10", [
   "group": "u10-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big. Unit 10: London, holiday, last summer, yesterday.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big. Unit 10: London, vacation, last summer, yesterday.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Tom's holiday in London.",
+    "Today, I'm going to tell you about Tom's vacation in London.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ của Tom ở Luân Đôn."
    ],
    [
@@ -265,12 +265,12 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🏡",
-    "Their house was small and cosy, with a red door.",
+    "Their house was small and cozy, with a red door.",
     "Nhà ông bà nhỏ và ấm cúng, có cánh cửa màu đỏ."
    ],
    [
     "🐟",
-    "Grandma cooked his favourite meals, like fish and chips.",
+    "Grandma cooked his favorite meals, like fish and chips.",
     "Bà nấu những món bạn ấy thích nhất, như cá chiên và khoai tây chiên."
    ],
    [
@@ -320,7 +320,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🏫",
-    "<b>Yesterday</b>, Tom showed us the photos from his <b>London</b> <b>holiday</b> at school.",
+    "<b>Yesterday</b>, Tom showed us the photos from his <b>London</b> <b>vacation</b> at school.",
     "<b>Hôm qua</b>, Tom cho cả lớp xem ảnh kỳ <b>nghỉ</b> ở <b>Luân Đôn</b> của bạn ấy."
    ],
    [
@@ -349,7 +349,7 @@ SPEAK_TASKS("u10", [
   "type": "show",
   "title": "The Campsite Adventure",
   "ic": "⛺",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: cook (u5), night. Unit 10: campsite, holiday, last weekend, countryside.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: cook (u5), night. Unit 10: campsite, vacation, last weekend, countryside.",
   "lines": [
    [
     "📢",
@@ -403,7 +403,7 @@ SPEAK_TASKS("u10", [
   "group": "u10-2",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: cook (u5), night. Unit 10: campsite, holiday, last weekend, countryside.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: cook (u5), night. Unit 10: campsite, vacation, last weekend, countryside.",
   "lines": [
    [
     "📢",
@@ -467,7 +467,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🎸",
-    "Mum played the guitar, and we sang songs together.",
+    "Mom played the guitar, and we sang songs together.",
     "Mẹ chơi đàn ghi-ta, và cả nhà cùng hát."
    ],
    [
@@ -521,11 +521,11 @@ SPEAK_TASKS("u10", [
   "type": "show",
   "title": "Were You at the Beach?",
   "ic": "🌊",
-  "tip": "Từ cũ: friend, ask, sunny. Unit 10: beach, campsite, countryside, holiday, last weekend, last summer. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: friend, ask, sunny. Unit 10: beach, campsite, countryside, vacation, last weekend, last summer. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about comparing holidays with Lan.",
+    "Today, I'm going to tell you about comparing vacations with Lan.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc tớ và Lan kể cho nhau nghe về kỳ nghỉ."
    ],
    [
@@ -560,7 +560,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😊",
-    "\"Next <b>holiday</b>, swap?\" Lan asks. \"Yes! You go camping, I go to the <b>beach</b>!\"",
+    "\"Next <b>vacation</b>, swap?\" Lan asks. \"Yes! You go camping, I go to the <b>beach</b>!\"",
     "\"Kỳ <b>nghỉ</b> sau, đổi nhau nhé?\" Lan hỏi. \"Có! Bạn đi cắm trại, tớ đi <b>bãi biển</b>!\""
    ]
   ],
@@ -575,11 +575,11 @@ SPEAK_TASKS("u10", [
   "group": "u10-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: friend, ask, sunny. Unit 10: beach, campsite, countryside, holiday, last weekend, last summer. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: friend, ask, sunny. Unit 10: beach, campsite, countryside, vacation, last weekend, last summer. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about comparing holidays with Lan.",
+    "Today, I'm going to tell you about comparing vacations with Lan.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc tớ và Lan kể cho nhau nghe về chuyến đi chơi."
    ],
    [
@@ -674,7 +674,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🤔",
-    "\"Next <b>holiday</b>, shall we swap?\" Lan asks.",
+    "\"Next <b>vacation</b>, shall we swap?\" Lan asks.",
     "\"Kỳ <b>nghỉ</b> tới mình đổi nhau nhé?\" Lan hỏi."
    ],
    [
@@ -693,16 +693,16 @@ SPEAK_TASKS("u10", [
   "type": "show",
   "title": "Bangkok Last Summer",
   "ic": "🌏",
-  "tip": "Từ cũ: Thailand (u1), hot, food. Unit 10: Bangkok, holiday, last summer, yesterday. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: Thailand (u1), hot, food. Unit 10: Bangkok, vacation, last summer, yesterday. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my holiday in Bangkok.",
+    "Today, I'm going to tell you about my vacation in Bangkok.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ của tớ ở Băng Cốc."
    ],
    [
     "🌏",
-    "<b>Last summer</b>, I was in <b>Bangkok</b> with Mum. It was so exciting!",
+    "<b>Last summer</b>, I was in <b>Bangkok</b> with Mom. It was so exciting!",
     "<b>Mùa hè năm ngoái</b>, tớ ở <b>Băng Cốc</b> cùng mẹ. Thật thú vị lắm!"
    ],
    [
@@ -722,7 +722,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🏛️",
-    "We weren't at a <b>campsite</b> or on a <b>beach</b>. We were in the city centre.",
+    "We weren't at a <b>campsite</b> or on a <b>beach</b>. We were in the city center.",
     "Bọn tớ không ở <b>khu cắm trại</b> hay <b>bãi biển</b>. Bọn tớ ở trung tâm thành phố."
    ],
    [
@@ -732,7 +732,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🌏",
-    "\"Was <b>Bangkok</b> your best <b>holiday</b>?\" Tom asks. \"Yes, it was!\" I say.",
+    "\"Was <b>Bangkok</b> your best <b>vacation</b>?\" Tom asks. \"Yes, it was!\" I say.",
     "\"<b>Băng Cốc</b> có phải kỳ <b>nghỉ</b> tuyệt nhất của bạn không?\" Tom hỏi. \"Có!\" Tớ nói."
    ]
   ],
@@ -747,21 +747,21 @@ SPEAK_TASKS("u10", [
   "group": "u10-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Thailand (u1), hot, food. Unit 10: Bangkok, holiday, last summer, yesterday. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Thailand (u1), hot, food. Unit 10: Bangkok, vacation, last summer, yesterday. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my holiday in Bangkok.",
+    "Today, I'm going to tell you about my vacation in Bangkok.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ của tớ ở Băng Cốc."
    ],
    [
     "🌏",
-    "<b>Last summer</b>, I was in <b>Bangkok</b> with Mum. It was so exciting!",
+    "<b>Last summer</b>, I was in <b>Bangkok</b> with Mom. It was so exciting!",
     "<b>Mùa hè năm ngoái</b>, tớ ở <b>Băng Cốc</b> với mẹ. Thú vị lắm!"
    ],
    [
     "💼",
-    "Mum had work there for five days, so I went with her.",
+    "Mom had work there for five days, so I went with her.",
     "Mẹ có việc ở đó năm ngày, nên tớ đi cùng mẹ."
    ],
    [
@@ -781,7 +781,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🏨",
-    "We weren't at a <b>campsite</b> or on a <b>beach</b>. We were in a hotel in the city centre.",
+    "We weren't at a <b>campsite</b> or on a <b>beach</b>. We were in a hotel in the city center.",
     "Hai mẹ con không ở <b>khu cắm trại</b> hay <b>bãi biển</b>. Hai mẹ con ở khách sạn giữa thành phố."
    ],
    [
@@ -806,7 +806,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🥤",
-    "I drank two big glasses of water. Mum laughed and laughed.",
+    "I drank two big glasses of water. Mom laughed and laughed.",
     "Tớ uống liền hai cốc nước to. Mẹ cười mãi."
    ],
    [
@@ -816,7 +816,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🥭",
-    "My favourite food was mango sticky rice. It was sweet and yummy!",
+    "My favorite food was mango sticky rice. It was sweet and yummy!",
     "Món tớ thích nhất là xôi xoài. Ngọt và ngon tuyệt!"
    ],
    [
@@ -851,7 +851,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🌏",
-    "\"Was <b>Bangkok</b> your best <b>holiday</b>?\" Tom asks. \"Yes, it was!\" I say.",
+    "\"Was <b>Bangkok</b> your best <b>vacation</b>?\" Tom asks. \"Yes, it was!\" I say.",
     "\"<b>Băng Cốc</b> có phải kỳ <b>nghỉ</b> tuyệt nhất của bạn không?\" Tom hỏi. \"Đúng vậy!\" tớ nói."
    ],
    [
@@ -865,7 +865,7 @@ SPEAK_TASKS("u10", [
   "type": "show",
   "title": "The Rainy Campsite",
   "ic": "🌧️",
-  "tip": "Từ cũ: rain, disappointed, tent. Unit 10: campsite, countryside, holiday, last weekend, beach. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: rain, disappointed, tent. Unit 10: campsite, countryside, vacation, last weekend, beach. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -904,7 +904,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😄",
-    "The <b>campsite</b> <b>holiday</b> wasn't perfect, but Sunday made it special!",
+    "The <b>campsite</b> <b>vacation</b> wasn't perfect, but Sunday made it special!",
     "Kỳ <b>nghỉ</b> ở <b>khu cắm trại</b> không hoàn hảo, nhưng ngày Chủ nhật đã làm nó trở nên đặc biệt!"
    ]
   ],
@@ -919,7 +919,7 @@ SPEAK_TASKS("u10", [
   "group": "u10-5",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: rain, disappointed, tent. Unit 10: campsite, countryside, holiday, last weekend, beach. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: rain, disappointed, tent. Unit 10: campsite, countryside, vacation, last weekend, beach. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -968,7 +968,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🥣",
-    "Mum put a bowl under the hole. Drip, drip, drip!",
+    "Mom put a bowl under the hole. Drip, drip, drip!",
     "Mẹ đặt một cái bát dưới chỗ thủng. Tách, tách, tách!"
    ],
    [
@@ -1028,7 +1028,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😄",
-    "Our <b>campsite</b> <b>holiday</b> wasn't perfect, but Sunday made it special!",
+    "Our <b>campsite</b> <b>vacation</b> wasn't perfect, but Sunday made it special!",
     "Kỳ <b>nghỉ</b> ở <b>khu cắm trại</b> không hoàn hảo, nhưng ngày Chủ nhật đã làm nó thật đặc biệt!"
    ]
   ]
@@ -1047,7 +1047,7 @@ SPEAK_TASKS("u10", [
     "Akiko"
    ]
   },
-  "tip": "Hội thoại Mai và Akiko. Từ cũ: Japan (u1). Unit 10: beach, campsite, countryside, Tokyo, London, Bangkok, Sydney, holiday, last summer, last weekend. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Mai và Akiko. Từ cũ: Japan (u1). Unit 10: beach, campsite, countryside, Tokyo, London, Bangkok, Sydney, vacation, last summer, last weekend. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1086,7 +1086,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "B",
-    "Ha! I want to try a <b>beach holiday</b>. Can I come with your family <b>next summer</b>?",
+    "Ha! I want to try a <b>beach vacation</b>. Can I come with your family <b>next summer</b>?",
     "Ha! Tớ muốn thử kỳ <b>nghỉ bãi biển</b>. Tớ có thể đi cùng gia đình bạn vào mùa hè tới không?"
    ]
   ],
@@ -1111,7 +1111,7 @@ SPEAK_TASKS("u10", [
   "group": "u10-6",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Hội thoại Mai và Akiko. Từ cũ: Japan (u1). Unit 10: beach, campsite, countryside, Tokyo, London, Bangkok, Sydney, holiday, last summer, last weekend. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Hội thoại Mai và Akiko. Từ cũ: Japan (u1). Unit 10: beach, campsite, countryside, Tokyo, London, Bangkok, Sydney, vacation, last summer, last weekend. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1190,7 +1190,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "B",
-    "Ha ha! That's true. What else was fun on your <b>holiday</b>?",
+    "Ha ha! That's true. What else was fun on your <b>vacation</b>?",
     "Ha ha! Đúng thật. Kỳ <b>nghỉ</b> của bạn còn gì vui nữa?"
    ],
    [
@@ -1200,7 +1200,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "B",
-    "Yum! I want to try a <b>beach</b> <b>holiday</b> in Viet Nam.",
+    "Yum! I want to try a <b>beach</b> <b>vacation</b> in Viet Nam.",
     "Ngon quá! Tớ muốn thử một kỳ <b>nghỉ</b> ở <b>biển</b> Việt Nam."
    ],
    [
@@ -1215,7 +1215,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "A",
-    "Of course! I can ask my mum tonight.",
+    "Of course! I can ask my mom tonight.",
     "Tất nhiên rồi! Tối nay tớ sẽ hỏi mẹ."
    ],
    [
@@ -1232,7 +1232,7 @@ SPEAK_TASKS("u10", [
  },
  {
   "type": "talk",
-  "title": "The Holiday Story",
+  "title": "The Vacation Story",
   "ic": "🌍",
   "roles": {
    "A": [
@@ -1244,7 +1244,7 @@ SPEAK_TASKS("u10", [
     "Nam"
    ]
   },
-  "tip": "Hội thoại Tom và Nam. Từ cũ: Britain (u1), Australia. Unit 10: beach, countryside, Sydney, London, holiday, last summer, last weekend, campsite. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Tom và Nam. Từ cũ: Britain (u1), Australia. Unit 10: beach, countryside, Sydney, London, vacation, last summer, last weekend, campsite. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1298,7 +1298,7 @@ SPEAK_TASKS("u10", [
  },
  {
   "type": "talk",
-  "title": "The Holiday Story",
+  "title": "The Vacation Story",
   "ic": "🌍",
   "roles": {
    "A": [
@@ -1313,7 +1313,7 @@ SPEAK_TASKS("u10", [
   "group": "u10-7",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Hội thoại Tom và Nam. Từ cũ: Britain (u1), Australia. Unit 10: beach, countryside, Sydney, London, holiday, last summer, last weekend, campsite. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Hội thoại Tom và Nam. Từ cũ: Britain (u1), Australia. Unit 10: beach, countryside, Sydney, London, vacation, last summer, last weekend, campsite. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1337,7 +1337,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "A",
-    "A little. But I looked at my <b>holiday</b> photos from <b>last summer</b>.",
+    "A little. But I looked at my <b>vacation</b> photos from <b>last summer</b>.",
     "Hơi chán. Nhưng tớ ngồi xem lại ảnh kỳ <b>nghỉ</b> <b>mùa hè năm ngoái</b>."
    ],
    [
@@ -1372,7 +1372,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "B",
-    "What was your favourite thing in <b>London</b>?",
+    "What was your favorite thing in <b>London</b>?",
     "Bạn thích nhất cái gì ở <b>Luân Đôn</b>?"
    ],
    [
@@ -1434,18 +1434,18 @@ SPEAK_TASKS("u10", [
  },
  {
   "type": "show",
-  "title": "Tom's Holiday in London",
+  "title": "Tom's Vacation in London",
   "ic": "🏙️",
-  "tip": "Từ cũ: Britain (u1), big. Unit 10: London, holiday, yesterday, last weekend, was/were, beach, countryside. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: Britain (u1), big. Unit 10: London, vacation, yesterday, last weekend, was/were, beach, countryside. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Tom's holiday in London.",
+    "Today, I'm going to tell you about Tom's vacation in London.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ của Tom ở Luân Đôn."
    ],
    [
     "🏙️",
-    "Tom went back to <b>London</b> for his <b>holiday</b> last month.",
+    "Tom went back to <b>London</b> for his <b>vacation</b> last month.",
     "Tom về <b>Luân Đôn</b> trong kỳ <b>nghỉ</b> tháng trước."
    ],
    [
@@ -1475,7 +1475,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😊",
-    "Tom's <b>holiday</b> in <b>London</b> <b>was</b> short but wonderful. I want to visit one day!",
+    "Tom's <b>vacation</b> in <b>London</b> <b>was</b> short but wonderful. I want to visit one day!",
     "Kỳ <b>nghỉ</b> ở <b>Luân Đôn</b> của Tom ngắn nhưng tuyệt vời. Tớ cũng muốn đến thăm một ngày!"
    ]
   ],
@@ -1485,21 +1485,21 @@ SPEAK_TASKS("u10", [
  },
  {
   "type": "show",
-  "title": "Tom's Holiday in London",
+  "title": "Tom's Vacation in London",
   "ic": "🏙️",
   "group": "u10-8",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Britain (u1), big. Unit 10: London, holiday, yesterday, last weekend, was/were, beach, countryside. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Britain (u1), big. Unit 10: London, vacation, yesterday, last weekend, was/were, beach, countryside. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Tom's holiday in London.",
+    "Today, I'm going to tell you about Tom's vacation in London.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về kỳ nghỉ của Tom ở Luân Đôn."
    ],
    [
     "🏙️",
-    "Tom went back to <b>London</b> for a short <b>holiday</b> last month.",
+    "Tom went back to <b>London</b> for a short <b>vacation</b> last month.",
     "Tháng trước, Tom về <b>Luân Đôn</b> nghỉ một chuyến ngắn."
    ],
    [
@@ -1584,7 +1584,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🍪",
-    "There are English biscuits for everyone! They're sweet and buttery.",
+    "There are English cookies for everyone! They're sweet and buttery.",
     "Có bánh quy Anh cho mọi người! Bánh ngọt và thơm bơ."
    ],
    [
@@ -1594,7 +1594,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😊",
-    "Tom's <b>holiday</b> in <b>London</b> <b>was</b> short but wonderful.",
+    "Tom's <b>vacation</b> in <b>London</b> <b>was</b> short but wonderful.",
     "Kỳ <b>nghỉ</b> ở <b>Luân Đôn</b> của Tom ngắn nhưng tuyệt vời."
    ],
    [
@@ -1606,18 +1606,18 @@ SPEAK_TASKS("u10", [
  },
  {
   "type": "show",
-  "title": "The Holiday Photo Album",
+  "title": "The Vacation Photo Album",
   "ic": "📸",
-  "tip": "Từ cũ: photo, happy, together. Unit 10: beach, campsite, countryside, Bangkok, Tokyo, Sydney, holiday, last summer, was/were. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: photo, happy, together. Unit 10: beach, campsite, countryside, Bangkok, Tokyo, Sydney, vacation, last summer, was/were. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about looking at holiday photos together.",
+    "Today, I'm going to tell you about looking at vacation photos together.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc cùng nhau xem ảnh kỳ nghỉ."
    ],
    [
     "📸",
-    "At school, we share photos from our <b>last summer holiday</b>!",
+    "At school, we share photos from our <b>last summer vacation</b>!",
     "Ở trường, bọn tớ chia sẻ ảnh từ <b>kỳ nghỉ hè năm ngoái</b>!"
    ],
    [
@@ -1642,12 +1642,12 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😮",
-    "\"<b>Were</b> you in both cities?\" we ask. \"Yes! My mum <b>was</b> at a work meeting in <b>Bangkok</b>.\"",
+    "\"<b>Were</b> you in both cities?\" we ask. \"Yes! My mom <b>was</b> at a work meeting in <b>Bangkok</b>.\"",
     "\"Bạn <b>ở</b> cả hai thành phố à?\" bọn tớ hỏi. \"Có! Mẹ tớ <b>ở</b> họp công tác ở <b>Băng-cốc</b>.\""
    ],
    [
     "😊",
-    "Our <b>holidays</b> <b>were</b> all different. But we all had a great time!",
+    "Our <b>vacations</b> <b>were</b> all different. But we all had a great time!",
     "Các kỳ <b>nghỉ</b> của bọn tớ đều khác nhau. Nhưng ai cũng có thời gian thật vui!"
    ]
   ],
@@ -1657,16 +1657,16 @@ SPEAK_TASKS("u10", [
  },
  {
   "type": "show",
-  "title": "The Holiday Photo Album",
+  "title": "The Vacation Photo Album",
   "ic": "📸",
   "group": "u10-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: photo, happy, together. Unit 10: beach, campsite, countryside, Bangkok, Tokyo, Sydney, holiday, last summer, was/were. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: photo, happy, together. Unit 10: beach, campsite, countryside, Bangkok, Tokyo, Sydney, vacation, last summer, was/were. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about looking at holiday photos together.",
+    "Today, I'm going to tell you about looking at vacation photos together.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc cùng nhau xem ảnh kỳ nghỉ."
    ],
    [
@@ -1676,7 +1676,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "📸",
-    "\"Bring a photo from your <b>last summer holiday</b>,\" she says.",
+    "\"Bring a photo from your <b>last summer vacation</b>,\" she says.",
     "\"Các em mang một tấm ảnh <b>kỳ nghỉ hè năm ngoái</b> đến lớp nhé,\" cô nói."
    ],
    [
@@ -1726,7 +1726,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "💼",
-    "\"Yes! My mum <b>was</b> at a work meeting in <b>Bangkok</b>, so I went with her.\"",
+    "\"Yes! My mom <b>was</b> at a work meeting in <b>Bangkok</b>, so I went with her.\"",
     "\"Ừ! Mẹ tớ <b>đi</b> họp ở <b>Băng Cốc</b>, nên tớ đi cùng.\""
    ],
    [
@@ -1756,7 +1756,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "💡",
-    "Then I remember. It's in my maths book!",
+    "Then I remember. It's in my math book!",
     "Rồi tớ nhớ ra. Nó kẹp trong sách Toán!"
    ],
    [
@@ -1776,7 +1776,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😊",
-    "Our <b>holidays</b> <b>were</b> all different. But we all had a great time!",
+    "Our <b>vacations</b> <b>were</b> all different. But we all had a great time!",
     "Kỳ <b>nghỉ</b> của mỗi bạn <b>đều</b> khác nhau. Nhưng ai cũng có những ngày thật vui!"
    ]
   ]

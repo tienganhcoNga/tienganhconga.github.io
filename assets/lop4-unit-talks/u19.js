@@ -24,7 +24,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🐘",
-    "The <b>elephant</b> is big and grey. The baby <b>elephant</b> is so cute!",
+    "The <b>elephant</b> is big and gray. The baby <b>elephant</b> is so cute!",
     "<b>Con voi</b> to và màu xám. Voi con thật đáng yêu!"
    ],
    [
@@ -39,7 +39,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🦚",
-    "The <b>peacock</b> is <b>dancing beautifully</b> with its colourful feathers spread wide.",
+    "The <b>peacock</b> is <b>dancing beautifully</b> with its colorful feathers spread wide.",
     "<b>Con công</b> đang <b>múa đẹp</b> với những chiếc lông sặc sỡ xòe rộng."
    ],
    [
@@ -73,7 +73,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🎫",
-    "Dad buys the tickets, and Mum gives me a map of the zoo.",
+    "Dad buys the tickets, and Mom gives me a map of the zoo.",
     "Bố mua vé, còn mẹ đưa cho tớ tấm bản đồ sở thú."
    ],
    [
@@ -103,12 +103,12 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🐘",
-    "Then we go to the <b>elephants</b>. They're big and grey.",
+    "Then we go to the <b>elephants</b>. They're big and gray.",
     "Rồi chúng tớ đến chỗ <b>voi</b>. Chúng to và màu xám."
    ],
    [
     "🐘",
-    "A baby <b>elephant</b> is walking next to its mum. It's so cute!",
+    "A baby <b>elephant</b> is walking next to its mom. It's so cute!",
     "Một chú <b>voi</b> con đang đi cạnh mẹ. Dễ thương quá!"
    ],
    [
@@ -158,12 +158,12 @@ SPEAK_TASKS("u19", [
    ],
    [
     "💃",
-    "It's <b>dancing beautifully</b> with its colourful tail open like a fan.",
+    "It's <b>dancing beautifully</b> with its colorful tail open like a fan.",
     "Nó đang <b>múa rất đẹp</b> với chiếc đuôi sặc sỡ xòe ra như cái quạt."
    ],
    [
     "📸",
-    "Mum takes lots of photos of it.",
+    "Mom takes lots of photos of it.",
     "Mẹ chụp rất nhiều ảnh nó."
    ],
    [
@@ -186,7 +186,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🦚",
-    "My favourite animal at the zoo is the <b>peacock</b>. It is so beautiful!",
+    "My favorite animal at the zoo is the <b>peacock</b>. It is so beautiful!",
     "Con vật tớ yêu thích nhất ở sở thú là <b>con công</b>. Nó thật đẹp!"
    ],
    [
@@ -240,7 +240,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🦚",
-    "My favourite animal at the zoo is the <b>peacock</b>. It's so beautiful!",
+    "My favorite animal at the zoo is the <b>peacock</b>. It's so beautiful!",
     "Con vật tớ thích nhất ở sở thú là <b>con công</b>. Nó đẹp lắm!"
    ],
    [
@@ -388,7 +388,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🦚",
-    "My favourite? The <b>peacock</b> <b>dancing beautifully</b>! No other animal does that!",
+    "My favorite? The <b>peacock</b> <b>dancing beautifully</b>! No other animal does that!",
     "Yêu thích của tớ? <b>Con công</b> đang <b>múa đẹp</b>! Không con vật nào làm được vậy!"
    ]
   ],
@@ -507,7 +507,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🌟",
-    "My favourite is the <b>peacock</b> <b>dancing beautifully</b>. It's the most beautiful animal in the world!",
+    "My favorite is the <b>peacock</b> <b>dancing beautifully</b>. It's the most beautiful animal in the world!",
     "Con tớ thích nhất là <b>con công</b> đang <b>múa rất đẹp</b>. Nó là con vật đẹp nhất thế giới!"
    ]
   ]
@@ -674,7 +674,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🎨",
-    "For homework, we draw our favourite animal. I draw a big grey <b>elephant</b>.",
+    "For homework, we draw our favorite animal. I draw a big gray <b>elephant</b>.",
     "Bài tập về nhà là vẽ con vật mình thích nhất. Tớ vẽ một chú <b>voi</b> xám to."
    ],
    [
@@ -1223,7 +1223,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "Do <b>parrot</b>s really talk? Isn't that just in films?",
+    "Do <b>parrot</b>s really talk? Isn't that just in movies?",
     "<b>Vẹt</b> có thực sự nói được không? Không phải chỉ trong phim thôi à?"
    ],
    [
@@ -1233,7 +1233,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "<b>Peacock</b>s are amazing! They're <b>dancing beautifully</b> with their colourful tails.",
+    "<b>Peacock</b>s are amazing! They're <b>dancing beautifully</b> with their colorful tails.",
     "<b>Công</b> thật tuyệt vời! Chúng đang <b>múa đẹp</b> với những chiếc đuôi sặc sỡ."
    ],
    [
@@ -1292,7 +1292,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "A",
-    "Ha ha! So what's your favourite animal?",
+    "Ha ha! So what's your favorite animal?",
     "Ha ha! Vậy con vật bạn thích nhất là gì?"
    ],
    [
@@ -1317,7 +1317,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "Can <b>parrots</b> really talk? Isn't that only in films?",
+    "Can <b>parrots</b> really talk? Isn't that only in movies?",
     "<b>Vẹt</b> nói được thật à? Không phải chỉ có trong phim thôi sao?"
    ],
    [
@@ -1342,7 +1342,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "A",
-    "I love <b>peacocks</b> too! They're <b>dancing beautifully</b> with their colourful tails.",
+    "I love <b>peacocks</b> too! They're <b>dancing beautifully</b> with their colorful tails.",
     "Tớ cũng thích <b>công</b>! Chúng <b>múa rất đẹp</b> với chiếc đuôi sặc sỡ."
    ],
    [
@@ -1425,7 +1425,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "This animal is beautiful. It is <b>dancing beautifully</b>. It has colourful feathers.",
+    "This animal is beautiful. It is <b>dancing beautifully</b>. It has colorful feathers.",
     "Con vật này đẹp. Nó đang <b>múa đẹp</b>. Nó có lông sặc sỡ."
    ],
    [
@@ -1524,7 +1524,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "This animal is very beautiful. It has colourful feathers.",
+    "This animal is very beautiful. It has colorful feathers.",
     "Con vật này rất đẹp. Nó có bộ lông sặc sỡ."
    ],
    [
@@ -1554,7 +1554,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "No! It isn't dangerous like a <b>crocodile</b>. It has a very big mouth, and it's grey.",
+    "No! It isn't dangerous like a <b>crocodile</b>. It has a very big mouth, and it's gray.",
     "Không! Nó không nguy hiểm như <b>cá sấu</b>. Nó có cái miệng rất to, và màu xám."
    ],
    [
@@ -1574,7 +1574,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "Great! Look, the rain is stopping. Let's play football now!",
+    "Great! Look, the rain is stopping. Let's play soccer now!",
     "Tuyệt! Nhìn kìa, trời tạnh mưa rồi. Giờ mình đi đá bóng thôi!"
    ]
   ]
@@ -1741,7 +1741,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🌟",
-    "Wow! Now the big, slow <b>hippo</b> is my new favourite animal!",
+    "Wow! Now the big, slow <b>hippo</b> is my new favorite animal!",
     "Ồ! Giờ chú <b>hà mã</b> to và chậm chạp là con vật tớ thích nhất!"
    ]
   ]

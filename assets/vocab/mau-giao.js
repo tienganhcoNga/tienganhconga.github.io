@@ -350,7 +350,7 @@ LopHocVocab.add("mau-giao", {
   c9: { n:"Stage 3 · Unit 9", en:"Four Seasons: I Like Summer!", vi:"Bốn mùa: xuân, hè, thu, đông", ic:"🍂", w:[
     ["🌸","spring","mùa xuân","","Seasons"],
     ["🏖️","summer","mùa hè","","Seasons"],
-    ["🍂","autumn","mùa thu","","Seasons"],
+    ["🍂","fall","mùa thu","","Seasons"],
     ["⛄","winter","mùa đông","","Seasons"],
     ["🗓️","season","mùa","","Seasons"],
     ["🌷","flowers","những bông hoa","","In the seasons"],

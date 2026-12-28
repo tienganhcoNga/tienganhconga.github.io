@@ -7,7 +7,7 @@ t1: {
   ["⚡","Suddenly, there was a loud bang, and all the lights went out.","Bỗng có một tiếng nổ lớn, và tất cả đèn vụt tắt."],
   ["🌑","The house was as <b>dark</b> as a cave.","Ngôi nhà tối như trong hang."],
   ["😢","Chi began to cry. Her tears fell like rain.","Chi bắt đầu khóc. Nước mắt em rơi như mưa."],
-  ["👵","“Don't worry,” said Grandma. “There's a <b>torch</b> in the kitchen.”","“Đừng lo,” bà nói. “Trong bếp có một cái đèn pin.”"],
+  ["👵","“Don't worry,” said Grandma. “There's a <b>flashlight</b> in the kitchen.”","“Đừng lo,” bà nói. “Trong bếp có một cái đèn pin.”"],
   ["🦵","But Grandma had a <b>sore</b> knee, and she couldn't walk in the dark.","Nhưng bà bị đau đầu gối nên không thể đi lại trong bóng tối."],
   ["🥁","Nam was <b>afraid</b> of the dark. His heart beat like a drum.","Nam sợ bóng tối. Tim cậu đập như trống."],
   ["🍃","Then he looked at Chi. She was <b>shaking</b> like a leaf.","Rồi cậu nhìn sang Chi. Em đang run như một chiếc lá."],
@@ -16,7 +16,7 @@ t1: {
   ["👻","In the kitchen, he saw something tall and white. He wanted to run away.","Trong bếp, cậu thấy một thứ gì đó cao và trắng. Cậu muốn bỏ chạy."],
   ["🌬️","But he took a deep <b>breath</b> and touched it. It was only Dad's raincoat!","Nhưng cậu hít một hơi thật sâu rồi chạm vào nó. Hoá ra chỉ là áo mưa của bố!"],
   ["😂","Nam laughed. Now he wasn't so scared.","Nam bật cười. Giờ cậu không còn sợ lắm nữa."],
-  ["🔦","He found the torch and turned it on. It was as bright as a little moon.","Cậu tìm thấy đèn pin và bật lên. Đèn sáng như một mặt trăng nhỏ."],
+  ["🔦","He found the flashlight and turned it on. It was as bright as a little moon.","Cậu tìm thấy đèn pin và bật lên. Đèn sáng như một mặt trăng nhỏ."],
   ["🤩","When Chi saw the light, she stopped crying. Her eyes shone like stars.","Khi thấy ánh đèn, Chi nín khóc. Mắt em sáng như sao."],
   ["💬","“Were you scared?” Grandma asked. “Yes, very,” said Nam.","“Cháu có sợ không?” bà hỏi. “Có ạ, sợ lắm,” Nam đáp."],
   ["🦁","Grandma smiled. “But you still went. That's what <b>brave</b> means.”","Bà mỉm cười. “Nhưng cháu vẫn đi. Dũng cảm chính là như thế.”"],
@@ -25,21 +25,21 @@ t1: {
  sets: [
   ["📖 The story", "Hiểu bài đọc", [
    {"q":"Why was the house dark?","v":"Vì sao ngôi nhà tối om?","o":[["Because the lights went out in the storm","Vì đèn tắt trong cơn giông"],["Because Grandma turned off the lights","Vì bà tắt đèn"],["Because everyone was asleep in bed","Vì mọi người đang ngủ trên giường"]],"x":"There was a loud bang in the storm, and all the lights went out.","xv":"Trong cơn giông có một tiếng nổ lớn, và tất cả đèn vụt tắt."},
-   {"q":"Where was the torch?","v":"Đèn pin ở đâu?","o":[["In the kitchen","Trong bếp"],["Under the bed","Dưới gầm giường"],["In Dad's raincoat","Trong áo mưa của bố"]],"x":"Grandma said there was a torch in the kitchen.","xv":"Bà nói trong bếp có một cái đèn pin."},
-   {"q":"Why didn't Grandma get the torch?","v":"Vì sao bà không đi lấy đèn pin?","o":[["Her knee was sore","Bà bị đau đầu gối"],["She was afraid of ghosts","Bà sợ ma"],["She didn't know where it was","Bà không biết nó ở đâu"]],"x":"She had a sore knee, so she couldn't walk in the dark.","xv":"Bà bị đau đầu gối nên không thể đi lại trong bóng tối."},
+   {"q":"Where was the flashlight?","v":"Đèn pin ở đâu?","o":[["In the kitchen","Trong bếp"],["Under the bed","Dưới gầm giường"],["In Dad's raincoat","Trong áo mưa của bố"]],"x":"Grandma said there was a flashlight in the kitchen.","xv":"Bà nói trong bếp có một cái đèn pin."},
+   {"q":"Why didn't Grandma get the flashlight?","v":"Vì sao bà không đi lấy đèn pin?","o":[["Her knee was sore","Bà bị đau đầu gối"],["She was afraid of ghosts","Bà sợ ma"],["She didn't know where it was","Bà không biết nó ở đâu"]],"x":"She had a sore knee, so she couldn't walk in the dark.","xv":"Bà bị đau đầu gối nên không thể đi lại trong bóng tối."},
    {"q":"What was the tall white thing?","v":"Thứ cao và trắng là gì?","o":[["Dad's raincoat","Áo mưa của bố"],["A real ghost","Một con ma thật"],["A white cat","Một con mèo trắng"]],"x":"Nam touched it, and it was only Dad's raincoat.","xv":"Nam chạm vào, và đó chỉ là áo mưa của bố."},
    {"q":"How did Nam feel at the end?","v":"Cuối truyện Nam cảm thấy thế nào?","o":[["He felt proud","Cậu thấy tự hào"],["He felt angry","Cậu thấy tức giận"],["He felt lonely","Cậu thấy cô đơn"]],"x":"The story says he felt as proud as a king.","xv":"Truyện kể rằng cậu tự hào như một vị vua."},
    {"q":"What can we learn from this story?","v":"Ta học được điều gì từ câu chuyện này?","o":[["Brave people can feel scared too","Người dũng cảm cũng có lúc sợ"],["Brave people are never scared","Người dũng cảm không bao giờ sợ"],["Only adults can be brave","Chỉ người lớn mới dũng cảm được"]],"x":"Nam was very scared, but he still went to help.","xv":"Nam rất sợ, nhưng cậu vẫn đi để giúp mọi người."}
   ]],
   ["🧩 Language", "Từ và câu", [
-   {"q":"Mum works all day. She is as busy as a ___.","v":"Mẹ làm việc cả ngày. Mẹ bận rộn như một con ___.","o":[["bee","ong"],["snail","ốc sên"],["pillow","chiếc gối"]],"x":"Bees work all day, so we say “as busy as a bee”.","xv":"Ong làm việc suốt ngày, nên ta nói “as busy as a bee” (bận như ong)."},
+   {"q":"Mom works all day. She is as busy as a ___.","v":"Mẹ làm việc cả ngày. Mẹ bận rộn như một con ___.","o":[["bee","ong"],["snail","ốc sên"],["pillow","chiếc gối"]],"x":"Bees work all day, so we say “as busy as a bee”.","xv":"Ong làm việc suốt ngày, nên ta nói “as busy as a bee” (bận như ong)."},
    {"q":"Her eyes shone ___ stars.","v":"Mắt bạn ấy sáng ___ sao.","o":[["like","như"],["as","như (dùng trong as … as)"],["than","hơn"]],"x":"We use “like” before a noun to say two things are similar.","xv":"Ta dùng “like” trước danh từ để nói hai thứ giống nhau."},
    {"q":"My hands are as cold ___ ice.","v":"Tay tớ lạnh ___ đá.","o":[["as","như"],["like","giống như"],["than","hơn"]],"x":"The pattern is “as + adjective + as”.","xv":"Mẫu câu là “as + tính từ + as”."},
    {"q":"The baby is asleep. Please be as quiet as a ___.","v":"Em bé đang ngủ. Hãy khẽ như một ___ nhé.","o":[["mouse","chú chuột"],["drum","cái trống"],["lion","con sư tử"]],"x":"A mouse makes very little noise.","xv":"Chuột gây ra rất ít tiếng động."},
    {"q":"This bag is empty. It is as light as a ___.","v":"Cái túi này trống không. Nó nhẹ như một ___.","o":[["feather","chiếc lông vũ"],["rock","tảng đá"],["table","cái bàn"]],"x":"A feather is very light.","xv":"Lông vũ rất nhẹ."},
    {"q":"Which sentence is correct?","v":"Câu nào đúng?","o":[["He is as strong as an ox.","Cậu ấy khoẻ như trâu."],["He is as strong like an ox.","Câu sai: dùng “like” thay cho “as”."],["He is strong as like an ox.","Câu sai: thừa “like”, thiếu “as” phía trước."]],"x":"We need “as” before and after the adjective.","xv":"Cần có “as” ở cả trước và sau tính từ."},
    {"q":"“Tom swims like a fish.” What does it mean?","v":"“Tom swims like a fish” nghĩa là gì?","o":[["He swims very well.","Bạn ấy bơi rất giỏi."],["He eats a lot of fish.","Bạn ấy ăn nhiều cá."],["He is afraid of water.","Bạn ấy sợ nước."]],"x":"Fish are great swimmers, so Tom is a great swimmer too.","xv":"Cá bơi rất giỏi, vậy Tom cũng bơi rất giỏi."},
-   {"q":"Which sentence compares two things?","v":"Câu nào so sánh hai thứ với nhau?","o":[["The torch is as bright as the moon.","Đèn pin sáng như mặt trăng."],["I like the moon and the stars.","Tớ thích trăng và sao."],["The moon is very bright tonight.","Tối nay trăng rất sáng."]],"x":"It says the torch is like the moon. In “I like the moon”, “like” means “enjoy”.","xv":"Câu này nói đèn pin giống mặt trăng. Trong “I like the moon”, “like” nghĩa là “thích”."}
+   {"q":"Which sentence compares two things?","v":"Câu nào so sánh hai thứ với nhau?","o":[["The flashlight is as bright as the moon.","Đèn pin sáng như mặt trăng."],["I like the moon and the stars.","Tớ thích trăng và sao."],["The moon is very bright tonight.","Tối nay trăng rất sáng."]],"x":"It says the flashlight is like the moon. In “I like the moon”, “like” means “enjoy”.","xv":"Câu này nói đèn pin giống mặt trăng. Trong “I like the moon”, “like” nghĩa là “thích”."}
   ]]
  ],
  write: { t:"Write about a time you were brave", tv:"Viết về một lần em dũng cảm", words:"afraid, brave, dark, breath, heart, like a drum, shake, proud",
@@ -56,53 +56,53 @@ t1: {
 },
 t2: {
  read: { t:"Soup at Ten O'Clock", tv:"Bát canh lúc mười giờ", l:[
-  ["👩‍⚕️","An's mum is a <b>nurse</b>. On Fridays, she works until late at night.","Mẹ của An là y tá. Vào thứ Sáu, mẹ làm việc đến tận khuya."],
+  ["👩‍⚕️","An's mom is a <b>nurse</b>. On Fridays, she works until late at night.","Mẹ của An là y tá. Vào thứ Sáu, mẹ làm việc đến tận khuya."],
   ["🚰","One Friday night, An woke up and went to the kitchen for some water.","Một tối thứ Sáu, An thức giấc và vào bếp uống nước."],
-  ["🧍","Mum was there, eating <b>alone</b>. Her rice was cold, and her soup was cold too.","Mẹ đang ở đó, ngồi ăn một mình. Cơm đã nguội, canh cũng nguội."],
-  ["😪","“Why don't you heat it up?” asked An. “I'm too <b>tired</b>, love,” said Mum.","“Sao mẹ không hâm lại ạ?” An hỏi. “Mẹ mệt quá, con yêu,” mẹ đáp."],
+  ["🧍","Mom was there, eating <b>alone</b>. Her rice was cold, and her soup was cold too.","Mẹ đang ở đó, ngồi ăn một mình. Cơm đã nguội, canh cũng nguội."],
+  ["😪","“Why don't you heat it up?” asked An. “I'm too <b>tired</b>, love,” said Mom.","“Sao mẹ không hâm lại ạ?” An hỏi. “Mẹ mệt quá, con yêu,” mẹ đáp."],
   ["😔","An went back to bed, but she couldn't sleep.","An quay lại giường, nhưng em không ngủ được."],
-  ["💬","The next day, she called a family <b>meeting</b>. “Mum looks after everyone,” she said. “Who looks after Mum?”","Hôm sau, em gọi cả nhà họp. “Mẹ chăm sóc mọi người,” em nói. “Vậy ai chăm sóc mẹ?”"],
+  ["💬","The next day, she called a family <b>meeting</b>. “Mom looks after everyone,” she said. “Who looks after Mom?”","Hôm sau, em gọi cả nhà họp. “Mẹ chăm sóc mọi người,” em nói. “Vậy ai chăm sóc mẹ?”"],
   ["🚌","Dad is a bus <b>driver</b>, but he is also a good cook. “I'll make the soup,” he said.","Bố là tài xế xe buýt, nhưng bố cũng nấu ăn giỏi. “Bố sẽ nấu canh,” bố nói."],
-  ["🌱","Grandad is a <b>gardener</b>. “I'll pick the vegetables,” he said.","Ông là người làm vườn. “Ông sẽ hái rau,” ông nói."],
+  ["🌱","Grandpa is a <b>gardener</b>. “I'll pick the vegetables,” he said.","Ông là người làm vườn. “Ông sẽ hái rau,” ông nói."],
   ["🥄","Bin is only five. “I'm the <b>spoon</b> boy!” he shouted.","Bin mới năm tuổi. “Em phụ trách thìa!” cậu bé hét lên."],
   ["🍲","The next Friday, Dad cooked the soup and put the <b>lid</b> on.","Thứ Sáu tuần sau, bố nấu canh và đậy vung lại."],
   ["🛏️","An put her thick <b>blanket</b> around the pot to keep it warm.","An quấn chiếc chăn dày của mình quanh nồi để giữ ấm."],
-  ["🚪","At ten o'clock, Mum opened the door. The light was on, and everyone was at the table.","Mười giờ, mẹ mở cửa. Đèn đang sáng, và cả nhà đang ngồi bên bàn."],
+  ["🚪","At ten o'clock, Mom opened the door. The light was on, and everyone was at the table.","Mười giờ, mẹ mở cửa. Đèn đang sáng, và cả nhà đang ngồi bên bàn."],
   ["😴","Bin was asleep with a spoon in his hand.","Bin ngủ gật, tay vẫn cầm chiếc thìa."],
-  ["😢","The soup was still hot. Mum tasted it, and her eyes filled with tears.","Canh vẫn còn nóng. Mẹ nếm thử, và mắt mẹ rưng rưng."],
+  ["😢","The soup was still hot. Mom tasted it, and her eyes filled with tears.","Canh vẫn còn nóng. Mẹ nếm thử, và mắt mẹ rưng rưng."],
   ["🧂","“Is it too <b>salty</b>?” asked Dad.","“Mặn quá à em?” bố hỏi."],
-  ["❤️","“No,” said Mum. “It's the best soup in the world.”","“Không,” mẹ nói. “Đây là món canh ngon nhất trên đời.”"]
+  ["❤️","“No,” said Mom. “It's the best soup in the world.”","“Không,” mẹ nói. “Đây là món canh ngon nhất trên đời.”"]
  ]},
  sets: [
   ["📖 The story", "Hiểu bài đọc", [
-   {"q":"What does An's mum do?","v":"Mẹ của An làm nghề gì?","o":[["She is a nurse","Mẹ là y tá"],["She is a cook","Mẹ là đầu bếp"],["She is a bus driver","Mẹ là tài xế xe buýt"]],"x":"The first line says An's mum is a nurse.","xv":"Câu đầu tiên nói mẹ của An là y tá."},
-   {"q":"Why was Mum's dinner cold on the first Friday?","v":"Vì sao bữa tối của mẹ nguội vào thứ Sáu đầu tiên?","o":[["She was too tired to heat it up","Mẹ mệt quá nên không hâm lại"],["She likes cold rice and soup","Mẹ thích cơm canh nguội"],["The kitchen had no cooker","Trong bếp không có bếp nấu"]],"x":"Mum said she was too tired to heat it up.","xv":"Mẹ nói mẹ mệt quá nên không hâm lại."},
-   {"q":"How did An feel when she went back to bed?","v":"An cảm thấy thế nào khi quay lại giường?","o":[["Worried about her mum","Lo cho mẹ"],["Angry with her brother","Giận em trai"],["Excited about the weekend","Háo hức chờ cuối tuần"]],"x":"She couldn't sleep because she was thinking about Mum.","xv":"Em không ngủ được vì mải nghĩ về mẹ."},
-   {"q":"Who picked the vegetables?","v":"Ai hái rau?","o":[["Grandad","Ông"],["Dad","Bố"],["Bin","Bin"]],"x":"Grandad is a gardener, and he said he would pick the vegetables.","xv":"Ông là người làm vườn, và ông nói sẽ hái rau."},
+   {"q":"What does An's mom do?","v":"Mẹ của An làm nghề gì?","o":[["She is a nurse","Mẹ là y tá"],["She is a cook","Mẹ là đầu bếp"],["She is a bus driver","Mẹ là tài xế xe buýt"]],"x":"The first line says An's mom is a nurse.","xv":"Câu đầu tiên nói mẹ của An là y tá."},
+   {"q":"Why was Mom's dinner cold on the first Friday?","v":"Vì sao bữa tối của mẹ nguội vào thứ Sáu đầu tiên?","o":[["She was too tired to heat it up","Mẹ mệt quá nên không hâm lại"],["She likes cold rice and soup","Mẹ thích cơm canh nguội"],["The kitchen had no stove","Trong bếp không có bếp nấu"]],"x":"Mom said she was too tired to heat it up.","xv":"Mẹ nói mẹ mệt quá nên không hâm lại."},
+   {"q":"How did An feel when she went back to bed?","v":"An cảm thấy thế nào khi quay lại giường?","o":[["Worried about her mom","Lo cho mẹ"],["Angry with her brother","Giận em trai"],["Excited about the weekend","Háo hức chờ cuối tuần"]],"x":"She couldn't sleep because she was thinking about Mom.","xv":"Em không ngủ được vì mải nghĩ về mẹ."},
+   {"q":"Who picked the vegetables?","v":"Ai hái rau?","o":[["Grandpa","Ông"],["Dad","Bố"],["Bin","Bin"]],"x":"Grandpa is a gardener, and he said he would pick the vegetables.","xv":"Ông là người làm vườn, và ông nói sẽ hái rau."},
    {"q":"How did An keep the soup warm?","v":"An giữ ấm nồi canh bằng cách nào?","o":[["She put a blanket around the pot","Em quấn chăn quanh nồi"],["She put the pot in the sun","Em để nồi ngoài nắng"],["She cooked it again at ten","Em nấu lại lúc mười giờ"]],"x":"She used her thick blanket.","xv":"Em dùng chiếc chăn dày của mình."},
-   {"q":"Why did Mum's eyes fill with tears?","v":"Vì sao mắt mẹ rưng rưng?","o":[["She was touched by her family's love","Mẹ xúc động vì tình yêu của cả nhà"],["The soup was too salty for her","Canh quá mặn với mẹ"],["The soup burnt her tongue","Canh làm mẹ bỏng lưỡi"]],"x":"Mum was happy because everyone stayed up to look after her.","xv":"Mẹ hạnh phúc vì cả nhà thức để chăm sóc mẹ."}
+   {"q":"Why did Mom's eyes fill with tears?","v":"Vì sao mắt mẹ rưng rưng?","o":[["She was touched by her family's love","Mẹ xúc động vì tình yêu của cả nhà"],["The soup was too salty for her","Canh quá mặn với mẹ"],["The soup burnt her tongue","Canh làm mẹ bỏng lưỡi"]],"x":"Mom was happy because everyone stayed up to look after her.","xv":"Mẹ hạnh phúc vì cả nhà thức để chăm sóc mẹ."}
   ]],
   ["🧩 Language", "Từ và câu", [
-   {"q":"My grandad ___ a gardener.","v":"Ông tớ ___ người làm vườn.","o":[["is","là"],["are","là (dùng cho số nhiều)"],["am","là (dùng cho “I”)"]],"x":"One person: he is, she is.","xv":"Với một người ta dùng: he is, she is."},
+   {"q":"My grandpa ___ a gardener.","v":"Ông tớ ___ người làm vườn.","o":[["is","là"],["are","là (dùng cho số nhiều)"],["am","là (dùng cho “I”)"]],"x":"One person: he is, she is.","xv":"Với một người ta dùng: he is, she is."},
    {"q":"My parents ___ teachers.","v":"Bố mẹ tớ ___ giáo viên.","o":[["are","là"],["is","là (dùng cho một người)"],["am","là (dùng cho “I”)"]],"x":"“My parents” means two people, so we use “are”.","xv":"“My parents” là hai người nên ta dùng “are”."},
    {"q":"Which sentence answers “Who is she?”","v":"Câu nào trả lời cho “Who is she?”","o":[["She is my aunt.","Cô ấy là cô tớ."],["She is in the kitchen.","Cô ấy ở trong bếp."],["She is very tired.","Cô ấy rất mệt."]],"x":"“Who” asks about the person, not the place or the feeling.","xv":"“Who” hỏi về người, không hỏi nơi chốn hay cảm giác."},
-   {"q":"Your mother's mother is your ___.","v":"Mẹ của mẹ là ___ của em.","o":[["grandmother","bà"],["aunt","cô, dì"],["cousin","anh chị em họ"]],"x":"Your mum's mum is your grandmother.","xv":"Mẹ của mẹ là bà ngoại của em."},
+   {"q":"Your mother's mother is your ___.","v":"Mẹ của mẹ là ___ của em.","o":[["grandmother","bà"],["aunt","cô, dì"],["cousin","anh chị em họ"]],"x":"Your mom's mom is your grandmother.","xv":"Mẹ của mẹ là bà ngoại của em."},
    {"q":"Your uncle's son is your ___.","v":"Con trai của chú (bác, cậu) là ___ của em.","o":[["cousin","anh em họ"],["brother","anh em ruột"],["grandson","cháu trai (của ông bà)"]],"x":"The children of your aunts and uncles are your cousins.","xv":"Con của cô, dì, chú, bác, cậu là anh chị em họ của em."},
    {"q":"Which sentence is correct?","v":"Câu nào đúng?","o":[["My dad is a driver.","Bố tớ là tài xế."],["My dad is driver.","Câu sai: thiếu “a”."],["My dad a driver.","Câu sai: thiếu “is”."]],"x":"We need “is” and “a” before one job.","xv":"Khi nói về nghề của một người, cần có “is” và “a”."},
    {"q":"My aunt is ___ engineer.","v":"Cô tớ là ___ kĩ sư.","o":[["an","một (trước nguyên âm)"],["a","một (trước phụ âm)"],["are","là (số nhiều)"]],"x":"“Engineer” starts with a vowel sound, so we use “an”.","xv":"“Engineer” bắt đầu bằng âm nguyên âm nên ta dùng “an”."},
-   {"q":"Which word is NOT a family word?","v":"Từ nào KHÔNG phải từ chỉ người trong gia đình?","o":[["neighbour","hàng xóm"],["nephew","cháu trai (con của anh chị em)"],["uncle","chú, bác, cậu"]],"x":"A neighbour lives near you, but isn't part of your family.","xv":"Hàng xóm sống gần nhà em nhưng không phải người trong gia đình."}
+   {"q":"Which word is NOT a family word?","v":"Từ nào KHÔNG phải từ chỉ người trong gia đình?","o":[["neighbor","hàng xóm"],["nephew","cháu trai (con của anh chị em)"],["uncle","chú, bác, cậu"]],"x":"A neighbor lives near you, but isn't part of your family.","xv":"Hàng xóm sống gần nhà em nhưng không phải người trong gia đình."}
   ]]
  ],
  write: { t:"Write about someone in your family", tv:"Viết về một người trong gia đình em", words:"nurse, driver, gardener, tired, kind, look after, together, love",
   ask:[["Who is this person?","Người đó là ai?"],["What does he or she do?","Người đó làm nghề gì?"],["What does he or she do for you?","Người đó làm gì cho em?"],["What do you do for him or her?","Em làm gì cho người đó?"]],
   model:[
-   ["This is my grandad. He is seventy years old.","Đây là ông tớ. Ông bảy mươi tuổi."],
+   ["This is my grandpa. He is seventy years old.","Đây là ông tớ. Ông bảy mươi tuổi."],
    ["He is a gardener, and his hands are always brown.","Ông là người làm vườn, và tay ông lúc nào cũng nâu."],
    ["He walks me to school every morning.","Sáng nào ông cũng đưa tớ đi bộ đến trường."],
    ["When I'm sad, he tells me funny stories.","Khi tớ buồn, ông kể chuyện vui cho tớ nghe."],
    ["Sometimes he can't find his glasses, so I help him.","Đôi khi ông không tìm thấy kính, nên tớ giúp ông."],
    ["In the evening, we water the plants together.","Buổi tối, hai ông cháu cùng tưới cây."],
-   ["I love my grandad very much.","Tớ yêu ông lắm."]
+   ["I love my grandpa very much.","Tớ yêu ông lắm."]
   ]}
 },
 t3: {
@@ -121,14 +121,14 @@ t3: {
   ["📄","Mai gave her some paper, and Thu passed her a ruler.","Mai cho em mấy tờ giấy, còn Thu đưa em cái thước kẻ."],
   ["🍌","At break time, Lan <b>shared</b> the banana with Khoa, Mai and Thu.","Giờ ra chơi, Lan chia quả chuối cho Khoa, Mai và Thu."],
   ["😂","They laughed about the duck, and Lan laughed too.","Các bạn cười vì con vịt, và Lan cũng cười theo."],
-  ["🏠","“How was school?” Mum asked. “I took the wrong bag, but I made three friends!” said Lan.","“Ở trường thế nào con?” mẹ hỏi. “Con cầm nhầm cặp, nhưng con có thêm ba người bạn!” Lan nói."],
+  ["🏠","“How was school?” Mom asked. “I took the wrong bag, but I made three friends!” said Lan.","“Ở trường thế nào con?” mẹ hỏi. “Con cầm nhầm cặp, nhưng con có thêm ba người bạn!” Lan nói."],
   ["🖊️","That night, she checked her bag twice and put in an <b>extra</b> pen.","Tối đó, em kiểm tra cặp hai lần và bỏ thêm một chiếc bút."],
   ["💛","“It's for the next new <b>pupil</b>,” she said.","“Cái này để dành cho bạn học sinh mới tiếp theo,” em nói."]
  ]},
  sets: [
   ["📖 The story", "Hiểu bài đọc", [
    {"q":"Why did Lan sleep badly?","v":"Vì sao Lan ngủ không ngon?","o":[["She was worried about her new school","Em lo lắng về trường mới"],["Her little brother was crying","Em trai em khóc"],["Her room was too hot","Phòng em nóng quá"]],"x":"It was the night before her first day, and she was too worried.","xv":"Đó là đêm trước ngày đầu đi học, và em lo quá."},
-   {"q":"Whose bag did Lan take to school?","v":"Lan mang cặp của ai đến trường?","o":[["Her little brother's","Của em trai"],["Her friend Khoa's","Của bạn Khoa"],["Her mum's","Của mẹ"]],"x":"Both bags were blue, and she took her little brother's bag.","xv":"Hai chiếc cặp đều màu xanh, và em cầm nhầm cặp của em trai."},
+   {"q":"Whose bag did Lan take to school?","v":"Lan mang cặp của ai đến trường?","o":[["Her little brother's","Của em trai"],["Her friend Khoa's","Của bạn Khoa"],["Her mom's","Của mẹ"]],"x":"Both bags were blue, and she took her little brother's bag.","xv":"Hai chiếc cặp đều màu xanh, và em cầm nhầm cặp của em trai."},
    {"q":"What was in the bag?","v":"Trong cặp có gì?","o":[["A toy duck, a banana and a sock","Một con vịt đồ chơi, một quả chuối và một chiếc tất"],["A pen, a ruler and a notebook","Một chiếc bút, một cái thước và một quyển vở"],["A toy car, an apple and a hat","Một ô tô đồ chơi, một quả táo và một cái mũ"]],"x":"It was her brother's bag, so there were no school things in it.","xv":"Đó là cặp của em trai nên không có đồ dùng học tập."},
    {"q":"How did Lan feel when she opened the bag in class?","v":"Lan cảm thấy thế nào khi mở cặp trong lớp?","o":[["Embarrassed","Xấu hổ"],["Excited","Háo hức"],["Bored","Chán"]],"x":"Her face went red, and she wanted to cry.","xv":"Mặt em đỏ bừng, và em muốn khóc."},
    {"q":"What did Khoa do to help?","v":"Khoa đã làm gì để giúp?","o":[["He lent her a pen","Cậu cho em mượn bút"],["He passed her a ruler","Cậu đưa em thước kẻ"],["He gave her some paper","Cậu cho em giấy"]],"x":"Khoa lent her a pen. Thu passed the ruler, and Mai gave the paper.","xv":"Khoa cho mượn bút. Thu đưa thước kẻ, còn Mai cho giấy."},
@@ -136,9 +136,9 @@ t3: {
   ]],
   ["🧩 Language", "Từ và câu", [
    {"q":"Which sentence is correct?","v":"Câu nào đúng?","o":[["I packed a pen, a ruler and a book.","Tớ xếp vào cặp một chiếc bút, một cái thước và một quyển sách."],["I packed a pen a ruler and a book.","Câu sai: thiếu dấu phẩy sau “pen”."],["I packed, a pen a ruler and a book.","Câu sai: dấu phẩy đặt sai chỗ."]],"x":"Put a comma between the things in a list, and “and” before the last one.","xv":"Đặt dấu phẩy giữa các thứ trong danh sách, và “and” trước thứ cuối cùng."},
-   {"q":"How many commas do we need? “I like maths art and music.”","v":"Cần mấy dấu phẩy? “I like maths art and music.”","o":[["One","Một"],["Two","Hai"],["None","Không dấu nào"]],"x":"I like maths, art and music. We don't put a comma before “and” here.","xv":"I like maths, art and music. Ở đây ta không đặt dấu phẩy trước “and”."},
-   {"q":"How many commas do we need? “We have maths English art and PE today.”","v":"Cần mấy dấu phẩy? “We have maths English art and PE today.”","o":[["Two","Hai"],["One","Một"],["Four","Bốn"]],"x":"We have maths, English, art and PE today.","xv":"Hôm nay chúng tớ có Toán, Tiếng Anh, Mĩ thuật và Thể dục."},
-   {"q":"I bought a pen, a rubber ___ a pencil case.","v":"Tớ mua một chiếc bút, một cục tẩy ___ một hộp bút.","o":[["and","và"],["but","nhưng"],["so","nên"]],"x":"We use “and” before the last thing in a list.","xv":"Ta dùng “and” trước thứ cuối cùng trong danh sách."},
+   {"q":"How many commas do we need? “I like math art and music.”","v":"Cần mấy dấu phẩy? “I like math art and music.”","o":[["One","Một"],["Two","Hai"],["None","Không dấu nào"]],"x":"I like math, art and music. We don't put a comma before “and” here.","xv":"I like math, art and music. Ở đây ta không đặt dấu phẩy trước “and”."},
+   {"q":"How many commas do we need? “We have math English art and PE today.”","v":"Cần mấy dấu phẩy? “We have math English art and PE today.”","o":[["Two","Hai"],["One","Một"],["Four","Bốn"]],"x":"We have math, English, art and PE today.","xv":"Hôm nay chúng tớ có Toán, Tiếng Anh, Mĩ thuật và Thể dục."},
+   {"q":"I bought a pen, an eraser ___ a pencil case.","v":"Tớ mua một chiếc bút, một cục tẩy ___ một hộp bút.","o":[["and","và"],["but","nhưng"],["so","nên"]],"x":"We use “and” before the last thing in a list.","xv":"Ta dùng “and” trước thứ cuối cùng trong danh sách."},
    {"q":"Which list has the commas in the right places?","v":"Danh sách nào đặt dấu phẩy đúng chỗ?","o":[["Khoa, Mai, Thu and Lan","Khoa, Mai, Thu và Lan"],["Khoa Mai, Thu, and, Lan","Sai: thiếu dấu phẩy sau “Khoa”, thừa quanh “and”."],["Khoa, Mai Thu, and Lan","Sai: thiếu dấu phẩy sau “Mai”."]],"x":"There are four names, so we need two commas and one “and”.","xv":"Có bốn cái tên nên cần hai dấu phẩy và một chữ “and”."},
    {"q":"There are only two things. Which sentence is correct?","v":"Chỉ có hai thứ. Câu nào đúng?","o":[["I have a pen and a ruler.","Tớ có một chiếc bút và một cái thước."],["I have a pen, a ruler.","Câu sai: thiếu “and”."],["I have, a pen and a ruler.","Câu sai: thừa dấu phẩy."]],"x":"With two things, we use “and” and no comma.","xv":"Với hai thứ, ta dùng “and” và không cần dấu phẩy."},
    {"q":"At break time, we ran, jumped and ___.","v":"Giờ ra chơi, chúng tớ chạy, nhảy và ___.","o":[["played","chơi"],["play","chơi (thì hiện tại)"],["playing","đang chơi"]],"x":"All the verbs in the list are in the past: ran, jumped, played.","xv":"Các động từ trong danh sách đều ở quá khứ: ran, jumped, played."},
@@ -148,28 +148,28 @@ t3: {
  write: { t:"Write about your first day at school", tv:"Viết về ngày đầu tiên em đi học", words:"pack, notebook, ruler, strange, teacher, share, friend, happy",
   ask:[["Who took you to school?","Ai đưa em đến trường?"],["What was in your bag?","Trong cặp em có những gì?"],["How did you feel at first?","Lúc đầu em cảm thấy thế nào?"],["What made you feel better?","Điều gì làm em thấy vui hơn?"]],
   model:[
-   ["On my first day at school, Mum took me by motorbike.","Ngày đầu tiên đi học, mẹ chở tớ bằng xe máy."],
+   ["On my first day at school, Mom took me by motorbike.","Ngày đầu tiên đi học, mẹ chở tớ bằng xe máy."],
    ["In my bag, I had a notebook, two pencils and a ruler.","Trong cặp tớ có một quyển vở, hai chiếc bút chì và một cái thước kẻ."],
    ["The school was big, noisy and strange.","Ngôi trường to, ồn ào và lạ lẫm."],
-   ["I didn't want to let go of Mum's hand.","Tớ không muốn buông tay mẹ."],
+   ["I didn't want to let go of Mom's hand.","Tớ không muốn buông tay mẹ."],
    ["Then a girl called Mai shared her crayons with me.","Rồi một bạn tên là Mai chia bút sáp màu cho tớ."],
    ["We drew a house, a tree and a cat together.","Chúng tớ cùng vẽ một ngôi nhà, một cái cây và một con mèo."],
-   ["When Mum came back, I didn't want to go home!","Khi mẹ quay lại đón, tớ lại không muốn về!"]
+   ["When Mom came back, I didn't want to go home!","Khi mẹ quay lại đón, tớ lại không muốn về!"]
   ]}
 },
 t4: {
  read: { t:"The Ice Cream Power Cut", tv:"Buổi tối mất điện có kem", l:[
-  ["⚽","One hot evening, Nam and his friends played football in a small yard. It was a <b>safe</b> place, far from the motorbikes.","Một buổi tối nóng nực, Nam và các bạn đá bóng trong một khoảng sân nhỏ. Đó là chỗ an toàn, cách xa xe máy."],
+  ["⚽","One hot evening, Nam and his friends played soccer in a small yard. It was a <b>safe</b> place, far from the motorbikes.","Một buổi tối nóng nực, Nam và các bạn đá bóng trong một khoảng sân nhỏ. Đó là chỗ an toàn, cách xa xe máy."],
   ["🌃","Suddenly, every light in the <b>alley</b> went out. It was a <b>power cut</b>!","Bỗng nhiên, mọi ngọn đèn trong ngõ tắt hết. Mất điện rồi!"],
   ["😨","Little Bi held Nam's arm because he was afraid of the dark.","Bé Bi nắm chặt tay Nam vì em sợ bóng tối."],
-  ["🔦","Nam ran home and found a <b>torch</b>. Then he walked Bi to his door.","Nam chạy về nhà tìm được chiếc đèn pin. Rồi cậu đưa Bi về tận cửa."],
+  ["🔦","Nam ran home and found a <b>flashlight</b>. Then he walked Bi to his door.","Nam chạy về nhà tìm được chiếc đèn pin. Rồi cậu đưa Bi về tận cửa."],
   ["😟","On the way back, he saw Mrs Lan outside her shop. She looked very <b>worried</b>.","Trên đường về, cậu thấy cô Lan đứng ngoài cửa hàng. Trông cô rất lo lắng."],
   ["🍦","“My <b>freezer</b> is full of ice cream,” she said. “Soon it will all <b>melt</b>!”","“Tủ đông của cô đầy kem,” cô nói. “Lát nữa là chảy hết mất thôi!”"],
   ["🤔","Nam looked at the dark houses, and he had an idea.","Nam nhìn những ngôi nhà tối om và nảy ra một ý."],
   ["📣","“Let's tell everyone!” he said to his friends.","“Mình đi báo cho mọi người đi!” cậu nói với các bạn."],
   ["🚪","The children went from house to house and <b>knocked</b> on every door.","Bọn trẻ đi từng nhà và gõ cửa từng nhà một."],
   ["🗣️","“Come and buy an ice cream before it's too late!” they called.","“Cả nhà ra mua kem kẻo muộn ạ!” các bạn gọi to."],
-  ["👨‍👩‍👧","Soon all the <b>neighbours</b> came out with chairs and candles.","Chẳng mấy chốc, hàng xóm mang ghế và nến ra ngoài hết."],
+  ["👨‍👩‍👧","Soon all the <b>neighbors</b> came out with chairs and candles.","Chẳng mấy chốc, hàng xóm mang ghế và nến ra ngoài hết."],
   ["🎸","Mr Tam brought his old guitar and played a funny song. Everybody laughed, and Bi wasn't afraid any more.","Bác Tâm mang cây đàn ghi ta cũ ra chơi một bài vui nhộn. Ai cũng cười, và Bi không còn sợ nữa."],
   ["😋","By eight o'clock, there was only one box left. Mrs Lan gave it to the children, and they <b>shared</b> it.","Đến tám giờ, chỉ còn lại đúng một hộp kem. Cô Lan tặng cho bọn trẻ, và các bạn chia nhau ăn."],
   ["💡","Then the lights came back on, but nobody went inside.","Rồi đèn sáng trở lại, nhưng chẳng ai vào nhà cả."],
@@ -178,15 +178,15 @@ t4: {
  ]},
  sets: [
   ["📖 The story", "Hiểu bài đọc", [
-   {"q":"Where did the children play football?","v":"Các bạn nhỏ đá bóng ở đâu?","o":[["In a small yard","Trong một khoảng sân nhỏ"],["In a busy road","Trên một con đường đông xe"],["In the school hall","Trong hội trường của trường"]],"x":"They played in a small yard, far from the motorbikes.","xv":"Các bạn chơi trong khoảng sân nhỏ, cách xa xe máy."},
+   {"q":"Where did the children play soccer?","v":"Các bạn nhỏ đá bóng ở đâu?","o":[["In a small yard","Trong một khoảng sân nhỏ"],["In a busy road","Trên một con đường đông xe"],["In the school hall","Trong hội trường của trường"]],"x":"They played in a small yard, far from the motorbikes.","xv":"Các bạn chơi trong khoảng sân nhỏ, cách xa xe máy."},
    {"q":"Why did Little Bi hold Nam's arm?","v":"Vì sao bé Bi nắm chặt tay Nam?","o":[["He was afraid of the dark.","Em sợ bóng tối."],["He hurt his leg.","Em bị đau chân."],["He wanted some ice cream.","Em muốn ăn kem."]],"x":"The lights went out, and Bi was afraid of the dark.","xv":"Đèn tắt, và Bi sợ bóng tối."},
-   {"q":"Why was Mrs Lan worried?","v":"Vì sao cô Lan lo lắng?","o":[["Her ice cream was going to melt.","Kem của cô sắp chảy hết."],["She couldn't find her torch.","Cô không tìm thấy đèn pin."],["The children were too noisy.","Bọn trẻ ồn ào quá."]],"x":"The freezer didn't work in the power cut, so the ice cream was going to melt.","xv":"Mất điện nên tủ đông không chạy, vì thế kem sắp chảy."},
-   {"q":"How did the children help Mrs Lan?","v":"Các bạn nhỏ giúp cô Lan bằng cách nào?","o":[["They told all the neighbours.","Các bạn báo cho tất cả hàng xóm."],["They carried her freezer home.","Các bạn khiêng tủ đông về nhà."],["They mended the lights.","Các bạn sửa đèn."]],"x":"They knocked on every door, and the neighbours came to buy ice cream.","xv":"Các bạn gõ cửa từng nhà, và hàng xóm ra mua kem."},
-   {"q":"What did the neighbours do when the lights came back on?","v":"Hàng xóm làm gì khi đèn sáng trở lại?","o":[["They stayed outside and talked.","Họ ở lại bên ngoài trò chuyện."],["They went inside to watch TV.","Họ vào nhà xem ti vi."],["They took their chairs home.","Họ mang ghế về nhà."]],"x":"Nobody went inside. They talked under the stars.","xv":"Chẳng ai vào nhà. Họ trò chuyện dưới trời sao."},
-   {"q":"What can we learn from this story?","v":"Câu chuyện cho ta bài học gì?","o":[["Neighbours can solve problems together.","Hàng xóm có thể cùng nhau giải quyết khó khăn."],["Children should stay at home at night.","Trẻ em nên ở trong nhà vào buổi tối."],["Ice cream is bad for your teeth.","Kem có hại cho răng."]],"x":"Everyone helped Mrs Lan, and they all had a lovely evening.","xv":"Mọi người cùng giúp cô Lan, và ai cũng có một buổi tối thật vui."}
+   {"q":"Why was Mrs Lan worried?","v":"Vì sao cô Lan lo lắng?","o":[["Her ice cream was going to melt.","Kem của cô sắp chảy hết."],["She couldn't find her flashlight.","Cô không tìm thấy đèn pin."],["The children were too noisy.","Bọn trẻ ồn ào quá."]],"x":"The freezer didn't work in the power cut, so the ice cream was going to melt.","xv":"Mất điện nên tủ đông không chạy, vì thế kem sắp chảy."},
+   {"q":"How did the children help Mrs Lan?","v":"Các bạn nhỏ giúp cô Lan bằng cách nào?","o":[["They told all the neighbors.","Các bạn báo cho tất cả hàng xóm."],["They carried her freezer home.","Các bạn khiêng tủ đông về nhà."],["They mended the lights.","Các bạn sửa đèn."]],"x":"They knocked on every door, and the neighbors came to buy ice cream.","xv":"Các bạn gõ cửa từng nhà, và hàng xóm ra mua kem."},
+   {"q":"What did the neighbors do when the lights came back on?","v":"Hàng xóm làm gì khi đèn sáng trở lại?","o":[["They stayed outside and talked.","Họ ở lại bên ngoài trò chuyện."],["They went inside to watch TV.","Họ vào nhà xem ti vi."],["They took their chairs home.","Họ mang ghế về nhà."]],"x":"Nobody went inside. They talked under the stars.","xv":"Chẳng ai vào nhà. Họ trò chuyện dưới trời sao."},
+   {"q":"What can we learn from this story?","v":"Câu chuyện cho ta bài học gì?","o":[["Neighbors can solve problems together.","Hàng xóm có thể cùng nhau giải quyết khó khăn."],["Children should stay at home at night.","Trẻ em nên ở trong nhà vào buổi tối."],["Ice cream is bad for your teeth.","Kem có hại cho răng."]],"x":"Everyone helped Mrs Lan, and they all had a lovely evening.","xv":"Mọi người cùng giúp cô Lan, và ai cũng có một buổi tối thật vui."}
   ]],
   ["🧩 Language", "Từ và câu", [
-   {"q":"Nam ___ home and found a torch.","v":"Nam đã chạy về nhà và tìm được đèn pin.","o":[["ran","đã chạy"],["run","chạy (dạng gốc)"],["running","đang chạy (dạng -ing)"]],"x":"“Run” is “ran” in the past.","xv":"“Run” ở quá khứ là “ran”."},
+   {"q":"Nam ___ home and found a flashlight.","v":"Nam đã chạy về nhà và tìm được đèn pin.","o":[["ran","đã chạy"],["run","chạy (dạng gốc)"],["running","đang chạy (dạng -ing)"]],"x":"“Run” is “ran” in the past.","xv":"“Run” ở quá khứ là “ran”."},
    {"q":"The children ___ on every door.","v":"Bọn trẻ đã gõ cửa từng nhà.","o":[["knocked","đã gõ"],["knocks","gõ (hiện tại, he/she/it)"],["knocking","đang gõ (dạng -ing)"]],"x":"We add -ed to “knock” to talk about the past.","xv":"Ta thêm -ed vào “knock” để nói về quá khứ."},
    {"q":"What did Mr Tam do?","v":"Bác Tâm đã làm gì?","o":[["He played the guitar.","Bác đã chơi đàn ghi ta."],["He plays the guitar.","Bác chơi đàn ghi ta (hiện tại)."],["He play the guitar.","(Câu sai: thiếu đuôi của động từ)"]],"x":"The question has “did”, so the answer uses the past: “played”.","xv":"Câu hỏi có “did” nên câu trả lời dùng quá khứ: “played”."},
    {"q":"Did they ___ the ice cream?","v":"Các bạn có chia nhau kem không?","o":[["share","chia nhau (dạng gốc)"],["shared","đã chia nhau"],["sharing","đang chia nhau (dạng -ing)"]],"x":"After “did”, we use the short form of the verb: “share”.","xv":"Sau “did”, ta dùng động từ ở dạng gốc: “share”."},
@@ -196,10 +196,10 @@ t4: {
    {"q":"Yesterday, we ___ Mrs Lan carry her bags.","v":"Hôm qua, bọn mình đã giúp cô Lan xách túi.","o":[["helped","đã giúp"],["help","giúp (hiện tại)"],["will help","sẽ giúp"]],"x":"“Yesterday” tells us it is the past, so we say “helped”.","xv":"“Yesterday” cho biết việc đã qua nên ta nói “helped”."}
   ]]
  ],
- write: { t:"Write about a time you helped a neighbour", tv:"Viết về một lần em giúp hàng xóm", words:"neighbour, alley, problem, carry, knock, help, smile, proud",
-  ask:[["Who is your neighbour?","Hàng xóm của em là ai?"],["What was the problem?","Đã có chuyện gì khó khăn?"],["What did you do to help?","Em đã làm gì để giúp?"],["How did you both feel at the end?","Cuối cùng cả hai cảm thấy thế nào?"]],
+ write: { t:"Write about a time you helped a neighbor", tv:"Viết về một lần em giúp hàng xóm", words:"neighbor, alley, problem, carry, knock, help, smile, proud",
+  ask:[["Who is your neighbor?","Hàng xóm của em là ai?"],["What was the problem?","Đã có chuyện gì khó khăn?"],["What did you do to help?","Em đã làm gì để giúp?"],["How did you both feel at the end?","Cuối cùng cả hai cảm thấy thế nào?"]],
   model:[
-   ["Mrs Hoa is my neighbour, and she is seventy years old.","Bà Hoa là hàng xóm của tớ, bà bảy mươi tuổi."],
+   ["Mrs Hoa is my neighbor, and she is seventy years old.","Bà Hoa là hàng xóm của tớ, bà bảy mươi tuổi."],
    ["Last Sunday, I saw her in our alley with two heavy bags.","Chủ nhật tuần trước, tớ thấy bà trong ngõ với hai chiếc túi nặng."],
    ["She was tired, and it was starting to rain.","Bà mệt, mà trời lại bắt đầu mưa."],
    ["I ran to her and carried the bags to her house.","Tớ chạy đến và xách túi về nhà giúp bà."],
@@ -221,7 +221,7 @@ t5: {
   ["😢","But it was her own letter. Mi wanted to cry.","Nhưng đó lại chính là thư của em. Mi suýt khóc."],
   ["🔍","Dad looked at the envelope. “You forgot to write the name of the village,” he said gently.","Bố nhìn phong bì. “Con quên viết tên làng rồi,” bố nhẹ nhàng nói."],
   ["🖊️","Mi wrote the <b>address</b> again, very slowly. This time, she added a picture of Grandma by the river.","Mi viết lại địa chỉ, thật chậm. Lần này, em gửi kèm bức tranh vẽ bà bên bờ sông."],
-  ["📬","Ten days later, the <b>postman</b> brought a thick envelope.","Mười ngày sau, bác đưa thư mang đến một phong bì dày."],
+  ["📬","Ten days later, the <b>mailman</b> brought a thick envelope.","Mười ngày sau, bác đưa thư mang đến một phong bì dày."],
   ["🌾","Inside, there was a letter from Grandma and some golden rice from the <b>harvest</b>.","Bên trong có thư của bà và một nhánh lúa vàng của mùa gặt."],
   ["👃","Mi closed her eyes and smelled it. It smelled like summer in the village.","Mi nhắm mắt lại ngửi. Mùi lúa giống như mùa hè ở làng quê."],
   ["❤️","“Grandma sent me a little piece of home!” she said.","“Bà gửi cho con một chút quê nhà này!” em nói."],
@@ -238,23 +238,23 @@ t5: {
   ]],
   ["🧩 Language", "Từ và câu", [
    {"q":"Which sentence is written correctly?","v":"Câu nào viết đúng?","o":[["My grandma lives in Nam Dinh.","Bà tớ sống ở Nam Định."],["my grandma lives in Nam Dinh.","bà tớ sống ở Nam Định."],["My grandma lives in nam dinh.","Bà tớ sống ở nam định."]],"x":"A sentence starts with a capital letter, and place names have capital letters too.","xv":"Đầu câu phải viết hoa, tên địa danh cũng viết hoa."},
-   {"q":"Which sentence has the full stop in the right place?","v":"Câu nào đặt dấu chấm đúng chỗ?","o":[["We ate corn. Then we went home.","Bà cháu tớ ăn ngô. Rồi về nhà."],["We ate. corn Then we went home.","Bà cháu tớ ăn. ngô Rồi về nhà."],["We ate corn Then we. went home.","Bà cháu tớ ăn ngô Rồi. về nhà."]],"x":"The full stop goes at the end of each complete sentence.","xv":"Dấu chấm đặt ở cuối mỗi câu trọn vẹn."},
+   {"q":"Which sentence has the period in the right place?","v":"Câu nào đặt dấu chấm đúng chỗ?","o":[["We ate corn. Then we went home.","Bà cháu tớ ăn ngô. Rồi về nhà."],["We ate. corn Then we went home.","Bà cháu tớ ăn. ngô Rồi về nhà."],["We ate corn Then we. went home.","Bà cháu tớ ăn ngô Rồi. về nhà."]],"x":"The period goes at the end of each complete sentence.","xv":"Dấu chấm đặt ở cuối mỗi câu trọn vẹn."},
    {"q":"Which word always needs a capital letter?","v":"Từ nào luôn phải viết hoa?","o":[["Vietnam","Việt Nam"],["river","dòng sông"],["village","ngôi làng"]],"x":"Vietnam is the name of a country, so it always has a capital letter.","xv":"Việt Nam là tên một đất nước nên luôn viết hoa."},
    {"q":"We visit Grandma every ___.","v":"Nhà tớ về thăm bà vào mỗi Chủ nhật.","o":[["Sunday","Chủ nhật (viết hoa chữ S)"],["sunday","chủ nhật (không viết hoa)"],["sunDay","chủ nhật (viết hoa giữa từ)"]],"x":"In English, the days of the week start with a capital letter.","xv":"Trong tiếng Anh, các ngày trong tuần viết hoa chữ cái đầu."},
    {"q":"The full moon was as round as a ___.","v":"Trăng rằm tròn như ___.","o":[["plate","chiếc đĩa"],["ruler","cái thước kẻ"],["ladder","cái thang"]],"x":"A plate is round. A ruler and a ladder are long and straight.","xv":"Chiếc đĩa thì tròn. Thước kẻ và cái thang thì dài và thẳng."},
    {"q":"The rice fields looked ___ a green carpet.","v":"Cánh đồng lúa trông như một tấm thảm xanh.","o":[["like","như, giống như"],["as","như (dùng trong cặp as … as)"],["than","hơn (dùng khi so sánh hơn)"]],"x":"We say “look like” when two things look the same.","xv":"Ta nói “look like” khi hai thứ trông giống nhau."},
    {"q":"Which sentence compares two things?","v":"Câu nào so sánh hai sự vật?","o":[["Grandma's hair is as white as snow.","Tóc bà trắng như tuyết."],["Grandma has short white hair.","Bà có mái tóc ngắn màu trắng."],["Grandma washes her hair at night.","Bà gội đầu vào buổi tối."]],"x":"“As white as snow” compares her hair with snow.","xv":"“As white as snow” so sánh mái tóc của bà với tuyết."},
-   {"q":"The village was very quiet. It was as quiet as ___.","v":"Ngôi làng rất yên tĩnh. Yên tĩnh như ___.","o":[["a mouse","một chú chuột nhỏ"],["a drum","một cái trống"],["a football match","một trận bóng đá"]],"x":"“As quiet as a mouse” means very, very quiet.","xv":"“As quiet as a mouse” nghĩa là cực kỳ yên tĩnh."}
+   {"q":"The village was very quiet. It was as quiet as ___.","v":"Ngôi làng rất yên tĩnh. Yên tĩnh như ___.","o":[["a mouse","một chú chuột nhỏ"],["a drum","một cái trống"],["a soccer match","một trận bóng đá"]],"x":"“As quiet as a mouse” means very, very quiet.","xv":"“As quiet as a mouse” nghĩa là cực kỳ yên tĩnh."}
   ]]
  ],
- write: { t:"Write a letter to your grandma or grandad", tv:"Viết thư cho ông hoặc bà", words:"dear, miss, hometown, river, garden, news, visit, love",
+ write: { t:"Write a letter to your grandma or grandpa", tv:"Viết thư cho ông hoặc bà", words:"dear, miss, hometown, river, garden, news, visit, love",
   ask:[["Who are you writing to?","Em viết thư cho ai?"],["What do you remember about your last visit?","Em nhớ điều gì ở lần về thăm gần nhất?"],["What news do you have?","Em có chuyện gì mới để kể?"],["When will you see them again?","Khi nào em sẽ gặp lại ông bà?"]],
   model:[
    ["Dear Grandma,","Bà kính yêu,"],
    ["How are you? I miss you and our hometown very much.","Bà có khoẻ không ạ? Cháu nhớ bà và quê mình lắm."],
    ["I still remember the river and your garden full of flowers.","Cháu vẫn nhớ dòng sông và khu vườn đầy hoa của bà."],
    ["I have some good news. I can swim now!","Cháu có tin vui. Cháu biết bơi rồi ạ!"],
-   ["Mum says we will visit you at Tet.","Mẹ bảo Tết nhà cháu sẽ về thăm bà."],
+   ["Mom says we will visit you at Tet.","Mẹ bảo Tết nhà cháu sẽ về thăm bà."],
    ["Please keep some corn for me!","Bà nhớ để phần ngô cho cháu nhé!"],
    ["Lots of love, Mi","Cháu yêu bà nhiều, Mi"]
   ]}
@@ -311,7 +311,7 @@ t6: {
 },
 t7: {
  read: { t:"The House with the Tall Roof", tv:"Ngôi nhà có mái cao", l:[
-  ["🚌","Hà was nine when her mum got a job as a teacher in the Central Highlands.","Hà chín tuổi khi mẹ em nhận công việc dạy học ở Tây Nguyên."],
+  ["🚌","Hà was nine when her mom got a job as a teacher in the Central Highlands.","Hà chín tuổi khi mẹ em nhận công việc dạy học ở Tây Nguyên."],
   ["⛰️","They moved to a small <b>village</b> in the green mountains.","Hai mẹ con chuyển đến một ngôi làng nhỏ giữa vùng núi xanh."],
   ["👨‍👩‍👧‍👦","Most families there were Bahnar, one of the 54 <b>ethnic groups</b> in Vietnam.","Phần lớn các gia đình ở đó là người Ba Na, một trong 54 dân tộc của Việt Nam."],
   ["i:stilt-house.svg","The family next door lived in a <b>stilt house</b>. Its floor was high above the ground.","Gia đình bên cạnh sống trong một ngôi nhà sàn. Sàn nhà cao hẳn so với mặt đất."],
@@ -331,11 +331,11 @@ t7: {
  ]},
  sets: [
   ["📖 The story", "Hiểu bài đọc", [
-   {"q":"Why did Hà move to the village?","v":"Vì sao Hà chuyển đến ngôi làng?","o":[["Her mum got a job there.","Mẹ em có việc làm ở đó."],["Her grandparents lived there.","Ông bà em sống ở đó."],["Her old school closed.","Trường cũ của em đóng cửa."]],"x":"Her mum got a job as a teacher in the Central Highlands.","xv":"Mẹ Hà nhận công việc dạy học ở Tây Nguyên."},
+   {"q":"Why did Hà move to the village?","v":"Vì sao Hà chuyển đến ngôi làng?","o":[["Her mom got a job there.","Mẹ em có việc làm ở đó."],["Her grandparents lived there.","Ông bà em sống ở đó."],["Her old school closed.","Trường cũ của em đóng cửa."]],"x":"Her mom got a job as a teacher in the Central Highlands.","xv":"Mẹ Hà nhận công việc dạy học ở Tây Nguyên."},
    {"q":"How did Hà feel on her first day at school?","v":"Ngày đầu đến trường, Hà cảm thấy thế nào?","o":[["shy","ngại ngùng"],["angry","tức giận"],["proud","tự hào"]],"x":"She was shy, so she sat alone.","xv":"Em ngại nên ngồi một mình."},
    {"q":"What happened after the storm?","v":"Chuyện gì xảy ra sau trận giông?","o":[["Water came through the classroom roof.","Nước dột qua mái lớp học."],["The wind broke the classroom door.","Gió làm hỏng cửa lớp học."],["The river covered the road.","Nước sông ngập con đường."]],"x":"The roof began to leak, and water dripped onto the desks.","xv":"Mái bắt đầu dột và nước nhỏ xuống bàn."},
    {"q":"Where did the class study that day?","v":"Hôm đó cả lớp học ở đâu?","o":[["in the communal house","ở nhà rông"],["in Linh's stilt house","ở nhà sàn của Linh"],["in the teacher's kitchen","trong bếp của cô giáo"]],"x":"The elder took them to the communal house because it was dry.","xv":"Già làng đưa các bạn đến nhà rông vì ở đó khô ráo."},
-   {"q":"Who mended the school roof?","v":"Ai đã sửa mái trường?","o":[["the villagers","dân làng"],["the children","các bạn nhỏ"],["Hà and her mum","Hà và mẹ"]],"x":"The villagers mended it together that weekend.","xv":"Dân làng cùng nhau sửa vào cuối tuần đó."},
+   {"q":"Who mended the school roof?","v":"Ai đã sửa mái trường?","o":[["the villagers","dân làng"],["the children","các bạn nhỏ"],["Hà and her mom","Hà và mẹ"]],"x":"The villagers mended it together that weekend.","xv":"Dân làng cùng nhau sửa vào cuối tuần đó."},
    {"q":"What can we learn from this story?","v":"Câu chuyện dạy chúng ta điều gì?","o":[["Kind people can make a new place feel like home.","Những người tốt bụng làm nơi ở mới thân thương như nhà mình."],["It is better to study alone than with friends.","Học một mình tốt hơn học cùng bạn bè."],["We should stay at home when we are shy.","Khi ngại, chúng ta nên ở nhà."]],"x":"The elder, Linh and the villagers were kind, so Hà felt at home.","xv":"Già làng, Linh và dân làng tốt bụng nên Hà thấy như ở nhà."}
   ]],
   ["🧩 Language", "Từ và câu", [
@@ -367,7 +367,7 @@ t8: {
   ["🌾","His cousin Na lived in the <b>countryside</b>, next to a green rice <b>field</b>.","Em họ của Khoa là Na sống ở quê, cạnh một cánh đồng lúa xanh."],
   ["🧳","One summer, Na came to stay with Khoa for a week.","Một mùa hè, Na đến ở nhà Khoa một tuần."],
   ["👀","The streets were wider, brighter and more <b>crowded</b> than the roads at home.","Đường phố rộng hơn, sáng hơn và đông hơn những con đường ở quê."],
-  ["🍦","The cousins rode in the <b>lift</b>, played in the park and ate ice cream.","Hai anh em đi thang máy, chơi trong công viên và ăn kem."],
+  ["🍦","The cousins rode in the <b>elevator</b>, played in the park and ate ice cream.","Hai anh em đi thang máy, chơi trong công viên và ăn kem."],
   ["🌙","But that night, Na couldn't sleep.","Nhưng đêm hôm đó, Na không ngủ được."],
   ["🛵","Motorbikes roared, horns beeped and people talked in the street.","Xe máy gầm rú, còi kêu bíp bíp và người ta nói chuyện ngoài phố."],
   ["😢","\"It's so <b>noisy</b> here,\" Na <b>whispered</b>. \"I <b>miss</b> home.\"","\"Ở đây ồn quá,\" Na thì thầm. \"Em nhớ nhà.\""],
@@ -385,7 +385,7 @@ t8: {
    {"q":"Where did Na live?","v":"Na sống ở đâu?","o":[["next to a rice field","cạnh một cánh đồng lúa"],["on the tenth floor","trên tầng mười"],["near a big park","gần một công viên lớn"]],"x":"Na lived in the countryside, next to a green rice field.","xv":"Na sống ở quê, cạnh một cánh đồng lúa xanh."},
    {"q":"Why couldn't Na sleep on her first night in the city?","v":"Vì sao đêm đầu tiên ở thành phố Na không ngủ được?","o":[["The street was too noisy.","Đường phố quá ồn."],["The room was too hot.","Căn phòng quá nóng."],["She was too hungry.","Em quá đói."]],"x":"Motorbikes, horns and people were loud, and she wasn't used to it.","xv":"Xe máy, còi xe và người nói chuyện rất ồn, mà em thì chưa quen."},
    {"q":"How did Na feel when she said, \"I miss home\"?","v":"Na cảm thấy thế nào khi nói \"Em nhớ nhà\"?","o":[["sad","buồn"],["excited","háo hức"],["angry","tức giận"]],"x":"She wanted to be at home, so she was sad.","xv":"Em muốn được ở nhà nên em buồn."},
-   {"q":"What did Khoa do on his first night at Na's house?","v":"Đêm đầu tiên ở nhà Na, Khoa đã làm gì?","o":[["He hid under his blanket.","Khoa trốn trong chăn."],["He caught some frogs.","Khoa bắt mấy con ếch."],["He phoned his mum.","Khoa gọi điện cho mẹ."]],"x":"The frogs were very loud, so he hid under his blanket.","xv":"Ếch kêu rất to nên Khoa trốn trong chăn."},
+   {"q":"What did Khoa do on his first night at Na's house?","v":"Đêm đầu tiên ở nhà Na, Khoa đã làm gì?","o":[["He hid under his blanket.","Khoa trốn trong chăn."],["He caught some frogs.","Khoa bắt mấy con ếch."],["He phoned his mom.","Khoa gọi điện cho mẹ."]],"x":"The frogs were very loud, so he hid under his blanket.","xv":"Ếch kêu rất to nên Khoa trốn trong chăn."},
    {"q":"How did Khoa help Na?","v":"Khoa đã giúp Na bằng cách nào?","o":[["He turned the noises into a funny game.","Khoa biến tiếng ồn thành một trò chơi vui."],["He asked the people outside to be quiet.","Khoa bảo những người bên ngoài giữ yên lặng."],["He took her back to her village.","Khoa đưa em về làng."]],"x":"They gave every sound a funny name, and Na stopped feeling sad.","xv":"Hai anh em đặt cho mỗi âm thanh một cái tên ngộ nghĩnh, và Na hết buồn."},
    {"q":"What can we learn from this story?","v":"Câu chuyện dạy chúng ta điều gì?","o":[["A new place is easier with a kind friend.","Đến nơi mới sẽ dễ dàng hơn khi có người tốt bụng bên cạnh."],["The countryside is always better than the city.","Nông thôn lúc nào cũng tốt hơn thành phố."],["Children should never sleep away from home.","Trẻ em không bao giờ nên ngủ xa nhà."]],"x":"Na and Khoa helped each other when a new place felt strange.","xv":"Na và Khoa giúp nhau khi nơi mới còn lạ lẫm."}
   ]],

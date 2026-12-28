@@ -5,7 +5,7 @@ SPEAK_TASKS("u5", [
   "type": "show",
   "title": "My Talented Family",
   "ic": "🌟",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mum, Dad, brother, sister. Unit 5: cook, swim, sing, dance, play the guitar, draw.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mom, Dad, brother, sister. Unit 5: cook, swim, sing, dance, play the guitar, draw.",
   "lines": [
    [
     "📢",
@@ -14,7 +14,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👩",
-    "Mum can <b>cook</b> really well. She makes amazing soup!",
+    "Mom can <b>cook</b> really well. She makes amazing soup!",
     "Mẹ <b>nấu ăn</b> rất giỏi. Mẹ nấu súp ngon tuyệt vời!"
    ],
    [
@@ -59,7 +59,7 @@ SPEAK_TASKS("u5", [
   "group": "u5-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mum, Dad, brother, sister. Unit 5: cook, swim, sing, dance, play the guitar, draw.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mom, Dad, brother, sister. Unit 5: cook, swim, sing, dance, play the guitar, draw.",
   "lines": [
    [
     "📢",
@@ -68,7 +68,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👨‍👩‍👧‍👦",
-    "There are five people in my family: Mum, Dad, my sister, my little brother and me.",
+    "There are five people in my family: Mom, Dad, my sister, my little brother and me.",
     "Nhà tớ có năm người: mẹ, bố, chị gái, em trai và tớ."
    ],
    [
@@ -78,7 +78,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👩",
-    "First, Mum <b>cooks</b> dinner for us. She can <b>cook</b> really well.",
+    "First, Mom <b>cooks</b> dinner for us. She can <b>cook</b> really well.",
     "Đầu tiên, mẹ <b>nấu</b> bữa tối cho cả nhà. Mẹ <b>nấu ăn</b> rất giỏi."
    ],
    [
@@ -88,7 +88,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "😋",
-    "We eat together and say, \"Thank you, Mum! It's delicious!\"",
+    "We eat together and say, \"Thank you, Mom! It's delicious!\"",
     "Cả nhà cùng ăn và nói: \"Cảm ơn mẹ! Ngon quá ạ!\""
    ],
    [
@@ -128,7 +128,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "🖼️",
-    "Mum puts his picture on the fridge. He's very proud.",
+    "Mom puts his picture on the fridge. He's very proud.",
     "Mẹ dán tranh của em lên tủ lạnh. Em tự hào lắm."
    ],
    [
@@ -250,7 +250,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "🌳",
-    "This Saturday, Dad takes me to the park to practise.",
+    "This Saturday, Dad takes me to the park to practice.",
     "Thứ Bảy này, bố đưa tớ ra công viên tập."
    ],
    [
@@ -330,7 +330,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👩",
-    "At home, I tell Mum all about it. She gives me a big hug.",
+    "At home, I tell Mom all about it. She gives me a big hug.",
     "Về nhà, tớ kể hết cho mẹ nghe. Mẹ ôm tớ thật chặt."
    ],
    [
@@ -378,7 +378,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "🎤",
-    "My turn! I <b>sing</b> my favourite song. My voice shakes a little.",
+    "My turn! I <b>sing</b> my favorite song. My voice shakes a little.",
     "Đến lượt tớ! Tớ <b>hát</b> bài hát yêu thích. Giọng tớ run run một chút."
    ],
    [
@@ -487,12 +487,12 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👀",
-    "Then I see Mum in the audience. She smiles at me.",
+    "Then I see Mom in the audience. She smiles at me.",
     "Rồi tớ thấy mẹ ngồi dưới khán giả. Mẹ mỉm cười với tớ."
    ],
    [
     "🎵",
-    "I <b>sing</b> my favourite song, and my voice gets stronger.",
+    "I <b>sing</b> my favorite song, and my voice gets stronger.",
     "Tớ <b>hát</b> bài hát yêu thích, và giọng tớ khỏe dần lên."
    ],
    [
@@ -713,7 +713,7 @@ SPEAK_TASKS("u5", [
   "type": "show",
   "title": "The Guitar Lesson",
   "ic": "🎸",
-  "tip": "Từ cũ: music, teacher, practise, hard. Unit 5: play the guitar, play the piano, sing, dance. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: music, teacher, practice, hard. Unit 5: play the guitar, play the piano, sing, dance. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -742,7 +742,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "🎸",
-    "I practise every day. I can't <b>play the guitar</b> perfectly yet.",
+    "I practice every day. I can't <b>play the guitar</b> perfectly yet.",
     "Tớ luyện tập mỗi ngày. Tớ chưa <b>chơi đàn ghi-ta</b> giỏi lắm."
    ],
    [
@@ -767,7 +767,7 @@ SPEAK_TASKS("u5", [
   "group": "u5-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: music, teacher, practise, hard. Unit 5: play the guitar, play the piano, sing, dance. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: music, teacher, practice, hard. Unit 5: play the guitar, play the piano, sing, dance. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -826,7 +826,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "🎵",
-    "I practise every day after school. My music teacher helps me too.",
+    "I practice every day after school. My music teacher helps me too.",
     "Ngày nào tan học tớ cũng tập. Cô giáo dạy nhạc cũng giúp tớ."
    ],
    [
@@ -871,7 +871,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👩",
-    "Mum and my sister clap and <b>sing</b> with us.",
+    "Mom and my sister clap and <b>sing</b> with us.",
     "Mẹ và em gái vỗ tay và <b>hát</b> cùng hai bố con."
    ],
    [
@@ -1288,7 +1288,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "😄",
-    "Yes! Now I can <b>cook</b> soup. I can't wait to make it for Mum!",
+    "Yes! Now I can <b>cook</b> soup. I can't wait to make it for Mom!",
     "Đúng vậy! Giờ tớ <b>nấu</b> được súp rồi. Tớ không thể chờ để nấu cho mẹ!"
    ]
   ],
@@ -1402,7 +1402,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👩",
-    "In the evening, Mum comes to pick me up. She tries the soup.",
+    "In the evening, Mom comes to pick me up. She tries the soup.",
     "Buổi tối, mẹ đến đón tớ. Mẹ nếm thử súp."
    ],
    [
@@ -1412,7 +1412,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "🌟",
-    "Now I can <b>cook</b> soup. Next week, I want to <b>cook</b> it for Mum at home!",
+    "Now I can <b>cook</b> soup. Next week, I want to <b>cook</b> it for Mom at home!",
     "Giờ tớ <b>nấu</b> được súp rồi. Tuần sau tớ muốn <b>nấu</b> cho mẹ ăn ở nhà!"
    ]
   ]

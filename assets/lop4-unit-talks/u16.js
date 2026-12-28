@@ -83,7 +83,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🧴",
-    "Mum packed our swimsuits, towels and sun cream.",
+    "Mom packed our swimsuits, towels and sun cream.",
     "Mẹ xếp đồ bơi, khăn tắm và kem chống nắng vào túi."
    ],
    [
@@ -143,7 +143,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "😊",
-    "Mum put more sun cream on our faces.",
+    "Mom put more sun cream on our faces.",
     "Mẹ bôi thêm kem chống nắng lên mặt bọn tớ."
    ],
    [
@@ -177,7 +177,7 @@ SPEAK_TASKS("u16", [
   "type": "show",
   "title": "A Rainy Saturday",
   "ic": "🌧️",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), read. Unit 16: rainy, cold, cloudy, weather, bookshop, supermarket, bakery.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), read. Unit 16: rainy, cold, cloudy, weather, bookstore, supermarket, bakery.",
   "lines": [
    [
     "📢",
@@ -196,12 +196,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "📚",
-    "First, we went to the <b>bookshop</b>. I found a great book about animals!",
+    "First, we went to the <b>bookstore</b>. I found a great book about animals!",
     "Đầu tiên, bọn tớ đến <b>hiệu sách</b>. Tớ tìm được một cuốn sách hay về động vật!"
    ],
    [
     "🛒",
-    "Then, Mum went to the <b>supermarket</b>. She bought vegetables and fruit.",
+    "Then, Mom went to the <b>supermarket</b>. She bought vegetables and fruit.",
     "Rồi mẹ đến <b>siêu thị</b>. Mẹ mua rau và trái cây."
    ],
    [
@@ -211,12 +211,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "☁️",
-    "The sky was grey and <b>cloudy</b> all day. But we had a cosy day inside.",
+    "The sky was gray and <b>cloudy</b> all day. But we had a cozy day inside.",
     "Bầu trời xám xịt và <b>nhiều mây</b> cả ngày. Nhưng bọn tớ có một ngày ấm cúng trong nhà."
    ],
    [
     "😊",
-    "<b>Rainy</b> days are good for <b>bookshops</b> and <b>bakeries</b>. Silver lining!",
+    "<b>Rainy</b> days are good for <b>bookstores</b> and <b>bakeries</b>. Silver lining!",
     "Những ngày <b>mưa</b> tốt cho <b>hiệu sách</b> và <b>tiệm bánh</b>. Cũng có điều tốt!"
    ]
   ],
@@ -231,7 +231,7 @@ SPEAK_TASKS("u16", [
   "group": "u16-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), read. Unit 16: rainy, cold, cloudy, weather, bookshop, supermarket, bakery.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), read. Unit 16: rainy, cold, cloudy, weather, bookstore, supermarket, bakery.",
   "lines": [
    [
     "📢",
@@ -245,7 +245,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "☁️",
-    "The sky was grey and <b>cloudy</b> all day.",
+    "The sky was gray and <b>cloudy</b> all day.",
     "Bầu trời xám xịt và <b>nhiều mây</b> cả ngày."
    ],
    [
@@ -265,7 +265,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "📚",
-    "First, we went to the <b>bookshop</b>.",
+    "First, we went to the <b>bookstore</b>.",
     "Đầu tiên, cả nhà đến <b>hiệu sách</b>."
    ],
    [
@@ -290,7 +290,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🥦",
-    "Mum bought vegetables, fruit and some chicken.",
+    "Mom bought vegetables, fruit and some chicken.",
     "Mẹ mua rau, hoa quả và một ít thịt gà."
    ],
    [
@@ -320,7 +320,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "☕",
-    "At home, Mum made hot chocolate for us.",
+    "At home, Mom made hot chocolate for us.",
     "Về nhà, mẹ pha sô-cô-la nóng cho bọn tớ."
    ],
    [
@@ -335,12 +335,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "😊",
-    "It was a cosy day inside.",
+    "It was a cozy day inside.",
     "Đó là một ngày ở trong nhà thật ấm cúng."
    ],
    [
     "🌟",
-    "<b>Rainy</b> days are good for <b>bookshops</b> and <b>bakeries</b>!",
+    "<b>Rainy</b> days are good for <b>bookstores</b> and <b>bakeries</b>!",
     "Ngày <b>mưa</b> thật hợp để đi <b>hiệu sách</b> và <b>tiệm bánh</b>!"
    ]
   ]
@@ -521,7 +521,7 @@ SPEAK_TASKS("u16", [
   "type": "show",
   "title": "The Weather Mistake",
   "ic": "☔",
-  "tip": "Từ cũ: going out, plans, disappointed. Unit 16: sunny, rainy, cloudy, windy, cold, hot, weather, water park, bookshop. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: going out, plans, disappointed. Unit 16: sunny, rainy, cloudy, windy, cold, hot, weather, water park, bookstore. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -535,7 +535,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "💦",
-    "\"Let's go to the <b>water park</b>!\" says Mum. \"Perfect <b>weather</b> for it!\"",
+    "\"Let's go to the <b>water park</b>!\" says Mom. \"Perfect <b>weather</b> for it!\"",
     "\"Bọn mình đi <b>công viên nước</b> nhé!\" Mẹ nói. \"<b>Thời tiết</b> hoàn hảo cho việc đó!\""
    ],
    [
@@ -550,12 +550,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "😩",
-    "\"Does this mean no <b>water park</b>?\" \"No <b>water park</b> today,\" says Mum sadly.",
+    "\"Does this mean no <b>water park</b>?\" \"No <b>water park</b> today,\" says Mom sadly.",
     "\"Nghĩa là không có <b>công viên nước</b> à?\" \"Hôm nay không có <b>công viên nước</b>,\" mẹ buồn nói."
    ],
    [
     "📚",
-    "Instead, we go to the <b>bookshop</b>. It isn't the <b>water park</b>, but books are fun!",
+    "Instead, we go to the <b>bookstore</b>. It isn't the <b>water park</b>, but books are fun!",
     "Thay vào đó, bọn tớ đến <b>hiệu sách</b>. Không phải <b>công viên nước</b>, nhưng sách cũng vui!"
    ],
    [
@@ -575,7 +575,7 @@ SPEAK_TASKS("u16", [
   "group": "u16-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: going out, plans, disappointed. Unit 16: sunny, rainy, cloudy, windy, cold, hot, weather, water park, bookshop. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: going out, plans, disappointed. Unit 16: sunny, rainy, cloudy, windy, cold, hot, weather, water park, bookstore. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -594,7 +594,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "💦",
-    "\"Let's go to the <b>water park</b>!\" said Mum. \"It's perfect <b>weather</b> for it!\"",
+    "\"Let's go to the <b>water park</b>!\" said Mom. \"It's perfect <b>weather</b> for it!\"",
     "\"Mình đi <b>công viên nước</b> nhé!\" mẹ nói. \"<b>Thời tiết</b> thế là quá hợp!\""
    ],
    [
@@ -629,7 +629,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "😔",
-    "\"Sorry, no <b>water park</b> today,\" said Mum sadly.",
+    "\"Sorry, no <b>water park</b> today,\" said Mom sadly.",
     "\"Tiếc quá, hôm nay không đi <b>công viên nước</b> được rồi,\" mẹ buồn bã nói."
    ],
    [
@@ -644,12 +644,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "💡",
-    "Mum had an idea. \"Let's go to the <b>bookshop</b>!\"",
+    "Mom had an idea. \"Let's go to the <b>bookstore</b>!\"",
     "Mẹ nảy ra một ý. \"Mình đi <b>hiệu sách</b> đi!\""
    ],
    [
     "📚",
-    "The <b>bookshop</b> wasn't the <b>water park</b>, but it was warm and dry.",
+    "The <b>bookstore</b> wasn't the <b>water park</b>, but it was warm and dry.",
     "<b>Hiệu sách</b> không phải <b>công viên nước</b>, nhưng ở đó ấm áp và khô ráo."
    ],
    [
@@ -664,7 +664,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🥛",
-    "Mum bought us some warm milk at the little café there.",
+    "Mom bought us some warm milk at the little café there.",
     "Mẹ mua cho bọn tớ sữa ấm ở quán nước nhỏ trong đó."
    ],
    [
@@ -674,7 +674,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "📅",
-    "\"Next weekend, if the <b>weather</b> is <b>sunny</b>, we can go to the <b>water park</b>,\" Mum promised.",
+    "\"Next weekend, if the <b>weather</b> is <b>sunny</b>, we can go to the <b>water park</b>,\" Mom promised.",
     "\"Cuối tuần sau, nếu <b>thời tiết</b> <b>nắng</b>, mình sẽ đi <b>công viên nước</b>,\" mẹ hứa."
    ],
    [
@@ -776,7 +776,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "👩",
-    "I ask Mum, and she says yes. Lan's dad can drive us there.",
+    "I ask Mom, and she says yes. Lan's dad can drive us there.",
     "Tớ hỏi mẹ, và mẹ đồng ý. Bố Lan sẽ lái xe đưa bọn tớ đi."
    ],
    [
@@ -1023,7 +1023,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "👩",
-    "Mum gave me a hug. \"Don't forget your jacket next time!\" she said.",
+    "Mom gave me a hug. \"Don't forget your jacket next time!\" she said.",
     "Mẹ ôm tớ. \"Lần sau đừng quên áo khoác nhé!\" mẹ nói."
    ],
    [
@@ -1145,7 +1145,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "A",
-    "Only once. I went to the <b>supermarket</b> with Mum, and we got very wet!",
+    "Only once. I went to the <b>supermarket</b> with Mom, and we got very wet!",
     "Có một lần thôi. Tớ đi <b>siêu thị</b> với mẹ, và hai mẹ con ướt sũng!"
    ],
    [
@@ -1239,7 +1239,7 @@ SPEAK_TASKS("u16", [
     "Minh"
    ]
   },
-  "tip": "Hội thoại Lan và Minh. Từ cũ: Saturday, swim. Unit 16: sunny, rainy, cloudy, cold, hot, weather, water park, food stall, bookshop, supermarket, bakery. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Lan và Minh. Từ cũ: Saturday, swim. Unit 16: sunny, rainy, cloudy, cold, hot, weather, water park, food stall, bookstore, supermarket, bakery. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1258,12 +1258,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "B",
-    "What about the <b>bookshop</b>? Or the <b>supermarket</b> — Mum needs vegetables.",
+    "What about the <b>bookstore</b>? Or the <b>supermarket</b> — Mom needs vegetables.",
     "Thế <b>hiệu sách</b> thì sao? Hoặc <b>siêu thị</b> — mẹ cần rau."
    ],
    [
     "A",
-    "The <b>supermarket</b> isn't fun! Is there a <b>bakery</b> near the <b>bookshop</b>?",
+    "The <b>supermarket</b> isn't fun! Is there a <b>bakery</b> near the <b>bookstore</b>?",
     "<b>Siêu thị</b> không vui! Có <b>tiệm bánh</b> gần <b>hiệu sách</b> không?"
    ],
    [
@@ -1278,7 +1278,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "B",
-    "Deal! <b>Bookshop</b> first, <b>bakery</b> second, <b>water park</b> if the <b>weather</b> allows!",
+    "Deal! <b>Bookstore</b> first, <b>bakery</b> second, <b>water park</b> if the <b>weather</b> allows!",
     "Thỏa thuận! <b>Hiệu sách</b> trước, <b>tiệm bánh</b> sau, <b>công viên nước</b> nếu <b>thời tiết</b> cho phép!"
    ]
   ],
@@ -1303,7 +1303,7 @@ SPEAK_TASKS("u16", [
   "group": "u16-7",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Lan và Minh. Từ cũ: Saturday, swim. Unit 16: sunny, rainy, cloudy, cold, hot, weather, water park, food stall, bookshop, supermarket, bakery. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Lan và Minh. Từ cũ: Saturday, swim. Unit 16: sunny, rainy, cloudy, cold, hot, weather, water park, food stall, bookstore, supermarket, bakery. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1342,12 +1342,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "B",
-    "What about the <b>bookshop</b>? Or the <b>supermarket</b>? Mum needs vegetables.",
+    "What about the <b>bookstore</b>? Or the <b>supermarket</b>? Mom needs vegetables.",
     "Đi <b>hiệu sách</b> thì sao? Hoặc <b>siêu thị</b>? Mẹ tớ cần mua rau."
    ],
    [
     "A",
-    "The <b>supermarket</b> isn't fun! Is there a <b>bakery</b> near the <b>bookshop</b>?",
+    "The <b>supermarket</b> isn't fun! Is there a <b>bakery</b> near the <b>bookstore</b>?",
     "<b>Siêu thị</b> chẳng vui gì! Gần <b>hiệu sách</b> có <b>tiệm bánh</b> nào không?"
    ],
    [
@@ -1367,7 +1367,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "A",
-    "Great! What do you want to buy at the <b>bookshop</b>?",
+    "Great! What do you want to buy at the <b>bookstore</b>?",
     "Tuyệt! Bạn muốn mua gì ở <b>hiệu sách</b>?"
    ],
    [
@@ -1392,12 +1392,12 @@ SPEAK_TASKS("u16", [
    ],
    [
     "B",
-    "Yes, we do. I can call my mum now.",
+    "Yes, we do. I can call my mom now.",
     "Có chứ. Tớ gọi cho mẹ tớ ngay đây."
    ],
    [
     "A",
-    "Can my mum come too? She loves the <b>water park</b>.",
+    "Can my mom come too? She loves the <b>water park</b>.",
     "Mẹ tớ đi cùng được không? Mẹ tớ thích <b>công viên nước</b> lắm."
    ],
    [
@@ -1407,7 +1407,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "A",
-    "So, <b>bookshop</b> first, <b>bakery</b> second...",
+    "So, <b>bookstore</b> first, <b>bakery</b> second...",
     "Vậy là <b>hiệu sách</b> trước, <b>tiệm bánh</b> sau..."
    ],
    [
@@ -1430,7 +1430,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "☀️",
-    "On Saturday morning, the <b>weather</b> is <b>sunny</b>. \"Let's have a picnic!\" Mum says.",
+    "On Saturday morning, the <b>weather</b> is <b>sunny</b>. \"Let's have a picnic!\" Mom says.",
     "Sáng thứ Bảy, <b>thời tiết</b> <b>nắng</b>. \"Mình đi dã ngoại nhé!\" Mẹ nói."
    ],
    [
@@ -1450,7 +1450,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🤔",
-    "\"Can we go to the <b>water park</b>?\" I ask. \"Not in <b>rainy</b> weather!\" says Mum.",
+    "\"Can we go to the <b>water park</b>?\" I ask. \"Not in <b>rainy</b> weather!\" says Mom.",
     "\"Mình có thể đến <b>công viên nước</b> không?\" Tớ hỏi. \"Không được trong thời tiết <b>mưa</b>!\" Mẹ nói."
    ],
    [
@@ -1484,7 +1484,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "☀️",
-    "On Saturday morning, the <b>weather</b> is <b>sunny</b>. \"Let's have a picnic!\" Mum says.",
+    "On Saturday morning, the <b>weather</b> is <b>sunny</b>. \"Let's have a picnic!\" Mom says.",
     "Sáng thứ Bảy, <b>thời tiết</b> <b>nắng</b> đẹp. \"Cả nhà mình đi dã ngoại nhé!\" mẹ nói."
    ],
    [
@@ -1514,7 +1514,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🙂",
-    "\"No, it's fine,\" says Mum. \"Look, there's still a bit of sun.\"",
+    "\"No, it's fine,\" says Mom. \"Look, there's still a bit of sun.\"",
     "\"Không đâu, ổn mà,\" mẹ nói. \"Nhìn kìa, vẫn còn chút nắng.\""
    ],
    [
@@ -1554,7 +1554,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🙅‍♀️",
-    "\"Not in <b>rainy</b> <b>weather</b>!\" says Mum.",
+    "\"Not in <b>rainy</b> <b>weather</b>!\" says Mom.",
     "\"<b>Thời tiết</b> <b>mưa</b> thế này thì không được!\" mẹ nói."
    ],
    [
@@ -1564,7 +1564,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🧺",
-    "Mum puts the blanket on the living room floor. \"Let's have our picnic here!\"",
+    "Mom puts the blanket on the living room floor. \"Let's have our picnic here!\"",
     "Mẹ trải thảm ra sàn phòng khách. \"Mình dã ngoại ở đây nhé!\""
    ],
    [
@@ -1593,7 +1593,7 @@ SPEAK_TASKS("u16", [
   "type": "show",
   "title": "The Perfect Weather Day",
   "ic": "🌞",
-  "tip": "Bài tổng hợp. Từ cũ: fun, together, play. Unit 16: sunny, windy, weather, hot, water park, bakery, bookshop, food stall, supermarket. Có câu phủ định và câu hỏi.",
+  "tip": "Bài tổng hợp. Từ cũ: fun, together, play. Unit 16: sunny, windy, weather, hot, water park, bakery, bookstore, food stall, supermarket. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1607,7 +1607,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🌊",
-    "Mum says, \"Isn't today perfect for the <b>water park</b>?\" \"YES!\" I shout.",
+    "Mom says, \"Isn't today perfect for the <b>water park</b>?\" \"YES!\" I shout.",
     "Mẹ nói: \"Hôm nay không phải ngày hoàn hảo để đến <b>công viên nước</b> sao?\" \"CÓ!\" Tớ hét."
    ],
    [
@@ -1617,7 +1617,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "📚",
-    "On the way, Dad stops at the <b>bookshop</b>. \"Don't be long!\" I say. \"Just one book!\"",
+    "On the way, Dad stops at the <b>bookstore</b>. \"Don't be long!\" I say. \"Just one book!\"",
     "Trên đường, bố dừng lại ở <b>hiệu sách</b>. \"Nhanh lên!\" Tớ nói. \"Chỉ một cuốn thôi!\""
    ],
    [
@@ -1647,7 +1647,7 @@ SPEAK_TASKS("u16", [
   "group": "u16-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: fun, together, play. Unit 16: sunny, windy, weather, hot, water park, bakery, bookshop, food stall, supermarket. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: fun, together, play. Unit 16: sunny, windy, weather, hot, water park, bakery, bookstore, food stall, supermarket. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1666,7 +1666,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🌊",
-    "Mum says, \"Isn't today perfect for the <b>water park</b>?\" \"YES!\" I shout.",
+    "Mom says, \"Isn't today perfect for the <b>water park</b>?\" \"YES!\" I shout.",
     "Mẹ nói: \"Hôm nay đi <b>công viên nước</b> có phải hợp quá không?\" \"CÓ Ạ!\" tớ reo lên."
    ],
    [
@@ -1686,7 +1686,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🍞",
-    "\"The <b>bakery</b> is closer, and the bread is fresher!\" says Mum.",
+    "\"The <b>bakery</b> is closer, and the bread is fresher!\" says Mom.",
     "\"<b>Tiệm bánh</b> gần hơn, mà bánh mì lại tươi hơn!\" mẹ nói."
    ],
    [
@@ -1696,7 +1696,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "📚",
-    "Next to the <b>bakery</b>, there's a <b>bookshop</b>. Dad stops and looks in the window.",
+    "Next to the <b>bakery</b>, there's a <b>bookstore</b>. Dad stops and looks in the window.",
     "Cạnh <b>tiệm bánh</b> có một <b>hiệu sách</b>. Bố dừng lại nhìn vào tủ kính."
    ],
    [

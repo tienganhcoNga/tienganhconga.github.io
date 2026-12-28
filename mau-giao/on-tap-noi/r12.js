@@ -23,12 +23,12 @@ SPEAK_TASKS("r12", [
    tip:'Bé làm cái cây: mùa xuân nở hoa (xòe tay), mùa hè vươn cao, mùa thu lá rơi (hạ tay lắc lư), mùa đông co ro ngủ.',
    lines:[["🌸","In <b>spring</b>, the tree has <b>pink</b> <b>flowers</b>. It's <b>warm</b>.","Mùa xuân, cái cây nở hoa màu hồng. Trời ấm."],
     ["🏖️","In <b>summer</b>, it's <b>sunny</b> and <b>hot</b>. Children play <b>under</b> the tree.","Mùa hè, trời nắng và nóng. Các bạn nhỏ chơi dưới gốc cây."],
-    ["🍂","In <b>autumn</b>, it's <b>windy</b> and <b>cool</b>. The <b>leaves</b> fall down.","Mùa thu, trời có gió và mát. Lá cây rơi xuống."],
+    ["🍂","In the <b>fall</b>, it's <b>windy</b> and <b>cool</b>. The <b>leaves</b> fall down.","Mùa thu, trời có gió và mát. Lá cây rơi xuống."],
     ["⛄","In <b>winter</b>, it's <b>cold</b>. The tree sleeps.","Mùa đông, trời lạnh. Cái cây ngủ."],
     ["🧣","The children put on a <b>coat</b> and a <b>scarf</b>.","Các bạn nhỏ mặc áo khoác và quàng khăn."],
     ["🌸","Then <b>spring</b> comes again! Hello, flowers!","Rồi mùa xuân lại đến! Xin chào những bông hoa!"]],
    swap:["<b>pink</b> flowers → white flowers","<b>leaves</b> fall down → leaves are red and yellow"],
-   ask:["What season is it now?","What happens in autumn?","What do you wear in winter?"]},
+   ask:["What season is it now?","What happens in the fall?","What do you wear in winter?"]},
 
   {type:'show',title:'My Favorite Season',ic:'🏖️',
    tip:'Bé chọn mùa mình thích và vẽ tranh. Cô hỏi “Why?” để bé nói thêm một câu “because…”.',
@@ -38,7 +38,7 @@ SPEAK_TASKS("r12", [
     ["🍦","I eat <b>cold</b>, <b>sweet</b> ice cream.","Tớ ăn kem lạnh và ngọt."],
     ["👒","I put on my <b>hat</b>.","Tớ đội mũ."],
     ["😎","I like summer because it makes me <b>happy</b>!","Tớ thích mùa hè vì mùa hè làm tớ thấy vui!"]],
-   swap:["<b>summer</b> → spring / autumn / winter","<b>swim</b> → fly a kite / play in the leaves"],
+   swap:["<b>summer</b> → spring / fall / winter","<b>swim</b> → fly a kite / play in the leaves"],
    ask:["What's your favorite season? Why?","What do you do in summer?"]},
 
   {type:'compare',title:'Summer and Winter',ic:'🌗',
@@ -53,7 +53,7 @@ SPEAK_TASKS("r12", [
     ["L","🌞","The days are <b>long</b>.","Ngày dài."],
     ["R","🌙","The days are <b>short</b>.","Ngày ngắn."],
     ["B","🎉","Summer or winter, every <b>season</b> is fun!","Mùa hè hay mùa đông, mùa nào cũng vui!"]],
-   swap:["<b>summer</b> → spring","<b>winter</b> → autumn"],
+   swap:["<b>summer</b> → spring","<b>winter</b> → fall"],
    ask:["Is it hot in winter?","What do you do in summer?"]},
 
   {type:'me',title:'All About Me',ic:'🌟',
@@ -103,7 +103,7 @@ SPEAK_TASKS("r12", [
    swap:["<b>turn left</b> → turn right","big <b>rock</b> → big tree","<b>behind</b> the rock → under the bridge"],
    ask:["Where is your treasure?","How do we get to the treasure?","What is in your treasure box?"]},
   {"type":"show","title":"Spring Treasure Hunt","ic":"🌸","tip":"Cô vẽ bản đồ đơn giản. Bé cầm bản đồ, đi thật theo lời: đi thẳng, rẽ trái.","lines":[["🌸","Today, I'm going to tell you about a treasure hunt.","Hôm nay tớ sẽ kể về một cuộc truy tìm kho báu."],["🌸","It's <b>spring</b>. I see pretty <b>flowers</b>.","Đang là mùa xuân. Tớ thấy những bông hoa đẹp."],["🗺️","I have a <b>map</b>. <b>Go straight</b>!","Tớ có một tấm bản đồ. Đi thẳng!"],["🌳","Is the <b>treasure</b> under the <b>tree</b>? No!","Kho báu ở dưới gốc cây à? Không!"],["🌉","<b>Turn left</b>. It's under the <b>bridge</b>!","Rẽ trái. Nó ở dưới cây cầu!"],["🎉","I <b>find</b> it! <b>Hooray</b>!","Tớ tìm thấy rồi! Hoan hô!"]]},
-  {"type":"show","title":"Autumn Leaves","ic":"🍂","tip":"Rải lá khô (hoặc giấy vụn) lên một món đồ. Bé bới lá và tìm thấy chú sóc đồ chơi.","lines":[["🍂","Today, I'm going to tell you about <b>autumn</b>.","Hôm nay tớ sẽ kể về mùa thu."],["🍂","In <b>autumn</b>, the <b>leaves</b> fall down.","Mùa thu, lá rơi xuống."],["🌳","The <b>tree</b> doesn't have many leaves now.","Giờ cái cây không còn nhiều lá."],["🔍","What's under the leaves? Let's <b>find</b> out!","Dưới đống lá có gì? Cùng tìm nào!"],["🐿️","A squirrel! It has a nut.","Một chú sóc! Nó có một hạt dẻ."],["😊","I like autumn. Do you?","Tớ thích mùa thu. Còn bạn?"]]},
+  {"type":"show","title":"Fall Leaves","ic":"🍂","tip":"Rải lá khô (hoặc giấy vụn) lên một món đồ. Bé bới lá và tìm thấy chú sóc đồ chơi.","lines":[["🍂","Today, I'm going to tell you about <b>fall</b>.","Hôm nay tớ sẽ kể về mùa thu."],["🍂","In the <b>fall</b>, the <b>leaves</b> come down.","Mùa thu, lá rơi xuống."],["🌳","The <b>tree</b> doesn't have many leaves now.","Giờ cái cây không còn nhiều lá."],["🔍","What's under the leaves? Let's <b>find</b> out!","Dưới đống lá có gì? Cùng tìm nào!"],["🐿️","A squirrel! It has a nut.","Một chú sóc! Nó có một hạt dẻ."],["😊","I like fall. Do you?","Tớ thích mùa thu. Còn bạn?"]]},
   {"type":"show","title":"Winter and Summer","ic":"🧥","tip":"Bé mặc áo khoác, quàng khăn khi nói mùa đông, làm mặt buồn; rồi cởi ra và làm động tác bơi khi mùa hè đến.","lines":[["🧥","Today, I'm going to tell you about <b>winter</b> and <b>summer</b>.","Hôm nay tớ sẽ kể về mùa đông và mùa hè."],["❄️","It's <b>winter</b>. I wear my <b>coat</b> and <b>scarf</b>.","Mùa đông rồi. Tớ mặc áo khoác và quàng khăn."],["🏊","Can I <b>swim</b>, Mom? No, it's cold!","Mẹ ơi, con đi bơi được không? Không, trời lạnh lắm!"],["😢","I'm sad. I want <b>summer</b>!","Tớ buồn. Tớ muốn mùa hè cơ!"],["☀️","Then summer comes. It's hot and sunny!","Rồi mùa hè đến. Trời nóng và nắng!"],["🏊","No coat now! I <b>swim</b> every day!","Không cần áo khoác nữa! Ngày nào tớ cũng bơi!"]]},
   {"type":"show","title":"Behind the Big Rock","ic":"💰","tip":"Giấu một hộp kho báu sau một vật to trong lớp. Bé đọc chỉ dẫn, cả lớp đi theo.","lines":[["💰","Today, I'm going to tell you about my <b>treasure</b>.","Hôm nay tớ sẽ kể về kho báu của tớ."],["🗺️","Look at my <b>map</b>. <b>Turn right</b>!","Nhìn bản đồ của tớ này. Rẽ phải!"],["i:rock.svg","I see a big <b>rock</b>.","Tớ thấy một tảng đá to."],["🤔","Is the <b>treasure</b> on the rock? No!","Kho báu ở trên tảng đá à? Không!"],["💰","It's behind the rock! I <b>find</b> it!","Nó ở sau tảng đá! Tớ tìm thấy rồi!"],["🎉","Gold coins! <b>Hooray</b>!","Tiền vàng! Hoan hô!"]]}
 ]);

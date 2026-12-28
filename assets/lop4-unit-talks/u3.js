@@ -14,7 +14,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "📅",
-    "<b>Saturday</b> is my favourite day of the <b>weekend</b>.",
+    "<b>Saturday</b> is my favorite day of the <b>weekend</b>.",
     "<b>Thứ Bảy</b> là ngày tớ thích nhất trong <b>cuối tuần</b>."
    ],
    [
@@ -34,7 +34,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "⚽",
-    "We play football and run races. I love playing sports with Dad!",
+    "We play soccer and run races. I love playing sports with Dad!",
     "Bọn tớ đá bóng và chạy đua. Tớ thích chơi thể thao với bố lắm!"
    ],
    [
@@ -68,7 +68,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "📅",
-    "<b>Saturday</b> is my favourite day of the <b>weekend</b>.",
+    "<b>Saturday</b> is my favorite day of the <b>weekend</b>.",
     "<b>Thứ Bảy</b> là ngày tớ thích nhất trong <b>cuối tuần</b>."
    ],
    [
@@ -83,7 +83,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🥞",
-    "Mum makes pancakes for breakfast. They're yummy!",
+    "Mom makes pancakes for breakfast. They're yummy!",
     "Mẹ làm bánh pancake cho bữa sáng. Ngon tuyệt!"
    ],
    [
@@ -113,7 +113,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "⚽",
-    "First, we play football. Dad is the goalkeeper.",
+    "First, we play soccer. Dad is the goalkeeper.",
     "Đầu tiên, bọn tớ đá bóng. Bố làm thủ môn."
    ],
    [
@@ -295,12 +295,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "😋",
-    "It's a coconut cake. It's my favourite!",
+    "It's a coconut cake. It's my favorite!",
     "Đó là bánh dừa. Món tớ thích nhất!"
    ],
    [
     "😴",
-    "Then Grandpa has a nap, and Mum helps Grandma in the kitchen.",
+    "Then Grandpa has a nap, and Mom helps Grandma in the kitchen.",
     "Rồi ông ngủ trưa, còn mẹ giúp bà trong bếp."
    ],
    [
@@ -363,7 +363,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "📖",
-    "On <b>Monday</b> and <b>Tuesday</b>, we have Vietnamese and maths.",
+    "On <b>Monday</b> and <b>Tuesday</b>, we have Vietnamese and math.",
     "Vào <b>thứ Hai</b> và <b>thứ Ba</b>, chúng tớ học Tiếng Việt và Toán."
    ],
    [
@@ -378,7 +378,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🎵",
-    "On <b>Friday</b>, we have music and English. My favourite day!",
+    "On <b>Friday</b>, we have music and English. My favorite day!",
     "Vào <b>thứ Sáu</b>, chúng tớ học Âm nhạc và Tiếng Anh. Ngày tớ thích nhất!"
    ],
    [
@@ -422,7 +422,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "📖",
-    "On <b>Monday</b>, we have Vietnamese and maths.",
+    "On <b>Monday</b>, we have Vietnamese and math.",
     "Vào <b>thứ Hai</b>, bọn tớ học Tiếng Việt và Toán."
    ],
    [
@@ -432,7 +432,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🔢",
-    "On <b>Tuesday</b>, we have maths again. We learn about big numbers.",
+    "On <b>Tuesday</b>, we have math again. We learn about big numbers.",
     "Vào <b>thứ Ba</b>, bọn tớ lại học Toán. Bọn tớ học về số lớn."
    ],
    [
@@ -467,7 +467,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🎵",
-    "On <b>Friday</b>, we have music and English. It's my favourite day!",
+    "On <b>Friday</b>, we have music and English. It's my favorite day!",
     "Vào <b>thứ Sáu</b>, bọn tớ học Âm nhạc và Tiếng Anh. Ngày tớ thích nhất!"
    ],
    [
@@ -497,7 +497,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🏡",
-    "At the <b>weekend</b>, I rest, play and help Mum at home.",
+    "At the <b>weekend</b>, I rest, play and help Mom at home.",
     "<b>Cuối tuần</b>, tớ nghỉ ngơi, vui chơi và giúp mẹ việc nhà."
    ],
    [
@@ -629,7 +629,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "A",
-    "Phew! But wait. Is the maths homework for <b>Thursday</b> too?",
+    "Phew! But wait. Is the math homework for <b>Thursday</b> too?",
     "Phù! Nhưng khoan. Bài tập Toán cũng nộp vào <b>thứ Năm</b> à?"
    ],
    [
@@ -684,7 +684,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "B",
-    "What day is our football match? Do you remember?",
+    "What day is our soccer match? Do you remember?",
     "Trận bóng của mình vào thứ mấy nhỉ? Bạn nhớ không?"
    ],
    [
@@ -722,7 +722,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "📅",
-    "It's <b>Saturday</b> morning. Mum says, \"Time to <b>do housework</b>!\"",
+    "It's <b>Saturday</b> morning. Mom says, \"Time to <b>do housework</b>!\"",
     "Sáng <b>thứ Bảy</b>. Mẹ nói: \"Đến giờ <b>làm việc nhà</b> rồi!\""
    ],
    [
@@ -732,12 +732,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🤔",
-    "\"Can't we do it on <b>Sunday</b>?\" I ask Mum hopefully.",
+    "\"Can't we do it on <b>Sunday</b>?\" I ask Mom hopefully.",
     "\"Mình làm vào <b>Chủ nhật</b> được không ạ?\" Tớ hỏi mẹ với vẻ hy vọng."
    ],
    [
     "👩",
-    "Mum shakes her head. \"No. The house is messy. We start now!\"",
+    "Mom shakes her head. \"No. The house is messy. We start now!\"",
     "Mẹ lắc đầu. \"Không được. Nhà bẩn rồi. Bây giờ bắt đầu thôi!\""
    ],
    [
@@ -752,7 +752,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "😄",
-    "Mum smiles. \"Quick work gets you a free afternoon!\" I'll remember that.",
+    "Mom smiles. \"Quick work gets you a free afternoon!\" I'll remember that.",
     "Mẹ mỉm cười. \"Làm nhanh thì được buổi chiều tự do!\" Tớ sẽ ghi nhớ điều này."
    ]
   ],
@@ -781,7 +781,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "👩",
-    "But at eight o'clock, Mum opens my door. \"Time to <b>do housework</b>!\"",
+    "But at eight o'clock, Mom opens my door. \"Time to <b>do housework</b>!\"",
     "Nhưng lúc tám giờ, mẹ mở cửa phòng tớ. \"Đến giờ <b>làm việc nhà</b> rồi!\""
    ],
    [
@@ -791,12 +791,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🤔",
-    "\"Can't we do it on <b>Sunday</b>?\" I ask Mum.",
+    "\"Can't we do it on <b>Sunday</b>?\" I ask Mom.",
     "\"Mình làm vào <b>Chủ nhật</b> được không ạ?\" Tớ hỏi mẹ."
    ],
    [
     "🙅",
-    "Mum shakes her head. \"No. On <b>Sunday</b>, we visit Grandma.\"",
+    "Mom shakes her head. \"No. On <b>Sunday</b>, we visit Grandma.\"",
     "Mẹ lắc đầu. \"Không được. <b>Chủ nhật</b> nhà mình đi thăm bà.\""
    ],
    [
@@ -816,12 +816,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🤔",
-    "\"Can I do it after lunch?\" I ask. \"I want to play football now.\"",
+    "\"Can I do it after lunch?\" I ask. \"I want to play soccer now.\"",
     "\"Con làm sau bữa trưa được không ạ?\" tớ hỏi. \"Con muốn đi đá bóng bây giờ.\""
    ],
    [
     "👩",
-    "\"No,\" says Mum. \"We start now. Then you're free this afternoon.\"",
+    "\"No,\" says Mom. \"We start now. Then you're free this afternoon.\"",
     "\"Không,\" mẹ nói. \"Mình bắt đầu luôn. Rồi chiều nay con được tự do.\""
    ],
    [
@@ -841,7 +841,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🎵",
-    "Mum puts on some music. We sing as we work.",
+    "Mom puts on some music. We sing as we work.",
     "Mẹ bật nhạc. Cả nhà vừa làm vừa hát."
    ],
    [
@@ -856,7 +856,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🧃",
-    "Mum gives us some cold juice. It tastes so good.",
+    "Mom gives us some cold juice. It tastes so good.",
     "Mẹ cho cả nhà nước ép mát lạnh. Ngon tuyệt."
    ],
    [
@@ -866,12 +866,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "⚽",
-    "I play football with Nam all afternoon.",
+    "I play soccer with Nam all afternoon.",
     "Tớ đá bóng với Nam cả buổi chiều."
    ],
    [
     "😄",
-    "Mum smiles. \"Quick work gets you a free afternoon!\"",
+    "Mom smiles. \"Quick work gets you a free afternoon!\"",
     "Mẹ mỉm cười. \"Làm nhanh thì được buổi chiều tự do!\""
    ],
    [
@@ -904,7 +904,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "📞",
-    "Mum calls Grandma. \"Mum, are you feeling better?\" she asks.",
+    "Mom calls Grandma. \"Mom, are you feeling better?\" she asks.",
     "Mẹ gọi điện cho bà. \"Mẹ có khỏe hơn chưa?\" mẹ hỏi."
    ],
    [
@@ -973,12 +973,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "❓",
-    "\"Can we still go?\" I ask Mum.",
+    "\"Can we still go?\" I ask Mom.",
     "\"Nhà mình vẫn đi được không mẹ?\" tớ hỏi mẹ."
    ],
    [
     "📱",
-    "Mum calls Grandma. \"Mum, are you feeling better?\"",
+    "Mom calls Grandma. \"Mom, are you feeling better?\"",
     "Mẹ gọi điện cho bà. \"Mẹ có đỡ hơn chưa ạ?\""
    ],
    [
@@ -1003,7 +1003,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🍲",
-    "Mum makes some hot chicken soup.",
+    "Mom makes some hot chicken soup.",
     "Mẹ nấu một nồi cháo gà nóng."
    ],
    [
@@ -1278,7 +1278,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "👩",
-    "Mum says, \"No! <b>Friday</b> is your last day. Then the <b>weekend</b> comes!\"",
+    "Mom says, \"No! <b>Friday</b> is your last day. Then the <b>weekend</b> comes!\"",
     "Mẹ nói: \"Không! <b>Thứ Sáu</b> là ngày cuối. Rồi <b>cuối tuần</b> sẽ đến!\""
    ],
    [
@@ -1342,7 +1342,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🏠",
-    "Mum is busy at work, so I help. The house is very messy!",
+    "Mom is busy at work, so I help. The house is very messy!",
     "Mẹ bận đi làm, nên tớ giúp. Nhà bừa bộn lắm!"
    ],
    [
@@ -1367,12 +1367,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🛌",
-    "\"Mum, can I stay home <b>today</b>?\" I ask.",
+    "\"Mom, can I stay home <b>today</b>?\" I ask.",
     "\"Mẹ ơi, <b>hôm nay</b> con ở nhà được không ạ?\" tớ hỏi."
    ],
    [
     "👩",
-    "Mum says, \"No! <b>Friday</b> is your last school day. Then the <b>weekend</b> comes!\"",
+    "Mom says, \"No! <b>Friday</b> is your last school day. Then the <b>weekend</b> comes!\"",
     "Mẹ nói: \"Không được! <b>Thứ Sáu</b> là ngày học cuối. Rồi <b>cuối tuần</b> sẽ đến!\""
    ],
    [
@@ -1460,7 +1460,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "💪",
-    "Gardening is my new favourite <b>weekend</b> activity. Better than <b>do</b>ing <b>housework</b>!",
+    "Gardening is my new favorite <b>weekend</b> activity. Better than <b>do</b>ing <b>housework</b>!",
     "Làm vườn là hoạt động <b>cuối tuần</b> mới tớ thích nhất. Vui hơn <b>làm việc nhà</b> nhiều!"
    ]
   ],
@@ -1489,7 +1489,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "👵",
-    "Grandma is in the kitchen. Mum helps her.",
+    "Grandma is in the kitchen. Mom helps her.",
     "Bà ở trong bếp. Mẹ phụ bà."
    ],
    [
@@ -1584,7 +1584,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "💪",
-    "Gardening is my new favourite <b>weekend</b> activity. It's more fun than <b>doing housework</b>!",
+    "Gardening is my new favorite <b>weekend</b> activity. It's more fun than <b>doing housework</b>!",
     "Làm vườn là hoạt động <b>cuối tuần</b> mới tớ thích nhất. Vui hơn <b>làm việc nhà</b> nhiều!"
    ]
   ]
@@ -1612,12 +1612,12 @@ SPEAK_TASKS("u3", [
    ],
    [
     "👵",
-    "Then I say, \"Mum, can we <b>visit my grandparents</b> today?\"",
+    "Then I say, \"Mom, can we <b>visit my grandparents</b> today?\"",
     "Rồi tớ nói: \"Mẹ, hôm nay mình có thể <b>đến thăm ông bà</b> không ạ?\""
    ],
    [
     "😮",
-    "Mum looks at me. \"Isn't it <b>Thursday</b>? <b>Today</b> isn't the <b>weekend</b>!\"",
+    "Mom looks at me. \"Isn't it <b>Thursday</b>? <b>Today</b> isn't the <b>weekend</b>!\"",
     "Mẹ nhìn tớ. \"Hôm nay là <b>thứ Năm</b> mà? <b>Hôm nay</b> không phải <b>cuối tuần</b>!\""
    ],
    [
@@ -1627,7 +1627,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🏃",
-    "\"Yes!\" says Mum. I grab my bag and run. I'm not late — just in time!",
+    "\"Yes!\" says Mom. I grab my bag and run. I'm not late — just in time!",
     "\"Có!\" mẹ nói. Tớ vớ cặp và chạy. Tớ không muộn — vừa kịp giờ!"
    ],
    [
@@ -1656,7 +1656,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "📅",
-    "On <b>Wednesday</b> night, I watch a long film. I go to bed very late.",
+    "On <b>Wednesday</b> night, I watch a long movie. I go to bed very late.",
     "Tối <b>thứ Tư</b>, tớ xem một bộ phim dài. Tớ đi ngủ rất muộn."
    ],
    [
@@ -1686,17 +1686,17 @@ SPEAK_TASKS("u3", [
    ],
    [
     "⏰",
-    "It's seven o'clock. Mum comes out of her room.",
+    "It's seven o'clock. Mom comes out of her room.",
     "Bảy giờ. Mẹ từ trong phòng bước ra."
    ],
    [
     "👵",
-    "\"Mum, can we <b>visit my grandparents</b> <b>today</b>?\" I ask.",
+    "\"Mom, can we <b>visit my grandparents</b> <b>today</b>?\" I ask.",
     "\"Mẹ ơi, <b>hôm nay</b> mình <b>đến thăm ông bà</b> được không ạ?\" tớ hỏi."
    ],
    [
     "😮",
-    "Mum looks at me. \"Why? It's <b>Thursday</b>. <b>Today</b> isn't the <b>weekend</b>!\"",
+    "Mom looks at me. \"Why? It's <b>Thursday</b>. <b>Today</b> isn't the <b>weekend</b>!\"",
     "Mẹ nhìn tớ. \"Sao thế? Hôm nay là <b>thứ Năm</b>. <b>Hôm nay</b> không phải <b>cuối tuần</b>!\""
    ],
    [
@@ -1706,7 +1706,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🏫",
-    "\"Yes, there is!\" says Mum. \"And you <b>study at school</b> at seven thirty!\"",
+    "\"Yes, there is!\" says Mom. \"And you <b>study at school</b> at seven thirty!\"",
     "\"Có chứ!\" mẹ nói. \"Bảy giờ rưỡi con <b>học ở trường</b> đấy!\""
    ],
    [
@@ -1721,7 +1721,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🥖",
-    "Mum gives me some bread. \"Eat it on the way!\"",
+    "Mom gives me some bread. \"Eat it on the way!\"",
     "Mẹ đưa cho tớ ổ bánh mì. \"Ăn trên đường nhé!\""
    ],
    [
@@ -1741,7 +1741,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🏠",
-    "After school, Mum looks at the house. \"Wow, it's so clean!\"",
+    "After school, Mom looks at the house. \"Wow, it's so clean!\"",
     "Tan học, mẹ nhìn quanh nhà. \"Ồ, sạch quá!\""
    ],
    [

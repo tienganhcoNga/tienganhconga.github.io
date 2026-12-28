@@ -83,7 +83,7 @@ SPEAK_TASKS("u17", [
    ],
    [
     "👋",
-    "Mum waves to me at the door. \"Be careful!\" she says.",
+    "Mom waves to me at the door. \"Be careful!\" she says.",
     "Mẹ vẫy tay chào tớ ở cửa. \"Đi cẩn thận nhé!\" mẹ nói."
    ],
    [
@@ -649,7 +649,7 @@ SPEAK_TASKS("u17", [
    ],
    [
     "👟",
-    "I put on my shoes and tell Mum. She comes with me.",
+    "I put on my shoes and tell Mom. She comes with me.",
     "Tớ đi giày và nói với mẹ. Mẹ đi cùng tớ."
    ],
    [
@@ -679,7 +679,7 @@ SPEAK_TASKS("u17", [
    ],
    [
     "🤝",
-    "Five minutes later, Mum and I meet him there!",
+    "Five minutes later, Mom and I meet him there!",
     "Năm phút sau, mẹ và tớ gặp bạn ấy ở đó!"
    ],
    [
@@ -1494,12 +1494,12 @@ SPEAK_TASKS("u17", [
    ],
    [
     "👭",
-    "Lan and I want to explore the city on foot. Mum says yes!",
+    "Lan and I want to explore the city on foot. Mom says yes!",
     "Lan và tớ muốn đi bộ khám phá thành phố. Mẹ đồng ý!"
    ],
    [
     "🗺️",
-    "Mum gives us a small map. \"Don't go too far!\" she says.",
+    "Mom gives us a small map. \"Don't go too far!\" she says.",
     "Mẹ đưa cho chúng tớ một tấm bản đồ nhỏ. \"Đừng đi xa quá nhé!\" mẹ nói."
    ],
    [
@@ -1741,7 +1741,7 @@ SPEAK_TASKS("u17", [
    ],
    [
     "🏆",
-    "My group gets the most points. We win a box of colour pencils!",
+    "My group gets the most points. We win a box of color pencils!",
     "Nhóm tớ được nhiều điểm nhất. Chúng tớ được thưởng một hộp bút chì màu!"
    ],
    [

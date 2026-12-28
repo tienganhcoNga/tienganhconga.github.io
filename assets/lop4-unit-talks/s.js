@@ -168,7 +168,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "🏠",
-    "At home, I show Mum my star.",
+    "At home, I show Mom my star.",
     "Về nhà, tớ khoe ngôi sao với mẹ."
    ],
    [
@@ -182,7 +182,7 @@ SPEAK_TASKS("s", [
   "type": "show",
   "title": "Fun at Recess",
   "ic": "⚽",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: recess, playground, bell. Starter: play football, play basketball, play hide-and-seek, skip.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: recess, playground, bell. Starter: play soccer, play basketball, play hide-and-seek, skip.",
   "lines": [
    [
     "📢",
@@ -196,7 +196,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "⚽",
-    "Nam and Minh <b>play football</b> near the gate.",
+    "Nam and Minh <b>play soccer</b> near the gate.",
     "Nam và Minh <b>đá bóng</b> gần cổng trường."
    ],
    [
@@ -221,7 +221,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "😄",
-    "Recess is my favourite part of the school day!",
+    "Recess is my favorite part of the school day!",
     "Giờ ra chơi là khoảng thời gian tớ thích nhất trong ngày!"
    ]
   ],
@@ -236,7 +236,7 @@ SPEAK_TASKS("s", [
   "group": "s-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: recess, playground, bell. Starter: play football, play basketball, play hide-and-seek, skip.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: recess, playground, bell. Starter: play soccer, play basketball, play hide-and-seek, skip.",
   "lines": [
    [
     "📢",
@@ -245,7 +245,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "📖",
-    "It's nine o'clock, and we're in our maths lesson.",
+    "It's nine o'clock, and we're in our math lesson.",
     "Bây giờ là chín giờ, bọn tớ đang học toán."
    ],
    [
@@ -265,7 +265,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "⚽",
-    "Nam and Minh take a ball. They <b>play football</b> near the gate.",
+    "Nam and Minh take a ball. They <b>play soccer</b> near the gate.",
     "Nam và Minh lấy quả bóng. Hai bạn <b>đá bóng</b> gần cổng trường."
    ],
    [
@@ -345,7 +345,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "😄",
-    "Recess is my favourite part of the school day!",
+    "Recess is my favorite part of the school day!",
     "Giờ ra chơi là khoảng thời gian tớ thích nhất trong ngày!"
    ]
   ]
@@ -368,7 +368,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "👨‍👩‍👧",
-    "Mum and Dad say \"<b>Goodbye</b>!\" at the school gate. I wave.",
+    "Mom and Dad say \"<b>Goodbye</b>!\" at the school gate. I wave.",
     "Bố và mẹ nói \"<b>Tạm biệt</b>!\" ở cổng trường. Tớ vẫy tay."
    ],
    [
@@ -432,7 +432,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "🛵",
-    "Mum and Dad take me to school on the motorbike.",
+    "Mom and Dad take me to school on the motorbike.",
     "Bố mẹ chở tớ đến trường bằng xe máy."
    ],
    [
@@ -442,12 +442,12 @@ SPEAK_TASKS("s", [
    ],
    [
     "👨‍👩‍👧",
-    "Mum and Dad say \"<b>Goodbye</b>!\" at the gate.",
+    "Mom and Dad say \"<b>Goodbye</b>!\" at the gate.",
     "Bố và mẹ nói \"<b>Tạm biệt</b>!\" ở cổng trường."
    ],
    [
     "👋",
-    "I wave and say, \"<b>Goodbye</b>, Mum! <b>Goodbye</b>, Dad!\"",
+    "I wave and say, \"<b>Goodbye</b>, Mom! <b>Goodbye</b>, Dad!\"",
     "Tớ vẫy tay và nói: \"<b>Tạm biệt</b> mẹ! <b>Tạm biệt</b> bố!\""
    ],
    [
@@ -684,12 +684,12 @@ SPEAK_TASKS("s", [
    ],
    [
     "B",
-    "That's true! Do you like football?",
+    "That's true! Do you like soccer?",
     "Đúng thật! Bạn có thích bóng đá không?"
    ],
    [
     "A",
-    "No, I don't. But my friend Nam loves football.",
+    "No, I don't. But my friend Nam loves soccer.",
     "Không, tớ không thích. Nhưng bạn Nam của tớ mê bóng đá lắm."
    ],
    [
@@ -731,9 +731,9 @@ SPEAK_TASKS("s", [
  },
  {
   "type": "show",
-  "title": "Football or Basketball?",
+  "title": "Soccer or Basketball?",
   "ic": "🏀",
-  "tip": "Từ cũ: but, really, together. Starter: play football, play basketball, skip, play hide-and-seek. Có câu hỏi và phủ định.",
+  "tip": "Từ cũ: but, really, together. Starter: play soccer, play basketball, skip, play hide-and-seek. Có câu hỏi và phủ định.",
   "lines": [
    [
     "📢",
@@ -742,12 +742,12 @@ SPEAK_TASKS("s", [
    ],
    [
     "⚽",
-    "\"Let's <b>play football</b>!\" says Nam at the door.",
+    "\"Let's <b>play soccer</b>!\" says Nam at the door.",
     "\"Mình <b>đá bóng</b> nhé!\" Nam nói ngay ở cửa."
    ],
    [
     "🏀",
-    "Lan shakes her head. \"I don't want to play football.\"",
+    "Lan shakes her head. \"I don't want to play soccer.\"",
     "Lan lắc đầu. \"Tớ không muốn đá bóng.\""
    ],
    [
@@ -772,7 +772,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "🔔",
-    "The bell rings too soon! We didn't play football after all.",
+    "The bell rings too soon! We didn't play soccer after all.",
     "Tiếng chuông vang lên quá sớm! Rốt cuộc bọn tớ không đá bóng."
    ]
   ],
@@ -782,12 +782,12 @@ SPEAK_TASKS("s", [
  },
  {
   "type": "show",
-  "title": "Football or Basketball?",
+  "title": "Soccer or Basketball?",
   "ic": "🏀",
   "group": "s-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: but, really, together. Starter: play football, play basketball, skip, play hide-and-seek. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: but, really, together. Starter: play soccer, play basketball, skip, play hide-and-seek. Có câu hỏi và phủ định.",
   "lines": [
    [
     "📢",
@@ -801,12 +801,12 @@ SPEAK_TASKS("s", [
    ],
    [
     "⚽",
-    "\"Let's <b>play football</b>!\" says Nam at the door.",
+    "\"Let's <b>play soccer</b>!\" says Nam at the door.",
     "\"Mình <b>đá bóng</b> nhé!\" Nam nói ngay ở cửa."
    ],
    [
     "🏀",
-    "Lan shakes her head. \"I don't want to <b>play football</b>.\"",
+    "Lan shakes her head. \"I don't want to <b>play soccer</b>.\"",
     "Lan lắc đầu. \"Tớ không muốn <b>đá bóng</b>.\""
    ],
    [
@@ -891,12 +891,12 @@ SPEAK_TASKS("s", [
    ],
    [
     "⚽",
-    "We didn't <b>play football</b> after all.",
+    "We didn't <b>play soccer</b> after all.",
     "Rốt cuộc bọn tớ không <b>đá bóng</b>."
    ],
    [
     "🤝",
-    "\"Can we <b>play football</b> tomorrow?\" asks Nam. \"Yes!\" we all say.",
+    "\"Can we <b>play soccer</b> tomorrow?\" asks Nam. \"Yes!\" we all say.",
     "\"Mai mình <b>đá bóng</b> được không?\" Nam hỏi. \"Được!\" cả bọn đồng thanh."
    ]
   ]
@@ -915,7 +915,7 @@ SPEAK_TASKS("s", [
     "Lan"
    ]
   },
-  "tip": "Hội thoại hai bạn. Từ cũ: good at, want to, together. Starter: play hide-and-seek, play football, skip, play basketball. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại hai bạn. Từ cũ: good at, want to, together. Starter: play hide-and-seek, play soccer, skip, play basketball. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -924,12 +924,12 @@ SPEAK_TASKS("s", [
    ],
    [
     "B",
-    "Hmm, I don't really like hiding. Can we <b>play football</b>?",
+    "Hmm, I don't really like hiding. Can we <b>play soccer</b>?",
     "Hmm, tớ không thích trốn lắm. Mình <b>đá bóng</b> được không?"
    ],
    [
     "A",
-    "I'm not very good at football. What about <b>skipping</b>?",
+    "I'm not very good at soccer. What about <b>skipping</b>?",
     "Tớ không giỏi đá bóng lắm. Thế <b>nhảy dây</b> thì sao?"
    ],
    [
@@ -954,7 +954,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "B",
-    "And maybe <b>play football</b> after? I want to practise!",
+    "And maybe <b>play soccer</b> after? I want to practice!",
     "Rồi sau đó mình <b>đá bóng</b> nhé? Tớ muốn tập luyện!"
    ]
   ],
@@ -979,7 +979,7 @@ SPEAK_TASKS("s", [
   "group": "s-5",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Hội thoại hai bạn. Từ cũ: good at, want to, together. Starter: play hide-and-seek, play football, skip, play basketball. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Hội thoại hai bạn. Từ cũ: good at, want to, together. Starter: play hide-and-seek, play soccer, skip, play basketball. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -988,12 +988,12 @@ SPEAK_TASKS("s", [
    ],
    [
     "B",
-    "Hmm, I don't really like hiding. Can we <b>play football</b>?",
+    "Hmm, I don't really like hiding. Can we <b>play soccer</b>?",
     "Hmm, tớ không thích trốn lắm. Mình <b>đá bóng</b> được không?"
    ],
    [
     "A",
-    "Football? I'm not very good at football.",
+    "Soccer? I'm not very good at soccer.",
     "Bóng đá á? Tớ không giỏi đá bóng lắm."
    ],
    [
@@ -1003,7 +1003,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "A",
-    "Thanks, but the boys from 4B are on the football field.",
+    "Thanks, but the boys from 4B are on the soccer field.",
     "Cảm ơn, nhưng mấy bạn lớp 4B đang ở sân bóng rồi."
    ],
    [
@@ -1088,7 +1088,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "B",
-    "Thanks! And maybe <b>play football</b> after school? I want to practise!",
+    "Thanks! And maybe <b>play soccer</b> after school? I want to practice!",
     "Cảm ơn bạn! Tan học mình <b>đá bóng</b> nhé? Tớ muốn tập luyện!"
    ],
    [
@@ -1604,7 +1604,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "🏠",
-    "At home, I tell Mum about the test. She gives me a hug.",
+    "At home, I tell Mom about the test. She gives me a hug.",
     "Về nhà, tớ kể với mẹ về bài kiểm tra. Mẹ ôm tớ thật chặt."
    ],
    [
@@ -1623,7 +1623,7 @@ SPEAK_TASKS("s", [
   "type": "show",
   "title": "Goodbye, Miss Hoa!",
   "ic": "👋",
-  "tip": "Bài tổng hợp. Từ cũ: last day, holiday, bell. Starter: goodbye, See you later, hello, open/close your book, listen, write, play football, skip. Có câu phủ định và câu hỏi.",
+  "tip": "Bài tổng hợp. Từ cũ: last day, vacation, bell. Starter: goodbye, See you later, hello, open/close your book, listen, write, play soccer, skip. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1637,7 +1637,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "⚽",
-    "At recess, we <b>play football</b> and <b>skip</b> for the last time this year.",
+    "At recess, we <b>play soccer</b> and <b>skip</b> for the last time this year.",
     "Giờ ra chơi, bọn tớ <b>đá bóng</b> và <b>nhảy dây</b> lần cuối trong năm nay."
    ],
    [
@@ -1657,7 +1657,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "😊",
-    "Miss Hoa smiles. \"<b>See you later</b>! Have a great holiday!\"",
+    "Miss Hoa smiles. \"<b>See you later</b>! Have a great vacation!\"",
     "Cô Hoa mỉm cười. \"<b>Hẹn gặp lại</b>! Nghỉ hè thật vui nhé!\""
    ],
    [
@@ -1677,7 +1677,7 @@ SPEAK_TASKS("s", [
   "group": "s-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: last day, holiday, bell. Starter: goodbye, See you later, hello, open/close your book, listen, write, play football, skip. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: last day, vacation, bell. Starter: goodbye, See you later, hello, open/close your book, listen, write, play soccer, skip. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1711,7 +1711,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "⚽",
-    "At recess, we <b>play football</b> and <b>skip</b> for the last time this year.",
+    "At recess, we <b>play soccer</b> and <b>skip</b> for the last time this year.",
     "Giờ ra chơi, bọn tớ <b>đá bóng</b> và <b>nhảy dây</b> lần cuối trong năm nay."
    ],
    [
@@ -1766,7 +1766,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "😊",
-    "Miss Hoa smiles. \"<b>See you later</b>! Have a great holiday!\"",
+    "Miss Hoa smiles. \"<b>See you later</b>! Have a great vacation!\"",
     "Cô Hoa mỉm cười. \"<b>Hẹn gặp lại</b>! Nghỉ hè thật vui nhé!\""
    ],
    [
@@ -1781,7 +1781,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "🚶",
-    "I walk home slowly with Mum.",
+    "I walk home slowly with Mom.",
     "Tớ chậm rãi đi bộ về nhà với mẹ."
    ],
    [

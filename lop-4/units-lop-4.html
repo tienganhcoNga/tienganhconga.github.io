@@ -143,9 +143,9 @@ window.L4_PLAN=[
 window.L4_SPEAK={r1:'Speaking 1',r2:'Speaking 2',r3:'Speaking 3',r4:'Speaking 4',r5:'Speaking 5',r6:'Speaking 6',r7:'Speaking 7',r8:'Speaking 8',r9:'Speaking 9',r10:'Big Show'};
 </script>
 <script src="../assets/steps.js?v=20261202cheer"></script>
-<script src="../assets/lop4-words.js?v=20261218class"></script>
+<script src="../assets/lop4-words.js?v=20261229us"></script>
 <script src="../assets/lop4-dialogues.js?v=20261205story"></script>
-<script src="../assets/lop4-unit-talks.js?v=20261218ic"></script>
+<script src="../assets/lop4-unit-talks.js?v=20261229us"></script>
 <script src="../assets/word-games.js?v=20261216fx"></script>
 <script>
 (function(){
@@ -237,7 +237,7 @@ function dict(){
   return '<div class="u-head"><span class="u-ic" aria-hidden="true">📒</span><div><div class="u-n">Word list</div><h2>Tất cả từ vựng</h2><div class="u-vi">'+all.length+' từ của cả năm. Gõ tiếng Anh hoặc tiếng Việt để tìm, bấm vào từ để nghe.</div></div></div>'+
   '<div class="block"><div class="dict-bar"><input id="dq" type="search" placeholder="Tìm từ… (vd: hospital, thứ Hai)" autocomplete="off" aria-label="Tìm từ"><span class="muted" id="dn"></span></div>'+
   '<div class="dict" id="dict">'+all.map(function(x){
-    return '<button class="d-row" type="button" data-say="'+esc(x.w[1])+'" data-f="'+esc((x.w[1]+" "+x.w[2]).toLowerCase())+'"><span class="ic" aria-hidden="true">'+icon(x.w[0])+'</span><span><b>'+esc(x.w[1])+'</b><small>'+esc(x.w[2])+'</small></span><span class="u">'+esc(U[x.id].n)+'</span></button>';
+    return '<button class="d-row" type="button" data-say="'+esc(x.w[1])+'" data-f="'+esc((x.w[1]+ukT(x.w[1],1)+" "+x.w[2]).toLowerCase())+'"><span class="ic" aria-hidden="true">'+icon(x.w[0])+'</span><span><b>'+esc(x.w[1])+ukT(x.w[1])+'</b><small>'+esc(x.w[2])+'</small></span><span class="u">'+esc(U[x.id].n)+'</span></button>';
   }).join("")+'</div></div>';
 }
 function filterDict(q){
@@ -254,7 +254,7 @@ var KID=window.KID, STEP=null;
 var STEP_INFO={words:{k:"words",ic:"📚",t:"Words",say:"Tap a word and listen!",vi:"Bấm vào từ để nghe"},pats:{k:"pats",ic:"💬",t:"Say",say:"Listen and say the sentences!",vi:"Nghe rồi nói theo các mẫu câu"},
   dlg:{k:"dlg",ic:"🗣️",t:"Talk",say:"Listen to the dialogue. Then act it out!",vi:"Nghe hội thoại rồi đóng vai"},
   dlg2:{k:"dlg",ic:"🗣️",t:"Talk",say:"Let's speak! Listen first, then say it.",vi:"Cùng nói nào: nghe mẫu trước rồi nói theo"},play:{k:"play",ic:"🎮",t:"Play",say:"Let's play with the words!",vi:"Cùng chơi với từ"},
-  hwk:{k:"hwk",ic:"🏠",t:"Home",say:"Homework time! Let's practise at home.",vi:"Bài tập về nhà"},
+  hwk:{k:"hwk",ic:"🏠",t:"Home",say:"Homework time! Let's practice at home.",vi:"Bài tập về nhà"},
   rev:{k:"rev",ic:"🌟",t:"Review",say:"Great job! Let's review and talk!",vi:"Ôn tập nói"}};
 /* 🌟 Review: Unit 3, 5, 7… 19 và 20 chứa luôn bài Ôn tập nói (on-tap-noi.html?embed#rN), không còn mục Ôn tập nói riêng trên menu */
 var REV={u3:"r1",u5:"r2",u7:"r3",u9:"r4",u11:"r5",u13:"r6",u15:"r7",u17:"r8",u19:"r9",u20:"r10"};
@@ -271,10 +271,10 @@ function unitView(id){
   STEP=KID.use([STEP_INFO.words,STEP_INFO.pats,dl?(UT[id]?STEP_INFO.dlg2:STEP_INFO.dlg):null,STEP_INFO.play,STEP_INFO.hwk,REV[id]?STEP_INFO.rev:null],STEP);
   return '<div class="u-head"><span class="u-ic" aria-hidden="true">'+u.ic+'</span><div><div class="u-n">'+esc(u.n)+'</div><h2>'+esc(u.en)+viT(u.vi)+'</h2><div class="u-vi">'+u.w.length+' words</div></div></div>'+'<div class="goal">🎯 <b>After this unit, I can say:</b>'+viT('Học xong Unit này con nói được:',1)+' '+u.p.map(function(p){return '<i>'+esc(p[0].split(" – ")[0])+'</i>'}).join(" · ")+'</div>'+
   KID.bar()+
-  KID.panel("words",{id:"wordsBlock",extra:'<button class="btn all" type="button" id="playWords" aria-label="Listen to all">🔊 All</button>',body:'<div class="words">'+u.w.map(function(w){return '<button class="word" type="button" data-t="'+esc(w[1])+'"><span class="ic" aria-hidden="true">'+icon(w[0])+'</span><span class="w">'+esc(w[1])+'</span>'+viT(w[2])+'</button>'}).join("")+'</div>'})+
+  KID.panel("words",{id:"wordsBlock",extra:'<button class="btn all" type="button" id="playWords" aria-label="Listen to all">🔊 All</button>',body:'<div class="words">'+u.w.map(function(w){return '<button class="word" type="button" data-t="'+esc(w[1])+'"><span class="ic" aria-hidden="true">'+icon(w[0])+'</span><span class="w">'+esc(w[1])+ukT(w[1])+'</span>'+viT(w[2])+'</button>'}).join("")+'</div>'})+
   KID.panel("pats",{extra:'<button class="btn all" type="button" id="playPat" aria-label="Listen to all">🔊 All</button>',body:'<div class="pats">'+u.p.map(function(p){return '<button class="pat" type="button" data-t="'+esc(p[0])+'"><span class="say" aria-hidden="true">'+SPK+'</span><span><span class="q">'+esc(p[0])+'</span>'+viT(p[1])+'</span></button>'}).join("")+'</div>'})+
   KID.panel("dlg",dl?{id:"dlgBlock",body:dl}:null)+
-  KID.panel("play",{cls:"game-wrap",body:'<div class="gtabs" role="tablist">'+[["spell","✍️ Write the word"]].concat(window.WordGames?WordGames.list(false,{sentences:u.p.map(function(p){return p[0]})}).map(function(g){return [g[0],g[1]+" "+g[2]]}):[]).map(function(x){var m=/^(\S+)\s+(.*)$/.exec(x[1]);return '<button class="chip gt" type="button" data-game="'+x[0]+'" aria-pressed="'+(G.type===x[0])+'"><span class="e" aria-hidden="true">'+m[1]+'</span><small>'+esc(m[2])+'</small></button>'}).join("")+'</div><div class="game" id="game" aria-live="polite"></div>'+(sp?'<div class="sp-link"><span class="e" aria-hidden="true">🎤</span><p><b>Speaking time!</b> After this unit, practise with <b>'+esc(SPK_N[sp])+'</b>: use the words from all the units you have learnt.'+viT('Học xong Unit này, con ôn nói với bài '+SPK_N[sp]+': gom từ của tất cả các Unit đã học.')+'</p><a class="btn primary" href="on-tap-noi.html#'+sp+'">Go to '+esc(SPK_N[sp])+' →</a></div>':'')})+
+  KID.panel("play",{cls:"game-wrap",body:'<div class="gtabs" role="tablist">'+[["spell","✍️ Write the word"]].concat(window.WordGames?WordGames.list(false,{sentences:u.p.map(function(p){return p[0]})}).map(function(g){return [g[0],g[1]+" "+g[2]]}):[]).map(function(x){var m=/^(\S+)\s+(.*)$/.exec(x[1]);return '<button class="chip gt" type="button" data-game="'+x[0]+'" aria-pressed="'+(G.type===x[0])+'"><span class="e" aria-hidden="true">'+m[1]+'</span><small>'+esc(m[2])+'</small></button>'}).join("")+'</div><div class="game" id="game" aria-live="polite"></div>'+(sp?'<div class="sp-link"><span class="e" aria-hidden="true">🎤</span><p><b>Speaking time!</b> After this unit, practice with <b>'+esc(SPK_N[sp])+'</b>: use the words from all the units you have learnt.'+viT('Học xong Unit này, con ôn nói với bài '+SPK_N[sp]+': gom từ của tất cả các Unit đã học.')+'</p><a class="btn primary" href="on-tap-noi.html#'+sp+'">Go to '+esc(SPK_N[sp])+' →</a></div>':'')})+
   KID.panel("hwk",{body:hwFrame(id)})+
   KID.panel("rev",REV[id]?{body:revFrame(id)}:null)+
   '<div class="u-nav">'+(prev?'<a class="btn" href="#'+prev+'">← '+esc(label(prev))+'</a>':'<a class="btn" href="#lo-trinh">← 🗺️ Lộ trình</a>')+(next?'<a class="btn primary" href="#'+next+'">'+esc(label(next))+' →</a>':'')+'</div>';
@@ -323,6 +323,8 @@ function dRun(di,mine,btn){
   })();
 }
 
+/* từ Anh – Anh trong ngoặc (L4.uk), chỉ để giới thiệu */
+function ukT(w,raw){var k=(L4.uk||{})[w];return !k?"":raw?" "+k:' <small style="font-weight:600;opacity:.65">('+esc(k)+')</small>'}
 /* trò chơi: 8 câu mỗi lượt */
 function newGame(){
   if(window.WordGames){WordGames.stop();if(WordGames.has(G.type)){WordGames.start(G.type,$("#game"),{u:U[G.id],speak:speak,icon:icon,esc:esc,viT:viT,shuffle:shuffle,KID:KID,SPK:SPK});return}}
@@ -438,7 +440,7 @@ window.addEventListener("hashchange",function(){route();var m=$("#unit");if(m&&d
 </script>
 <script src="../assets/pin.js?v=20261127e"></script>
 <script src="../assets/voice.js?v=20261127stop"></script>
-<script src="../assets/bilingual.js?v=20261202nat"></script>
+<script src="../assets/bilingual.js?v=20261229us"></script>
 <script src="../assets/kidnav.js?v=20261128hero"></script>
 <script src="../assets/flags.js?v=20261205a"></script>
 </body>

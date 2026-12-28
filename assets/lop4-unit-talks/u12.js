@@ -3,33 +3,33 @@
 SPEAK_TASKS("u12", [
  {
   "type": "show",
-  "title": "Mum Is a Nurse",
+  "title": "Mom Is a Nurse",
   "ic": "👩‍⚕️",
   "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: hospital, help, work. Unit 12: nurse, doctor, hospital, actor, office, office worker.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my mum's job as a nurse.",
+    "Today, I'm going to tell you about my mom's job as a nurse.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về nghề y tá của mẹ tớ."
    ],
    [
     "👩‍⚕️",
-    "My mum is a <b>nurse</b>. She works at the city <b>hospital</b>.",
+    "My mom is a <b>nurse</b>. She works at the city <b>hospital</b>.",
     "Mẹ tớ là <b>y tá</b>. Mẹ làm việc tại <b>bệnh viện</b> thành phố."
    ],
    [
     "🏥",
-    "Mum gets up at six o'clock and goes to the <b>hospital</b> at seven.",
+    "Mom gets up at six o'clock and goes to the <b>hospital</b> at seven.",
     "Mẹ dậy lúc sáu giờ và đến <b>bệnh viện</b> lúc bảy giờ."
    ],
    [
     "👩‍⚕️",
-    "At the <b>hospital</b>, Mum helps the <b>doctors</b> and takes care of the patients.",
+    "At the <b>hospital</b>, Mom helps the <b>doctors</b> and takes care of the patients.",
     "Ở <b>bệnh viện</b>, mẹ giúp các <b>bác sĩ</b> và chăm sóc bệnh nhân."
    ],
    [
     "👩‍⚕️",
-    "Mum is a great <b>nurse</b>. All the patients like her because she is so kind.",
+    "Mom is a great <b>nurse</b>. All the patients like her because she is so kind.",
     "Mẹ là <b>y tá</b> giỏi. Tất cả bệnh nhân đều thích mẹ vì mẹ rất tốt bụng."
    ],
    [
@@ -39,12 +39,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "😊",
-    "Mum comes home at six in the evening. She is tired but always happy.",
+    "Mom comes home at six in the evening. She is tired but always happy.",
     "Mẹ về nhà lúc sáu giờ tối. Mẹ mệt nhưng luôn vui vẻ."
    ],
    [
     "🌟",
-    "I want to be a <b>nurse</b> one day too. I want to help people, just like Mum!",
+    "I want to be a <b>nurse</b> one day too. I want to help people, just like Mom!",
     "Tớ cũng muốn trở thành <b>y tá</b> một ngày. Tớ muốn giúp đỡ mọi người, giống mẹ!"
    ]
   ],
@@ -54,7 +54,7 @@ SPEAK_TASKS("u12", [
  },
  {
   "type": "show",
-  "title": "Mum Is a Nurse",
+  "title": "Mom Is a Nurse",
   "ic": "👩‍⚕️",
   "group": "u12-0",
   "level": "🌿 Level 2",
@@ -63,17 +63,17 @@ SPEAK_TASKS("u12", [
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my mum's job as a nurse.",
+    "Today, I'm going to tell you about my mom's job as a nurse.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về nghề y tá của mẹ tớ."
    ],
    [
     "👩‍⚕️",
-    "My mum is a <b>nurse</b>. She works at the city <b>hospital</b>.",
+    "My mom is a <b>nurse</b>. She works at the city <b>hospital</b>.",
     "Mẹ tớ là <b>y tá</b>. Mẹ làm việc ở <b>bệnh viện</b> thành phố."
    ],
    [
     "⏰",
-    "Mum gets up at six o'clock every morning.",
+    "Mom gets up at six o'clock every morning.",
     "Sáng nào mẹ cũng dậy lúc sáu giờ."
    ],
    [
@@ -93,7 +93,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "👨‍⚕️",
-    "Mum helps the <b>doctors</b>, and she takes care of the patients.",
+    "Mom helps the <b>doctors</b>, and she takes care of the patients.",
     "Mẹ giúp các <b>bác sĩ</b> và chăm sóc bệnh nhân."
    ],
    [
@@ -123,12 +123,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "👴",
-    "Last week, an old man was very sick. Mum looked after him every day.",
+    "Last week, an old man was very sick. Mom looked after him every day.",
     "Tuần trước, có một ông cụ ốm nặng. Ngày nào mẹ cũng chăm sóc ông."
    ],
    [
     "💌",
-    "Now he's much better. He gave Mum a thank-you card.",
+    "Now he's much better. He gave Mom a thank-you card.",
     "Bây giờ ông đã khỏe hơn nhiều. Ông tặng mẹ một tấm thiệp cảm ơn."
    ],
    [
@@ -138,12 +138,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "😄",
-    "The children laughed and laughed. Mum laughed too!",
+    "The children laughed and laughed. Mom laughed too!",
     "Các bạn nhỏ cười mãi. Mẹ cũng cười!"
    ],
    [
     "🌆",
-    "Mum comes home at six in the evening. She's tired but always happy.",
+    "Mom comes home at six in the evening. She's tired but always happy.",
     "Sáu giờ tối mẹ về nhà. Mẹ mệt nhưng lúc nào cũng vui vẻ."
    ],
    [
@@ -158,7 +158,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🤕",
-    "Mum also teaches me how to clean a small cut.",
+    "Mom also teaches me how to clean a small cut.",
     "Mẹ còn dạy tớ cách rửa một vết đứt tay nhỏ."
    ],
    [
@@ -168,7 +168,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🌟",
-    "I want to be a <b>nurse</b> one day too. I want to help people, just like Mum!",
+    "I want to be a <b>nurse</b> one day too. I want to help people, just like Mom!",
     "Sau này tớ cũng muốn làm <b>y tá</b>. Tớ muốn giúp đỡ mọi người, giống như mẹ!"
    ]
   ]
@@ -216,7 +216,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🌾",
-    "Uncle Hung is my favourite person. He loves his <b>farm</b> and his work!",
+    "Uncle Hung is my favorite person. He loves his <b>farm</b> and his work!",
     "Chú Hùng là người tớ yêu quý nhất. Chú yêu <b>nông trại</b> và công việc của mình!"
    ]
   ],
@@ -340,7 +340,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🌾",
-    "Uncle Hung is my favourite uncle. He loves his <b>farm</b> and his work!",
+    "Uncle Hung is my favorite uncle. He loves his <b>farm</b> and his work!",
     "Chú Hùng là người chú tớ quý nhất. Chú yêu <b>trang trại</b> và công việc của mình!"
    ]
   ]
@@ -363,7 +363,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🎭",
-    "She watches movies and says the actors' words out loud. She practises every day!",
+    "She watches movies and says the actors' words out loud. She practices every day!",
     "Bạn ấy xem phim và nói to những câu thoại của diễn viên. Bạn ấy luyện tập mỗi ngày!"
    ],
    [
@@ -378,17 +378,17 @@ SPEAK_TASKS("u12", [
    ],
    [
     "👩‍⚕️",
-    "Lan's mum is a <b>nurse</b>. \"Don't you want to be a <b>nurse</b>?\" asks her mum.",
+    "Lan's mom is a <b>nurse</b>. \"Don't you want to be a <b>nurse</b>?\" asks her mom.",
     "Mẹ của Lan là <b>y tá</b>. \"Con không muốn làm <b>y tá</b> à?\" mẹ bạn ấy hỏi."
    ],
    [
     "🎭",
-    "\"No, Mum! I want to be an <b>actor</b>! That's my dream!\" Lan says firmly.",
+    "\"No, Mom! I want to be an <b>actor</b>! That's my dream!\" Lan says firmly.",
     "\"Không, mẹ ơi! Con muốn làm <b>diễn viên</b>! Đó là mơ ước của con!\" Lan nói dứt khoát."
    ],
    [
     "🌟",
-    "Lan's mum smiles. She knows Lan's acting is truly amazing. She's proud!",
+    "Lan's mom smiles. She knows Lan's acting is truly amazing. She's proud!",
     "Mẹ Lan mỉm cười. Bà biết diễn xuất của Lan thực sự tuyệt vời. Bà tự hào!"
    ]
   ],
@@ -417,12 +417,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "📺",
-    "She watches films and says the <b>actors'</b> words out loud.",
+    "She watches movies and says the <b>actors'</b> words out loud.",
     "Bạn ấy xem phim rồi nói to theo lời thoại của các <b>diễn viên</b>."
    ],
    [
     "🗣️",
-    "She practises in front of the mirror every day!",
+    "She practices in front of the mirror every day!",
     "Ngày nào bạn ấy cũng tập trước gương!"
    ],
    [
@@ -472,22 +472,22 @@ SPEAK_TASKS("u12", [
    ],
    [
     "💪",
-    "After that, Lan practises at home every evening with her mum.",
+    "After that, Lan practices at home every evening with her mom.",
     "Sau đó, tối nào Lan cũng tập ở nhà với mẹ."
    ],
    [
     "👩‍⚕️",
-    "Lan's mum is a real <b>nurse</b>! She shows Lan how <b>nurses</b> talk to patients.",
+    "Lan's mom is a real <b>nurse</b>! She shows Lan how <b>nurses</b> talk to patients.",
     "Mẹ Lan là một <b>y tá</b> thật! Mẹ chỉ cho Lan cách các <b>y tá</b> nói chuyện với bệnh nhân."
    ],
    [
     "😊",
-    "\"Maybe you can be a <b>nurse</b> like me one day,\" says her mum with a smile.",
+    "\"Maybe you can be a <b>nurse</b> like me one day,\" says her mom with a smile.",
     "\"Biết đâu sau này con cũng làm <b>y tá</b> giống mẹ,\" mẹ bạn ấy mỉm cười nói."
    ],
    [
     "🎭",
-    "\"Mum, I love <b>nurses</b>, but I want to be an <b>actor</b>! That's my dream!\" says Lan.",
+    "\"Mom, I love <b>nurses</b>, but I want to be an <b>actor</b>! That's my dream!\" says Lan.",
     "\"Mẹ ơi, con quý các <b>y tá</b> lắm, nhưng con muốn làm <b>diễn viên</b>! Đó là ước mơ của con!\" Lan nói."
    ],
    [
@@ -507,12 +507,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "😊",
-    "Lan's mum is in the front row. She has happy tears in her eyes.",
+    "Lan's mom is in the front row. She has happy tears in her eyes.",
     "Mẹ Lan ngồi ở hàng ghế đầu. Mắt mẹ rưng rưng vì hạnh phúc."
    ],
    [
     "💖",
-    "Lan's mum knows Lan's acting is truly amazing. She's so proud!",
+    "Lan's mom knows Lan's acting is truly amazing. She's so proud!",
     "Mẹ Lan biết Lan diễn thật sự tuyệt vời. Mẹ tự hào lắm!"
    ]
   ]
@@ -530,17 +530,17 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🏥",
-    "I visit Mum at the <b>hospital</b>. I see many people in white coats.",
+    "I visit Mom at the <b>hospital</b>. I see many people in white coats.",
     "Tớ đến thăm mẹ ở <b>bệnh viện</b>. Tớ thấy nhiều người mặc áo trắng."
    ],
    [
     "🤔",
-    "\"Is that person a <b>doctor</b> or a <b>nurse</b>?\" I ask Mum.",
+    "\"Is that person a <b>doctor</b> or a <b>nurse</b>?\" I ask Mom.",
     "\"Người đó là <b>bác sĩ</b> hay <b>y tá</b>?\" Tớ hỏi mẹ."
    ],
    [
     "👩‍⚕️",
-    "\"She's a <b>doctor</b>. <b>Nurses</b> wear a different colour. That man is a <b>nurse</b>.\"",
+    "\"She's a <b>doctor</b>. <b>Nurses</b> wear a different color. That man is a <b>nurse</b>.\"",
     "\"Cô ấy là <b>bác sĩ</b>. <b>Y tá</b> mặc màu khác. Người đàn ông kia là <b>y tá</b>.\""
    ],
    [
@@ -550,7 +550,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "👩‍⚕️",
-    "\"Yes, it's hard,\" says Mum. \"But <b>doctors</b> and <b>nurses</b> love helping people.\"",
+    "\"Yes, it's hard,\" says Mom. \"But <b>doctors</b> and <b>nurses</b> love helping people.\"",
     "\"Vâng, vất vả lắm,\" mẹ nói. \"Nhưng <b>bác sĩ</b> và <b>y tá</b> yêu việc giúp đỡ mọi người.\""
    ],
    [
@@ -560,7 +560,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "😊",
-    "\"The <b>hospital</b> needs everyone,\" says Mum. \"Even the cleaners!\" True, Mum!",
+    "\"The <b>hospital</b> needs everyone,\" says Mom. \"Even the cleaners!\" True, Mom!",
     "\"<b>Bệnh viện</b> cần tất cả mọi người,\" mẹ nói. \"Kể cả người lau dọn!\" Đúng vậy mẹ ơi!"
    ]
   ],
@@ -584,7 +584,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🏥",
-    "On Saturday, I visit Mum at the <b>hospital</b>. She's a <b>nurse</b> there.",
+    "On Saturday, I visit Mom at the <b>hospital</b>. She's a <b>nurse</b> there.",
     "Thứ Bảy, tớ đến <b>bệnh viện</b> thăm mẹ. Mẹ là <b>y tá</b> ở đó."
    ],
    [
@@ -599,12 +599,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🤔",
-    "\"Is that lady a <b>doctor</b> or a <b>nurse</b>?\" I ask Mum.",
+    "\"Is that lady a <b>doctor</b> or a <b>nurse</b>?\" I ask Mom.",
     "\"Cô kia là <b>bác sĩ</b> hay <b>y tá</b> hả mẹ?\" tớ hỏi mẹ."
    ],
    [
     "👩‍⚕️",
-    "\"She's a <b>doctor</b>. <b>Nurses</b> wear blue here,\" says Mum.",
+    "\"She's a <b>doctor</b>. <b>Nurses</b> wear blue here,\" says Mom.",
     "\"Cô ấy là <b>bác sĩ</b>. Ở đây <b>y tá</b> mặc màu xanh,\" mẹ nói."
    ],
    [
@@ -619,7 +619,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "😊",
-    "Mum laughs. \"No! Men can be <b>nurses</b> too, and women can be <b>doctors</b>.\"",
+    "Mom laughs. \"No! Men can be <b>nurses</b> too, and women can be <b>doctors</b>.\"",
     "Mẹ cười. \"Không đâu! Đàn ông cũng làm <b>y tá</b> được, và phụ nữ cũng làm <b>bác sĩ</b> được.\""
    ],
    [
@@ -629,7 +629,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "💪",
-    "\"Yes, it's hard,\" says Mum. \"But <b>doctors</b> and <b>nurses</b> love helping people.\"",
+    "\"Yes, it's hard,\" says Mom. \"But <b>doctors</b> and <b>nurses</b> love helping people.\"",
     "\"Ừ, vất vả lắm,\" mẹ nói. \"Nhưng <b>bác sĩ</b> và <b>y tá</b> thích giúp đỡ mọi người.\""
    ],
    [
@@ -644,7 +644,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🔑",
-    "\"No, he isn't. He's a guard. He keeps the <b>hospital</b> safe,\" says Mum.",
+    "\"No, he isn't. He's a guard. He keeps the <b>hospital</b> safe,\" says Mom.",
     "\"Không phải. Chú ấy là bảo vệ. Chú giữ an toàn cho <b>bệnh viện</b>,\" mẹ nói."
    ],
    [
@@ -654,7 +654,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🤔",
-    "\"Are they <b>doctors</b>?\" \"No, they're <b>office workers</b>. They help families,\" says Mum.",
+    "\"Are they <b>doctors</b>?\" \"No, they're <b>office workers</b>. They help families,\" says Mom.",
     "\"Họ là <b>bác sĩ</b> ạ?\" \"Không, họ là <b>nhân viên văn phòng</b>. Họ giúp người nhà bệnh nhân,\" mẹ nói."
    ],
    [
@@ -674,17 +674,17 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🧹",
-    "\"The <b>hospital</b> needs everyone,\" says Mum. \"Even the cleaners!\"",
+    "\"The <b>hospital</b> needs everyone,\" says Mom. \"Even the cleaners!\"",
     "\"<b>Bệnh viện</b> cần tất cả mọi người,\" mẹ nói. \"Cả các cô lao công nữa!\""
    ],
    [
     "🍱",
-    "Then Mum eats her lunch. \"Thank you, darling!\" she says.",
+    "Then Mom eats her lunch. \"Thank you, darling!\" she says.",
     "Rồi mẹ ăn cơm trưa. \"Cảm ơn con yêu!\" mẹ nói."
    ],
    [
     "😊",
-    "Now I know lots of <b>hospital</b> jobs. Mum is right. The <b>hospital</b> needs everyone!",
+    "Now I know lots of <b>hospital</b> jobs. Mom is right. The <b>hospital</b> needs everyone!",
     "Giờ tớ biết nhiều nghề ở <b>bệnh viện</b> rồi. Mẹ nói đúng. <b>Bệnh viện</b> cần tất cả mọi người!"
    ]
   ]
@@ -831,7 +831,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "👩‍⚕️",
-    "\"And my mum is a <b>nurse</b>,\" says Lan. \"But now I want to be a <b>farmer</b>!\"",
+    "\"And my mom is a <b>nurse</b>,\" says Lan. \"But now I want to be a <b>farmer</b>!\"",
     "\"Còn mẹ cháu là <b>y tá</b>,\" Lan nói. \"Nhưng giờ cháu muốn làm <b>nông dân</b>!\""
    ],
    [
@@ -884,7 +884,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🏭",
-    "Nam says, \"My mum is a <b>worker</b>. She works at a <b>factory</b> near the river.\"",
+    "Nam says, \"My mom is a <b>worker</b>. She works at a <b>factory</b> near the river.\"",
     "Nam nói: \"Mẹ con là <b>công nhân</b>. Mẹ làm ở <b>nhà máy</b> gần sông.\""
    ],
    [
@@ -933,7 +933,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "👩‍🏫",
-    "Miss Hoa asks, \"Where does your dad work? Where does your mum work?\"",
+    "Miss Hoa asks, \"Where does your dad work? Where does your mom work?\"",
     "Cô Hoa hỏi: \"Bố các em làm ở đâu? Mẹ các em làm ở đâu?\""
    ],
    [
@@ -953,7 +953,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🏭",
-    "Nam says, \"My mum is a <b>worker</b>. She works at a <b>factory</b> near the river.\"",
+    "Nam says, \"My mom is a <b>worker</b>. She works at a <b>factory</b> near the river.\"",
     "Nam nói: \"Mẹ con là <b>công nhân</b>. Mẹ làm ở một <b>nhà máy</b> gần sông.\""
    ],
    [
@@ -1051,7 +1051,7 @@ SPEAK_TASKS("u12", [
   "lines": [
    [
     "A",
-    "Lan, what does your mum do? Is she a <b>nurse</b> or a <b>doctor</b>?",
+    "Lan, what does your mom do? Is she a <b>nurse</b> or a <b>doctor</b>?",
     "Lan, mẹ của bạn làm gì? Bà ấy là <b>y tá</b> hay <b>bác sĩ</b>?"
    ],
    [
@@ -1061,7 +1061,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "A",
-    "My dad is an <b>actor</b> in Britain. And my mum is an <b>office worker</b> here.",
+    "My dad is an <b>actor</b> in Britain. And my mom is an <b>office worker</b> here.",
     "Bố tớ là <b>diễn viên</b> ở nước Anh. Mẹ tớ là <b>nhân viên văn phòng</b> ở đây."
    ],
    [
@@ -1115,7 +1115,7 @@ SPEAK_TASKS("u12", [
   "lines": [
    [
     "A",
-    "Lan, what does your mum do? Is she a <b>nurse</b> or a <b>doctor</b>?",
+    "Lan, what does your mom do? Is she a <b>nurse</b> or a <b>doctor</b>?",
     "Lan ơi, mẹ bạn làm nghề gì? Mẹ bạn là <b>y tá</b> hay <b>bác sĩ</b>?"
    ],
    [
@@ -1150,12 +1150,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "B",
-    "Cool! I want to watch it! And your mum?",
+    "Cool! I want to watch it! And your mom?",
     "Hay quá! Tớ muốn xem! Còn mẹ bạn?"
    ],
    [
     "A",
-    "My mum is an <b>office worker</b> here in Viet Nam.",
+    "My mom is an <b>office worker</b> here in Viet Nam.",
     "Mẹ tớ là <b>nhân viên văn phòng</b> ở Việt Nam."
    ],
    [
@@ -1165,7 +1165,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "A",
-    "Yes, she does. Her <b>office</b> is in a tall building in the city centre.",
+    "Yes, she does. Her <b>office</b> is in a tall building in the city center.",
     "Có. <b>Văn phòng</b> của mẹ ở một tòa nhà cao giữa trung tâm thành phố."
    ],
    [
@@ -1215,7 +1215,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "A",
-    "Your mum helps sick people, and your dad keeps people safe. Cool!",
+    "Your mom helps sick people, and your dad keeps people safe. Cool!",
     "Mẹ bạn giúp người ốm, còn bố bạn giữ an toàn cho mọi người. Tuyệt thật!"
    ],
    [
@@ -1248,7 +1248,7 @@ SPEAK_TASKS("u12", [
   "lines": [
    [
     "A",
-    "Minh, is your mum a <b>doctor</b>?",
+    "Minh, is your mom a <b>doctor</b>?",
     "Minh, mẹ của bạn là <b>bác sĩ</b> à?"
    ],
    [
@@ -1283,7 +1283,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "B",
-    "A <b>farmer</b>! Does he grow rice? My mum's <b>nursing home</b> buys vegetables from local <b>farmers</b>!",
+    "A <b>farmer</b>! Does he grow rice? My mom's <b>nursing home</b> buys vegetables from local <b>farmers</b>!",
     "<b>Nông dân</b>! Bố bạn có trồng lúa không? <b>Viện dưỡng lão</b> của mẹ tớ mua rau từ <b>nông dân</b> địa phương!"
    ]
   ],
@@ -1312,7 +1312,7 @@ SPEAK_TASKS("u12", [
   "lines": [
    [
     "A",
-    "Minh, is your mum a <b>doctor</b>?",
+    "Minh, is your mom a <b>doctor</b>?",
     "Minh ơi, mẹ bạn là <b>bác sĩ</b> à?"
    ],
    [
@@ -1352,7 +1352,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "A",
-    "What does your mum do there?",
+    "What does your mom do there?",
     "Mẹ bạn làm gì ở đó?"
    ],
    [
@@ -1397,7 +1397,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "B",
-    "Really? My mum's <b>nursing home</b> buys vegetables from local <b>farmers</b>!",
+    "Really? My mom's <b>nursing home</b> buys vegetables from local <b>farmers</b>!",
     "Thật à? <b>Viện dưỡng lão</b> chỗ mẹ tớ mua rau của <b>nông dân</b> quanh đây đấy!"
    ],
    [
@@ -1422,7 +1422,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "A",
-    "Wow! So my dad's vegetables go to your mum's <b>nursing home</b>!",
+    "Wow! So my dad's vegetables go to your mom's <b>nursing home</b>!",
     "Ồ! Vậy là rau của bố tớ được chở đến <b>viện dưỡng lão</b> chỗ mẹ bạn!"
    ],
    [
@@ -1569,7 +1569,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "💼",
-    "And my mum is an <b>office worker</b>. She works in an <b>office</b> in the city.",
+    "And my mom is an <b>office worker</b>. She works in an <b>office</b> in the city.",
     "Còn mẹ tớ là <b>nhân viên văn phòng</b>. Mẹ làm ở một <b>văn phòng</b> trong thành phố."
    ],
    [
@@ -1608,7 +1608,7 @@ SPEAK_TASKS("u12", [
   "type": "show",
   "title": "Different Jobs, Same Street",
   "ic": "🏘️",
-  "tip": "Bài tổng hợp. Từ cũ: street (u11), neighbour. Unit 12: actor, farmer, nurse, office worker, policeman, doctor, factory worker, factory, farm, hospital, nursing home, office. Có câu phủ định và câu hỏi.",
+  "tip": "Bài tổng hợp. Từ cũ: street (u11), neighbor. Unit 12: actor, farmer, nurse, office worker, policeman, doctor, factory worker, factory, farm, hospital, nursing home, office. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1632,12 +1632,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "👩‍⚕️",
-    "\"Is your mum a <b>nurse</b>?\" Tom asks me. \"No, she's an <b>office worker</b>,\" I say.",
+    "\"Is your mom a <b>nurse</b>?\" Tom asks me. \"No, she's an <b>office worker</b>,\" I say.",
     "\"Mẹ bạn có phải <b>y tá</b> không?\" Tom hỏi tớ. \"Không, mẹ tớ là <b>nhân viên văn phòng</b>,\" tớ nói."
    ],
    [
     "💼",
-    "Mum works in an <b>office</b> in the city. She isn't a <b>doctor</b> or a <b>farmer</b>.",
+    "Mom works in an <b>office</b> in the city. She isn't a <b>doctor</b> or a <b>farmer</b>.",
     "Mẹ làm ở một <b>văn phòng</b> trong thành phố. Mẹ không phải <b>bác sĩ</b> hay <b>nông dân</b>."
    ],
    [
@@ -1662,7 +1662,7 @@ SPEAK_TASKS("u12", [
   "group": "u12-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: street (u11), neighbour. Unit 12: actor, farmer, nurse, office worker, policeman, doctor, factory worker, factory, farm, hospital, nursing home, office. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: street (u11), neighbor. Unit 12: actor, farmer, nurse, office worker, policeman, doctor, factory worker, factory, farm, hospital, nursing home, office. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1676,7 +1676,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🌅",
-    "Every morning, I watch my neighbours go to work.",
+    "Every morning, I watch my neighbors go to work.",
     "Sáng nào tớ cũng nhìn hàng xóm đi làm."
    ],
    [
@@ -1711,12 +1711,12 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🤔",
-    "\"Is your mum a <b>nurse</b>?\" Tom asks me. \"No, she's an <b>office worker</b>,\" I say.",
+    "\"Is your mom a <b>nurse</b>?\" Tom asks me. \"No, she's an <b>office worker</b>,\" I say.",
     "\"Mẹ bạn có phải <b>y tá</b> không?\" Tom hỏi tớ. \"Không, mẹ tớ là <b>nhân viên văn phòng</b>,\" tớ nói."
    ],
    [
     "💼",
-    "Mum works in an <b>office</b> in the city. She isn't a <b>doctor</b> or a <b>farmer</b>.",
+    "Mom works in an <b>office</b> in the city. She isn't a <b>doctor</b> or a <b>farmer</b>.",
     "Mẹ làm ở một <b>văn phòng</b> trong thành phố. Mẹ không phải <b>bác sĩ</b> hay <b>nông dân</b>."
    ],
    [
@@ -1741,7 +1741,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🔦",
-    "It's very dark. Everyone comes outside with torches.",
+    "It's very dark. Everyone comes outside with flashlights.",
     "Trời tối om. Mọi người cầm đèn pin ra ngoài."
    ],
    [
@@ -1766,7 +1766,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "💖",
-    "After that night, my neighbours feel like one big family.",
+    "After that night, my neighbors feel like one big family.",
     "Sau đêm đó, hàng xóm phố tớ như một gia đình lớn."
    ],
    [

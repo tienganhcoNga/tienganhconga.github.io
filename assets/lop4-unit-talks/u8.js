@@ -5,7 +5,7 @@ SPEAK_TASKS("u8", [
   "type": "show",
   "title": "I Want to Be a Singer",
   "ic": "🎤",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: can (u5), music (u7). Unit 8: singer, English teacher, favourite, because, IT, PE.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: can (u5), music (u7). Unit 8: singer, English teacher, favorite, because, IT, PE.",
   "lines": [
    [
     "📢",
@@ -14,7 +14,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🎤",
-    "My <b>favourite</b> subject is music. I love to sing every day.",
+    "My <b>favorite</b> subject is music. I love to sing every day.",
     "<b>Môn học yêu thích</b> của tớ là Âm nhạc. Tớ thích hát mỗi ngày."
    ],
    [
@@ -29,12 +29,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "👩‍🏫",
-    "My <b>English teacher</b> says, \"Your singing is wonderful! Keep practising.\"",
+    "My <b>English teacher</b> says, \"Your singing is wonderful! Keep practicing.\"",
     "<b>Giáo viên Tiếng Anh</b> của tớ nói: \"Giọng hát của em tuyệt vời! Hãy tiếp tục luyện tập.\""
    ],
    [
     "🎹",
-    "I practise singing every evening. I also practise the piano.",
+    "I practice singing every evening. I also practice the piano.",
     "Tớ luyện hát mỗi buổi tối. Tớ cũng luyện đàn pi-a-nô."
    ],
    [
@@ -44,7 +44,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🌟",
-    "Mum says every great <b>singer</b> starts small. I will work hard for my dream!",
+    "Mom says every great <b>singer</b> starts small. I will work hard for my dream!",
     "Mẹ nói mọi <b>ca sĩ</b> giỏi đều bắt đầu từ nhỏ. Tớ sẽ cố gắng vì mơ ước của mình!"
    ]
   ],
@@ -59,7 +59,7 @@ SPEAK_TASKS("u8", [
   "group": "u8-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: can (u5), music (u7). Unit 8: singer, English teacher, favourite, because, IT, PE.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: can (u5), music (u7). Unit 8: singer, English teacher, favorite, because, IT, PE.",
   "lines": [
    [
     "📢",
@@ -68,7 +68,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🎤",
-    "My <b>favourite</b> subject is music. I love to sing every day.",
+    "My <b>favorite</b> subject is music. I love to sing every day.",
     "<b>Môn học yêu thích</b> của tớ là Âm nhạc. Ngày nào tớ cũng thích hát."
    ],
    [
@@ -108,7 +108,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🎹",
-    "I practise every evening. Mum plays the piano for me.",
+    "I practice every evening. Mom plays the piano for me.",
     "Tối nào tớ cũng tập. Mẹ đệm đàn pi-a-nô cho tớ."
    ],
    [
@@ -123,7 +123,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "👕",
-    "On the day of the contest, I wear my <b>favourite</b> blue shirt.",
+    "On the day of the contest, I wear my <b>favorite</b> blue shirt.",
     "Ngày thi, tớ mặc chiếc áo xanh <b>yêu thích</b>."
    ],
    [
@@ -153,7 +153,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "👩‍🏫",
-    "My <b>English teacher</b> says, \"Your singing is wonderful! Keep practising.\"",
+    "My <b>English teacher</b> says, \"Your singing is wonderful! Keep practicing.\"",
     "<b>Cô giáo Tiếng Anh</b> nói: \"Em hát hay lắm! Cứ tiếp tục luyện tập nhé.\""
    ],
    [
@@ -163,7 +163,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "👩",
-    "Mum says every great <b>singer</b> starts small.",
+    "Mom says every great <b>singer</b> starts small.",
     "Mẹ nói <b>ca sĩ</b> giỏi nào cũng bắt đầu từ những bước nhỏ."
    ],
    [
@@ -177,7 +177,7 @@ SPEAK_TASKS("u8", [
   "type": "show",
   "title": "Our English Teacher",
   "ic": "👩‍🏫",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: school (u6), days (u7). Unit 8: English teacher, maths teacher, favourite, because, IT, PE.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: school (u6), days (u7). Unit 8: English teacher, math teacher, favorite, because, IT, PE.",
   "lines": [
    [
     "📢",
@@ -201,17 +201,17 @@ SPEAK_TASKS("u8", [
    ],
    [
     "📚",
-    "Our <b>maths teacher</b> is Mr Nam. He is very patient and explains everything clearly.",
+    "Our <b>math teacher</b> is Mr Nam. He is very patient and explains everything clearly.",
     "<b>Giáo viên Toán</b> của bọn tớ là thầy Nam. Thầy ấy rất kiên nhẫn và giải thích rõ ràng."
    ],
    [
     "👩‍🏫",
-    "My <b>favourite</b> teacher is Miss Hoa. <b>Because</b> she makes English exciting!",
+    "My <b>favorite</b> teacher is Miss Hoa. <b>Because</b> she makes English exciting!",
     "Giáo viên <b>yêu thích</b> của tớ là cô Hoa. <b>Vì</b> cô ấy làm cho Tiếng Anh thú vị!"
    ],
    [
     "🤸",
-    "Mr Nam teaches both <b>maths</b> and <b>PE</b> at our school. He's very busy!",
+    "Mr Nam teaches both <b>math</b> and <b>PE</b> at our school. He's very busy!",
     "Thầy Nam dạy cả <b>Toán</b> và <b>Giáo dục thể chất</b> ở trường tớ. Thầy ấy rất bận!"
    ],
    [
@@ -231,7 +231,7 @@ SPEAK_TASKS("u8", [
   "group": "u8-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: school (u6), days (u7). Unit 8: English teacher, maths teacher, favourite, because, IT, PE.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: school (u6), days (u7). Unit 8: English teacher, math teacher, favorite, because, IT, PE.",
   "lines": [
    [
     "📢",
@@ -275,7 +275,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "➗",
-    "Our <b>maths teacher</b> is Mr Nam. He's very patient.",
+    "Our <b>math teacher</b> is Mr Nam. He's very patient.",
     "<b>Thầy giáo Toán</b> của bọn tớ là thầy Nam. Thầy rất kiên nhẫn."
    ],
    [
@@ -305,7 +305,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "⭐",
-    "I like all my teachers, but my <b>favourite</b> teacher is Miss Hoa.",
+    "I like all my teachers, but my <b>favorite</b> teacher is Miss Hoa.",
     "Thầy cô nào tớ cũng quý, nhưng cô giáo tớ <b>yêu thích</b> nhất là cô Hoa."
    ],
    [
@@ -347,18 +347,18 @@ SPEAK_TASKS("u8", [
  },
  {
   "type": "show",
-  "title": "IT Is My Favourite",
+  "title": "IT Is My Favorite",
   "ic": "💻",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: computer room (u6), draw (u5). Unit 8: IT, PE, favourite, because, singer, painter.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: computer room (u6), draw (u5). Unit 8: IT, PE, favorite, because, singer, painter.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my favourite subject.",
+    "Today, I'm going to tell you about my favorite subject.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về môn học yêu thích của tớ."
    ],
    [
     "💻",
-    "My <b>favourite</b> subject is <b>IT</b>. I love using computers!",
+    "My <b>favorite</b> subject is <b>IT</b>. I love using computers!",
     "<b>Môn học yêu thích</b> của tớ là <b>Tin học</b>. Tớ thích dùng máy tính lắm!"
    ],
    [
@@ -383,7 +383,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "💡",
-    "<b>Because</b> <b>IT</b> and <b>PE</b> are both my <b>favourite</b> subjects, school is never boring!",
+    "<b>Because</b> <b>IT</b> and <b>PE</b> are both my <b>favorite</b> subjects, school is never boring!",
     "<b>Vì</b> <b>Tin học</b> và <b>Giáo dục thể chất</b> đều là <b>môn học yêu thích</b>, trường học không bao giờ nhàm chán!"
    ],
    [
@@ -398,21 +398,21 @@ SPEAK_TASKS("u8", [
  },
  {
   "type": "show",
-  "title": "IT Is My Favourite",
+  "title": "IT Is My Favorite",
   "ic": "💻",
   "group": "u8-2",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: computer room (u6), draw (u5). Unit 8: IT, PE, favourite, because, singer, painter.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: computer room (u6), draw (u5). Unit 8: IT, PE, favorite, because, singer, painter.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my favourite subject.",
+    "Today, I'm going to tell you about my favorite subject.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về môn học yêu thích của tớ."
    ],
    [
     "💻",
-    "My <b>favourite</b> subject is <b>IT</b>. I love using computers!",
+    "My <b>favorite</b> subject is <b>IT</b>. I love using computers!",
     "<b>Môn học yêu thích</b> của tớ là <b>Tin học</b>. Tớ thích dùng máy tính lắm!"
    ],
    [
@@ -437,7 +437,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "⌨️",
-    "First, I practise typing. I can type fast now!",
+    "First, I practice typing. I can type fast now!",
     "Đầu tiên, tớ tập gõ phím. Giờ tớ gõ nhanh lắm rồi!"
    ],
    [
@@ -452,7 +452,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🌈",
-    "I choose bright colours for the rocket and the stars.",
+    "I choose bright colors for the rocket and the stars.",
     "Tớ chọn những màu thật tươi cho tên lửa và các ngôi sao."
    ],
    [
@@ -492,7 +492,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "💡",
-    "<b>Because</b> <b>IT</b> and <b>PE</b> are both my <b>favourite</b> subjects, school is always fun!",
+    "<b>Because</b> <b>IT</b> and <b>PE</b> are both my <b>favorite</b> subjects, school is always fun!",
     "<b>Vì</b> <b>Tin học</b> và <b>Giáo dục thể chất</b> đều là <b>môn học yêu thích</b> của tớ, nên đi học lúc nào cũng vui!"
    ],
    [
@@ -502,7 +502,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🎮",
-    "I play a maths game and practise typing.",
+    "I play a math game and practice typing.",
     "Tớ chơi trò chơi Toán và tập gõ phím."
    ],
    [
@@ -519,18 +519,18 @@ SPEAK_TASKS("u8", [
  },
  {
   "type": "show",
-  "title": "The Maths Question",
+  "title": "The Math Question",
   "ic": "➗",
-  "tip": "Từ cũ: maths (u7), friend, help. Unit 8: maths teacher, favourite, why, because, English teacher. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: math (u7), friend, help. Unit 8: math teacher, favorite, why, because, English teacher. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about struggling with maths.",
+    "Today, I'm going to tell you about struggling with math.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về lần tớ gặp khó khăn với môn Toán."
    ],
    [
     "➗",
-    "Maths is not my <b>favourite</b> subject. It's very hard sometimes.",
+    "Math is not my <b>favorite</b> subject. It's very hard sometimes.",
     "Toán không phải <b>môn học yêu thích</b> của tớ. Đôi khi môn đó rất khó."
    ],
    [
@@ -540,7 +540,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤔",
-    "I go to the <b>maths teacher</b>. \"Why don't I understand?\" I ask.",
+    "I go to the <b>math teacher</b>. \"Why don't I understand?\" I ask.",
     "Tớ đến gặp <b>giáo viên Toán</b>. \"<b>Tại sao</b> con không hiểu ạ?\" Tớ hỏi."
    ],
    [
@@ -555,12 +555,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "➗",
-    "\"Is maths your <b>favourite</b>?\" the teacher asks. \"Not yet!\" I say. He laughs.",
+    "\"Is math your <b>favorite</b>?\" the teacher asks. \"Not yet!\" I say. He laughs.",
     "\"Toán có phải <b>môn yêu thích</b> của em không?\" Thầy hỏi. \"Chưa phải ạ!\" Tớ nói. Thầy cười."
    ],
    [
     "😄",
-    "But today I answer question seven correctly. Maybe I do like maths a little!",
+    "But today I answer question seven correctly. Maybe I do like math a little!",
     "Nhưng hôm nay tớ trả lời đúng câu số bảy. Có lẽ tớ cũng hơi thích Toán một chút!"
    ]
   ],
@@ -570,26 +570,26 @@ SPEAK_TASKS("u8", [
  },
  {
   "type": "show",
-  "title": "The Maths Question",
+  "title": "The Math Question",
   "ic": "➗",
   "group": "u8-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: maths (u7), friend, help. Unit 8: maths teacher, favourite, why, because, English teacher. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: math (u7), friend, help. Unit 8: math teacher, favorite, why, because, English teacher. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about struggling with maths.",
+    "Today, I'm going to tell you about struggling with math.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về lần tớ gặp khó khăn với môn Toán."
    ],
    [
     "➗",
-    "Maths isn't my <b>favourite</b> subject. It's very hard sometimes.",
+    "Math isn't my <b>favorite</b> subject. It's very hard sometimes.",
     "Toán không phải <b>môn học yêu thích</b> của tớ. Đôi khi khó lắm."
    ],
    [
     "📝",
-    "Today, our <b>maths teacher</b>, Mr Nam, gives us ten questions.",
+    "Today, our <b>math teacher</b>, Mr Nam, gives us ten questions.",
     "Hôm nay, <b>thầy giáo Toán</b>, thầy Nam, cho bọn tớ mười câu hỏi."
    ],
    [
@@ -614,7 +614,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤔",
-    "But then I think, \"Asking is OK.\" So I go to the <b>maths teacher</b>.",
+    "But then I think, \"Asking is OK.\" So I go to the <b>math teacher</b>.",
     "Nhưng rồi tớ nghĩ: \"Hỏi thì có sao đâu.\" Thế là tớ lên gặp <b>thầy giáo Toán</b>."
    ],
    [
@@ -659,41 +659,41 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤔",
-    "\"Is maths your <b>favourite</b> now?\" he asks. \"Not yet!\" I say. He laughs.",
+    "\"Is math your <b>favorite</b> now?\" he asks. \"Not yet!\" I say. He laughs.",
     "\"Giờ Toán là <b>môn yêu thích</b> của em chưa?\" thầy hỏi. \"Chưa ạ!\" tớ nói. Thầy bật cười."
    ],
    [
     "🎨",
-    "\"What's your <b>favourite</b> subject, then?\" \"Art!\" I say.",
+    "\"What's your <b>favorite</b> subject, then?\" \"Art!\" I say.",
     "\"Thế <b>môn yêu thích</b> của em là gì?\" \"Mĩ thuật ạ!\" tớ nói."
    ],
    [
     "👨‍🏫",
-    "\"<b>Why</b>?\" he asks. \"<b>Because</b> I can use lots of colours!\"",
+    "\"<b>Why</b>?\" he asks. \"<b>Because</b> I can use lots of colors!\"",
     "\"<b>Tại sao</b>?\" thầy hỏi. \"<b>Vì</b> con được dùng thật nhiều màu ạ!\""
    ],
    [
     "😄",
-    "\"Maths can be colourful too,\" he says. \"Next time, let's draw the questions!\"",
+    "\"Math can be colorful too,\" he says. \"Next time, let's draw the questions!\"",
     "\"Toán cũng có thể nhiều màu mà,\" thầy nói. \"Lần sau mình vẽ đề bài ra nhé!\""
    ],
    [
     "🏠",
-    "At home, I tell Mum all about question seven.",
+    "At home, I tell Mom all about question seven.",
     "Về nhà, tớ kể cho mẹ nghe chuyện câu số bảy."
    ],
    [
     "😄",
-    "Maybe I do like maths a little!",
+    "Maybe I do like math a little!",
     "Có lẽ tớ cũng hơi thích Toán một chút!"
    ]
   ]
  },
  {
   "type": "show",
-  "title": "Minh Wants to Be a Footballer",
+  "title": "Minh Wants to Be a Soccer Player",
   "ic": "⚽",
-  "tip": "Từ cũ: play football (s), can (u5). Unit 8: footballer, singer, painter, favourite, why, because, PE, English teacher. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: play soccer (s), can (u5). Unit 8: soccer player, singer, painter, favorite, why, because, PE, English teacher. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -702,12 +702,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "⚽",
-    "Minh's <b>favourite</b> subject is <b>PE</b>. He loves playing football every day!",
+    "Minh's <b>favorite</b> subject is <b>PE</b>. He loves playing soccer every day!",
     "<b>Môn học yêu thích</b> của Minh là <b>Giáo dục thể chất</b>. Bạn ấy thích đá bóng mỗi ngày!"
    ],
    [
     "⚽",
-    "Minh wants to be a <b>footballer</b>. \"<b>Why</b>?\" I ask. \"<b>Because</b> I love the game!\"",
+    "Minh wants to be a <b>soccer player</b>. \"<b>Why</b>?\" I ask. \"<b>Because</b> I love the game!\"",
     "Minh muốn trở thành <b>cầu thủ bóng đá</b>. \"<b>Tại sao</b>?\" Tớ hỏi. \"<b>Vì</b> tớ yêu môn bóng đá!\""
    ],
    [
@@ -717,12 +717,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤔",
-    "\"Isn't it hard to become a <b>footballer</b>?\" I ask. \"Yes, but I practise every day.\"",
+    "\"Isn't it hard to become a <b>soccer player</b>?\" I ask. \"Yes, but I practice every day.\"",
     "\"Trở thành <b>cầu thủ</b> không khó à?\" Tớ hỏi. \"Khó, nhưng tớ luyện tập mỗi ngày.\""
    ],
    [
     "🎤",
-    "I don't want to be a <b>footballer</b>. My dream is different — I want to be a <b>singer</b>!",
+    "I don't want to be a <b>soccer player</b>. My dream is different — I want to be a <b>singer</b>!",
     "Tớ không muốn trở thành <b>cầu thủ</b>. Mơ ước của tớ khác — tớ muốn trở thành <b>ca sĩ</b>!"
    ],
    [
@@ -742,12 +742,12 @@ SPEAK_TASKS("u8", [
  },
  {
   "type": "show",
-  "title": "Minh Wants to Be a Footballer",
+  "title": "Minh Wants to Be a Soccer Player",
   "ic": "⚽",
   "group": "u8-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: play football (s), can (u5). Unit 8: footballer, singer, painter, favourite, why, because, PE, English teacher. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: play soccer (s), can (u5). Unit 8: soccer player, singer, painter, favorite, why, because, PE, English teacher. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -756,7 +756,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "⚽",
-    "Minh's <b>favourite</b> subject is <b>PE</b>. He loves playing football every day!",
+    "Minh's <b>favorite</b> subject is <b>PE</b>. He loves playing soccer every day!",
     "<b>Môn học yêu thích</b> của Minh là <b>Giáo dục thể chất</b>. Ngày nào bạn ấy cũng mê đá bóng!"
    ],
    [
@@ -776,27 +776,27 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🙋",
-    "Minh says, \"I want to be a <b>footballer</b>!\"",
+    "Minh says, \"I want to be a <b>soccer player</b>!\"",
     "Minh nói: \"Con muốn làm <b>cầu thủ bóng đá</b>!\""
    ],
    [
     "🤔",
-    "After class, I ask him, \"<b>Why</b> a <b>footballer</b>?\"",
+    "After class, I ask him, \"<b>Why</b> a <b>soccer player</b>?\"",
     "Tan lớp, tớ hỏi bạn ấy: \"<b>Tại sao</b> lại là <b>cầu thủ</b>?\""
    ],
    [
     "⚽",
-    "\"<b>Because</b> I love the game!\" he says. \"And my dad plays football too.\"",
+    "\"<b>Because</b> I love the game!\" he says. \"And my dad plays soccer too.\"",
     "\"<b>Vì</b> tớ mê bóng đá!\" bạn ấy nói. \"Mà bố tớ cũng chơi bóng nữa.\""
    ],
    [
     "🤔",
-    "\"Isn't it hard to become a <b>footballer</b>?\" I ask.",
+    "\"Isn't it hard to become a <b>soccer player</b>?\" I ask.",
     "\"Làm <b>cầu thủ</b> không khó à?\" tớ hỏi."
    ],
    [
     "💪",
-    "\"Yes, but I practise every day after school,\" Minh says.",
+    "\"Yes, but I practice every day after school,\" Minh says.",
     "\"Khó chứ, nhưng ngày nào tan học tớ cũng tập,\" Minh nói."
    ],
    [
@@ -806,7 +806,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "😊",
-    "Then Minh asks me, \"What about you? Do you want to be a <b>footballer</b> too?\"",
+    "Then Minh asks me, \"What about you? Do you want to be a <b>soccer player</b> too?\"",
     "Rồi Minh hỏi tớ: \"Còn bạn? Bạn có muốn làm <b>cầu thủ</b> không?\""
    ],
    [
@@ -831,7 +831,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🏟️",
-    "On Saturday, I watch Minh's football match.",
+    "On Saturday, I watch Minh's soccer match.",
     "Thứ Bảy, tớ đi xem Minh đá bóng."
    ],
    [
@@ -846,7 +846,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤝",
-    "\"You're a great <b>singer</b>,\" Minh says. \"And you're a great <b>footballer</b>!\" I say.",
+    "\"You're a great <b>singer</b>,\" Minh says. \"And you're a great <b>soccer player</b>!\" I say.",
     "\"Bạn đúng là <b>ca sĩ</b> giỏi,\" Minh nói. \"Còn bạn là <b>cầu thủ</b> giỏi!\" tớ nói."
    ],
    [
@@ -865,7 +865,7 @@ SPEAK_TASKS("u8", [
   "type": "show",
   "title": "The Art Exhibition",
   "ic": "🎨",
-  "tip": "Từ cũ: art room (u6), draw (u5). Unit 8: painter, favourite, why, because, English teacher, IT. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: art room (u6), draw (u5). Unit 8: painter, favorite, why, because, English teacher, IT. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -884,7 +884,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🎨",
-    "\"Art is my <b>favourite</b> <b>subject</b>. I draw every day at home too,\" says Nam.",
+    "\"Art is my <b>favorite</b> <b>subject</b>. I draw every day at home too,\" says Nam.",
     "\"Mĩ thuật là <b>môn học yêu thích</b> của tớ. Tớ vẽ mỗi ngày ở nhà nữa,\" Nam nói."
    ],
    [
@@ -894,7 +894,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤔",
-    "\"Is art your <b>favourite</b> too?\" Nam asks me. \"No, it isn't. I prefer <b>IT</b>,\" I say.",
+    "\"Is art your <b>favorite</b> too?\" Nam asks me. \"No, it isn't. I prefer <b>IT</b>,\" I say.",
     "\"Mĩ thuật cũng là <b>môn yêu thích</b> của bạn à?\" Nam hỏi tớ. \"Không. Tớ thích <b>Tin học</b> hơn,\" tớ nói."
    ],
    [
@@ -919,7 +919,7 @@ SPEAK_TASKS("u8", [
   "group": "u8-5",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: art room (u6), draw (u5). Unit 8: painter, favourite, why, because, English teacher, IT. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: art room (u6), draw (u5). Unit 8: painter, favorite, why, because, English teacher, IT. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -943,7 +943,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "😮",
-    "I look at it for a long time. The colours are beautiful.",
+    "I look at it for a long time. The colors are beautiful.",
     "Tớ ngắm bức tranh rất lâu. Màu sắc đẹp quá."
    ],
    [
@@ -958,7 +958,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🏠",
-    "\"Art is my <b>favourite</b> subject. I draw every day at home too.\"",
+    "\"Art is my <b>favorite</b> subject. I draw every day at home too.\"",
     "\"Mĩ thuật là <b>môn học yêu thích</b> của tớ. Ở nhà ngày nào tớ cũng vẽ.\""
    ],
    [
@@ -973,7 +973,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤔",
-    "\"Is art your <b>favourite</b> too?\" Nam asks me.",
+    "\"Is art your <b>favorite</b> too?\" Nam asks me.",
     "\"Mĩ thuật cũng là <b>môn yêu thích</b> của bạn à?\" Nam hỏi tớ."
    ],
    [
@@ -1037,7 +1037,7 @@ SPEAK_TASKS("u8", [
   "type": "show",
   "title": "PE Day",
   "ic": "🤸",
-  "tip": "Từ cũ: play football, play badminton (u5), swim (u5). Unit 8: PE, favourite, why, because, footballer, maths teacher. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: play soccer, play badminton (u5), swim (u5). Unit 8: PE, favorite, why, because, soccer player, math teacher. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1046,17 +1046,17 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤸",
-    "Every Thursday, we have <b>PE</b>. It's one of my <b>favourite</b> <b>subjects</b>!",
+    "Every Thursday, we have <b>PE</b>. It's one of my <b>favorite</b> <b>subjects</b>!",
     "Mỗi thứ Năm, bọn tớ có <b>Giáo dục thể chất</b>. Đó là một trong những <b>môn học yêu thích</b> của tớ!"
    ],
    [
     "🤸",
-    "Today in <b>PE</b>, we play football and badminton. I love both!",
+    "Today in <b>PE</b>, we play soccer and badminton. I love both!",
     "Hôm nay trong tiết <b>Giáo dục thể chất</b>, bọn tớ đá bóng và chơi cầu lông. Tớ thích cả hai!"
    ],
    [
     "⚽",
-    "Minh scores a goal. He shouts, \"I want to be a <b>footballer</b> one day!\"",
+    "Minh scores a goal. He shouts, \"I want to be a <b>soccer player</b> one day!\"",
     "Minh ghi một bàn thắng. Bạn ấy hét: \"Tớ muốn trở thành <b>cầu thủ bóng đá</b> một ngày nào đó!\""
    ],
    [
@@ -1066,7 +1066,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤔",
-    "\"Isn't the <b>maths teacher</b> also the <b>PE</b> teacher?\" Lan asks me. \"Yes, he is!\"",
+    "\"Isn't the <b>math teacher</b> also the <b>PE</b> teacher?\" Lan asks me. \"Yes, he is!\"",
     "\"<b>Giáo viên Toán</b> có phải cũng là giáo viên <b>Giáo dục thể chất</b> không?\" Lan hỏi tớ. \"Đúng vậy!\""
    ],
    [
@@ -1091,7 +1091,7 @@ SPEAK_TASKS("u8", [
   "group": "u8-6",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: play football, play badminton (u5), swim (u5). Unit 8: PE, favourite, why, because, footballer, maths teacher. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: play soccer, play badminton (u5), swim (u5). Unit 8: PE, favorite, why, because, soccer player, math teacher. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1100,7 +1100,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🤸",
-    "Every Thursday, we have <b>PE</b>. It's one of my <b>favourite</b> subjects!",
+    "Every Thursday, we have <b>PE</b>. It's one of my <b>favorite</b> subjects!",
     "Thứ Năm nào bọn tớ cũng có <b>Giáo dục thể chất</b>. Đó là một trong những <b>môn học yêu thích</b> của tớ!"
    ],
    [
@@ -1115,12 +1115,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "😮",
-    "Tom is new, so he's surprised. \"Isn't Mr Nam our <b>maths teacher</b>?\" he asks.",
+    "Tom is new, so he's surprised. \"Isn't Mr Nam our <b>math teacher</b>?\" he asks.",
     "Tom mới đến nên rất ngạc nhiên. \"Thầy Nam là <b>thầy giáo Toán</b> mà nhỉ?\" bạn ấy hỏi."
    ],
    [
     "😄",
-    "\"Yes! He's our <b>maths teacher</b> and our <b>PE</b> teacher,\" I say.",
+    "\"Yes! He's our <b>math teacher</b> and our <b>PE</b> teacher,\" I say.",
     "\"Đúng rồi! Thầy dạy cả <b>Toán</b> lẫn <b>Giáo dục thể chất</b>,\" tớ nói."
    ],
    [
@@ -1145,12 +1145,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "⚽",
-    "Then we play football and badminton. I love both!",
+    "Then we play soccer and badminton. I love both!",
     "Rồi bọn tớ đá bóng và chơi cầu lông. Tớ thích cả hai!"
    ],
    [
     "🥅",
-    "Minh scores a goal. He shouts, \"I want to be a <b>footballer</b> one day!\"",
+    "Minh scores a goal. He shouts, \"I want to be a <b>soccer player</b> one day!\"",
     "Minh ghi một bàn. Bạn ấy hét lên: \"Một ngày nào đó tớ sẽ làm <b>cầu thủ bóng đá</b>!\""
    ],
    [
@@ -1207,7 +1207,7 @@ SPEAK_TASKS("u8", [
  },
  {
   "type": "talk",
-  "title": "What's Your Favourite Subject?",
+  "title": "What's Your Favorite Subject?",
   "ic": "⭐",
   "roles": {
    "A": [
@@ -1219,21 +1219,21 @@ SPEAK_TASKS("u8", [
     "Nam"
    ]
   },
-  "tip": "Hội thoại Akiko và Nam. Từ cũ: countries (u1 - Japan). Unit 8: IT, PE, art, favourite, why, because, painter, English teacher, maths teacher. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Akiko và Nam. Từ cũ: countries (u1 - Japan). Unit 8: IT, PE, art, favorite, why, because, painter, English teacher, math teacher. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Nam, what's your <b>favourite</b> <b>subject</b>?",
+    "Nam, what's your <b>favorite</b> <b>subject</b>?",
     "Nam, <b>môn học yêu thích</b> của bạn là gì?"
    ],
    [
     "B",
-    "My <b>favourite</b> <b>subject</b> is art. <b>Because</b> I love to draw and paint. How about you?",
+    "My <b>favorite</b> <b>subject</b> is art. <b>Because</b> I love to draw and paint. How about you?",
     "<b>Môn học yêu thích</b> của tớ là Mĩ thuật. <b>Vì</b> tớ thích vẽ. Còn bạn thì sao?"
    ],
    [
     "A",
-    "My <b>favourite</b> is <b>IT</b>. In Japan, we have <b>IT</b> every day!",
+    "My <b>favorite</b> is <b>IT</b>. In Japan, we have <b>IT</b> every day!",
     "<b>Môn yêu thích</b> của tớ là <b>Tin học</b>. Ở Nhật Bản, bọn tớ có <b>Tin học</b> mỗi ngày!"
    ],
    [
@@ -1243,7 +1243,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "A",
-    "I like it, but it isn't my <b>favourite</b>. <b>Why</b> do you want to be a <b>painter</b>?",
+    "I like it, but it isn't my <b>favorite</b>. <b>Why</b> do you want to be a <b>painter</b>?",
     "Tớ thích, nhưng không phải <b>môn yêu thích</b>. <b>Tại sao</b> bạn muốn trở thành <b>họa sĩ</b>?"
    ],
    [
@@ -1268,7 +1268,7 @@ SPEAK_TASKS("u8", [
  },
  {
   "type": "talk",
-  "title": "What's Your Favourite Subject?",
+  "title": "What's Your Favorite Subject?",
   "ic": "⭐",
   "roles": {
    "A": [
@@ -1283,16 +1283,16 @@ SPEAK_TASKS("u8", [
   "group": "u8-7",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Akiko và Nam. Từ cũ: countries (u1 - Japan). Unit 8: IT, PE, art, favourite, why, because, painter, English teacher, maths teacher. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Akiko và Nam. Từ cũ: countries (u1 - Japan). Unit 8: IT, PE, art, favorite, why, because, painter, English teacher, math teacher. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Nam, what's your <b>favourite</b> subject?",
+    "Nam, what's your <b>favorite</b> subject?",
     "Nam, <b>môn học yêu thích</b> của bạn là gì?"
    ],
    [
     "B",
-    "My <b>favourite</b> subject is art.",
+    "My <b>favorite</b> subject is art.",
     "<b>Môn học yêu thích</b> của tớ là Mĩ thuật."
    ],
    [
@@ -1307,7 +1307,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "A",
-    "My <b>favourite</b> is <b>IT</b>. In Japan, my school had a big computer room.",
+    "My <b>favorite</b> is <b>IT</b>. In Japan, my school had a big computer room.",
     "<b>Môn yêu thích</b> của tớ là <b>Tin học</b>. Ở Nhật Bản, trường tớ có một phòng máy tính to lắm."
    ],
    [
@@ -1327,7 +1327,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "A",
-    "I like it, but it isn't my <b>favourite</b>. I'm not very good at drawing.",
+    "I like it, but it isn't my <b>favorite</b>. I'm not very good at drawing.",
     "Tớ thích, nhưng không phải <b>môn yêu thích</b> nhất. Tớ vẽ không giỏi lắm."
    ],
    [
@@ -1357,12 +1357,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "A",
-    "Yes! She's my <b>favourite</b> teacher. Who's your <b>favourite</b> teacher?",
+    "Yes! She's my <b>favorite</b> teacher. Who's your <b>favorite</b> teacher?",
     "Ừ! Cô là cô giáo tớ <b>yêu thích</b> nhất. Thế bạn <b>thích</b> thầy cô nào nhất?"
    ],
    [
     "B",
-    "Mr Nam, our <b>maths teacher</b>. He tells funny jokes!",
+    "Mr Nam, our <b>math teacher</b>. He tells funny jokes!",
     "Thầy Nam, <b>thầy giáo Toán</b>. Thầy hay kể chuyện cười lắm!"
    ],
    [
@@ -1411,7 +1411,7 @@ SPEAK_TASKS("u8", [
     "Tom"
    ]
   },
-  "tip": "Hội thoại Lan và Tom. Từ cũ: Britain (u1), can (u5), sing/dance (u5). Unit 8: singer, painter, footballer, English teacher, maths teacher, favourite, why, because, IT, PE. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Lan và Tom. Từ cũ: Britain (u1), can (u5), sing/dance (u5). Unit 8: singer, painter, soccer player, English teacher, math teacher, favorite, why, because, IT, PE. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1420,7 +1420,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "B",
-    "I want to be a <b>footballer</b>! In Britain, everyone loves football. What about you?",
+    "I want to be a <b>soccer player</b>! In Britain, everyone loves soccer. What about you?",
     "Tớ muốn trở thành <b>cầu thủ bóng đá</b>! Ở nước Anh, mọi người đều yêu bóng đá. Còn bạn?"
    ],
    [
@@ -1430,12 +1430,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "B",
-    "That's great! Is <b>PE</b> your <b>favourite</b> subject? You're very fast!",
+    "That's great! Is <b>PE</b> your <b>favorite</b> subject? You're very fast!",
     "Tuyệt! <b>Giáo dục thể chất</b> có phải <b>môn học yêu thích</b> của bạn không? Bạn chạy nhanh lắm!"
    ],
    [
     "A",
-    "No, it isn't. My <b>favourite</b> is <b>IT</b>. <b>Because</b> I want to teach online one day!",
+    "No, it isn't. My <b>favorite</b> is <b>IT</b>. <b>Because</b> I want to teach online one day!",
     "Không phải. <b>Môn yêu thích</b> của tớ là <b>Tin học</b>. <b>Vì</b> tớ muốn dạy học online một ngày!"
    ],
    [
@@ -1445,12 +1445,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "A",
-    "<b>Because</b> singing is a hobby, not a job for me! What does your <b>maths teacher</b> say about you?",
+    "<b>Because</b> singing is a hobby, not a job for me! What does your <b>math teacher</b> say about you?",
     "<b>Vì</b> hát là sở thích, không phải nghề nghiệp của tớ! <b>Giáo viên Toán</b> nói gì về bạn?"
    ],
    [
     "B",
-    "He says I'm better at <b>PE</b> than maths! I'm not a good student, but I'm a great kicker!",
+    "He says I'm better at <b>PE</b> than math! I'm not a good student, but I'm a great kicker!",
     "Thầy nói tớ giỏi <b>Giáo dục thể chất</b> hơn Toán! Tớ không phải học sinh giỏi, nhưng là người đá bóng giỏi!"
    ]
   ],
@@ -1475,7 +1475,7 @@ SPEAK_TASKS("u8", [
   "group": "u8-8",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Lan và Tom. Từ cũ: Britain (u1), can (u5), sing/dance (u5). Unit 8: singer, painter, footballer, English teacher, maths teacher, favourite, why, because, IT, PE. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Lan và Tom. Từ cũ: Britain (u1), can (u5), sing/dance (u5). Unit 8: singer, painter, soccer player, English teacher, math teacher, favorite, why, because, IT, PE. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1484,22 +1484,22 @@ SPEAK_TASKS("u8", [
    ],
    [
     "B",
-    "I want to be a <b>footballer</b>!",
+    "I want to be a <b>soccer player</b>!",
     "Tớ muốn làm <b>cầu thủ bóng đá</b>!"
    ],
    [
     "A",
-    "A <b>footballer</b>? <b>Why</b>?",
+    "A <b>soccer player</b>? <b>Why</b>?",
     "<b>Cầu thủ</b> á? <b>Tại sao</b>?"
    ],
    [
     "B",
-    "<b>Because</b> everyone in Britain loves football. My dad and I watch every match on TV.",
+    "<b>Because</b> everyone in Britain loves soccer. My dad and I watch every match on TV.",
     "<b>Vì</b> ở nước Anh ai cũng mê bóng đá. Trận nào bố con tớ cũng xem trên ti vi."
    ],
    [
     "A",
-    "That sounds fun! Is your dad a <b>footballer</b> too?",
+    "That sounds fun! Is your dad a <b>soccer player</b> too?",
     "Nghe vui nhỉ! Bố bạn cũng là <b>cầu thủ</b> à?"
    ],
    [
@@ -1524,12 +1524,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "B",
-    "That's great! Is <b>PE</b> your <b>favourite</b> subject? You're very fast!",
+    "That's great! Is <b>PE</b> your <b>favorite</b> subject? You're very fast!",
     "Hay quá! <b>Giáo dục thể chất</b> có phải <b>môn học yêu thích</b> của bạn không? Bạn chạy nhanh lắm mà!"
    ],
    [
     "A",
-    "No, it isn't. My <b>favourite</b> is <b>IT</b>.",
+    "No, it isn't. My <b>favorite</b> is <b>IT</b>.",
     "Không phải. <b>Môn yêu thích</b> của tớ là <b>Tin học</b>."
    ],
    [
@@ -1559,12 +1559,12 @@ SPEAK_TASKS("u8", [
    ],
    [
     "A",
-    "What does your <b>maths teacher</b> say about you?",
+    "What does your <b>math teacher</b> say about you?",
     "<b>Thầy giáo Toán</b> nhận xét gì về bạn?"
    ],
    [
     "B",
-    "He says I'm better at <b>PE</b> than maths!",
+    "He says I'm better at <b>PE</b> than math!",
     "Thầy bảo tớ giỏi <b>Giáo dục thể chất</b> hơn Toán!"
    ],
    [
@@ -1574,17 +1574,17 @@ SPEAK_TASKS("u8", [
    ],
    [
     "B",
-    "Yes, it is! I'm not great at maths, but I'm great at kicking a ball!",
+    "Yes, it is! I'm not great at math, but I'm great at kicking a ball!",
     "Đúng thế! Tớ học Toán không giỏi, nhưng sút bóng thì giỏi lắm!"
    ],
    [
     "A",
-    "Maybe I can help you with maths. I can practise being a teacher!",
+    "Maybe I can help you with math. I can practice being a teacher!",
     "Có khi tớ giúp bạn học Toán được đấy. Tớ tập làm cô giáo luôn!"
    ],
    [
     "B",
-    "Deal! And I can teach you to play football!",
+    "Deal! And I can teach you to play soccer!",
     "Quyết thế nhé! Còn tớ sẽ dạy bạn đá bóng!"
    ]
   ]
@@ -1593,7 +1593,7 @@ SPEAK_TASKS("u8", [
   "type": "show",
   "title": "My Dream Job Report",
   "ic": "📝",
-  "tip": "Từ cũ: write, friend, class. Unit 8: singer, painter, footballer, English teacher, favourite, why, because, IT, PE. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: write, friend, class. Unit 8: singer, painter, soccer player, English teacher, favorite, why, because, IT, PE. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1602,7 +1602,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "📝",
-    "Miss Hoa asks us to write about our dream jobs. \"What's your <b>favourite</b> job?\"",
+    "Miss Hoa asks us to write about our dream jobs. \"What's your <b>favorite</b> job?\"",
     "Cô Hoa yêu cầu bọn tớ viết về nghề mơ ước. \"Nghề nào là <b>yêu thích</b> của em?\""
    ],
    [
@@ -1612,7 +1612,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "⚽",
-    "Minh writes about being a <b>footballer</b>. \"<b>Why</b> a <b>footballer</b>?\" asks Miss Hoa.",
+    "Minh writes about being a <b>soccer player</b>. \"<b>Why</b> a <b>soccer player</b>?\" asks Miss Hoa.",
     "Minh viết về nghề <b>cầu thủ bóng đá</b>. \"<b>Tại sao</b> lại muốn làm <b>cầu thủ</b>?\" cô Hoa hỏi."
    ],
    [
@@ -1647,7 +1647,7 @@ SPEAK_TASKS("u8", [
   "group": "u8-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: write, friend, class. Unit 8: singer, painter, footballer, English teacher, favourite, why, because, IT, PE. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: write, friend, class. Unit 8: singer, painter, soccer player, English teacher, favorite, why, because, IT, PE. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1661,7 +1661,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "📝",
-    "\"What's your <b>favourite</b> job? And <b>why</b>?\" she asks.",
+    "\"What's your <b>favorite</b> job? And <b>why</b>?\" she asks.",
     "\"Nghề em <b>yêu thích</b> là gì? <b>Tại sao</b>?\" cô hỏi."
    ],
    [
@@ -1676,17 +1676,17 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🎵",
-    "\"I sing every day, and my <b>favourite</b> subject is music.\"",
+    "\"I sing every day, and my <b>favorite</b> subject is music.\"",
     "\"Ngày nào tớ cũng hát, và <b>môn học yêu thích</b> của tớ là Âm nhạc.\""
    ],
    [
     "⚽",
-    "Minh writes about being a <b>footballer</b>.",
+    "Minh writes about being a <b>soccer player</b>.",
     "Minh viết về nghề <b>cầu thủ bóng đá</b>."
    ],
    [
     "🤔",
-    "\"<b>Why</b> a <b>footballer</b>?\" asks Miss Hoa.",
+    "\"<b>Why</b> a <b>soccer player</b>?\" asks Miss Hoa.",
     "\"<b>Tại sao</b> lại là <b>cầu thủ</b>?\" cô Hoa hỏi."
    ],
    [
@@ -1726,7 +1726,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "⚽",
-    "Tom wants to be a <b>footballer</b> too. Minh says, \"Let's play on the same team!\"",
+    "Tom wants to be a <b>soccer player</b> too. Minh says, \"Let's play on the same team!\"",
     "Tom cũng muốn làm <b>cầu thủ</b>. Minh nói: \"Mình chơi cùng một đội nhé!\""
    ],
    [
@@ -1746,7 +1746,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "👏",
-    "Then I sing one line of my <b>favourite</b> song. Everyone claps!",
+    "Then I sing one line of my <b>favorite</b> song. Everyone claps!",
     "Rồi tớ hát một câu trong bài hát tớ <b>yêu thích</b>. Cả lớp vỗ tay!"
    ],
    [

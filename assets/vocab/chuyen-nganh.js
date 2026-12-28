@@ -465,7 +465,7 @@ LopHocVocab.add("chuyen-nganh", {
   u22: { n:"Unit 24 · B2", en:"Company news and announcements", vi:"Tin tức và thông báo của công ty", ic:"🗞️", w:[
     ["🏅","recognition","sự ghi nhận, vinh danh","The award is a welcome <b>recognition</b> of the team's hard work.","Giải thưởng là sự ghi nhận đáng mừng cho công sức của cả nhóm."],
     ["🚩","milestone","cột mốc quan trọng","Launching the new release is a big <b>milestone</b> for us.","Ra mắt bản phát hành mới là một cột mốc lớn của chúng tôi."],
-    ["🎖️","prestigious","danh giá","We were selected for a <b>prestigious</b> programme this year.","Năm nay chúng tôi được chọn vào một chương trình danh giá."],
+    ["🎖️","prestigious","danh giá","We were selected for a <b>prestigious</b> program this year.","Năm nay chúng tôi được chọn vào một chương trình danh giá."],
     ["👥","cohort","nhóm học viên cùng đợt","Our new <b>cohort</b> starts the training next month.","Nhóm học viên mới của chúng tôi bắt đầu đào tạo vào tháng sau."],
     ["📈","fast-growing","tăng trưởng nhanh","The company is one of the <b>fast-growing</b> firms in the region.","Công ty là một trong những doanh nghiệp tăng trưởng nhanh nhất khu vực."],
     ["🥇","tech leader","đơn vị dẫn đầu về công nghệ","They are a <b>tech leader</b> in their market.","Họ là đơn vị dẫn đầu về công nghệ trong thị trường của mình."],

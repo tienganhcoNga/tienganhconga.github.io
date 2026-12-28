@@ -88,7 +88,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🌻",
-    "Mum grows flowers and vegetables there. I help her water them.",
+    "Mom grows flowers and vegetables there. I help her water them.",
     "Mẹ trồng hoa và rau ở đó. Tớ giúp mẹ tưới cây."
    ],
    [
@@ -143,7 +143,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🍬",
-    "He gives us some sweets. \"Thank you, kids!\" he says.",
+    "He gives us some candy. \"Thank you, kids!\" he says.",
     "Chú cho bọn tớ ít kẹo. \"Cảm ơn các cháu nhé!\" chú nói."
    ],
    [
@@ -153,7 +153,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "👨‍👩‍👧",
-    "Families sit outside and chat with their neighbours.",
+    "Families sit outside and chat with their neighbors.",
     "Các gia đình ngồi ngoài hiên trò chuyện với hàng xóm."
    ],
    [
@@ -177,7 +177,7 @@ SPEAK_TASKS("u11", [
   "type": "show",
   "title": "Tom's Big House",
   "ic": "🏘️",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big, garden. Unit 11: road, live, house, flat, big, small, busy.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big, garden. Unit 11: road, live, house, apartment, big, small, busy.",
   "lines": [
    [
     "📢",
@@ -201,12 +201,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "Now in Viet Nam, Tom <b>lives</b> in a <b>flat</b> in a tall building.",
+    "Now in Viet Nam, Tom <b>lives</b> in an <b>apartment</b> in a tall building.",
     "Giờ ở Việt Nam, Tom <b>sống</b> trong một <b>căn hộ</b> trong tòa nhà cao."
    ],
    [
     "🏢",
-    "The <b>flat</b> is <b>small</b> but very modern. Tom likes looking out the window.",
+    "The <b>apartment</b> is <b>small</b> but very modern. Tom likes looking out the window.",
     "<b>Căn hộ</b> <b>nhỏ</b> nhưng hiện đại. Tom thích nhìn qua cửa sổ."
    ],
    [
@@ -216,7 +216,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "😊",
-    "But Tom loves his new <b>flat</b> too. It's cosy and warm in winter.",
+    "But Tom loves his new <b>apartment</b> too. It's cozy and warm in winter.",
     "Nhưng Tom cũng thích <b>căn hộ</b> mới của mình. Nó ấm cúng và ấm vào mùa đông."
    ]
   ],
@@ -231,7 +231,7 @@ SPEAK_TASKS("u11", [
   "group": "u11-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big, garden. Unit 11: road, live, house, flat, big, small, busy.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Britain (u1), big, garden. Unit 11: road, live, house, apartment, big, small, busy.",
   "lines": [
    [
     "📢",
@@ -275,22 +275,22 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "Now Tom <b>lives</b> in a <b>flat</b> in a tall building.",
+    "Now Tom <b>lives</b> in an <b>apartment</b> in a tall building.",
     "Bây giờ Tom <b>sống</b> trong một <b>căn hộ</b> ở một tòa nhà cao."
    ],
    [
     "🚕",
-    "It's on a <b>busy road</b> in the city centre.",
+    "It's on a <b>busy road</b> in the city center.",
     "Tòa nhà nằm trên một con <b>đường đông đúc</b> ở trung tâm thành phố."
    ],
    [
     "⬆️",
-    "His <b>flat</b> is on the twelfth floor. The family takes the lift every day.",
+    "His <b>apartment</b> is on the twelfth floor. The family takes the elevator every day.",
     "<b>Căn hộ</b> của bạn ấy ở tầng mười hai. Ngày nào cả nhà cũng đi thang máy."
    ],
    [
     "🏢",
-    "The <b>flat</b> is <b>small</b> but very modern.",
+    "The <b>apartment</b> is <b>small</b> but very modern.",
     "<b>Căn hộ</b> <b>nhỏ</b> nhưng rất hiện đại."
    ],
    [
@@ -325,7 +325,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🌱",
-    "So Tom's mum bought some small plants for the balcony.",
+    "So Tom's mom bought some small plants for the balcony.",
     "Vì thế mẹ Tom mua vài chậu cây nhỏ đặt ngoài ban công."
    ],
    [
@@ -335,12 +335,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "😊",
-    "Tom loves his new <b>flat</b> too. It's cosy and bright.",
+    "Tom loves his new <b>apartment</b> too. It's cozy and bright.",
     "Tom cũng yêu <b>căn hộ</b> mới. Nó ấm cúng và sáng sủa."
    ],
    [
     "🌟",
-    "His old <b>house</b> was <b>big</b>, and his new <b>flat</b> is <b>small</b>. Tom is happy in both!",
+    "His old <b>house</b> was <b>big</b>, and his new <b>apartment</b> is <b>small</b>. Tom is happy in both!",
     "<b>Ngôi nhà</b> cũ thì <b>to</b>, còn <b>căn hộ</b> mới thì <b>nhỏ</b>. Ở đâu Tom cũng vui!"
    ]
   ]
@@ -349,7 +349,7 @@ SPEAK_TASKS("u11", [
   "type": "show",
   "title": "Moving Day",
   "ic": "📦",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: home, excited. Unit 11: flat, house, street, road, live, big, small, noisy, quiet.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: home, excited. Unit 11: apartment, house, street, road, live, big, small, noisy, quiet.",
   "lines": [
    [
     "📢",
@@ -358,12 +358,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "📦",
-    "Last month, our family moved from an old <b>house</b> to a new <b>flat</b>.",
+    "Last month, our family moved from an old <b>house</b> to a new <b>apartment</b>.",
     "Tháng trước, gia đình tớ chuyển từ <b>ngôi nhà</b> cũ sang <b>căn hộ</b> mới."
    ],
    [
     "🏢",
-    "The new <b>flat</b> is in a <b>big</b> building on River <b>Road</b>.",
+    "The new <b>apartment</b> is in a <b>big</b> building on River <b>Road</b>.",
     "<b>Căn hộ</b> mới ở trong một tòa nhà <b>to</b> trên đường River."
    ],
    [
@@ -378,7 +378,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "But the new <b>flat</b> is on the tenth floor. Up here, it's <b>quiet</b>!",
+    "But the new <b>apartment</b> is on the tenth floor. Up here, it's <b>quiet</b>!",
     "Nhưng <b>căn hộ</b> mới ở tầng mười. Trên này, <b>yên tĩnh</b> lắm!"
    ],
    [
@@ -388,7 +388,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🌟",
-    "Our new <b>flat</b> on River <b>Road</b> is a wonderful place to <b>live</b>!",
+    "Our new <b>apartment</b> on River <b>Road</b> is a wonderful place to <b>live</b>!",
     "<b>Căn hộ</b> mới của bọn tớ trên đường River là nơi tuyệt vời để <b>sống</b>!"
    ]
   ],
@@ -403,7 +403,7 @@ SPEAK_TASKS("u11", [
   "group": "u11-2",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: home, excited. Unit 11: flat, house, street, road, live, big, small, noisy, quiet.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: home, excited. Unit 11: apartment, house, street, road, live, big, small, noisy, quiet.",
   "lines": [
    [
     "📢",
@@ -412,7 +412,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "📦",
-    "Last month, our family moved from an old <b>house</b> to a new <b>flat</b>.",
+    "Last month, our family moved from an old <b>house</b> to a new <b>apartment</b>.",
     "Tháng trước, gia đình tớ chuyển từ <b>ngôi nhà</b> cũ sang một <b>căn hộ</b> mới."
    ],
    [
@@ -427,7 +427,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "But Dad's new office was far away. So we found a <b>flat</b> near his work.",
+    "But Dad's new office was far away. So we found an <b>apartment</b> near his work.",
     "Nhưng chỗ làm mới của bố ở xa. Vì thế nhà tớ tìm một <b>căn hộ</b> gần chỗ bố làm."
    ],
    [
@@ -437,17 +437,17 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🚚",
-    "Early in the morning, a big lorry came to our <b>house</b>.",
+    "Early in the morning, a big truck came to our <b>house</b>.",
     "Sáng sớm, một chiếc xe tải to đến trước <b>nhà</b>."
    ],
    [
     "💪",
-    "Two men carried the boxes and the sofa into the lorry.",
+    "Two men carried the boxes and the sofa into the truck.",
     "Hai chú khiêng thùng đồ và ghế sofa lên xe."
    ],
    [
     "👋",
-    "I said goodbye to our old <b>street</b> and our neighbours.",
+    "I said goodbye to our old <b>street</b> and our neighbors.",
     "Tớ chào tạm biệt con <b>phố</b> cũ và hàng xóm."
    ],
    [
@@ -457,7 +457,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "The new <b>flat</b> is in a <b>big</b> building on River <b>Road</b>.",
+    "The new <b>apartment</b> is in a <b>big</b> building on River <b>Road</b>.",
     "<b>Căn hộ</b> mới ở trong một tòa nhà <b>to</b> trên <b>đường</b> River."
    ],
    [
@@ -472,7 +472,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "⬆️",
-    "But our new <b>flat</b> is on the tenth floor. Up here, it's <b>quiet</b>!",
+    "But our new <b>apartment</b> is on the tenth floor. Up here, it's <b>quiet</b>!",
     "Nhưng <b>căn hộ</b> mới ở tầng mười. Trên này <b>yên tĩnh</b> lắm!"
    ],
    [
@@ -492,7 +492,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "😂",
-    "Then the box laughed! Mum opened it, and there he was.",
+    "Then the box laughed! Mom opened it, and there he was.",
     "Rồi cái thùng bật cười! Mẹ mở ra, và em ở trong đó."
    ],
    [
@@ -502,17 +502,17 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🛏️",
-    "My new bedroom is <b>small</b>, but it's bright and cosy.",
+    "My new bedroom is <b>small</b>, but it's bright and cozy.",
     "Phòng ngủ mới của tớ <b>nhỏ</b>, nhưng sáng sủa và ấm cúng."
    ],
    [
     "🌙",
-    "I slept very well that night. The <b>flat</b> was so <b>quiet</b>!",
+    "I slept very well that night. The <b>apartment</b> was so <b>quiet</b>!",
     "Đêm đó tớ ngủ rất ngon. <b>Căn hộ</b> thật <b>yên tĩnh</b>!"
    ],
    [
     "🌟",
-    "Our new <b>flat</b> on River <b>Road</b> is a wonderful place to <b>live</b>!",
+    "Our new <b>apartment</b> on River <b>Road</b> is a wonderful place to <b>live</b>!",
     "<b>Căn hộ</b> mới trên <b>đường</b> River là một nơi tuyệt vời để <b>sống</b>!"
    ]
   ]
@@ -521,7 +521,7 @@ SPEAK_TASKS("u11", [
   "type": "show",
   "title": "The Noisy Road",
   "ic": "📢",
-  "tip": "Từ cũ: sleep, morning. Unit 11: road, street, house, flat, noisy, quiet, busy, big, live. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: sleep, morning. Unit 11: road, street, house, apartment, noisy, quiet, busy, big, live. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -530,7 +530,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "📢",
-    "My cousin Hoa <b>lives</b> in a <b>flat</b> on a very <b>busy road</b>.",
+    "My cousin Hoa <b>lives</b> in an <b>apartment</b> on a very <b>busy road</b>.",
     "Chị họ Hoa của tớ <b>sống</b> trong một <b>căn hộ</b> trên một con đường rất <b>nhộn nhịp</b>."
    ],
    [
@@ -545,7 +545,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🤫",
-    "\"Does the <b>flat</b> have <b>quiet</b> rooms?\" \"The bedroom is <b>quiet</b>. It faces the garden.\"",
+    "\"Does the <b>apartment</b> have <b>quiet</b> rooms?\" \"The bedroom is <b>quiet</b>. It faces the garden.\"",
     "\"<b>Căn hộ</b> có phòng <b>yên tĩnh</b> không?\" \"Phòng ngủ <b>yên tĩnh</b>. Nó nhìn ra vườn.\""
    ],
    [
@@ -575,7 +575,7 @@ SPEAK_TASKS("u11", [
   "group": "u11-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: sleep, morning. Unit 11: road, street, house, flat, noisy, quiet, busy, big, live. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: sleep, morning. Unit 11: road, street, house, apartment, noisy, quiet, busy, big, live. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -584,12 +584,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "My cousin Hoa <b>lives</b> in a <b>flat</b> on a very <b>busy road</b>.",
+    "My cousin Hoa <b>lives</b> in an <b>apartment</b> on a very <b>busy road</b>.",
     "Chị họ Hoa của tớ <b>sống</b> trong một <b>căn hộ</b> trên một con <b>đường</b> rất <b>đông đúc</b>."
    ],
    [
     "🎒",
-    "Last weekend, I stayed at her <b>flat</b> for one night.",
+    "Last weekend, I stayed at her <b>apartment</b> for one night.",
     "Cuối tuần trước, tớ ngủ lại ở <b>căn hộ</b> của chị một đêm."
    ],
    [
@@ -624,12 +624,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🤔",
-    "\"Does your <b>flat</b> have a <b>quiet</b> room?\" I asked.",
+    "\"Does your <b>apartment</b> have a <b>quiet</b> room?\" I asked.",
     "\"<b>Căn hộ</b> của chị có phòng nào <b>yên tĩnh</b> không?\" tớ hỏi."
    ],
    [
     "🛏️",
-    "\"Yes. Mum's bedroom is <b>quiet</b>. It faces the garden at the back.\"",
+    "\"Yes. Mom's bedroom is <b>quiet</b>. It faces the garden at the back.\"",
     "\"Có. Phòng ngủ của mẹ chị <b>yên tĩnh</b>. Nó nhìn ra khu vườn phía sau.\""
    ],
    [
@@ -664,7 +664,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "📱",
-    "After breakfast, we looked at <b>houses</b> on her mum's phone.",
+    "After breakfast, we looked at <b>houses</b> on her mom's phone.",
     "Ăn sáng xong, hai chị em xem các <b>ngôi nhà</b> trên điện thoại của mẹ chị."
    ],
    [
@@ -698,7 +698,7 @@ SPEAK_TASKS("u11", [
   "type": "show",
   "title": "Is Your Street Busy?",
   "ic": "🚗",
-  "tip": "Từ cũ: different, same, ask. Unit 11: street, road, live, flat, house, busy, noisy, quiet, big, small. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: different, same, ask. Unit 11: street, road, live, apartment, house, busy, noisy, quiet, big, small. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -717,7 +717,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "\"And you?\" I ask Tom. \"I <b>live</b> in a <b>flat</b> on River <b>Road</b>. It's <b>big</b> and <b>noisy</b>!\"",
+    "\"And you?\" I ask Tom. \"I <b>live</b> in an <b>apartment</b> on River <b>Road</b>. It's <b>big</b> and <b>noisy</b>!\"",
     "\"Còn bạn?\" Tớ hỏi Tom. \"Tớ <b>sống</b> trong <b>căn hộ</b> trên đường River. Nó <b>to</b> và <b>ồn ào</b>!\""
    ],
    [
@@ -732,7 +732,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "\"And I love my <b>big flat</b>!\" says Tom. \"The view from the tenth floor is amazing.\"",
+    "\"And I love my <b>big apartment</b>!\" says Tom. \"The view from the tenth floor is amazing.\"",
     "\"Và tớ yêu <b>căn hộ to</b> của tớ!\" Tom nói. \"Từ tầng mười nhìn xuống tuyệt vời lắm.\""
    ],
    [
@@ -752,7 +752,7 @@ SPEAK_TASKS("u11", [
   "group": "u11-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: different, same, ask. Unit 11: street, road, live, flat, house, busy, noisy, quiet, big, small. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: different, same, ask. Unit 11: street, road, live, apartment, house, busy, noisy, quiet, big, small. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -796,7 +796,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "\"I <b>live</b> in a <b>flat</b> on River <b>Road</b>. It's <b>big</b> and <b>noisy</b>!\"",
+    "\"I <b>live</b> in an <b>apartment</b> on River <b>Road</b>. It's <b>big</b> and <b>noisy</b>!\"",
     "\"Tớ <b>sống</b> trong một <b>căn hộ</b> trên <b>đường</b> River. Nó <b>to</b> và <b>ồn ào</b>!\""
    ],
    [
@@ -806,7 +806,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "⚽",
-    "\"But there's a park near my <b>flat</b>. I play football there.\"",
+    "\"But there's a park near my <b>apartment</b>. I play soccer there.\"",
     "\"Nhưng gần <b>căn hộ</b> tớ có công viên. Tớ đá bóng ở đó.\""
    ],
    [
@@ -816,7 +816,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "😄",
-    "\"Yes! My <b>flat</b> is on the tenth floor. It's <b>quiet</b> up there.\"",
+    "\"Yes! My <b>apartment</b> is on the tenth floor. It's <b>quiet</b> up there.\"",
     "\"Được chứ! <b>Căn hộ</b> tớ ở tầng mười. Trên đó <b>yên tĩnh</b> lắm.\""
    ],
    [
@@ -826,7 +826,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "\"And I love my <b>big flat</b>!\" says Tom. \"The view from the tenth floor is amazing.\"",
+    "\"And I love my <b>big apartment</b>!\" says Tom. \"The view from the tenth floor is amazing.\"",
     "\"Còn tớ yêu <b>căn hộ to</b> của tớ!\" Tom nói. \"Nhìn từ tầng mười đẹp tuyệt.\""
    ],
    [
@@ -836,7 +836,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🌅",
-    "On Saturday, I go to Tom's <b>flat</b>. From his window, I can see the whole city!",
+    "On Saturday, I go to Tom's <b>apartment</b>. From his window, I can see the whole city!",
     "Thứ Bảy, tớ sang <b>căn hộ</b> của Tom. Từ cửa sổ, tớ nhìn thấy cả thành phố!"
    ],
    [
@@ -870,7 +870,7 @@ SPEAK_TASKS("u11", [
   "type": "show",
   "title": "Lost on the Way Home",
   "ic": "🗺️",
-  "tip": "Từ cũ: friend, ask, turn. Unit 11: street, road, house, flat, live, busy, quiet, small. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: friend, ask, turn. Unit 11: street, road, house, apartment, live, busy, quiet, small. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -924,7 +924,7 @@ SPEAK_TASKS("u11", [
   "group": "u11-5",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: friend, ask, turn. Unit 11: street, road, house, flat, live, busy, quiet, small. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: friend, ask, turn. Unit 11: street, road, house, apartment, live, busy, quiet, small. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1057,26 +1057,26 @@ SPEAK_TASKS("u11", [
     "Akiko"
    ]
   },
-  "tip": "Hội thoại Lan và Akiko. Từ cũ: Japan (u1), city/village (u6). Unit 11: street, road, flat, house, live, big, small, busy, noisy, quiet. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Lan và Akiko. Từ cũ: Japan (u1), city/village (u6). Unit 11: street, road, apartment, house, live, big, small, busy, noisy, quiet. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Akiko, where do you <b>live</b>? Is it in the city centre?",
+    "Akiko, where do you <b>live</b>? Is it in the city center?",
     "Akiko, bạn <b>sống</b> ở đâu? Có phải ở trung tâm thành phố không?"
    ],
    [
     "B",
-    "No, I don't <b>live</b> in the centre. I <b>live</b> in a <b>flat</b> near the school. It isn't far.",
+    "No, I don't <b>live</b> in the center. I <b>live</b> in an <b>apartment</b> near the school. It isn't far.",
     "Không, tớ không <b>sống</b> ở trung tâm. Tớ <b>sống</b> trong <b>căn hộ</b> gần trường. Không xa."
    ],
    [
     "A",
-    "Is your <b>flat</b> <b>big</b>? In Japan, do people <b>live</b> in <b>flats</b> or <b>houses</b>?",
+    "Is your <b>apartment</b> <b>big</b>? In Japan, do people <b>live</b> in <b>apartments</b> or <b>houses</b>?",
     "<b>Căn hộ</b> của bạn có <b>to</b> không? Ở Nhật Bản, mọi người <b>sống</b> trong <b>căn hộ</b> hay <b>nhà</b>?"
    ],
    [
     "B",
-    "Both! In Tokyo, most people <b>live</b> in <b>flats</b>. My <b>flat</b> here isn't very <b>big</b>.",
+    "Both! In Tokyo, most people <b>live</b> in <b>apartments</b>. My <b>apartment</b> here isn't very <b>big</b>.",
     "Cả hai! Ở Tô-ki-ô, hầu hết mọi người <b>sống</b> trong <b>căn hộ</b>. <b>Căn hộ</b> của tớ ở đây không <b>to</b> lắm."
    ],
    [
@@ -1091,7 +1091,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "A",
-    "I <b>live</b> in a <b>house</b> on a <b>small quiet street</b>. I love it, but I want a <b>big flat</b> someday!",
+    "I <b>live</b> in a <b>house</b> on a <b>small quiet street</b>. I love it, but I want a <b>big apartment</b> someday!",
     "Tớ <b>sống</b> trong <b>nhà</b> trên phố <b>nhỏ yên tĩnh</b>. Tớ thích lắm, nhưng muốn có <b>căn hộ to</b> một ngày!"
    ],
    [
@@ -1121,16 +1121,16 @@ SPEAK_TASKS("u11", [
   "group": "u11-6",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (24 câu). Hội thoại Lan và Akiko. Từ cũ: Japan (u1), city/village (u6). Unit 11: street, road, flat, house, live, big, small, busy, noisy, quiet. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (24 câu). Hội thoại Lan và Akiko. Từ cũ: Japan (u1), city/village (u6). Unit 11: street, road, apartment, house, live, big, small, busy, noisy, quiet. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Akiko, where do you <b>live</b>? Is it in the city centre?",
+    "Akiko, where do you <b>live</b>? Is it in the city center?",
     "Akiko, bạn <b>sống</b> ở đâu? Có phải ở trung tâm thành phố không?"
    ],
    [
     "B",
-    "No, I don't <b>live</b> in the centre. I <b>live</b> in a <b>flat</b> near the school.",
+    "No, I don't <b>live</b> in the center. I <b>live</b> in an <b>apartment</b> near the school.",
     "Không, tớ không <b>sống</b> ở trung tâm. Tớ <b>sống</b> trong một <b>căn hộ</b> gần trường."
    ],
    [
@@ -1145,7 +1145,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "A",
-    "Lucky you! Is your <b>flat</b> <b>big</b>?",
+    "Lucky you! Is your <b>apartment</b> <b>big</b>?",
     "Sướng thế! <b>Căn hộ</b> của bạn có <b>to</b> không?"
    ],
    [
@@ -1155,17 +1155,17 @@ SPEAK_TASKS("u11", [
    ],
    [
     "A",
-    "In Japan, do people <b>live</b> in <b>flats</b> or <b>houses</b>?",
+    "In Japan, do people <b>live</b> in <b>apartments</b> or <b>houses</b>?",
     "Ở Nhật, mọi người <b>sống</b> trong <b>căn hộ</b> hay <b>nhà</b> riêng?"
    ],
    [
     "B",
-    "Both! In Tokyo, most people <b>live</b> in <b>flats</b>. But my grandma <b>lives</b> in a <b>house</b>.",
+    "Both! In Tokyo, most people <b>live</b> in <b>apartments</b>. But my grandma <b>lives</b> in a <b>house</b>.",
     "Cả hai! Ở Tô-ky-ô, đa số <b>sống</b> trong <b>căn hộ</b>. Nhưng bà tớ <b>sống</b> trong một <b>ngôi nhà</b>."
    ],
    [
     "A",
-    "Is the <b>street</b> outside your <b>flat</b> <b>noisy</b>?",
+    "Is the <b>street</b> outside your <b>apartment</b> <b>noisy</b>?",
     "<b>Phố</b> bên ngoài <b>căn hộ</b> của bạn có <b>ồn</b> không?"
    ],
    [
@@ -1180,7 +1180,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "B",
-    "Yes, I can! But my mum can't. She wears earplugs!",
+    "Yes, I can! But my mom can't. She wears earplugs!",
     "Có chứ! Nhưng mẹ tớ thì không. Mẹ phải đeo nút bịt tai!"
    ],
    [
@@ -1190,7 +1190,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "B",
-    "Do you <b>live</b> in a <b>house</b> or a <b>flat</b>?",
+    "Do you <b>live</b> in a <b>house</b> or an <b>apartment</b>?",
     "Bạn <b>sống</b> trong <b>nhà</b> riêng hay <b>căn hộ</b>?"
    ],
    [
@@ -1215,12 +1215,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "A",
-    "Really? I love my <b>house</b>, but I want a <b>big flat</b> one day.",
+    "Really? I love my <b>house</b>, but I want a <b>big apartment</b> one day.",
     "Thật à? Tớ yêu <b>nhà</b> tớ, nhưng một ngày nào đó tớ muốn có một <b>căn hộ to</b>."
    ],
    [
     "B",
-    "Why do you want a <b>flat</b>?",
+    "Why do you want an <b>apartment</b>?",
     "Sao bạn lại muốn ở <b>căn hộ</b>?"
    ],
    [
@@ -1235,7 +1235,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "A",
-    "Then come to my <b>house</b> this weekend. Next time, I can visit your <b>flat</b>!",
+    "Then come to my <b>house</b> this weekend. Next time, I can visit your <b>apartment</b>!",
     "Thế cuối tuần này bạn sang <b>nhà</b> tớ chơi nhé. Lần sau tớ sang <b>căn hộ</b> của bạn!"
    ],
    [
@@ -1247,13 +1247,13 @@ SPEAK_TASKS("u11", [
  },
  {
   "type": "show",
-  "title": "The New Neighbour",
+  "title": "The New Neighbor",
   "ic": "🤝",
-  "tip": "Từ cũ: hello (s), country (u1). Unit 11: street, house, flat, live, busy, noisy, quiet, big, small, road. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: hello (s), country (u1). Unit 11: street, house, apartment, live, busy, noisy, quiet, big, small, road. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about meeting our new neighbour.",
+    "Today, I'm going to tell you about meeting our new neighbor.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc gặp hàng xóm mới của bọn tớ."
    ],
    [
@@ -1263,12 +1263,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🤔",
-    "\"Where did you <b>live</b> before?\" I ask. \"In a <b>flat</b> in the city centre.\"",
+    "\"Where did you <b>live</b> before?\" I ask. \"In an <b>apartment</b> in the city center.\"",
     "\"Trước đây bạn <b>sống</b> ở đâu?\" Tớ hỏi. \"Trong <b>căn hộ</b> ở trung tâm thành phố.\""
    ],
    [
     "📢",
-    "\"Wasn't the city centre very <b>noisy</b>?\" \"Yes! Very <b>noisy</b> and very <b>busy</b>!\"",
+    "\"Wasn't the city center very <b>noisy</b>?\" \"Yes! Very <b>noisy</b> and very <b>busy</b>!\"",
     "\"Trung tâm thành phố có <b>ồn ào</b> lắm không?\" \"Có! Rất <b>ồn ào</b> và rất <b>nhộn nhịp</b>!\""
    ],
    [
@@ -1283,7 +1283,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏡",
-    "\"I love this <b>house</b> too,\" says Mei. \"It doesn't feel like a <b>flat</b>.\"",
+    "\"I love this <b>house</b> too,\" says Mei. \"It doesn't feel like an <b>apartment</b>.\"",
     "\"Tớ cũng thích <b>ngôi nhà</b> này,\" Mei nói. \"Nó không giống <b>căn hộ</b>.\""
    ],
    [
@@ -1298,21 +1298,21 @@ SPEAK_TASKS("u11", [
  },
  {
   "type": "show",
-  "title": "The New Neighbour",
+  "title": "The New Neighbor",
   "ic": "🤝",
   "group": "u11-7",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: hello (s), country (u1). Unit 11: street, house, flat, live, busy, noisy, quiet, big, small, road. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: hello (s), country (u1). Unit 11: street, house, apartment, live, busy, noisy, quiet, big, small, road. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about meeting our new neighbour.",
+    "Today, I'm going to tell you about meeting our new neighbor.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc gặp hàng xóm mới của nhà tớ."
    ],
    [
     "🚚",
-    "On Saturday morning, a big lorry stops on our <b>street</b>.",
+    "On Saturday morning, a big truck stops on our <b>street</b>.",
     "Sáng thứ Bảy, một chiếc xe tải to dừng lại trên <b>phố</b> nhà tớ."
    ],
    [
@@ -1332,7 +1332,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🍰",
-    "Mum makes a cake. \"Let's say hello to our new neighbours,\" she says.",
+    "Mom makes a cake. \"Let's say hello to our new neighbors,\" she says.",
     "Mẹ làm một chiếc bánh. \"Mình sang chào hàng xóm mới nhé,\" mẹ nói."
    ],
    [
@@ -1342,12 +1342,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🤔",
-    "\"Where did you <b>live</b> before?\" I ask. \"In a <b>flat</b> in the city centre,\" she says.",
+    "\"Where did you <b>live</b> before?\" I ask. \"In an <b>apartment</b> in the city center,\" she says.",
     "\"Trước đây bạn <b>sống</b> ở đâu?\" tớ hỏi. \"Ở một <b>căn hộ</b> giữa trung tâm thành phố,\" bạn ấy nói."
    ],
    [
     "🏙️",
-    "\"Wasn't the city centre very <b>noisy</b>?\" \"Yes! Very <b>noisy</b> and very <b>busy</b>!\"",
+    "\"Wasn't the city center very <b>noisy</b>?\" \"Yes! Very <b>noisy</b> and very <b>busy</b>!\"",
     "\"Trung tâm thành phố không <b>ồn</b> lắm à?\" \"Có! Rất <b>ồn</b> và rất <b>đông đúc</b>!\""
    ],
    [
@@ -1392,12 +1392,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🍰",
-    "We eat Mum's cake together in their new kitchen.",
+    "We eat Mom's cake together in their new kitchen.",
     "Mọi người cùng ăn bánh của mẹ trong căn bếp mới của nhà Mei."
    ],
    [
     "🏡",
-    "\"I love this <b>house</b>,\" says Mei. \"It doesn't feel like a <b>flat</b>. It has a garden!\"",
+    "\"I love this <b>house</b>,\" says Mei. \"It doesn't feel like an <b>apartment</b>. It has a garden!\"",
     "\"Tớ thích <b>ngôi nhà</b> này lắm,\" Mei nói. \"Nó không giống <b>căn hộ</b>. Nó có vườn!\""
    ],
    [
@@ -1421,7 +1421,7 @@ SPEAK_TASKS("u11", [
   "type": "show",
   "title": "Lan's Street Changes",
   "ic": "🏗️",
-  "tip": "Bài tổng hợp. Từ cũ: before, now, different. Unit 11: street, road, house, flat, live, busy, noisy, quiet, big. Có câu phủ định và câu hỏi.",
+  "tip": "Bài tổng hợp. Từ cũ: before, now, different. Unit 11: street, road, house, apartment, live, busy, noisy, quiet, big. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1450,12 +1450,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏢",
-    "\"My parents want to move to a new <b>flat</b>. But I don't want to move!\"",
+    "\"My parents want to move to a new <b>apartment</b>. But I don't want to move!\"",
     "\"Bố mẹ tớ muốn chuyển đến <b>căn hộ</b> mới. Nhưng tớ không muốn chuyển!\""
    ],
    [
     "🏡",
-    "\"Isn't a new <b>flat</b> better than a <b>noisy house</b>?\" I ask. \"I love my <b>house</b>!\"",
+    "\"Isn't a new <b>apartment</b> better than a <b>noisy house</b>?\" I ask. \"I love my <b>house</b>!\"",
     "\"<b>Căn hộ</b> mới không phải tốt hơn <b>nhà ồn ào</b> sao?\" Tớ hỏi. \"Tớ yêu <b>nhà</b> tớ!\""
    ],
    [
@@ -1475,7 +1475,7 @@ SPEAK_TASKS("u11", [
   "group": "u11-8",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: before, now, different. Unit 11: street, road, house, flat, live, busy, noisy, quiet, big. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài tổng hợp. Từ cũ: before, now, different. Unit 11: street, road, house, apartment, live, busy, noisy, quiet, big. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1519,12 +1519,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "😷",
-    "There's lots of dust too. Lan's mum cleans the windows every day.",
+    "There's lots of dust too. Lan's mom cleans the windows every day.",
     "Bụi cũng nhiều lắm. Ngày nào mẹ Lan cũng phải lau cửa sổ."
    ],
    [
     "🏢",
-    "One day, Lan tells me, \"My parents want to move to a new <b>flat</b>.\"",
+    "One day, Lan tells me, \"My parents want to move to a new <b>apartment</b>.\"",
     "Một hôm, Lan kể với tớ: \"Bố mẹ tớ muốn chuyển đến một <b>căn hộ</b> mới.\""
    ],
    [
@@ -1534,12 +1534,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🏡",
-    "\"Isn't a new <b>flat</b> better than a <b>noisy house</b>?\" I ask.",
+    "\"Isn't a new <b>apartment</b> better than a <b>noisy house</b>?\" I ask.",
     "\"Một <b>căn hộ</b> mới không tốt hơn một <b>ngôi nhà ồn ào</b> sao?\" tớ hỏi."
    ],
    [
     "🌳",
-    "\"No! My <b>house</b> has a garden and a big old tree. A <b>flat</b> doesn't have a garden.\"",
+    "\"No! My <b>house</b> has a garden and a big old tree. An <b>apartment</b> doesn't have a garden.\"",
     "\"Không! <b>Nhà</b> tớ có vườn và một cây cổ thụ. <b>Căn hộ</b> thì không có vườn.\""
    ],
    [
@@ -1591,48 +1591,48 @@ SPEAK_TASKS("u11", [
  },
  {
   "type": "show",
-  "title": "The Noisy Neighbour",
+  "title": "The Noisy Neighbor",
   "ic": "🔊",
-  "tip": "Từ cũ: neighbour, home, quiet. Unit 11: noisy, quiet, busy, street, road, flat, house, big, small, live. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: neighbor, home, quiet. Unit 11: noisy, quiet, busy, street, road, apartment, house, big, small, live. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about our noisy neighbour.",
+    "Today, I'm going to tell you about our noisy neighbor.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về người hàng xóm ồn ào của tớ."
    ],
    [
     "🏘️",
-    "We <b>live</b> in a <b>flat</b> on a busy <b>street</b>. It's usually a good place!",
+    "We <b>live</b> in an <b>apartment</b> on a busy <b>street</b>. It's usually a good place!",
     "Chúng tớ <b>sống</b> trong một căn <b>chung cư</b> trên một con <b>phố</b> nhộn nhịp. Thường thì đây là nơi tốt!"
    ],
    [
     "🔊",
-    "But last night, our neighbour played music very loudly. <b>Noisy</b>!",
+    "But last night, our neighbor played music very loudly. <b>Noisy</b>!",
     "Nhưng tối qua, người hàng xóm mở nhạc to lắm. <b>Ồn ào</b>!"
    ],
    [
     "😴",
-    "\"Isn't it too <b>noisy</b>?\" Dad asks. \"Can we sleep?\" \"No, we can't!\" Mum says.",
+    "\"Isn't it too <b>noisy</b>?\" Dad asks. \"Can we sleep?\" \"No, we can't!\" Mom says.",
     "\"Có phải <b>ồn ào</b> quá không?\" Bố hỏi. \"Mình có ngủ được không?\" \"Không!\" Mẹ nói."
    ],
    [
     "🚪",
-    "Dad knocks on the door. \"Is your neighbour <b>noisy</b> every night?\" I ask.",
+    "Dad knocks on the door. \"Is your neighbor <b>noisy</b> every night?\" I ask.",
     "Bố gõ cửa. \"Hàng xóm bạn có <b>ồn ào</b> mỗi đêm không?\" Tớ hỏi."
    ],
    [
     "🤝",
-    "The neighbour says sorry. \"I didn't know the walls are so thin in this <b>flat</b>!\"",
+    "The neighbor says sorry. \"I didn't know the walls are so thin in this <b>apartment</b>!\"",
     "Người hàng xóm xin lỗi. \"Tôi không biết tường trong <b>chung cư</b> này mỏng như vậy!\""
    ],
    [
     "🌙",
-    "After that, it's <b>quiet</b> again. Our flat on the busy <b>road</b> is <b>quiet</b> at last!",
+    "After that, it's <b>quiet</b> again. Our apartment on the busy <b>road</b> is <b>quiet</b> at last!",
     "Sau đó, lại <b>yên tĩnh</b> rồi. Chung cư trên con <b>đường</b> nhộn nhịp lại <b>yên tĩnh</b>!"
    ],
    [
     "😄",
-    "I love our <b>flat</b>! It's not <b>big</b>, but it's our home. And now it's <b>quiet</b>!",
+    "I love our <b>apartment</b>! It's not <b>big</b>, but it's our home. And now it's <b>quiet</b>!",
     "Tớ yêu căn <b>chung cư</b> của tớ! Không <b>to</b>, nhưng là nhà của tớ. Và giờ thì <b>yên tĩnh</b>!"
    ]
   ],
@@ -1642,36 +1642,36 @@ SPEAK_TASKS("u11", [
  },
  {
   "type": "show",
-  "title": "The Noisy Neighbour",
+  "title": "The Noisy Neighbor",
   "ic": "🔊",
   "group": "u11-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: neighbour, home, quiet. Unit 11: noisy, quiet, busy, street, road, flat, house, big, small, live. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (23 câu). Từ cũ: neighbor, home, quiet. Unit 11: noisy, quiet, busy, street, road, apartment, house, big, small, live. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about our noisy neighbour.",
+    "Today, I'm going to tell you about our noisy neighbor.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về người hàng xóm ồn ào của nhà tớ."
    ],
    [
     "🏢",
-    "We <b>live</b> in a <b>flat</b> on a <b>busy street</b>. It's usually a good place to <b>live</b>!",
+    "We <b>live</b> in an <b>apartment</b> on a <b>busy street</b>. It's usually a good place to <b>live</b>!",
     "Nhà tớ <b>sống</b> trong một <b>căn hộ</b> trên một con <b>phố đông đúc</b>. Thường thì đây là một nơi tốt để <b>sống</b>!"
    ],
    [
     "🚗",
-    "In the day, the <b>street</b> is <b>busy</b>. But at night, our <b>flat</b> is usually <b>quiet</b>.",
+    "In the day, the <b>street</b> is <b>busy</b>. But at night, our <b>apartment</b> is usually <b>quiet</b>.",
     "Ban ngày, <b>phố</b> <b>đông đúc</b>. Nhưng ban đêm, <b>căn hộ</b> nhà tớ thường <b>yên tĩnh</b>."
    ],
    [
     "🏠",
-    "Last month, a young man moved into the <b>flat</b> next to ours.",
+    "Last month, a young man moved into the <b>apartment</b> next to ours.",
     "Tháng trước, một anh thanh niên chuyển đến <b>căn hộ</b> bên cạnh."
    ],
    [
     "👋",
-    "He was friendly. He always said hello in the lift.",
+    "He was friendly. He always said hello in the elevator.",
     "Anh ấy thân thiện lắm. Lúc nào gặp trong thang máy anh cũng chào."
    ],
    [
@@ -1696,12 +1696,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "😟",
-    "\"Isn't it too <b>noisy</b>?\" Dad asked. \"Can we sleep?\" \"No, we can't!\" Mum said.",
+    "\"Isn't it too <b>noisy</b>?\" Dad asked. \"Can we sleep?\" \"No, we can't!\" Mom said.",
     "\"Có <b>ồn</b> quá không?\" bố hỏi. \"Mình ngủ nổi không?\" \"Không nổi!\" mẹ nói."
    ],
    [
     "🤔",
-    "\"Is our neighbour <b>noisy</b> every night?\" I asked. \"No, only tonight,\" said Mum.",
+    "\"Is our neighbor <b>noisy</b> every night?\" I asked. \"No, only tonight,\" said Mom.",
     "\"Hàng xóm nhà mình đêm nào cũng <b>ồn</b> thế à?\" tớ hỏi. \"Không, chỉ tối nay thôi,\" mẹ nói."
    ],
    [
@@ -1726,7 +1726,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🙇",
-    "The neighbour said sorry. \"I didn't know the walls in this <b>flat</b> were so thin!\"",
+    "The neighbor said sorry. \"I didn't know the walls in this <b>apartment</b> were so thin!\"",
     "Anh hàng xóm xin lỗi. \"Cháu không biết tường trong <b>căn hộ</b> này mỏng thế!\""
    ],
    [
@@ -1746,7 +1746,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🌙",
-    "After that, our <b>flat</b> on the <b>busy street</b> was <b>quiet</b> at last!",
+    "After that, our <b>apartment</b> on the <b>busy street</b> was <b>quiet</b> at last!",
     "Sau đó, <b>căn hộ</b> nhà tớ trên <b>phố đông đúc</b> cuối cùng cũng <b>yên tĩnh</b>!"
    ],
    [
@@ -1761,7 +1761,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "😄",
-    "I love our <b>flat</b>! It's not <b>big</b>, but it's our home. And now it's <b>quiet</b>!",
+    "I love our <b>apartment</b>! It's not <b>big</b>, but it's our home. And now it's <b>quiet</b>!",
     "Tớ yêu <b>căn hộ</b> nhà tớ! Nó không <b>to</b>, nhưng đó là nhà của tớ. Và giờ thì <b>yên tĩnh</b> rồi!"
    ]
   ]

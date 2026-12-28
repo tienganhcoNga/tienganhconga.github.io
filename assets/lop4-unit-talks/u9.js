@@ -83,7 +83,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🎈",
-    "At school, the big field is full of colourful flags and balloons.",
+    "At school, the big field is full of colorful flags and balloons.",
     "Ở trường, sân lớn đầy cờ và bóng bay nhiều màu."
    ],
    [
@@ -196,7 +196,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏃",
-    "We practise <b>running a race</b> every morning for one week before <b>sports day</b>.",
+    "We practice <b>running a race</b> every morning for one week before <b>sports day</b>.",
     "Bọn tớ luyện tập <b>chạy đua</b> mỗi sáng trong một tuần trước <b>ngày hội thể thao</b>."
    ],
    [
@@ -255,7 +255,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "⏰",
-    "One week before <b>sports day</b>, we start to practise.",
+    "One week before <b>sports day</b>, we start to practice.",
     "Một tuần trước <b>ngày hội thể thao</b>, bọn tớ bắt đầu luyện tập."
    ],
    [
@@ -280,7 +280,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "💪",
-    "Tom practises every day. Soon, he's very good at it.",
+    "Tom practices every day. Soon, he's very good at it.",
     "Tom tập mỗi ngày. Chẳng bao lâu bạn ấy chuyền gậy rất giỏi."
    ],
    [
@@ -358,7 +358,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏐",
-    "Mai loves to <b>play volleyball</b>. She practises every day after school.",
+    "Mai loves to <b>play volleyball</b>. She practices every day after school.",
     "Mai thích <b>chơi bóng chuyền</b>. Bạn ấy luyện tập mỗi ngày sau giờ học."
    ],
    [
@@ -388,7 +388,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🌟",
-    "Next year, I want to be on the volleyball <b>team</b> too. I will practise!",
+    "Next year, I want to be on the volleyball <b>team</b> too. I will practice!",
     "Năm sau, tớ cũng muốn ở trong <b>đội</b> bóng chuyền. Tớ sẽ luyện tập!"
    ]
   ],
@@ -412,7 +412,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏐",
-    "Mai loves to <b>play volleyball</b>. She practises every day after school.",
+    "Mai loves to <b>play volleyball</b>. She practices every day after school.",
     "Mai rất thích <b>chơi bóng chuyền</b>. Ngày nào tan học bạn ấy cũng tập."
    ],
    [
@@ -432,12 +432,12 @@ SPEAK_TASKS("u9", [
    ],
    [
     "💪",
-    "So Mai and her <b>team</b> practise very hard for two weeks.",
+    "So Mai and her <b>team</b> practice very hard for two weeks.",
     "Vì vậy Mai và <b>đội</b> của bạn ấy tập rất chăm suốt hai tuần."
    ],
    [
     "☀️",
-    "They practise in the hot sun, and they drink lots of water.",
+    "They practice in the hot sun, and they drink lots of water.",
     "Các bạn tập dưới nắng nóng và uống thật nhiều nước."
    ],
    [
@@ -512,7 +512,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🌟",
-    "Next year, I want to be on the volleyball <b>team</b> too. I'll practise every day!",
+    "Next year, I want to be on the volleyball <b>team</b> too. I'll practice every day!",
     "Năm sau, tớ cũng muốn vào <b>đội</b> bóng chuyền. Tớ sẽ tập mỗi ngày!"
    ]
   ]
@@ -761,7 +761,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏓",
-    "Nam can <b>play table tennis</b> very well. He practises with his dad every weekend.",
+    "Nam can <b>play table tennis</b> very well. He practices with his dad every weekend.",
     "Nam <b>chơi bóng bàn</b> rất giỏi. Cuối tuần nào bạn ấy cũng tập với bố."
    ],
    [
@@ -958,7 +958,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🎵",
-    "Every day after school, we practise our songs and dances.",
+    "Every day after school, we practice our songs and dances.",
     "Chiều nào tan học bọn tớ cũng tập hát và nhảy."
    ],
    [
@@ -968,7 +968,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "😤",
-    "I don't say anything. I just practise harder.",
+    "I don't say anything. I just practice harder.",
     "Tớ không nói gì. Tớ chỉ tập chăm hơn."
    ],
    [
@@ -1056,7 +1056,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏃",
-    "My Blue <b>team</b> <b>runs a race</b> at <b>sports day</b>. We practise hard for weeks.",
+    "My Blue <b>team</b> <b>runs a race</b> at <b>sports day</b>. We practice hard for weeks.",
     "<b>Đội</b> Xanh của tớ <b>chạy đua</b> ở <b>ngày hội thể thao</b>. Bọn tớ luyện tập chăm chỉ nhiều tuần."
    ],
    [
@@ -1110,7 +1110,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏃",
-    "My Blue <b>team</b> <b>runs a race</b> at <b>sports day</b>. We practise hard for weeks.",
+    "My Blue <b>team</b> <b>runs a race</b> at <b>sports day</b>. We practice hard for weeks.",
     "<b>Đội</b> Xanh của tớ <b>chạy đua</b> ở <b>ngày hội thể thao</b>. Bọn tớ tập chăm chỉ nhiều tuần liền."
    ],
    [
@@ -1160,7 +1160,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "💧",
-    "Mai has tears in her eyes. \"We practise every day! It isn't fair!\"",
+    "Mai has tears in her eyes. \"We practice every day! It isn't fair!\"",
     "Mai rưng rưng nước mắt. \"Ngày nào mình cũng tập mà! Thật không công bằng!\""
    ],
    [
@@ -1263,7 +1263,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "A",
-    "I don't know, but the Red <b>team</b> wants to <b>win</b> too! We practise every day.",
+    "I don't know, but the Red <b>team</b> wants to <b>win</b> too! We practice every day.",
     "Tớ không biết, nhưng <b>đội</b> Đỏ cũng muốn <b>thắng</b>! Bọn tớ luyện tập mỗi ngày."
    ],
    [
@@ -1317,7 +1317,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "A",
-    "Yes, I can. I practise every morning in the park. Can you <b>play volleyball</b>?",
+    "Yes, I can. I practice every morning in the park. Can you <b>play volleyball</b>?",
     "Có. Sáng nào tớ cũng tập ở công viên. Bạn có biết <b>chơi bóng chuyền</b> không?"
    ],
    [
@@ -1387,7 +1387,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "A",
-    "The Red <b>team</b> wants to <b>win</b> too! We practise every day.",
+    "The Red <b>team</b> wants to <b>win</b> too! We practice every day.",
     "<b>Đội</b> Đỏ cũng muốn <b>thắng</b>! Bọn tớ tập mỗi ngày đấy."
    ],
    [
@@ -1622,7 +1622,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "📅",
-    "Our school <b>sports day</b> is in <b>October</b>. We practise every week before it.",
+    "Our school <b>sports day</b> is in <b>October</b>. We practice every week before it.",
     "Ngày hội thể thao của trường bọn tớ vào tháng <b>Mười</b>. Bọn tớ luyện tập mỗi tuần trước đó."
    ],
    [
@@ -1676,7 +1676,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "📅",
-    "Our school <b>sports day</b> is in <b>October</b>. We practise every week before it.",
+    "Our school <b>sports day</b> is in <b>October</b>. We practice every week before it.",
     "<b>Ngày hội thể thao</b> của trường tớ vào <b>tháng Mười</b>. Bọn tớ tập mỗi tuần trước ngày đó."
    ],
    [
@@ -1701,7 +1701,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "😉",
-    "\"No! Watch Minh!\" I say. \"He practises every morning.\"",
+    "\"No! Watch Minh!\" I say. \"He practices every morning.\"",
     "\"Không! Xem Minh kìa!\" tớ nói. \"Sáng nào bạn ấy cũng tập.\""
    ],
    [

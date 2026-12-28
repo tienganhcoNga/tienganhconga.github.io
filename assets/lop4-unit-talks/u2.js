@@ -24,7 +24,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍳",
-    "At six <b>thirty</b>, Mum calls me. It's time to <b>have breakfast</b>.",
+    "At six <b>thirty</b>, Mom calls me. It's time to <b>have breakfast</b>.",
     "Lúc sáu giờ <b>ba mươi</b>, mẹ gọi tớ. Đến giờ <b>ăn sáng</b> rồi."
    ],
    [
@@ -34,12 +34,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🎒",
-    "At seven <b>fifteen</b>, I put on my bag and say goodbye to Mum.",
+    "At seven <b>fifteen</b>, I put on my bag and say goodbye to Mom.",
     "Lúc bảy giờ <b>mười lăm</b>, tớ đeo cặp và nói tạm biệt mẹ."
    ],
    [
     "🏫",
-    "I <b>go to school</b> with my neighbour Lan. We walk together.",
+    "I <b>go to school</b> with my neighbor Lan. We walk together.",
     "Tớ <b>đi học</b> cùng bạn hàng xóm Lan. Hai đứa cùng đi bộ."
    ],
    [
@@ -93,7 +93,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍳",
-    "At six <b>thirty</b>, Mum calls me. It's time to <b>have breakfast</b>.",
+    "At six <b>thirty</b>, Mom calls me. It's time to <b>have breakfast</b>.",
     "Lúc sáu giờ <b>ba mươi</b>, mẹ gọi tớ. Đến giờ <b>ăn sáng</b> rồi."
    ],
    [
@@ -123,7 +123,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "😊",
-    "Mum smiles. \"Thank you, you're a big helper!\"",
+    "Mom smiles. \"Thank you, you're a big helper!\"",
     "Mẹ mỉm cười. \"Cảm ơn con, con giỏi giúp việc quá!\""
    ],
    [
@@ -133,12 +133,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "⏱️",
-    "At seven <b>fifteen</b>, I put on my bag and say goodbye to Mum.",
+    "At seven <b>fifteen</b>, I put on my bag and say goodbye to Mom.",
     "Lúc bảy giờ <b>mười lăm</b>, tớ đeo cặp và chào tạm biệt mẹ."
    ],
    [
     "🚪",
-    "My neighbour Lan is at the door. She's always on time!",
+    "My neighbor Lan is at the door. She's always on time!",
     "Bạn hàng xóm Lan đã đứng ở cửa. Bạn ấy lúc nào cũng đúng giờ!"
    ],
    [
@@ -201,7 +201,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍜",
-    "We <b>have dinner</b> together. Mum makes my favourite noodle soup.",
+    "We <b>have dinner</b> together. Mom makes my favorite noodle soup.",
     "Cả nhà cùng <b>ăn tối</b>. Mẹ nấu món phở tớ thích nhất."
    ],
    [
@@ -211,7 +211,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🛌",
-    "At nine <b>thirty</b>, I <b>go to bed</b>. Mum says goodnight.",
+    "At nine <b>thirty</b>, I <b>go to bed</b>. Mom says goodnight.",
     "Lúc chín giờ <b>ba mươi</b>, tớ <b>đi ngủ</b>. Mẹ nói chúc ngủ ngon."
    ],
    [
@@ -260,12 +260,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🔢",
-    "Today I have maths and English homework.",
+    "Today I have math and English homework.",
     "Hôm nay tớ có bài tập toán và tiếng Anh."
    ],
    [
     "🤔",
-    "One maths question is very hard.",
+    "One math question is very hard.",
     "Có một câu toán rất khó."
    ],
    [
@@ -280,7 +280,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🥕",
-    "Next, I help Mum in the kitchen. I wash the vegetables.",
+    "Next, I help Mom in the kitchen. I wash the vegetables.",
     "Tiếp theo, tớ giúp mẹ trong bếp. Tớ rửa rau."
    ],
    [
@@ -290,7 +290,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍜",
-    "We <b>have dinner</b> together. Mum makes my favourite noodle soup.",
+    "We <b>have dinner</b> together. Mom makes my favorite noodle soup.",
     "Cả nhà cùng <b>ăn tối</b>. Mẹ nấu món phở tớ thích nhất."
    ],
    [
@@ -320,12 +320,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "📖",
-    "Mum reads me a short story in bed.",
+    "Mom reads me a short story in bed.",
     "Mẹ đọc cho tớ một câu chuyện ngắn trên giường."
    ],
    [
     "🛌",
-    "At nine <b>thirty</b>, I <b>go to bed</b>. Mum says goodnight.",
+    "At nine <b>thirty</b>, I <b>go to bed</b>. Mom says goodnight.",
     "Lúc chín giờ <b>ba mươi</b>, tớ <b>đi ngủ</b>. Mẹ chúc tớ ngủ ngon."
    ],
    [
@@ -363,7 +363,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍳",
-    "He <b>has breakfast</b> with his mum at six <b>forty-five</b>.",
+    "He <b>has breakfast</b> with his mom at six <b>forty-five</b>.",
     "Bạn ấy <b>ăn sáng</b> cùng mẹ lúc sáu giờ <b>bốn mươi lăm</b>."
    ],
    [
@@ -383,7 +383,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍲",
-    "Tom <b>has dinner</b> with his mum at seven <b>o'clock</b>.",
+    "Tom <b>has dinner</b> with his mom at seven <b>o'clock</b>.",
     "Tom <b>ăn tối</b> cùng mẹ lúc bảy giờ <b>đúng</b>."
    ],
    [
@@ -432,12 +432,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍳",
-    "He <b>has breakfast</b> with his mum at six <b>forty-five</b>.",
+    "He <b>has breakfast</b> with his mom at six <b>forty-five</b>.",
     "Bạn ấy <b>ăn sáng</b> cùng mẹ lúc sáu giờ <b>bốn mươi lăm</b>."
    ],
    [
     "🥖",
-    "He loves Vietnamese bread with eggs. It's his favourite breakfast now.",
+    "He loves Vietnamese bread with eggs. It's his favorite breakfast now.",
     "Bạn ấy mê bánh mì Việt Nam kẹp trứng. Giờ đó là bữa sáng bạn ấy thích nhất."
    ],
    [
@@ -497,7 +497,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍲",
-    "Tom <b>has dinner</b> with his mum at seven <b>o'clock</b>.",
+    "Tom <b>has dinner</b> with his mom at seven <b>o'clock</b>.",
     "Tom <b>ăn tối</b> cùng mẹ lúc bảy giờ <b>đúng</b>."
    ],
    [
@@ -737,7 +737,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "👩",
-    "\"Did you eat?\" asks Mum. \"No, I didn't!\" I shout and run.",
+    "\"Did you eat?\" asks Mom. \"No, I didn't!\" I shout and run.",
     "\"Con ăn sáng chưa?\" mẹ hỏi. \"Chưa ạ!\" Tớ kêu lên và chạy."
    ],
    [
@@ -801,7 +801,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "❓",
-    "Why didn't Mum wake me up? Oh, she's at work today.",
+    "Why didn't Mom wake me up? Oh, she's at work today.",
     "Sao mẹ không gọi tớ dậy nhỉ? À, hôm nay mẹ đi làm sớm."
    ],
    [
@@ -1190,7 +1190,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "B",
-    "Yes, I am! My tummy makes funny noises in maths class.",
+    "Yes, I am! My tummy makes funny noises in math class.",
     "Có chứ! Bụng tớ kêu ọc ọc trong giờ toán."
    ],
    [
@@ -1247,18 +1247,18 @@ SPEAK_TASKS("u2", [
  },
  {
   "type": "show",
-  "title": "Mum's Busy Day",
+  "title": "Mom's Busy Day",
   "ic": "👩",
   "tip": "Từ cũ: cook, work, busy, tired. Unit 2: get up, have breakfast, go home, have dinner, go to bed, o'clock, forty-five. Có câu hỏi và phủ định.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my mum's very busy day.",
+    "Today, I'm going to tell you about my mom's very busy day.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về ngày rất bận của mẹ tớ."
    ],
    [
     "⏰",
-    "Mum <b>get</b>s <b>up</b> at five <b>o'clock</b>. That's very early!",
+    "Mom <b>get</b>s <b>up</b> at five <b>o'clock</b>. That's very early!",
     "Mẹ <b>dậy</b> lúc năm giờ <b>đúng</b>. Sớm lắm đấy!"
    ],
    [
@@ -1268,12 +1268,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "💼",
-    "Mum doesn't go to school. She goes to work after breakfast.",
+    "Mom doesn't go to school. She goes to work after breakfast.",
     "Mẹ không <b>đi học</b>. Mẹ đi làm sau bữa sáng."
    ],
    [
     "🕔",
-    "\"What time do you <b>go home</b>?\" I ask Mum every morning.",
+    "\"What time do you <b>go home</b>?\" I ask Mom every morning.",
     "\"Mẹ <b>về nhà</b> lúc mấy giờ?\" Tớ hỏi mẹ mỗi buổi sáng."
    ],
    [
@@ -1283,12 +1283,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍲",
-    "We <b>have dinner</b> at seven. Mum looks tired but smiles at me.",
+    "We <b>have dinner</b> at seven. Mom looks tired but smiles at me.",
     "Chúng tớ <b>ăn tối</b> lúc bảy giờ. Mẹ trông mệt nhưng mỉm cười với tớ."
    ],
    [
     "🛌",
-    "At ten <b>o'clock</b>, Mum <b>go</b>es <b>to bed</b>. She works so hard for us!",
+    "At ten <b>o'clock</b>, Mom <b>go</b>es <b>to bed</b>. She works so hard for us!",
     "Lúc mười giờ <b>đúng</b>, mẹ <b>đi ngủ</b>. Mẹ làm việc vất vả vì bọn tớ lắm!"
    ]
   ],
@@ -1298,7 +1298,7 @@ SPEAK_TASKS("u2", [
  },
  {
   "type": "show",
-  "title": "Mum's Busy Day",
+  "title": "Mom's Busy Day",
   "ic": "👩",
   "group": "u2-7",
   "level": "🌿 Level 2",
@@ -1307,12 +1307,12 @@ SPEAK_TASKS("u2", [
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my mum's very busy day.",
+    "Today, I'm going to tell you about my mom's very busy day.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về ngày rất bận của mẹ tớ."
    ],
    [
     "⏰",
-    "Mum <b>gets up</b> at five <b>o'clock</b>. That's very early!",
+    "Mom <b>gets up</b> at five <b>o'clock</b>. That's very early!",
     "Mẹ <b>dậy</b> lúc năm giờ <b>đúng</b>. Sớm lắm đấy!"
    ],
    [
@@ -1337,7 +1337,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "💼",
-    "Mum doesn't <b>go to school</b>. She goes to work after breakfast.",
+    "Mom doesn't <b>go to school</b>. She goes to work after breakfast.",
     "Mẹ không <b>đi học</b>. Mẹ đi làm sau bữa sáng."
    ],
    [
@@ -1347,7 +1347,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "❓",
-    "\"What time do you <b>go home</b>?\" I ask Mum every morning.",
+    "\"What time do you <b>go home</b>?\" I ask Mom every morning.",
     "\"Mẹ <b>về nhà</b> lúc mấy giờ ạ?\" Sáng nào tớ cũng hỏi mẹ."
    ],
    [
@@ -1362,7 +1362,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "💡",
-    "I have an idea. Can I help Mum today?",
+    "I have an idea. Can I help Mom today?",
     "Tớ nảy ra một ý. Hôm nay tớ giúp mẹ được không nhỉ?"
    ],
    [
@@ -1377,7 +1377,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🚪",
-    "At five <b>forty-five</b>, Mum opens the door. She looks very tired.",
+    "At five <b>forty-five</b>, Mom opens the door. She looks very tired.",
     "Lúc năm giờ <b>bốn mươi lăm</b>, mẹ mở cửa. Mẹ trông mệt lắm."
    ],
    [
@@ -1387,12 +1387,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🙋",
-    "\"I did, Mum!\" I say with a big smile.",
+    "\"I did, Mom!\" I say with a big smile.",
     "\"Con nấu đấy ạ!\" tớ cười thật tươi."
    ],
    [
     "🤗",
-    "Mum gives me a big hug. \"Thank you, my dear!\"",
+    "Mom gives me a big hug. \"Thank you, my dear!\"",
     "Mẹ ôm tớ thật chặt. \"Cảm ơn con yêu!\""
    ],
    [
@@ -1402,12 +1402,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍽️",
-    "After dinner, Dad and I wash the dishes. Mum can rest.",
+    "After dinner, Dad and I wash the dishes. Mom can rest.",
     "Sau bữa tối, bố và tớ rửa bát. Mẹ được nghỉ ngơi."
    ],
    [
     "🛌",
-    "At ten <b>o'clock</b>, Mum <b>goes to bed</b>.",
+    "At ten <b>o'clock</b>, Mom <b>goes to bed</b>.",
     "Lúc mười giờ <b>đúng</b>, mẹ <b>đi ngủ</b>."
    ],
    [
@@ -1607,7 +1607,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍳",
-    "I <b>have breakfast</b> with pancakes and hot chocolate. Mum asks, \"Do you want more?\"",
+    "I <b>have breakfast</b> with pancakes and hot chocolate. Mom asks, \"Do you want more?\"",
     "Tớ <b>ăn sáng</b> với bánh pancake và sô-cô-la nóng. Mẹ hỏi: \"Con muốn ăn thêm không?\""
    ],
    [
@@ -1627,7 +1627,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍲",
-    "We <b>have dinner</b> at six <b>fifteen</b> and watch a fun film together.",
+    "We <b>have dinner</b> at six <b>fifteen</b> and watch a fun movie together.",
     "Cả nhà <b>ăn tối</b> lúc sáu giờ <b>mười lăm</b> và cùng xem phim vui."
    ],
    [
@@ -1666,7 +1666,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "⏰",
-    "My alarm doesn't ring. Mum doesn't call me.",
+    "My alarm doesn't ring. Mom doesn't call me.",
     "Đồng hồ báo thức không reo. Mẹ cũng không gọi tớ."
    ],
    [
@@ -1676,7 +1676,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "😋",
-    "Mum asks, \"Do you want more?\" \"Yes, please!\" I say.",
+    "Mom asks, \"Do you want more?\" \"Yes, please!\" I say.",
     "Mẹ hỏi: \"Con muốn ăn thêm không?\" \"Có ạ!\" tớ nói."
    ],
    [
@@ -1726,12 +1726,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍲",
-    "We <b>have dinner</b> at six <b>fifteen</b>. It's my favourite chicken.",
+    "We <b>have dinner</b> at six <b>fifteen</b>. It's my favorite chicken.",
     "Cả nhà <b>ăn tối</b> lúc sáu giờ <b>mười lăm</b>. Có món gà tớ thích nhất."
    ],
    [
     "🎬",
-    "Then we watch a fun film together.",
+    "Then we watch a fun movie together.",
     "Rồi cả nhà cùng xem một bộ phim vui."
    ],
    [

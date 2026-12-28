@@ -24,12 +24,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🥘",
-    "Then I <b>help with the cooking</b>. I peel vegetables while Mum cooks breakfast.",
+    "Then I <b>help with the cooking</b>. I peel vegetables while Mom cooks breakfast.",
     "Rồi tớ <b>phụ nấu ăn</b>. Tớ gọt rau trong khi mẹ nấu bữa sáng."
    ],
    [
     "🍳",
-    "Mum and I cook together <b>in the morning</b>. We make soup and rice.",
+    "Mom and I cook together <b>in the morning</b>. We make soup and rice.",
     "Mẹ và tớ cùng nấu ăn <b>vào buổi sáng</b>. Bọn tớ làm súp và cơm."
    ],
    [
@@ -93,7 +93,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🍳",
-    "Next, I go to the kitchen. Mum is making breakfast.",
+    "Next, I go to the kitchen. Mom is making breakfast.",
     "Tiếp theo, tớ vào bếp. Mẹ đang nấu bữa sáng."
    ],
    [
@@ -113,12 +113,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "😋",
-    "Dad says, \"This rice is delicious!\" Mum and I smile.",
+    "Dad says, \"This rice is delicious!\" Mom and I smile.",
     "Bố nói: \"Cơm rang ngon quá!\" Mẹ và tớ mỉm cười."
    ],
    [
     "☕",
-    "Mum drinks her tea, and Dad reads the news.",
+    "Mom drinks her tea, and Dad reads the news.",
     "Mẹ uống trà, còn bố đọc tin tức."
    ],
    [
@@ -196,7 +196,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👕",
-    "Mum <b>washes the clothes</b> <b>in the evening</b> after dinner.",
+    "Mom <b>washes the clothes</b> <b>in the evening</b> after dinner.",
     "Mẹ <b>giặt quần áo</b> <b>vào buổi tối</b> sau bữa tối."
    ],
    [
@@ -275,7 +275,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👕",
-    "After dinner, Mum <b>washes the clothes</b>.",
+    "After dinner, Mom <b>washes the clothes</b>.",
     "Ăn tối xong, mẹ <b>giặt quần áo</b>."
    ],
    [
@@ -300,7 +300,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🗑️",
-    "Dad takes out the rubbish.",
+    "Dad takes out the trash.",
     "Bố đi đổ rác."
    ],
    [
@@ -325,12 +325,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🐼",
-    "Tonight there's a funny film about pandas. We laugh a lot.",
+    "Tonight there's a funny movie about pandas. We laugh a lot.",
     "Tối nay có một bộ phim vui về gấu trúc. Cả nhà cười rất nhiều."
    ],
    [
     "🍉",
-    "Mum brings a plate of watermelon for everyone.",
+    "Mom brings a plate of watermelon for everyone.",
     "Mẹ mang ra một đĩa dưa hấu cho cả nhà."
    ],
    [
@@ -383,12 +383,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🍽️",
-    "After lunch, I <b>wash the dishes</b>. This is my least favourite chore!",
+    "After lunch, I <b>wash the dishes</b>. This is my least favorite chore!",
     "Sau bữa trưa, tớ <b>rửa bát</b>. Đây là việc tớ ít thích nhất!"
    ],
    [
     "😄",
-    "But Mum says, \"You're such a good helper!\" That makes me feel proud!",
+    "But Mom says, \"You're such a good helper!\" That makes me feel proud!",
     "Nhưng mẹ nói: \"Con giúp đỡ giỏi lắm!\" Điều đó làm tớ tự hào!"
    ]
   ],
@@ -417,7 +417,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "📝",
-    "Mum writes a list of jobs for me and sticks it on the fridge.",
+    "Mom writes a list of jobs for me and sticks it on the fridge.",
     "Mẹ viết một danh sách việc cho tớ và dán lên tủ lạnh."
    ],
    [
@@ -467,7 +467,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "😅",
-    "It's my least favourite job, but I do it fast.",
+    "It's my least favorite job, but I do it fast.",
     "Đó là việc tớ ít thích nhất, nhưng tớ làm thật nhanh."
    ],
    [
@@ -497,12 +497,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👚",
-    "Mum and I fold them together.",
+    "Mom and I fold them together.",
     "Mẹ và tớ cùng gấp quần áo."
    ],
    [
     "🤗",
-    "Mum gives me a big hug. \"You're such a good helper!\"",
+    "Mom gives me a big hug. \"You're such a good helper!\"",
     "Mẹ ôm tớ thật chặt. \"Con giúp mẹ giỏi quá!\""
    ],
    [
@@ -521,11 +521,11 @@ SPEAK_TASKS("u14", [
   "type": "show",
   "title": "I Don't Like Washing Dishes",
   "ic": "🍽️",
-  "tip": "Từ cũ: home, Mum, job. Unit 14: wash the dishes, clean the floor, in the morning, in the evening, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: home, Mom, job. Unit 14: wash the dishes, clean the floor, in the morning, in the evening, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my least favourite chore.",
+    "Today, I'm going to tell you about my least favorite chore.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc nhà tớ ít thích nhất."
    ],
    [
@@ -535,7 +535,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🍽️",
-    "\"Do I have to <b>wash the dishes</b> today?\" I ask Mum. \"Yes, it's your turn.\"",
+    "\"Do I have to <b>wash the dishes</b> today?\" I ask Mom. \"Yes, it's your turn.\"",
     "\"Hôm nay con có phải <b>rửa bát</b> không ạ?\" Tớ hỏi mẹ. \"Có, đến lượt con rồi.\""
    ],
    [
@@ -550,7 +550,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👩",
-    "\"I know, but everyone helps in this family,\" Mum says gently.",
+    "\"I know, but everyone helps in this family,\" Mom says gently.",
     "\"Mẹ biết, nhưng mọi người đều giúp nhau trong gia đình này,\" mẹ nói nhẹ nhàng."
    ],
    [
@@ -575,11 +575,11 @@ SPEAK_TASKS("u14", [
   "group": "u14-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: home, Mum, job. Unit 14: wash the dishes, clean the floor, in the morning, in the evening, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: home, Mom, job. Unit 14: wash the dishes, clean the floor, in the morning, in the evening, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about my least favourite chore.",
+    "Today, I'm going to tell you about my least favorite chore.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc nhà tớ ít thích nhất."
    ],
    [
@@ -594,7 +594,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🙋",
-    "Tonight, I ask Mum, \"Do I have to <b>wash the dishes</b> today?\"",
+    "Tonight, I ask Mom, \"Do I have to <b>wash the dishes</b> today?\"",
     "Tối nay, tớ hỏi mẹ: \"Hôm nay con có phải <b>rửa bát</b> không ạ?\""
    ],
    [
@@ -619,7 +619,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🤔",
-    "\"Why don't you like it?\" Mum asks.",
+    "\"Why don't you like it?\" Mom asks.",
     "\"Sao con không thích?\" mẹ hỏi."
    ],
    [
@@ -629,7 +629,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👩",
-    "\"I know,\" Mum says. \"But everyone helps in this family.\"",
+    "\"I know,\" Mom says. \"But everyone helps in this family.\"",
     "\"Mẹ biết,\" mẹ nói. \"Nhưng trong nhà mình ai cũng phải giúp một tay.\""
    ],
    [
@@ -664,7 +664,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "😮",
-    "\"Wow, that was quick!\" says Mum. \"Did you break anything?\" \"No!\" I laugh.",
+    "\"Wow, that was quick!\" says Mom. \"Did you break anything?\" \"No!\" I laugh.",
     "\"Ồ, nhanh thế!\" mẹ nói. \"Con có làm vỡ gì không?\" \"Không ạ!\" tớ cười."
    ],
    [
@@ -674,12 +674,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🍪",
-    "Mum brings me a cookie. \"Thank you for helping,\" she says.",
+    "Mom brings me a cookie. \"Thank you for helping,\" she says.",
     "Mẹ mang cho tớ một cái bánh quy. \"Cảm ơn con đã giúp mẹ,\" mẹ nói."
    ],
    [
     "🤔",
-    "Is <b>washing the dishes</b> my favourite job now? No, it isn't!",
+    "Is <b>washing the dishes</b> my favorite job now? No, it isn't!",
     "Giờ <b>rửa bát</b> có phải việc tớ thích nhất không? Không đâu!"
    ],
    [
@@ -693,7 +693,7 @@ SPEAK_TASKS("u14", [
   "type": "show",
   "title": "Who Does What?",
   "ic": "🏠",
-  "tip": "Từ cũ: family, Mum, Dad, every day. Unit 14: in the morning, in the afternoon, in the evening, clean the floor, wash the clothes, wash the dishes, water the plants, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: family, Mom, Dad, every day. Unit 14: in the morning, in the afternoon, in the evening, clean the floor, wash the clothes, wash the dishes, water the plants, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -712,7 +712,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🥘",
-    "Mum doesn't <b>cook</b> alone. I <b>help with the cooking</b> every day at noon.",
+    "Mom doesn't <b>cook</b> alone. I <b>help with the cooking</b> every day at noon.",
     "Mẹ không nấu một mình. Tớ <b>phụ nấu ăn</b> mỗi ngày vào buổi trưa."
    ],
    [
@@ -732,7 +732,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "😊",
-    "\"Do you like doing chores?\" \"Some! <b>Watering plants</b> is my favourite. <b>Dishes</b> — not so much!\"",
+    "\"Do you like doing chores?\" \"Some! <b>Watering plants</b> is my favorite. <b>Dishes</b> — not so much!\"",
     "\"Bạn có thích làm việc nhà không?\" \"Một vài việc! <b>Tưới cây</b> là việc yêu thích. <b>Rửa bát</b> — không lắm!\""
    ]
   ],
@@ -747,7 +747,7 @@ SPEAK_TASKS("u14", [
   "group": "u14-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: family, Mum, Dad, every day. Unit 14: in the morning, in the afternoon, in the evening, clean the floor, wash the clothes, wash the dishes, water the plants, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: family, Mom, Dad, every day. Unit 14: in the morning, in the afternoon, in the evening, clean the floor, wash the clothes, wash the dishes, water the plants, watch TV, help with the cooking. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -781,7 +781,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👩",
-    "\"Does your mum do all the cooking?\" asks Tom.",
+    "\"Does your mom do all the cooking?\" asks Tom.",
     "\"Mẹ bạn có nấu ăn một mình không?\" Tom hỏi."
    ],
    [
@@ -816,12 +816,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🙈",
-    "\"My mum does most of the jobs. I just <b>watch TV</b>!\"",
+    "\"My mom does most of the jobs. I just <b>watch TV</b>!\"",
     "\"Mẹ tớ làm gần hết mọi việc. Tớ chỉ <b>xem ti vi</b> thôi!\""
    ],
    [
     "🤔",
-    "\"Isn't that a lot of work for your mum?\" I ask.",
+    "\"Isn't that a lot of work for your mom?\" I ask.",
     "\"Thế không phải là mẹ bạn vất vả lắm sao?\" tớ hỏi."
    ],
    [
@@ -841,7 +841,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🖍️",
-    "He colours the chart in red, blue and green.",
+    "He colors the chart in red, blue and green.",
     "Bạn ấy tô màu tấm bảng bằng màu đỏ, xanh dương và xanh lá."
    ],
    [
@@ -851,7 +851,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "😊",
-    "\"Do you like doing chores now?\" I ask. \"Some! <b>Watering the plants</b> is my favourite. The dishes — not so much!\"",
+    "\"Do you like doing chores now?\" I ask. \"Some! <b>Watering the plants</b> is my favorite. The dishes — not so much!\"",
     "\"Giờ bạn có thích làm việc nhà không?\" tớ hỏi. \"Một vài việc thôi! <b>Tưới cây</b> là việc tớ thích nhất. Còn rửa bát — không thích lắm!\""
    ],
    [
@@ -894,12 +894,12 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👩",
-    "Mum comes in. \"Stop arguing! In the evening, Anh cleans, you wash dishes.\"",
+    "Mom comes in. \"Stop arguing! In the evening, Anh cleans, you wash dishes.\"",
     "Mẹ bước vào. \"Thôi cãi nhau! <b>Buổi tối</b>, Anh lau nhà, con rửa bát.\""
    ],
    [
     "🌱",
-    "\"And right now,\" says Mum, \"both of you <b>water the plants</b>. Together!\"",
+    "\"And right now,\" says Mom, \"both of you <b>water the plants</b>. Together!\"",
     "\"Còn bây giờ,\" mẹ nói, \"cả hai đứa <b>tưới cây</b>. Cùng nhau!\""
    ],
    [
@@ -973,7 +973,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "👩",
-    "Mum comes in from the garden. \"What's all this noise?\"",
+    "Mom comes in from the garden. \"What's all this noise?\"",
     "Mẹ từ vườn đi vào. \"Ồn ào gì thế này?\""
    ],
    [
@@ -983,7 +983,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "✋",
-    "\"Stop arguing, both of you,\" says Mum.",
+    "\"Stop arguing, both of you,\" says Mom.",
     "\"Hai đứa thôi cãi nhau đi,\" mẹ nói."
    ],
    [
@@ -998,7 +998,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🌱",
-    "\"And right now,\" says Mum, \"you both <b>water the plants</b>. Together!\"",
+    "\"And right now,\" says Mom, \"you both <b>water the plants</b>. Together!\"",
     "\"Còn bây giờ,\" mẹ nói, \"cả hai đứa đi <b>tưới cây</b>. Cùng nhau!\""
    ],
    [
@@ -1051,7 +1051,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🕛",
-    "<b>At noon</b>, I come home from school and eat lunch. It's my favourite meal!",
+    "<b>At noon</b>, I come home from school and eat lunch. It's my favorite meal!",
     "<b>Vào buổi trưa</b>, tớ về nhà từ trường và ăn trưa. Đây là bữa tớ thích nhất!"
    ],
    [
@@ -1115,7 +1115,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🍳",
-    "Mum and I make eggs and rice for breakfast.",
+    "Mom and I make eggs and rice for breakfast.",
     "Mẹ và tớ làm trứng và cơm cho bữa sáng."
    ],
    [
@@ -1125,7 +1125,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🕛",
-    "<b>At noon</b>, I come home from school and eat lunch. It's my favourite meal!",
+    "<b>At noon</b>, I come home from school and eat lunch. It's my favorite meal!",
     "<b>Vào buổi trưa</b>, tớ đi học về và ăn trưa. Đó là bữa tớ thích nhất!"
    ],
    [
@@ -1185,7 +1185,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🖍️",
-    "I colour my poster in yellow, orange, blue and purple.",
+    "I color my poster in yellow, orange, blue and purple.",
     "Tớ tô áp phích bằng màu vàng, cam, xanh dương và tím."
    ],
    [
@@ -1258,7 +1258,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "B",
-    "I <b>help with the cooking</b> <b>in the evening</b>! And Mum doesn't wash the dishes — I do!",
+    "I <b>help with the cooking</b> <b>in the evening</b>! And Mom doesn't wash the dishes — I do!",
     "Tớ <b>phụ nấu ăn</b> <b>vào buổi tối</b>! Và mẹ không <b>rửa bát</b> — tớ làm!"
    ]
   ],
@@ -1362,7 +1362,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "B",
-    "I <b>help with the cooking</b> <b>in the evening</b>. And my mum doesn't <b>wash the dishes</b>. I do!",
+    "I <b>help with the cooking</b> <b>in the evening</b>. And my mom doesn't <b>wash the dishes</b>. I do!",
     "Tớ <b>phụ nấu ăn</b> <b>vào buổi tối</b>. Và mẹ tớ không <b>rửa bát</b>. Tớ rửa!"
    ],
    [
@@ -1440,7 +1440,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "B",
-    "My mum <b>washes the clothes in the morning</b>. I <b>wash the dishes</b> <b>in the morning</b> after breakfast.",
+    "My mom <b>washes the clothes in the morning</b>. I <b>wash the dishes</b> <b>in the morning</b> after breakfast.",
     "Mẹ tớ <b>giặt quần áo vào buổi sáng</b>. Tớ <b>rửa bát</b> <b>vào buổi sáng</b> sau bữa sáng."
    ],
    [
@@ -1524,7 +1524,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "B",
-    "My mum <b>washes the clothes</b>. I <b>wash the dishes</b> after breakfast.",
+    "My mom <b>washes the clothes</b>. I <b>wash the dishes</b> after breakfast.",
     "Mẹ tớ <b>giặt quần áo</b>. Tớ <b>rửa bát</b> sau bữa sáng."
    ],
    [
@@ -1569,7 +1569,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "A",
-    "I know. There's a football match every night this week.",
+    "I know. There's a soccer match every night this week.",
     "Tớ biết. Tuần này tối nào cũng có trận bóng đá."
    ],
    [
@@ -1622,7 +1622,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🍳",
-    "<b>At noon</b>, I <b>help with the cooking</b>. I cut vegetables for Mum.",
+    "<b>At noon</b>, I <b>help with the cooking</b>. I cut vegetables for Mom.",
     "<b>Vào buổi trưa</b>, tớ <b>giúp nấu ăn</b>. Tớ thái rau giúp mẹ."
    ],
    [
@@ -1632,7 +1632,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "📺",
-    "<b>In the evening</b>, I finally <b>watch TV</b>! \"Isn't this better after finishing chores?\" Mum smiles.",
+    "<b>In the evening</b>, I finally <b>watch TV</b>! \"Isn't this better after finishing chores?\" Mom smiles.",
     "<b>Vào buổi tối</b>, cuối cùng tớ được <b>xem ti vi</b>! \"Xong việc nhà rồi xem có tốt hơn không?\" Mẹ mỉm cười."
    ]
   ],
@@ -1671,7 +1671,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🍪",
-    "I eat cookies and watch my favourite cartoon.",
+    "I eat cookies and watch my favorite cartoon.",
     "Tớ ăn bánh quy và xem phim hoạt hình yêu thích."
    ],
    [
@@ -1706,7 +1706,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🥕",
-    "<b>At noon</b>, I <b>help with the cooking</b>. I cut vegetables for Mum.",
+    "<b>At noon</b>, I <b>help with the cooking</b>. I cut vegetables for Mom.",
     "<b>Vào buổi trưa</b>, tớ <b>phụ nấu ăn</b>. Tớ thái rau giúp mẹ."
    ],
    [
@@ -1731,7 +1731,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "💧",
-    "\"Is it OK?\" I ask Mum. \"Give it lots of water. It can get better,\" she says.",
+    "\"Is it OK?\" I ask Mom. \"Give it lots of water. It can get better,\" she says.",
     "\"Cây có sao không ạ?\" tớ hỏi mẹ. \"Tưới thật nhiều nước vào. Cây sẽ khỏe lại thôi,\" mẹ nói."
    ],
    [
@@ -1751,7 +1751,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "😊",
-    "\"Isn't TV better after your chores?\" Mum smiles.",
+    "\"Isn't TV better after your chores?\" Mom smiles.",
     "\"Làm xong việc rồi xem ti vi có phải thích hơn không?\" mẹ mỉm cười."
    ],
    [

@@ -5,7 +5,7 @@ SPEAK_TASKS("u13", [
   "type": "show",
   "title": "My Family Looks",
   "ic": "👨‍👩‍👧",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mum, Dad, tall. Unit 13: tall, short, slim, big, long hair, short hair, round face, big eyes, face, hair.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mom, Dad, tall. Unit 13: tall, short, slim, big, long hair, short hair, round face, big eyes, face, hair.",
   "lines": [
    [
     "📢",
@@ -19,7 +19,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👩",
-    "Mum is <b>short</b> and slim too. She has <b>long hair</b> and <b>big eyes</b>.",
+    "Mom is <b>short</b> and slim too. She has <b>long hair</b> and <b>big eyes</b>.",
     "Mẹ <b>thấp</b> và cũng <b>mảnh khảnh</b>. Mẹ có <b>tóc dài</b> và <b>mắt to</b>."
    ],
    [
@@ -39,7 +39,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👀",
-    "I have <b>big eyes</b> like Mum. And a <b>round face</b> like my brother.",
+    "I have <b>big eyes</b> like Mom. And a <b>round face</b> like my brother.",
     "Tớ có <b>mắt to</b> giống mẹ. Và <b>mặt tròn</b> giống anh trai."
    ],
    [
@@ -59,7 +59,7 @@ SPEAK_TASKS("u13", [
   "group": "u13-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mum, Dad, tall. Unit 13: tall, short, slim, big, long hair, short hair, round face, big eyes, face, hair.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: family, Mom, Dad, tall. Unit 13: tall, short, slim, big, long hair, short hair, round face, big eyes, face, hair.",
   "lines": [
    [
     "📢",
@@ -93,7 +93,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👩",
-    "This is my mum. She's <b>short</b> and <b>slim</b> too.",
+    "This is my mom. She's <b>short</b> and <b>slim</b> too.",
     "Đây là mẹ tớ. Mẹ <b>thấp</b> và cũng <b>mảnh khảnh</b>."
    ],
    [
@@ -113,7 +113,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "⚽",
-    "He has a <b>round face</b> and <b>short hair</b>. He plays football every afternoon.",
+    "He has a <b>round face</b> and <b>short hair</b>. He plays soccer every afternoon.",
     "Anh có <b>mặt tròn</b> và <b>tóc ngắn</b>. Chiều nào anh cũng đá bóng."
    ],
    [
@@ -143,7 +143,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👀",
-    "I have <b>big eyes</b> like Mum.",
+    "I have <b>big eyes</b> like Mom.",
     "Tớ có <b>mắt to</b> giống mẹ."
    ],
    [
@@ -388,7 +388,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "🌟",
-    "Tom says in Britain, everyone looks different too. The world is colourful!",
+    "Tom says in Britain, everyone looks different too. The world is colorful!",
     "Tom nói ở nước Anh, mọi người cũng trông khác nhau. Thế giới thật đa sắc màu!"
    ]
   ],
@@ -487,7 +487,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👩",
-    "His mum has <b>long hair</b> and <b>big eyes</b>.",
+    "His mom has <b>long hair</b> and <b>big eyes</b>.",
     "Mẹ bạn ấy có <b>tóc dài</b> và <b>mắt to</b>."
    ],
    [
@@ -702,7 +702,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "😟",
-    "At the shopping centre, I lose Lan in the crowd. I can't find her anywhere!",
+    "At the shopping center, I lose Lan in the crowd. I can't find her anywhere!",
     "Ở trung tâm mua sắm, tớ bị lạc khỏi Lan trong đám đông. Tớ không tìm được bạn ấy!"
    ],
    [
@@ -756,7 +756,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "🛍️",
-    "On Sunday, Mum takes Lan and me to the shopping centre.",
+    "On Sunday, Mom takes Lan and me to the shopping center.",
     "Chủ nhật, mẹ đưa Lan và tớ đến trung tâm mua sắm."
    ],
    [
@@ -766,7 +766,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👥",
-    "The shopping centre is very busy. There are people everywhere!",
+    "The shopping center is very busy. There are people everywhere!",
     "Trung tâm mua sắm rất đông. Chỗ nào cũng có người!"
    ],
    [
@@ -781,12 +781,12 @@ SPEAK_TASKS("u13", [
    ],
    [
     "😢",
-    "\"Where's Lan?\" I ask Mum. She doesn't know either.",
+    "\"Where's Lan?\" I ask Mom. She doesn't know either.",
     "\"Lan đâu rồi ạ?\" tớ hỏi mẹ. Mẹ cũng không biết."
    ],
    [
     "🏃",
-    "We look in the toy shop and the bookshop, but she isn't there.",
+    "We look in the toy shop and the bookstore, but she isn't there.",
     "Bọn tớ tìm trong cửa hàng đồ chơi và hiệu sách, nhưng bạn ấy không có ở đó."
    ],
    [
@@ -816,7 +816,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👕",
-    "\"What colour is her T-shirt?\" \"It's yellow,\" says Mum.",
+    "\"What color is her T-shirt?\" \"It's yellow,\" says Mom.",
     "\"Áo phông bạn ấy màu gì?\" \"Màu vàng ạ,\" mẹ nói."
    ],
    [
@@ -1612,12 +1612,12 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👩‍🦱",
-    "\"Can you describe your mum?\" I ask her. \"Is she <b>tall</b> or <b>short</b>?\"",
+    "\"Can you describe your mom?\" I ask her. \"Is she <b>tall</b> or <b>short</b>?\"",
     "\"Em có thể mô tả mẹ được không?\" Tớ hỏi bé. \"Mẹ <b>cao</b> hay <b>thấp</b>?\""
    ],
    [
     "👩‍🦱",
-    "\"Mum is <b>tall</b>. She's <b>slim</b>. She has <b>long hair</b> and a <b>round face</b>,\" says the girl.",
+    "\"Mom is <b>tall</b>. She's <b>slim</b>. She has <b>long hair</b> and a <b>round face</b>,\" says the girl.",
     "\"Mẹ <b>cao</b>. Mẹ <b>mảnh khảnh</b>. Mẹ có <b>tóc dài</b> và <b>mặt tròn</b>,\" bé gái nói."
    ],
    [
@@ -1632,12 +1632,12 @@ SPEAK_TASKS("u13", [
    ],
    [
     "😊",
-    "\"Isn't that your mum?\" I point. The girl runs to her! \"Mum! MUM!\"",
+    "\"Isn't that your mom?\" I point. The girl runs to her! \"Mom! Mom!\"",
     "\"Có phải mẹ bạn không?\" Tớ chỉ. Bé gái chạy đến! \"Mẹ! MẸ!\""
    ],
    [
     "💖",
-    "The mum hugs her daughter. \"Thank you!\" she says. I'm so happy I helped!",
+    "The mom hugs her daughter. \"Thank you!\" she says. I'm so happy I helped!",
     "Người mẹ ôm con gái. \"Cảm ơn bạn!\" bà nói. Tớ vui lắm vì đã giúp được!"
    ]
   ],
@@ -1681,7 +1681,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "🤔",
-    "\"What's wrong?\" I ask. \"I can't find my mum!\" she says.",
+    "\"What's wrong?\" I ask. \"I can't find my mom!\" she says.",
     "\"Em sao thế?\" tớ hỏi. \"Em không tìm thấy mẹ!\" em ấy nói."
    ],
    [
@@ -1691,12 +1691,12 @@ SPEAK_TASKS("u13", [
    ],
    [
     "❓",
-    "\"<b>What does your mum look like</b>?\" I ask. \"Is she <b>tall</b> or <b>short</b>?\"",
+    "\"<b>What does your mom look like</b>?\" I ask. \"Is she <b>tall</b> or <b>short</b>?\"",
     "\"<b>Mẹ em trông thế nào</b>?\" tớ hỏi. \"Mẹ <b>cao</b> hay <b>thấp</b>?\""
    ],
    [
     "👩",
-    "\"Mum is <b>tall</b>. She's <b>slim</b>,\" says the girl.",
+    "\"Mom is <b>tall</b>. She's <b>slim</b>,\" says the girl.",
     "\"Mẹ em <b>cao</b>. Mẹ <b>mảnh khảnh</b>,\" bé gái nói."
    ],
    [
@@ -1736,17 +1736,17 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👉",
-    "\"Is that your mum?\" I ask.",
+    "\"Is that your mom?\" I ask.",
     "\"Có phải mẹ em kia không?\" tớ hỏi."
    ],
    [
     "🏃‍♀️",
-    "The girl runs to her. \"Mum! Mum!\"",
+    "The girl runs to her. \"Mom! Mom!\"",
     "Bé gái chạy đến. \"Mẹ ơi! Mẹ ơi!\""
    ],
    [
     "🤗",
-    "The mum hugs her daughter tightly.",
+    "The mom hugs her daughter tightly.",
     "Người mẹ ôm chặt con gái."
    ],
    [

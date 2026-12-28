@@ -29,7 +29,7 @@ window.WORDBANK = { sections: [
   { ic: "🐸", en: "Frogs and friends", vi: "Lưỡng cư (ếch, nhái, cóc)", w:
     "🐸 frog=con ếch; 🐸 toad=con cóc; 🐸 tadpole=nòng nọc; 🦎 salamander=kỳ giông^3; 🐸 amphibian=loài lưỡng cư^3; 🐸 jump=nhảy; 🏊 swim=bơi" },
   { ic: "🐝", en: "Insects and bugs", vi: "Côn trùng và các con bọ", w:
-    "🐜 ant=con kiến; 🐝 bee=con ong; 🦋 butterfly=con bướm; 🐞 ladybird=bọ rùa; 🦗 cricket=con dế; 🦗 grasshopper=châu chấu; 🦟 mosquito=con muỗi; 🐛 caterpillar=sâu bướm; 🐛 bug=con bọ; 🦋 moth=bướm đêm^2; ✨ firefly=đom đóm^2; 🍯 beehive=tổ ong^2; 🐜 insect=côn trùng^2; 🦵 six legs=sáu cái chân^2; 📡 antennae=râu (côn trùng)^3" },
+    "🐜 ant=con kiến; 🐝 bee=con ong; 🦋 butterfly=con bướm; 🐞 ladybug=bọ rùa; 🦗 cricket=con dế; 🦗 grasshopper=châu chấu; 🦟 mosquito=con muỗi; 🐛 caterpillar=sâu bướm; 🐛 bug=con bọ; 🦋 moth=bướm đêm^2; ✨ firefly=đom đóm^2; 🍯 beehive=tổ ong^2; 🐜 insect=côn trùng^2; 🦵 six legs=sáu cái chân^2; 📡 antennae=râu (côn trùng)^3" },
   { ic: "🕷️", en: "Small creatures", vi: "Các con vật nhỏ khác", w:
     "🕷️ spider=con nhện; 🕸️ web=mạng nhện; 🐌 snail=con ốc sên; 🐛 worm=con giun, con sâu; 🦂 scorpion=bọ cạp^2; 🕷️ eight legs=tám cái chân" },
   { ic: "🐒", en: "Animal bodies", vi: "Bộ phận của con vật", w:
@@ -44,7 +44,7 @@ window.WORDBANK = { sections: [
   { ic: "🌦️", en: "Weather", vi: "Thời tiết", w:
     "🌦️ weather=thời tiết; ☀️ sunny=trời nắng; 🌧️ rainy=trời mưa; ☁️ cloudy=nhiều mây; 💨 windy=có gió; ❄️ snowy=có tuyết; ⛈️ stormy=có dông bão; 🌫️ foggy=có sương mù^2; 🥵 hot=nóng; 🥶 cold=lạnh; 🌤️ warm=ấm; 🍃 cool=mát; 🌧️ rain=mưa; 💨 wind=gió; ☁️ cloud=đám mây; ❄️ snow=tuyết; 🌈 rainbow=cầu vồng; ⚡ thunder=sấm^2; 🌩️ lightning=tia chớp^2; ☂️ umbrella=cái ô; 💦 wet=ướt" },
   { ic: "🍂", en: "Seasons", vi: "Các mùa", w:
-    "🗓️ season=mùa; 🌸 spring=mùa xuân; 🏖️ summer=mùa hè; 🍂 autumn=mùa thu; ⛄ winter=mùa đông; ⛄ snowman=người tuyết; 🍁 leaves=lá cây; 🌷 flowers=những bông hoa" },
+    "🗓️ season=mùa; 🌸 spring=mùa xuân; 🏖️ summer=mùa hè; 🍂 fall=mùa thu; ⛄ winter=mùa đông; ⛄ snowman=người tuyết; 🍁 leaves=lá cây; 🌷 flowers=những bông hoa" },
   { ic: "🌙", en: "Sky and space", vi: "Bầu trời và vũ trụ", w:
     "☀️ sun=mặt trời; 🌙 moon=mặt trăng; ⭐ star=ngôi sao; 🌤️ sky=bầu trời; 🌍 Earth=Trái Đất; 🪐 planet=hành tinh; 🚀 rocket=tên lửa; 🧑‍🚀 astronaut=phi hành gia; 👽 alien=người ngoài hành tinh; 🛸 UFO=đĩa bay; 🔭 telescope=kính thiên văn^2; ☄️ comet=sao chổi^3; 🌌 space=vũ trụ^2; 🌑 night sky=bầu trời đêm" },
   { ic: "👀", en: "My five senses", vi: "Năm giác quan", w:
@@ -59,22 +59,22 @@ window.WORDBANK = { sections: [
   { ic: "👏", en: "Move my body", vi: "Vận động cơ thể", w:
     "👏 clap your hands=vỗ tay; 👏 clap=vỗ tay; 🥾 stomp your feet=dậm chân; 🥾 stomp=dậm chân; ☝️ touch your nose=chạm mũi; 👋 wave your hands=vẫy tay; 😮 open your mouth=há miệng; 🙂 nod=gật đầu; 🙃 shake=lắc; 🙆 stretch=vươn vai; 🩰 tiptoe=đi nhón chân; 🔄 turn around=quay một vòng" },
   { ic: "🧼", en: "Healthy habits", vi: "Thói quen tốt cho sức khỏe", w:
-    "🧼 wash my hands=rửa tay; 🦷 brush my teeth=đánh răng; 🧼 wash my face=rửa mặt; 🛁 take a bath=tắm; 😴 sleep=ngủ; 🥦 eat vegetables=ăn rau; 💧 drink water=uống nước; 🏃 exercise=tập thể dục; 🤧 tissue=khăn giấy; 🤒 sick=bị ốm; 🤕 hurt=bị đau; 🩹 plaster=băng dán vết thương^2; 💊 medicine=thuốc; 🧑‍⚕️ doctor=bác sĩ; 🧼 soap=xà phòng; 🦷 toothbrush=bàn chải đánh răng; 🧺 towel=khăn tắm" }
+    "🧼 wash my hands=rửa tay; 🦷 brush my teeth=đánh răng; 🧼 wash my face=rửa mặt; 🛁 take a bath=tắm; 😴 sleep=ngủ; 🥦 eat vegetables=ăn rau; 💧 drink water=uống nước; 🏃 exercise=tập thể dục; 🤧 tissue=khăn giấy; 🤒 sick=bị ốm; 🤕 hurt=bị đau; 🩹 bandage=băng dán vết thương^2; 💊 medicine=thuốc; 🧑‍⚕️ doctor=bác sĩ; 🧼 soap=xà phòng; 🦷 toothbrush=bàn chải đánh răng; 🧺 towel=khăn tắm" }
 ]},
 
-{ id: "maths", ic: "🔢", en: "Maths", vi: "Toán học", topics: [
+{ id: "maths", ic: "🔢", en: "Math", vi: "Toán học", topics: [
   { ic: "🔢", en: "Numbers 0–10", vi: "Số đếm 0–10", w:
     "n:0 zero=số không; n:1 one=một; n:2 two=hai; n:3 three=ba; n:4 four=bốn; n:5 five=năm; n:6 six=sáu; n:7 seven=bảy; n:8 eight=tám; n:9 nine=chín; n:10 ten=mười" },
   { ic: "🔟", en: "Numbers 11–20", vi: "Số đếm 11–20", w:
     "n:11 eleven=mười một; n:12 twelve=mười hai; n:13 thirteen=mười ba; n:14 fourteen=mười bốn; n:15 fifteen=mười lăm; n:16 sixteen=mười sáu; n:17 seventeen=mười bảy; n:18 eighteen=mười tám; n:19 nineteen=mười chín; n:20 twenty=hai mươi" },
   { ic: "💯", en: "Tens and big numbers", vi: "Số tròn chục và số lớn", w:
     "n:20 twenty=hai mươi; n:30 thirty=ba mươi; n:40 forty=bốn mươi^2; n:45 forty-five=bốn mươi lăm^2; n:50 fifty=năm mươi^2; n:60 sixty=sáu mươi^2; n:70 seventy=bảy mươi^2; n:80 eighty=tám mươi^2; n:90 ninety=chín mươi^2; n:100 one hundred=một trăm; n:1000 thousand=một nghìn^3; n:1000 one thousand=một nghìn^3" },
-  { ic: "➕", en: "Maths words", vi: "Từ của môn Toán", w:
-    "🔢 maths=môn Toán; 🔢 number=con số; 🔢 count=đếm; ❓ how many=bao nhiêu; ➕ plus=cộng; ➖ minus=trừ; n:= equals=bằng; ➕ add=cộng vào^2; ➖ take away=bớt đi^2; ✖️ times=nhân^3; ➗ divided by=chia^3; ⬆️ more=nhiều hơn; ⬇️ less=ít hơn^2; 👯 same=giống nhau; 🥇 first=thứ nhất; 🥈 second=thứ hai; 🥉 third=thứ ba; 🌓 half=một nửa^2; n:2 even=số chẵn^3; n:3 odd=số lẻ^3; 📊 total=tổng cộng^3; 🧮 sum=phép tính^3; 💰 money=tiền; 💲 coin=đồng xu^2; 💵 thousand dong=nghìn đồng^3; 🏷️ how much=giá bao nhiêu^2" },
+  { ic: "➕", en: "Math words", vi: "Từ của môn Toán", w:
+    "🔢 math=môn Toán; 🔢 number=con số; 🔢 count=đếm; ❓ how many=bao nhiêu; ➕ plus=cộng; ➖ minus=trừ; n:= equals=bằng; ➕ add=cộng vào^2; ➖ take away=bớt đi^2; ✖️ times=nhân^3; ➗ divided by=chia^3; ⬆️ more=nhiều hơn; ⬇️ less=ít hơn^2; 👯 same=giống nhau; 🥇 first=thứ nhất; 🥈 second=thứ hai; 🥉 third=thứ ba; 🌓 half=một nửa^2; n:2 even=số chẵn^3; n:3 odd=số lẻ^3; 📊 total=tổng cộng^3; 🧮 sum=phép tính^3; 💰 money=tiền; 💲 coin=đồng xu^2; 💵 thousand dong=nghìn đồng^3; 🏷️ how much=giá bao nhiêu^2" },
   { ic: "🔺", en: "Shapes", vi: "Hình dạng", w:
     "🔷 shape=hình; s:circle:#E53935 circle=hình tròn; s:square:#1E88E5 square=hình vuông; s:triangle:#43A047 triangle=hình tam giác; s:rectangle:#FB8C00 rectangle=hình chữ nhật; s:star:#FDD835 star=ngôi sao; s:heart:#EC407A heart=trái tim; 🔷 diamond=hình thoi; 🥚 oval=hình bầu dục^2; s:cube:#8E24AA cube=khối lập phương^2; s:sphere:#1E88E5 sphere=khối cầu^3; s:cylinder:#43A047 cylinder=khối trụ^3; s:cone:#FB8C00 cone=khối nón^3; s:cuboid:#E53935 cuboid=khối hộp chữ nhật^3" },
   { ic: "📏", en: "Size and measure", vi: "Kích thước, đo lường", w:
-    "z:big:🎈 big=to; z:small:🎈 small=nhỏ; 🦒 tall=cao; 🐧 short=thấp, ngắn; 🐍 long=dài; 🐭 little=nhỏ bé; 🏋️ heavy=nặng^2; 🎈 light=nhẹ^2; 📏 ruler=cái thước; 📏 measure=đo^2; 📬 full=đầy^2; 📭 empty=rỗng^2; ↔️ wide=rộng^3; ↕️ narrow=hẹp^3; 📏 centimetre=xăng-ti-mét^3; 📏 metre=mét^3; ⚖️ kilogram=ki-lô-gam^3; 🔝 biggest=to nhất^2; 🔻 smallest=nhỏ nhất^2" },
+    "z:big:🎈 big=to; z:small:🎈 small=nhỏ; 🦒 tall=cao; 🐧 short=thấp, ngắn; 🐍 long=dài; 🐭 little=nhỏ bé; 🏋️ heavy=nặng^2; 🎈 light=nhẹ^2; 📏 ruler=cái thước; 📏 measure=đo^2; 📬 full=đầy^2; 📭 empty=rỗng^2; ↔️ wide=rộng^3; ↕️ narrow=hẹp^3; 📏 centimeter=xăng-ti-mét^3; 📏 meter=mét^3; ⚖️ kilogram=ki-lô-gam^3; 🔝 biggest=to nhất^2; 🔻 smallest=nhỏ nhất^2" },
   { ic: "📦", en: "Where is it?", vi: "Vị trí: ở đâu?", nm: 1, w:
     "❓ where=ở đâu; 📥 in=ở trong; 🔝 on=ở trên; ⬇️ under=ở dưới; ↔️ next to=bên cạnh; 🔙 behind=ở phía sau; 🔜 in front of=ở phía trước; ↕️ between=ở giữa; 📍 near=ở gần; 🔁 opposite=đối diện^2; ⬆️ above=ở phía trên^2; ⬇️ below=ở phía dưới^2; 📦 box=cái hộp; 🪑 table=cái bàn" }
 ]},
@@ -102,7 +102,7 @@ window.WORDBANK = { sections: [
   { ic: "💇", en: "What do they look like?", vi: "Tả người", w:
     "🦒 tall=cao; 🐧 short=thấp; 🧍 slim=mảnh khảnh; 💇‍♀️ long hair=tóc dài; 💇 short hair=tóc ngắn; 👀 big eyes=mắt to; 😀 round face=mặt tròn; 🥰 cute=đáng yêu; 😂 funny=vui tính; 💪 strong=khỏe; 🦁 brave=dũng cảm; 🤗 kind=tốt bụng^2; 🧠 clever=thông minh^2; 🌸 pretty=đẹp, xinh; 🦚 beautiful=rất đẹp; 🌟 nice=ngon, đẹp, tốt" },
   { ic: "👩‍⚕️", en: "Jobs", vi: "Nghề nghiệp", w:
-    "💼 job=nghề nghiệp; 👩‍🏫 teacher=giáo viên; 🧑‍⚕️ doctor=bác sĩ; 👩‍⚕️ nurse=y tá; 🧑‍🌾 farmer=nông dân; 🧑‍🍳 cook=đầu bếp; 🚌 driver=tài xế; 👷 worker=công nhân; 👮 police officer=cảnh sát; 👮 policeman=chú công an; 🎤 singer=ca sĩ; 🎬 actor=diễn viên; 🎨 painter=họa sĩ; ⚽ footballer=cầu thủ bóng đá; 💼 office worker=nhân viên văn phòng; 🧑‍✈️ pilot=phi công; 🧑‍🚒 firefighter=lính cứu hỏa; 🦷 dentist=nha sĩ^2; 🧑‍🔬 scientist=nhà khoa học^2; 🧑‍🚀 astronaut=phi hành gia; 🍞 baker=thợ làm bánh^2; 📮 postman=bác đưa thư^2; 🐾 vet=bác sĩ thú y^3; 🇬🇧 English teacher=giáo viên Tiếng Anh^2; 🔢 maths teacher=giáo viên Toán^2" }
+    "💼 job=nghề nghiệp; 👩‍🏫 teacher=giáo viên; 🧑‍⚕️ doctor=bác sĩ; 👩‍⚕️ nurse=y tá; 🧑‍🌾 farmer=nông dân; 🧑‍🍳 cook=đầu bếp; 🚌 driver=tài xế; 👷 worker=công nhân; 👮 police officer=cảnh sát; 👮 policeman=chú công an; 🎤 singer=ca sĩ; 🎬 actor=diễn viên; 🎨 painter=họa sĩ; ⚽ soccer player=cầu thủ bóng đá; 💼 office worker=nhân viên văn phòng; 🧑‍✈️ pilot=phi công; 🧑‍🚒 firefighter=lính cứu hỏa; 🦷 dentist=nha sĩ^2; 🧑‍🔬 scientist=nhà khoa học^2; 🧑‍🚀 astronaut=phi hành gia; 🍞 baker=thợ làm bánh^2; 📮 mailman=bác đưa thư^2; 🐾 vet=bác sĩ thú y^3; 🇬🇧 English teacher=giáo viên Tiếng Anh^2; 🔢 math teacher=giáo viên Toán^2" }
 ]},
 
 { id: "food", ic: "🍎", en: "Food and drinks", vi: "Đồ ăn, thức uống", topics: [
@@ -124,7 +124,7 @@ window.WORDBANK = { sections: [
 
 { id: "home", ic: "🏠", en: "Home and things", vi: "Nhà và đồ vật", topics: [
   { ic: "🏠", en: "My house", vi: "Ngôi nhà của con", w:
-    "🏠 house=ngôi nhà; 🏠 home=nhà; 🏢 flat=căn hộ; 🛌 bedroom=phòng ngủ; 🛁 bathroom=phòng tắm; 🍳 kitchen=nhà bếp; 🛋️ living room=phòng khách; 🍽️ dining room=phòng ăn; 🌷 garden=khu vườn; 🚪 door=cửa ra vào; 🔲 window=cửa sổ; 🚧 gate=cái cổng; 🧱 wall=bức tường^2" },
+    "🏠 house=ngôi nhà; 🏠 home=nhà; 🏢 apartment=căn hộ; 🛌 bedroom=phòng ngủ; 🛁 bathroom=phòng tắm; 🍳 kitchen=nhà bếp; 🛋️ living room=phòng khách; 🍽️ dining room=phòng ăn; 🌷 garden=khu vườn; 🚪 door=cửa ra vào; 🔲 window=cửa sổ; 🚧 gate=cái cổng; 🧱 wall=bức tường^2" },
   { ic: "🛋️", en: "Things at home", vi: "Đồ vật trong nhà", w:
     "🛏️ bed=cái giường; 🪑 chair=cái ghế; i:table.svg table=cái bàn; i:desk.svg desk=bàn học; 💡 lamp=cái đèn; 🗄️ shelf=cái kệ; 🛋️ sofa=ghế sô-pha; 📺 TV=ti vi; 🕰️ clock=đồng hồ; 🛏️ pillow=cái gối; 🛏️ blanket=cái chăn; 📱 phone=điện thoại; 💻 computer=máy tính; 📦 box=cái hộp; 🔑 key=chìa khóa; 🔒 lock=ổ khóa; 🧹 mop=cây lau nhà; 🧹 broom=cái chổi; 🕯️ candle=cây nến; 🖼️ picture=bức tranh; 🎁 present=món quà; 🎈 balloon=bóng bay; ☂️ umbrella=cái ô" },
   { ic: "🍽️", en: "In the kitchen", vi: "Đồ dùng nhà bếp", w:
@@ -137,7 +137,7 @@ window.WORDBANK = { sections: [
 
 { id: "clothes", ic: "👕", en: "Clothes", vi: "Quần áo", topics: [
   { ic: "👕", en: "Clothes", vi: "Quần áo", w:
-    "👕 T-shirt=áo phông; 👔 shirt=cái áo; 👗 dress=váy; 👗 skirt=chân váy; 👖 pants=quần dài; 🩳 shorts=quần soóc; 🧥 jacket=áo khoác; 🧥 coat=áo khoác dày; 🧣 scarf=khăn quàng; 🧤 gloves=găng tay; 🩱 swimsuit=đồ bơi^2; 🛌 pyjamas=đồ ngủ^2; 👕 clothes=quần áo" },
+    "👕 T-shirt=áo phông; 👔 shirt=cái áo; 👗 dress=váy; 👗 skirt=chân váy; 👖 pants=quần dài; 🩳 shorts=quần soóc; 🧥 jacket=áo khoác; 🧥 coat=áo khoác dày; 🧣 scarf=khăn quàng; 🧤 gloves=găng tay; 🩱 swimsuit=đồ bơi^2; 🛌 pajamas=đồ ngủ^2; 👕 clothes=quần áo" },
   { ic: "👟", en: "Hats, shoes and more", vi: "Mũ, giày và đồ dùng", w:
     "👒 hat=cái mũ; 🧢 cap=mũ lưỡi trai; 👟 shoes=đôi giày; 🧦 socks=đôi tất; 👢 boots=đôi ủng; 👡 sandals=dép xăng-đan^2; 🕶️ sunglasses=kính râm; 👓 glasses=kính mắt; 🎒 bag=cái cặp, cái túi; 👜 handbag=túi xách^2; ⌚ watch=đồng hồ đeo tay^2; ☂️ umbrella=cái ô; 🎭 mask=mặt nạ" },
   { ic: "🧥", en: "Get dressed", vi: "Mặc quần áo", nm: 1, w:
@@ -146,11 +146,11 @@ window.WORDBANK = { sections: [
 
 { id: "school", ic: "🏫", en: "School", vi: "Trường học", topics: [
   { ic: "🏫", en: "At school", vi: "Ở trường", w:
-    "🏫 school=trường học; i:classroom.svg classroom=lớp học; 👩‍🏫 teacher=cô giáo; 🧒 friend=bạn; 🎠 playground=sân chơi; 📚 library=thư viện; 🏀 gym=phòng thể dục; 🎨 art room=phòng mĩ thuật; 🎵 music room=phòng âm nhạc; 💻 computer room=phòng máy tính; 🍽️ canteen=nhà ăn; 🔔 bell=cái chuông; 🟩 board=cái bảng; 🗓️ timetable=thời khóa biểu^2; 📝 homework=bài tập về nhà; 🎌 flag=lá cờ" },
+    "🏫 school=trường học; i:classroom.svg classroom=lớp học; 👩‍🏫 teacher=cô giáo; 🧒 friend=bạn; 🎠 playground=sân chơi; 📚 library=thư viện; 🏀 gym=phòng thể dục; 🎨 art room=phòng mĩ thuật; 🎵 music room=phòng âm nhạc; 💻 computer room=phòng máy tính; 🍽️ canteen=nhà ăn; 🔔 bell=cái chuông; 🟩 board=cái bảng; 🗓️ schedule=thời khóa biểu^2; 📝 homework=bài tập về nhà; 🎌 flag=lá cờ" },
   { ic: "✏️", en: "School things", vi: "Đồ dùng học tập", w:
-    "📖 book=quyển sách; 📓 notebook=quyển vở; 🖊️ pen=bút mực; ✏️ pencil=bút chì; ✏️ pencil case=hộp bút; 🖍️ crayon=bút sáp màu; 🧽 eraser=cục tẩy; 📏 ruler=cái thước; 🎒 school bag=cặp sách; 🎒 bag=cái cặp; ✂️ scissors=cái kéo; 🧴 glue=hồ dán^2; 📄 paper=giấy; 🖌️ paintbrush=cây bút lông^2; 🖍️ colour pencils=bút chì màu^2; 🖼️ drawing=bức vẽ; i:desk.svg desk=bàn học; 🪑 chair=cái ghế" },
+    "📖 book=quyển sách; 📓 notebook=quyển vở; 🖊️ pen=bút mực; ✏️ pencil=bút chì; ✏️ pencil case=hộp bút; 🖍️ crayon=bút sáp màu; 🧽 eraser=cục tẩy; 📏 ruler=cái thước; 🎒 school bag=cặp sách; 🎒 bag=cái cặp; ✂️ scissors=cái kéo; 🧴 glue=hồ dán^2; 📄 paper=giấy; 🖌️ paintbrush=cây bút lông^2; 🖍️ color pencils=bút chì màu^2; 🖼️ drawing=bức vẽ; i:desk.svg desk=bàn học; 🪑 chair=cái ghế" },
   { ic: "📚", en: "School subjects", vi: "Các môn học", w:
-    "📚 subject=môn học; 🔢 maths=môn Toán; 🇬🇧 English=môn Tiếng Anh; 🇻🇳 Vietnamese=môn Tiếng Việt; 🔬 science=môn Khoa học; 🎨 art=môn Mĩ thuật; 🎵 music=môn Âm nhạc; 🤸 PE=môn Giáo dục thể chất; 💻 IT=môn Tin học^2; 🌏 history and geography=môn Lịch sử và Địa lí^3; ⭐ favourite=yêu thích nhất" },
+    "📚 subject=môn học; 🔢 math=môn Toán; 🇬🇧 English=môn Tiếng Anh; 🇻🇳 Vietnamese=môn Tiếng Việt; 🔬 science=môn Khoa học; 🎨 art=môn Mĩ thuật; 🎵 music=môn Âm nhạc; 🤸 PE=môn Giáo dục thể chất; 💻 IT=môn Tin học^2; 🌏 history and geography=môn Lịch sử và Địa lí^3; ⭐ favorite=yêu thích nhất" },
   { ic: "🙋", en: "In class", vi: "Trong giờ học", nm: 1, w:
     "📖 open your book=mở sách ra; 📕 close your book=gấp sách lại; 🧍 stand up=đứng lên; 🪑 sit down=ngồi xuống; 🙋 raise your hand=giơ tay lên; 👂 listen=nghe; 👀 look=nhìn; 📚 read=đọc; ✍️ write=viết; 🎨 draw=vẽ; 🖌️ paint=tô màu, vẽ tranh; 👉 point=chỉ vào; ✊ hold=cầm; 🔢 count=đếm; 🎤 sing=hát; 🤫 be quiet=giữ trật tự^2; 🤝 share=chia sẻ, dùng chung" }
 ]},
@@ -159,16 +159,16 @@ window.WORDBANK = { sections: [
   { ic: "🧸", en: "Toys", vi: "Đồ chơi", w:
     "🧸 toy=đồ chơi; ⚽ ball=quả bóng; 🚗 car=ô tô; i:doll.svg doll=búp bê; 🧸 teddy bear=gấu bông; 🤖 robot=người máy; 🪁 kite=con diều; 🌀 top=con quay; 🪀 yo-yo=cái yo-yo; 🧩 puzzle=trò ghép hình; 🧱 blocks=bộ xếp hình; 🚂 train=tàu hỏa; ✈️ plane=máy bay; 🎈 balloon=bóng bay; 🦸 superhero=siêu anh hùng; 👾 monster=quái vật; 🎭 mask=mặt nạ; 🦖 dinosaur=khủng long; 🥁 drum=cái trống; 🎢 slide=cầu trượt^2; 🪀 swing=xích đu^2" },
   { ic: "⚽", en: "Sports", vi: "Thể thao", w:
-    "⚽ football=bóng đá; ⚽ play football=đá bóng; 🏀 play basketball=chơi bóng rổ; 🏐 play volleyball=chơi bóng chuyền; 🏸 play badminton=chơi cầu lông; 🎾 play tennis=chơi quần vợt; 🏓 play table tennis=chơi bóng bàn; 🏊 swim=bơi; 🚲 ride a bike=đi xe đạp; 🐴 ride a horse=cưỡi ngựa; ⛸️ skate=trượt pa-tanh; ⛸️ roller skate=trượt pa-tanh; 🤸 skip=nhảy dây; 🧘 do yoga=tập yoga; 🏃 run a race=chạy đua; 🏆 win=thắng; 📣 cheer=cổ vũ; 🏟️ match=trận đấu; 🧑‍🤝‍🧑 team=đội; 🏅 sports day=ngày hội thể thao^2; 🏅 play sports=chơi thể thao" },
+    "⚽ soccer=bóng đá; ⚽ play soccer=đá bóng; 🏀 play basketball=chơi bóng rổ; 🏐 play volleyball=chơi bóng chuyền; 🏸 play badminton=chơi cầu lông; 🎾 play tennis=chơi quần vợt; 🏓 play table tennis=chơi bóng bàn; 🏊 swim=bơi; 🚲 ride a bike=đi xe đạp; 🐴 ride a horse=cưỡi ngựa; ⛸️ skate=trượt pa-tanh; ⛸️ roller skate=trượt pa-tanh; 🤸 skip=nhảy dây; 🧘 do yoga=tập yoga; 🏃 run a race=chạy đua; 🏆 win=thắng; 📣 cheer=cổ vũ; 🏟️ match=trận đấu; 🧑‍🤝‍🧑 team=đội; 🏅 sports day=ngày hội thể thao^2; 🏅 play sports=chơi thể thao" },
   { ic: "🎸", en: "Hobbies and fun", vi: "Sở thích", w:
-    "🎸 play the guitar=chơi đàn ghi-ta; 🎹 play the piano=chơi đàn piano; 🎧 listen to music=nghe nhạc; 📺 watch TV=xem ti vi; 🎬 watch films=xem phim; 📖 read a book=đọc sách; 🎨 draw=vẽ; 🎤 sing=hát; 💃 dance=nhảy múa; ♟️ play chess=chơi cờ; 🙈 play hide-and-seek=chơi trốn tìm; 🙈 hide-and-seek=trốn tìm;🪁 fly a kite=thả diều; 📷 take a photo=chụp ảnh; 🃏 card games=trò chơi bài^2; 🤼 tug of war=kéo co^2; 🧩 do a puzzle=chơi ghép hình" },
+    "🎸 play the guitar=chơi đàn ghi-ta; 🎹 play the piano=chơi đàn piano; 🎧 listen to music=nghe nhạc; 📺 watch TV=xem ti vi; 🎬 watch movies=xem phim; 📖 read a book=đọc sách; 🎨 draw=vẽ; 🎤 sing=hát; 💃 dance=nhảy múa; ♟️ play chess=chơi cờ; 🙈 play hide-and-seek=chơi trốn tìm; 🙈 hide-and-seek=trốn tìm;🪁 fly a kite=thả diều; 📷 take a photo=chụp ảnh; 🃏 card games=trò chơi bài^2; 🤼 tug of war=kéo co^2; 🧩 do a puzzle=chơi ghép hình" },
   { ic: "🎉", en: "Parties and holidays", vi: "Tiệc và kì nghỉ", w:
-    "🎉 party=bữa tiệc; 🎂 birthday=sinh nhật; 🎁 present=món quà; 🎈 balloon=bóng bay; 🕯️ candle=cây nến; 🧳 holiday=kì nghỉ; ⛺ summer camp=trại hè; ⛺ tent=cái lều; 🔥 campfire=lửa trại; 🏕️ campsite=khu cắm trại; 🏖️ beach=bãi biển; 🎊 fun=vui; 🎉 hooray=hoan hô" }
+    "🎉 party=bữa tiệc; 🎂 birthday=sinh nhật; 🎁 present=món quà; 🎈 balloon=bóng bay; 🕯️ candle=cây nến; 🧳 vacation=kì nghỉ; ⛺ summer camp=trại hè; ⛺ tent=cái lều; 🔥 campfire=lửa trại; 🏕️ campsite=khu cắm trại; 🏖️ beach=bãi biển; 🎊 fun=vui; 🎉 hooray=hoan hô" }
 ]},
 
 { id: "town", ic: "🚌", en: "Places and transport", vi: "Nơi chốn và phương tiện", topics: [
   { ic: "🏪", en: "Places in town", vi: "Các nơi trong thị trấn", w:
-    "🏞️ zoo=sở thú; 🌳 park=công viên; 🧑‍🌾 farm=nông trại; 🛒 market=chợ; 🏬 supermarket=siêu thị; 🏪 shop=cửa hàng; 🥐 bakery=tiệm bánh; 📚 bookshop=hiệu sách; 🎬 cinema=rạp chiếu phim; 🏥 hospital=bệnh viện; 📮 post office=bưu điện; 📚 library=thư viện; 🏊 swimming pool=bể bơi; 💦 water park=công viên nước; 🏟️ sports centre=trung tâm thể thao; 🏬 shopping centre=trung tâm mua sắm; 🎁 gift shop=cửa hàng quà tặng; 🍢 food stall=quầy đồ ăn; 🏭 factory=nhà máy; 🏢 office=văn phòng; 🏡 nursing home=viện dưỡng lão; 🚏 bus stop=trạm xe buýt; 🏛️ museum=bảo tàng^2; 🍽️ restaurant=nhà hàng^2; 🏦 bank=ngân hàng^3; 🚓 police station=đồn công an^3; 🚒 fire station=trạm cứu hỏa^3; 🚸 road sign=biển báo" },
+    "🏞️ zoo=sở thú; 🌳 park=công viên; 🧑‍🌾 farm=nông trại; 🛒 market=chợ; 🏬 supermarket=siêu thị; 🏪 shop=cửa hàng; 🥐 bakery=tiệm bánh; 📚 bookstore=hiệu sách; 🎬 movie theater=rạp chiếu phim; 🏥 hospital=bệnh viện; 📮 post office=bưu điện; 📚 library=thư viện; 🏊 swimming pool=bể bơi; 💦 water park=công viên nước; 🏟️ sports center=trung tâm thể thao; 🏬 shopping center=trung tâm mua sắm; 🎁 gift shop=cửa hàng quà tặng; 🍢 food stall=quầy đồ ăn; 🏭 factory=nhà máy; 🏢 office=văn phòng; 🏡 nursing home=viện dưỡng lão; 🚏 bus stop=trạm xe buýt; 🏛️ museum=bảo tàng^2; 🍽️ restaurant=nhà hàng^2; 🏦 bank=ngân hàng^3; 🚓 police station=đồn công an^3; 🚒 fire station=trạm cứu hỏa^3; 🚸 road sign=biển báo" },
   { ic: "🚗", en: "Transport", vi: "Phương tiện giao thông", w:
     "🚗 car=ô tô; 🚌 bus=xe buýt; 🚚 truck=xe tải; 🚂 train=tàu hỏa; 🚲 bike=xe đạp; ✈️ plane=máy bay; ✈️ airplane=máy bay; ⛵ boat=con thuyền; 🚢 ship=con tàu; 🚒 fire truck=xe cứu hỏa; 🚕 taxi=xe taxi; 🏍️ motorbike=xe máy; 🚁 helicopter=trực thăng; 🚑 ambulance=xe cứu thương; 🚓 police car=xe cảnh sát; 🛴 scooter=xe trượt scooter; 🚜 tractor=máy cày; 🚀 rocket=tên lửa; 🚦 traffic lights=đèn giao thông^2" }
 ]},
@@ -188,7 +188,7 @@ window.WORDBANK = { sections: [
   { ic: "🌈", en: "Colors", vi: "Màu sắc", w:
     "🎨 color=màu sắc; c:#E53935 red=màu đỏ; c:#1E88E5 blue=màu xanh dương; c:#FDD835 yellow=màu vàng; c:#43A047 green=màu xanh lá; c:#FB8C00 orange=màu cam; c:#8E24AA purple=màu tím; c:#F06292 pink=màu hồng; c:#9E9E9E gray=màu xám; c:#795548 brown=màu nâu; c:#212121 black=màu đen; c:#FFFFFF white=màu trắng; c:#D4AF37 gold=màu vàng kim^2; c:#C0C0C0 silver=màu bạc^2; 🌈 rainbow=cầu vồng" },
   { ic: "✨", en: "Describing words", vi: "Từ miêu tả", nm: 1, w:
-    "✨ new=mới; 🧸 old=cũ; 🧼 clean=sạch; 💩 dirty=bẩn; 🌸 pretty=đẹp, xinh; 🦚 beautiful=rất đẹp; 👹 ugly=xấu; ⚡ fast=nhanh; 🐢 slow=chậm; 📢 loud=to, ồn; 🤫 quiet=yên tĩnh; 📢 noisy=ồn ào; 🏙️ busy=đông đúc, nhộn nhịp; 🧱 hard=cứng; 🧸 soft=mềm; 💦 wet=ướt; ☀️ dry=khô; 🤢 smelly=hôi; 🥰 cute=đáng yêu; 😂 funny=vui tính; 🌟 nice=ngon, đẹp, tốt; 🎊 fun=vui; 🐭 little=nhỏ bé; 🔢 many=nhiều; 💪 strong=khỏe; 🦁 brave=dũng cảm; ⭐ favourite=yêu thích nhất" }
+    "✨ new=mới; 🧸 old=cũ; 🧼 clean=sạch; 💩 dirty=bẩn; 🌸 pretty=đẹp, xinh; 🦚 beautiful=rất đẹp; 👹 ugly=xấu; ⚡ fast=nhanh; 🐢 slow=chậm; 📢 loud=to, ồn; 🤫 quiet=yên tĩnh; 📢 noisy=ồn ào; 🏙️ busy=đông đúc, nhộn nhịp; 🧱 hard=cứng; 🧸 soft=mềm; 💦 wet=ướt; ☀️ dry=khô; 🤢 smelly=hôi; 🥰 cute=đáng yêu; 😂 funny=vui tính; 🌟 nice=ngon, đẹp, tốt; 🎊 fun=vui; 🐭 little=nhỏ bé; 🔢 many=nhiều; 💪 strong=khỏe; 🦁 brave=dũng cảm; ⭐ favorite=yêu thích nhất" }
 ]},
 
 { id: "time", ic: "🕐", en: "Time", vi: "Thời gian", topics: [

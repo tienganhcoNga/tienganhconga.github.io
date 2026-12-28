@@ -3,28 +3,28 @@
 SPEAK_TASKS("u18", [
  {
   "type": "show",
-  "title": "The Shopping Centre Map",
+  "title": "The Shopping Center Map",
   "ic": "🛍️",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: shopping centre (u15), near. Unit 18: gift shop, behind, between, near, opposite, next to.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: shopping center (u15), near. Unit 18: gift shop, behind, between, near, opposite, next to.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about finding my way in a shopping centre.",
+    "Today, I'm going to tell you about finding my way in a shopping center.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc tìm đường trong trung tâm mua sắm."
    ],
    [
     "🛍️",
-    "Our shopping centre has many shops. I learn where every shop is!",
+    "Our shopping center has many shops. I learn where every shop is!",
     "Trung tâm mua sắm của bọn tớ có nhiều cửa hàng. Tớ học thuộc vị trí từng cửa hàng!"
    ],
    [
     "📚",
-    "The bookshop is <b>opposite</b> the entrance. Easy to find!",
+    "The bookstore is <b>opposite</b> the entrance. Easy to find!",
     "Hiệu sách ở <b>đối diện</b> cửa vào. Dễ tìm lắm!"
    ],
    [
     "🎁",
-    "The <b>gift shop</b> is <b>next to</b> the bookshop. They are right beside each other.",
+    "The <b>gift shop</b> is <b>next to</b> the bookstore. They are right beside each other.",
     "<b>Cửa hàng quà tặng</b> ở <b>bên cạnh</b> hiệu sách. Hai cái sát nhau."
    ],
    [
@@ -44,7 +44,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🌟",
-    "Now I can find any shop quickly! I love our shopping centre.",
+    "Now I can find any shop quickly! I love our shopping center.",
     "Bây giờ tớ có thể tìm thấy bất kỳ cửa hàng nào nhanh chóng! Tớ thích trung tâm mua sắm này."
    ]
   ],
@@ -54,26 +54,26 @@ SPEAK_TASKS("u18", [
  },
  {
   "type": "show",
-  "title": "The Shopping Centre Map",
+  "title": "The Shopping Center Map",
   "ic": "🛍️",
   "group": "u18-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: shopping centre (u15), near. Unit 18: gift shop, behind, between, near, opposite, next to.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: shopping center (u15), near. Unit 18: gift shop, behind, between, near, opposite, next to.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about finding my way in a shopping centre.",
+    "Today, I'm going to tell you about finding my way in a shopping center.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc tìm đường trong trung tâm mua sắm."
    ],
    [
     "🛍️",
-    "There's a big shopping centre <b>near</b> my house.",
+    "There's a big shopping center <b>near</b> my house.",
     "<b>Gần</b> nhà tớ có một trung tâm mua sắm lớn."
    ],
    [
     "👩",
-    "I often go there with Mum at the weekend.",
+    "I often go there with Mom on the weekend.",
     "Cuối tuần tớ hay đến đó cùng mẹ."
    ],
    [
@@ -93,17 +93,17 @@ SPEAK_TASKS("u18", [
    ],
    [
     "📚",
-    "First, the bookshop. It's <b>opposite</b> the entrance, so it's very easy to find.",
+    "First, the bookstore. It's <b>opposite</b> the entrance, so it's very easy to find.",
     "Đầu tiên là hiệu sách. Nó ở <b>đối diện</b> cửa vào, nên rất dễ tìm."
    ],
    [
     "🎁",
-    "The <b>gift shop</b> is <b>next to</b> the bookshop.",
+    "The <b>gift shop</b> is <b>next to</b> the bookstore.",
     "<b>Cửa hàng quà tặng</b> ở <b>bên cạnh</b> hiệu sách."
    ],
    [
     "🧸",
-    "It sells toys, cards and pretty boxes. It's my favourite shop!",
+    "It sells toys, cards and pretty boxes. It's my favorite shop!",
     "Nó bán đồ chơi, thiệp và những chiếc hộp xinh xắn. Đó là cửa hàng tớ thích nhất!"
    ],
    [
@@ -113,7 +113,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🍰",
-    "Mum always has a coffee there, and I have a piece of cake.",
+    "Mom always has a coffee there, and I have a piece of cake.",
     "Mẹ lúc nào cũng uống cà phê ở đó, còn tớ ăn một miếng bánh ngọt."
    ],
    [
@@ -143,7 +143,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "📝",
-    "At home, I draw my own map of the shopping centre.",
+    "At home, I draw my own map of the shopping center.",
     "Về nhà, tớ vẽ tấm bản đồ trung tâm mua sắm của riêng tớ."
    ],
    [
@@ -153,22 +153,22 @@ SPEAK_TASKS("u18", [
    ],
    [
     "👩",
-    "The next weekend, Mum says, \"Let's go to the <b>gift shop</b>.\"",
+    "The next weekend, Mom says, \"Let's go to the <b>gift shop</b>.\"",
     "Cuối tuần sau, mẹ nói: \"Mình đi <b>cửa hàng quà tặng</b> nhé.\""
    ],
    [
     "👆",
-    "I take her hand. \"Follow me, Mum! It's <b>next to</b> the bookshop!\"",
+    "I take her hand. \"Follow me, Mom! It's <b>next to</b> the bookstore!\"",
     "Tớ nắm tay mẹ. \"Mẹ đi theo con! Nó ở <b>bên cạnh</b> hiệu sách!\""
    ],
    [
     "😄",
-    "Mum laughs. \"Wow, you're a great guide!\"",
+    "Mom laughs. \"Wow, you're a great guide!\"",
     "Mẹ cười. \"Ồ, con chỉ đường giỏi ghê!\""
    ],
    [
     "🌟",
-    "Now I can find any shop quickly. I love our shopping centre!",
+    "Now I can find any shop quickly. I love our shopping center!",
     "Giờ tớ tìm cửa hàng nào cũng nhanh. Tớ yêu trung tâm mua sắm của chúng tớ!"
    ]
   ]
@@ -186,7 +186,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "👗",
-    "Mum takes me shopping for new clothes. I need a new <b>skirt</b> and <b>shoes</b>.",
+    "Mom takes me shopping for new clothes. I need a new <b>skirt</b> and <b>shoes</b>.",
     "Mẹ dẫn tớ đi mua quần áo mới. Tớ cần <b>chân váy</b> và <b>giày</b> mới."
    ],
    [
@@ -216,7 +216,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "😊",
-    "Mum and I walk past the <b>gift shop</b> <b>next to</b> the exit. So much to buy!",
+    "Mom and I walk past the <b>gift shop</b> <b>next to</b> the exit. So much to buy!",
     "Mẹ và tớ đi qua <b>cửa hàng quà tặng</b> <b>bên cạnh</b> cửa ra. Có quá nhiều thứ muốn mua!"
    ]
   ],
@@ -250,7 +250,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "👩",
-    "So on Saturday, Mum takes me to the shopping centre.",
+    "So on Saturday, Mom takes me to the shopping center.",
     "Thế là thứ Bảy, mẹ dẫn tớ đến trung tâm mua sắm."
    ],
    [
@@ -260,7 +260,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🛍️",
-    "Inside, there are lots of beautiful clothes in every colour.",
+    "Inside, there are lots of beautiful clothes in every color.",
     "Bên trong có rất nhiều quần áo đẹp đủ màu."
    ],
    [
@@ -275,7 +275,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "💵",
-    "It costs eighty <b>thousand dong</b>. Mum says, \"OK, let's buy it.\"",
+    "It costs eighty <b>thousand dong</b>. Mom says, \"OK, let's buy it.\"",
     "Nó giá tám mươi <b>nghìn đồng</b>. Mẹ nói: \"Được, mình mua nhé.\""
    ],
    [
@@ -315,7 +315,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "👍",
-    "Mum says, \"Good. You can wear it to the sports club.\"",
+    "Mom says, \"Good. You can wear it to the sports club.\"",
     "Mẹ nói: \"Tốt đấy. Con có thể mặc nó đến câu lạc bộ thể thao.\""
    ],
    [
@@ -325,7 +325,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "😅",
-    "But it costs four hundred <b>thousand dong</b>. Mum smiles. \"Maybe next time!\"",
+    "But it costs four hundred <b>thousand dong</b>. Mom smiles. \"Maybe next time!\"",
     "Nhưng nó giá bốn trăm <b>nghìn đồng</b>. Mẹ mỉm cười. \"Để lần sau nhé!\""
    ],
    [
@@ -335,7 +335,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "😊",
-    "Mum buys me a little hair clip there. It matches my new <b>skirt</b>!",
+    "Mom buys me a little hair clip there. It matches my new <b>skirt</b>!",
     "Mẹ mua cho tớ một cái kẹp tóc nhỏ ở đó. Nó hợp với <b>chân váy</b> mới của tớ!"
    ],
    [
@@ -358,12 +358,12 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🎁",
-    "Lan's birthday is next week. I go to the shopping centre to find a present.",
+    "Lan's birthday is next week. I go to the shopping center to find a present.",
     "Sinh nhật của Lan tuần sau. Tớ đến trung tâm mua sắm tìm quà."
    ],
    [
     "🎁",
-    "The <b>gift shop</b> is <b>between</b> the bookshop and the café.",
+    "The <b>gift shop</b> is <b>between</b> the bookstore and the café.",
     "<b>Cửa hàng quà tặng</b> ở <b>ở giữa</b> hiệu sách và quán cà phê."
    ],
    [
@@ -422,12 +422,12 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🛍️",
-    "On Sunday, I go to the shopping centre with my brother to find a present.",
+    "On Sunday, I go to the shopping center with my brother to find a present.",
     "Chủ nhật, tớ cùng anh trai đến trung tâm mua sắm để tìm quà."
    ],
    [
     "🎁",
-    "The <b>gift shop</b> is <b>between</b> the bookshop and the café.",
+    "The <b>gift shop</b> is <b>between</b> the bookstore and the café.",
     "<b>Cửa hàng quà tặng</b> ở <b>giữa</b> hiệu sách và quán cà phê."
    ],
    [
@@ -516,7 +516,7 @@ SPEAK_TASKS("u18", [
   "type": "show",
   "title": "Where's the Gift Shop?",
   "ic": "❓",
-  "tip": "Từ cũ: friend, ask, shopping centre (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: friend, ask, shopping center (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -535,17 +535,17 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🤔",
-    "\"No! It isn't <b>opposite</b> the entrance. The bookshop is <b>opposite</b> the entrance.\"",
+    "\"No! It isn't <b>opposite</b> the entrance. The bookstore is <b>opposite</b> the entrance.\"",
     "\"Không! Nó không <b>đối diện</b> cửa vào. Hiệu sách <b>đối diện</b> cửa vào.\""
    ],
    [
     "🎁",
-    "\"The <b>gift shop</b> is <b>next to</b> the bookshop. They're almost the same shop!\"",
+    "\"The <b>gift shop</b> is <b>next to</b> the bookstore. They're almost the same shop!\"",
     "\"<b>Cửa hàng quà tặng</b> ở <b>bên cạnh</b> hiệu sách. Hai cái gần giống nhau luôn!\""
    ],
    [
     "🤔",
-    "\"Is it <b>behind</b> the café?\" \"No! It's <b>between</b> the bookshop and the café.\"",
+    "\"Is it <b>behind</b> the café?\" \"No! It's <b>between</b> the bookstore and the café.\"",
     "\"Có phải <b>phía sau</b> quán cà phê không?\" \"Không! Nó ở <b>ở giữa</b> hiệu sách và quán cà phê.\""
    ],
    [
@@ -570,7 +570,7 @@ SPEAK_TASKS("u18", [
   "group": "u18-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: friend, ask, shopping centre (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: friend, ask, shopping center (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -589,7 +589,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🛍️",
-    "\"Hi! I'm at the shopping centre,\" he says.",
+    "\"Hi! I'm at the shopping center,\" he says.",
     "\"Chào bạn! Tớ đang ở trung tâm mua sắm,\" bạn ấy nói."
    ],
    [
@@ -614,17 +614,17 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🙅",
-    "\"No, it isn't. The bookshop is <b>opposite</b> the entrance.\"",
+    "\"No, it isn't. The bookstore is <b>opposite</b> the entrance.\"",
     "\"Không phải. Hiệu sách mới ở <b>đối diện</b> cửa vào.\""
    ],
    [
     "📚",
-    "\"Oh, I can see the bookshop now. Where's the <b>gift shop</b>?\"",
+    "\"Oh, I can see the bookstore now. Where's the <b>gift shop</b>?\"",
     "\"À, giờ tớ thấy hiệu sách rồi. Thế <b>cửa hàng quà tặng</b> ở đâu?\""
    ],
    [
     "🎁",
-    "\"It's <b>next to</b> the bookshop.\"",
+    "\"It's <b>next to</b> the bookstore.\"",
     "\"Nó ở <b>bên cạnh</b> hiệu sách.\""
    ],
    [
@@ -634,12 +634,12 @@ SPEAK_TASKS("u18", [
    ],
    [
     "☕",
-    "\"No, it isn't <b>behind</b> it. It's <b>between</b> the bookshop and the café.\"",
+    "\"No, it isn't <b>behind</b> it. It's <b>between</b> the bookstore and the café.\"",
     "\"Không, không phải <b>phía sau</b>. Nó ở <b>giữa</b> hiệu sách và quán cà phê.\""
    ],
    [
     "🚶",
-    "Tom walks to the bookshop. Then he stops.",
+    "Tom walks to the bookstore. Then he stops.",
     "Tom đi đến hiệu sách. Rồi bạn ấy dừng lại."
    ],
    [
@@ -659,7 +659,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "💙",
-    "Tom finds a blue <b>T-shirt</b> with a football on it. His dad loves football!",
+    "Tom finds a blue <b>T-shirt</b> with a soccer ball on it. His dad loves soccer!",
     "Tom tìm được một chiếc <b>áo phông</b> xanh có hình quả bóng. Bố bạn ấy rất thích bóng đá!"
    ],
    [
@@ -669,7 +669,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "📱",
-    "He calls me again. \"Thank you! I don't know the shopping centre well, but you do!\"",
+    "He calls me again. \"Thank you! I don't know the shopping center well, but you do!\"",
     "Bạn ấy gọi lại cho tớ. \"Cảm ơn bạn! Tớ chưa thuộc trung tâm mua sắm, còn bạn thì thuộc lắm!\""
    ],
    [
@@ -697,7 +697,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🧥",
-    "I want to buy a new <b>jacket</b>. I go to the shopping centre with fifty <b>thousand dong</b>.",
+    "I want to buy a new <b>jacket</b>. I go to the shopping center with fifty <b>thousand dong</b>.",
     "Tớ muốn mua <b>áo khoác</b> mới. Tớ đến trung tâm mua sắm với năm mươi <b>nghìn đồng</b>."
    ],
    [
@@ -761,7 +761,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🛍️",
-    "So I go to the shopping centre with my sister.",
+    "So I go to the shopping center with my sister.",
     "Thế là tớ cùng chị gái đến trung tâm mua sắm."
    ],
    [
@@ -821,7 +821,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "💚",
-    "Then I find a green <b>T-shirt</b>. It's the same colour as the <b>jacket</b>!",
+    "Then I find a green <b>T-shirt</b>. It's the same color as the <b>jacket</b>!",
     "Rồi tớ tìm được một chiếc <b>áo phông</b> màu xanh lá. Cùng màu với chiếc <b>áo khoác</b>!"
    ],
    [
@@ -855,7 +855,7 @@ SPEAK_TASKS("u18", [
   "type": "show",
   "title": "The Mix-Up at the Shop",
   "ic": "👗",
-  "tip": "Từ cũ: different, same, colour. Unit 18: skirt, T-shirt, shoes, jacket, thousand dong, gift shop, behind, between, near, opposite, next to. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: different, same, color. Unit 18: skirt, T-shirt, shoes, jacket, thousand dong, gift shop, behind, between, near, opposite, next to. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -864,7 +864,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "👗",
-    "Mum asks me to buy a blue <b>skirt</b> for my sister. It costs about sixty <b>thousand dong</b>.",
+    "Mom asks me to buy a blue <b>skirt</b> for my sister. It costs about sixty <b>thousand dong</b>.",
     "Mẹ nhờ tớ mua <b>chân váy</b> xanh cho em gái. Giá khoảng sáu mươi <b>nghìn đồng</b>."
    ],
    [
@@ -909,7 +909,7 @@ SPEAK_TASKS("u18", [
   "group": "u18-5",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: different, same, colour. Unit 18: skirt, T-shirt, shoes, jacket, thousand dong, gift shop, behind, between, near, opposite, next to. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: different, same, color. Unit 18: skirt, T-shirt, shoes, jacket, thousand dong, gift shop, behind, between, near, opposite, next to. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -923,7 +923,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "👗",
-    "Mum asks me to buy a blue <b>skirt</b> for her.",
+    "Mom asks me to buy a blue <b>skirt</b> for her.",
     "Mẹ nhờ tớ mua một chiếc <b>chân váy</b> màu xanh cho em."
    ],
    [
@@ -933,7 +933,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🤔",
-    "But at the shopping centre, I can't remember. Is it <b>next to</b> the food court or <b>opposite</b> it?",
+    "But at the shopping center, I can't remember. Is it <b>next to</b> the food court or <b>opposite</b> it?",
     "Nhưng đến trung tâm mua sắm, tớ không nhớ nữa. Nó ở <b>bên cạnh</b> hay <b>đối diện</b> khu ăn uống nhỉ?"
    ],
    [
@@ -1003,12 +1003,12 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🍬",
-    "I have five <b>thousand dong</b> left, so I buy some sweets for my sister too.",
+    "I have five <b>thousand dong</b> left, so I buy some candy for my sister too.",
     "Tớ còn dư năm <b>nghìn đồng</b>, nên tớ mua thêm ít kẹo cho em."
    ],
    [
     "🏠",
-    "At home, I tell Mum the story. She laughs a lot.",
+    "At home, I tell Mom the story. She laughs a lot.",
     "Về nhà, tớ kể chuyện cho mẹ nghe. Mẹ cười mãi."
    ],
    [
@@ -1037,7 +1037,7 @@ SPEAK_TASKS("u18", [
     "Minh"
    ]
   },
-  "tip": "Hội thoại Lan và Minh. Từ cũ: shopping centre (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt, shoes, jacket, thousand dong. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Lan và Minh. Từ cũ: shopping center (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt, shoes, jacket, thousand dong. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1046,7 +1046,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "B",
-    "No, it isn't <b>near</b> the entrance. It's <b>between</b> the bookshop and the café.",
+    "No, it isn't <b>near</b> the entrance. It's <b>between</b> the bookstore and the café.",
     "Không, nó không <b>gần</b> cửa vào. Nó ở <b>ở giữa</b> hiệu sách và quán cà phê."
    ],
    [
@@ -1101,11 +1101,11 @@ SPEAK_TASKS("u18", [
   "group": "u18-6",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Lan và Minh. Từ cũ: shopping centre (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt, shoes, jacket, thousand dong. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Lan và Minh. Từ cũ: shopping center (u15). Unit 18: gift shop, behind, between, near, opposite, next to, T-shirt, skirt, shoes, jacket, thousand dong. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Minh, I'm at the shopping centre with Mum. Where's the <b>gift shop</b>?",
+    "Minh, I'm at the shopping center with Mom. Where's the <b>gift shop</b>?",
     "Minh ơi, tớ đang ở trung tâm mua sắm với mẹ. <b>Cửa hàng quà tặng</b> ở đâu vậy?"
    ],
    [
@@ -1130,7 +1130,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "B",
-    "No, it isn't. It's <b>between</b> the bookshop and the café.",
+    "No, it isn't. It's <b>between</b> the bookstore and the café.",
     "Không, không gần đâu. Nó ở <b>giữa</b> hiệu sách và quán cà phê."
    ],
    [
@@ -1258,7 +1258,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "B",
-    "Yes! The <b>gift shop</b> is <b>between</b> the bookshop and the café. <b>Opposite</b> the entrance.",
+    "Yes! The <b>gift shop</b> is <b>between</b> the bookstore and the café. <b>Opposite</b> the entrance.",
     "Có! <b>Cửa hàng quà tặng</b> ở <b>ở giữa</b> hiệu sách và quán cà phê. <b>Đối diện</b> cửa vào."
    ],
    [
@@ -1297,7 +1297,7 @@ SPEAK_TASKS("u18", [
   "lines": [
    [
     "A",
-    "Lan, look at all these shops! This shopping centre is so big.",
+    "Lan, look at all these shops! This shopping center is so big.",
     "Lan ơi, nhìn bao nhiêu là cửa hàng này! Trung tâm mua sắm này to quá."
    ],
    [
@@ -1382,17 +1382,17 @@ SPEAK_TASKS("u18", [
    ],
    [
     "B",
-    "It's <b>between</b> the bookshop and the café, <b>opposite</b> the entrance.",
+    "It's <b>between</b> the bookstore and the café, <b>opposite</b> the entrance.",
     "Nó ở <b>giữa</b> hiệu sách và quán cà phê, <b>đối diện</b> cửa vào."
    ],
    [
     "A",
-    "Great! I want to buy a Vietnamese hat for my mum.",
+    "Great! I want to buy a Vietnamese hat for my mom.",
     "Tuyệt! Tớ muốn mua một chiếc nón lá cho mẹ tớ."
    ],
    [
     "B",
-    "The hats are thirty <b>thousand dong</b>. Your mum can wear it in the garden!",
+    "The hats are thirty <b>thousand dong</b>. Your mom can wear it in the garden!",
     "Nón lá giá ba mươi <b>nghìn đồng</b>. Mẹ bạn có thể đội khi làm vườn đấy!"
    ],
    [
@@ -1415,17 +1415,17 @@ SPEAK_TASKS("u18", [
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about shopping for Mum's birthday present.",
+    "Today, I'm going to tell you about shopping for Mom's birthday present.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc mua quà sinh nhật cho mẹ."
    ],
    [
     "🎁",
-    "I go to the <b>gift shop</b> <b>near</b> school to buy Mum a birthday present.",
+    "I go to the <b>gift shop</b> <b>near</b> school to buy Mom a birthday present.",
     "Tớ đến <b>cửa hàng quà tặng</b> <b>gần</b> trường để mua quà sinh nhật cho mẹ."
    ],
    [
     "🎁",
-    "The <b>gift shop</b> is <b>between</b> the bakery and the bookshop. Easy to find!",
+    "The <b>gift shop</b> is <b>between</b> the bakery and the bookstore. Easy to find!",
     "<b>Cửa hàng quà tặng</b> nằm <b>giữa</b> tiệm bánh và hiệu sách. Dễ tìm lắm!"
    ],
    [
@@ -1450,7 +1450,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "😊",
-    "Mum opens the gift. She loves the <b>T-shirt</b>! Best birthday present ever!",
+    "Mom opens the gift. She loves the <b>T-shirt</b>! Best birthday present ever!",
     "Mẹ mở quà. Mẹ thích cái <b>áo phông</b>! Quà sinh nhật đẹp nhất từ trước đến nay!"
    ]
   ],
@@ -1469,17 +1469,17 @@ SPEAK_TASKS("u18", [
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about shopping for Mum's birthday present.",
+    "Today, I'm going to tell you about shopping for Mom's birthday present.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về việc mua quà sinh nhật cho mẹ."
    ],
    [
     "🎂",
-    "Mum's birthday is on Friday. I want to give her a surprise.",
+    "Mom's birthday is on Friday. I want to give her a surprise.",
     "Thứ Sáu là sinh nhật mẹ. Tớ muốn tạo cho mẹ một bất ngờ."
    ],
    [
     "💰",
-    "Dad gives me two hundred <b>thousand dong</b>. \"Don't tell Mum!\" he says.",
+    "Dad gives me two hundred <b>thousand dong</b>. \"Don't tell Mom!\" he says.",
     "Bố đưa tớ hai trăm <b>nghìn đồng</b>. \"Đừng nói với mẹ nhé!\" bố nói."
    ],
    [
@@ -1489,12 +1489,12 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🎁",
-    "The <b>gift shop</b> is <b>between</b> the bakery and the bookshop. It's easy to find!",
+    "The <b>gift shop</b> is <b>between</b> the bakery and the bookstore. It's easy to find!",
     "<b>Cửa hàng quà tặng</b> nằm <b>giữa</b> tiệm bánh và hiệu sách. Dễ tìm lắm!"
    ],
    [
     "👗",
-    "Inside, I see a beautiful blue <b>skirt</b>. Mum loves blue!",
+    "Inside, I see a beautiful blue <b>skirt</b>. Mom loves blue!",
     "Bên trong, tớ thấy một chiếc <b>chân váy</b> màu xanh rất đẹp. Mẹ thích màu xanh lắm!"
    ],
    [
@@ -1544,12 +1544,12 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🙈",
-    "At home, I hide the box under my bed. Mum doesn't see it.",
+    "At home, I hide the box under my bed. Mom doesn't see it.",
     "Về nhà, tớ giấu chiếc hộp dưới gầm giường. Mẹ không thấy."
    ],
    [
     "🎉",
-    "On Friday evening, we have a birthday cake, and I give Mum the box.",
+    "On Friday evening, we have a birthday cake, and I give Mom the box.",
     "Tối thứ Sáu, cả nhà có bánh sinh nhật, và tớ tặng mẹ chiếc hộp."
    ],
    [
@@ -1569,7 +1569,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "💖",
-    "It isn't the <b>skirt</b>, but it's the best birthday present for Mum!",
+    "It isn't the <b>skirt</b>, but it's the best birthday present for Mom!",
     "Không phải chiếc <b>chân váy</b>, nhưng đó là món quà sinh nhật tuyệt nhất cho mẹ!"
    ]
   ]

@@ -5,7 +5,7 @@ SPEAK_TASKS("u15", [
   "type": "show",
   "title": "My Family's Saturday",
   "ic": "👨‍👩‍👧",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), swim (u5). Unit 15: cinema, sports centre, swimming pool, watch films, father, mother, brother, sister.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), swim (u5). Unit 15: movie theater, sports center, swimming pool, watch movies, father, mother, brother, sister.",
   "lines": [
    [
     "📢",
@@ -19,17 +19,17 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🤸",
-    "My <b>mother</b> goes to the <b>sports centre</b>. She plays tennis there.",
+    "My <b>mother</b> goes to the <b>sports center</b>. She plays tennis there.",
     "<b>Mẹ</b> tớ đến <b>trung tâm thể thao</b>. Mẹ chơi quần vợt ở đó."
    ],
    [
     "🎬",
-    "My <b>brother</b> and I go to the <b>cinema</b>. We love watching films together!",
+    "My <b>brother</b> and I go to the <b>movie theater</b>. We love watching movies together!",
     "<b>Anh trai</b> và tớ đến <b>rạp chiếu phim</b>. Bọn tớ thích cùng xem phim!"
    ],
    [
     "🎬",
-    "At the <b>cinema</b>, we <b>watch films</b>. This Saturday, we watch an adventure film.",
+    "At the <b>movie theater</b>, we <b>watch movies</b>. This Saturday, we watch an adventure movie.",
     "Ở <b>rạp chiếu phim</b>, bọn tớ <b>xem phim</b>. Thứ Bảy này, bọn tớ xem phim hành động."
    ],
    [
@@ -59,7 +59,7 @@ SPEAK_TASKS("u15", [
   "group": "u15-0",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), swim (u5). Unit 15: cinema, sports centre, swimming pool, watch films, father, mother, brother, sister.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), swim (u5). Unit 15: movie theater, sports center, swimming pool, watch movies, father, mother, brother, sister.",
   "lines": [
    [
     "📢",
@@ -68,7 +68,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🌞",
-    "Saturday is our favourite day of the week.",
+    "Saturday is our favorite day of the week.",
     "Thứ Bảy là ngày cả nhà tớ thích nhất trong tuần."
    ],
    [
@@ -88,7 +88,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎾",
-    "My <b>mother</b> goes to the <b>sports centre</b>.",
+    "My <b>mother</b> goes to the <b>sports center</b>.",
     "<b>Mẹ</b> tớ đến <b>trung tâm thể thao</b>."
    ],
    [
@@ -98,7 +98,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎬",
-    "My <b>brother</b> and I go to the <b>cinema</b>. We love <b>watching films</b> together!",
+    "My <b>brother</b> and I go to the <b>movie theater</b>. We love <b>watching movies</b> together!",
     "<b>Anh trai</b> tớ và tớ đi <b>rạp chiếu phim</b>. Hai anh em rất thích cùng nhau <b>xem phim</b>!"
    ],
    [
@@ -113,12 +113,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🚀",
-    "This Saturday, we <b>watch</b> an adventure <b>film</b> about space.",
+    "This Saturday, we <b>watch</b> an adventure <b>movie</b> about space.",
     "Thứ Bảy này, hai anh em <b>xem</b> một bộ <b>phim</b> phiêu lưu về vũ trụ."
    ],
    [
     "😲",
-    "The film is very exciting. My <b>brother</b> holds the popcorn very tightly!",
+    "The movie is very exciting. My <b>brother</b> holds the popcorn very tightly!",
     "Phim hồi hộp lắm. <b>Anh trai</b> tớ ôm chặt túi bỏng ngô!"
    ],
    [
@@ -158,7 +158,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎬",
-    "My <b>brother</b> and I tell everyone about our <b>film</b>.",
+    "My <b>brother</b> and I tell everyone about our <b>movie</b>.",
     "<b>Anh trai</b> và tớ kể cho cả nhà nghe về bộ <b>phim</b>."
    ],
    [
@@ -175,13 +175,13 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "Mum Does Yoga",
+  "title": "Mom Does Yoga",
   "ic": "🧘",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Sunday (u3), morning. Unit 15: sports centre, swimming pool, do yoga, play tennis, cook meals, mother, father, sister, brother.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Sunday (u3), morning. Unit 15: sports center, swimming pool, do yoga, play tennis, cook meals, mother, father, sister, brother.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Mum's healthy Sunday routine.",
+    "Today, I'm going to tell you about Mom's healthy Sunday routine.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về thói quen sức khỏe ngày Chủ nhật của mẹ."
    ],
    [
@@ -191,12 +191,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🧘",
-    "Mum loves yoga. She <b>does yoga</b> in the garden for one hour.",
+    "Mom loves yoga. She <b>does yoga</b> in the garden for one hour.",
     "Mẹ yêu yoga. Mẹ <b>tập yoga</b> trong vườn một tiếng."
    ],
    [
     "🎾",
-    "After yoga, my <b>father</b> and <b>mother</b> go to the <b>sports centre</b> to <b>play tennis</b>.",
+    "After yoga, my <b>father</b> and <b>mother</b> go to the <b>sports center</b> to <b>play tennis</b>.",
     "Sau yoga, <b>bố</b> và <b>mẹ</b> tớ đến <b>trung tâm thể thao</b> để <b>chơi quần vợt</b>."
    ],
    [
@@ -216,7 +216,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "😄",
-    "Mum says, \"Yoga, tennis AND a home-cooked meal? Best Sunday ever!\"",
+    "Mom says, \"Yoga, tennis AND a home-cooked meal? Best Sunday ever!\"",
     "Mẹ nói: \"Yoga, quần vợt VÀ bữa ăn nấu tại nhà? Chủ nhật tuyệt nhất!\""
    ]
   ],
@@ -226,16 +226,16 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "Mum Does Yoga",
+  "title": "Mom Does Yoga",
   "ic": "🧘",
   "group": "u15-1",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Sunday (u3), morning. Unit 15: sports centre, swimming pool, do yoga, play tennis, cook meals, mother, father, sister, brother.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Sunday (u3), morning. Unit 15: sports center, swimming pool, do yoga, play tennis, cook meals, mother, father, sister, brother.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about Mum's healthy Sunday routine.",
+    "Today, I'm going to tell you about Mom's healthy Sunday routine.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về thói quen khỏe mạnh vào Chủ nhật của mẹ."
    ],
    [
@@ -255,7 +255,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "😌",
-    "Mum says yoga makes her calm and happy.",
+    "Mom says yoga makes her calm and happy.",
     "Mẹ nói yoga làm mẹ thấy bình tĩnh và vui vẻ."
    ],
    [
@@ -265,12 +265,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎾",
-    "After yoga, my <b>father</b> and <b>mother</b> go to the <b>sports centre</b> to <b>play tennis</b>.",
+    "After yoga, my <b>father</b> and <b>mother</b> go to the <b>sports center</b> to <b>play tennis</b>.",
     "Tập yoga xong, <b>bố</b> và <b>mẹ</b> tớ đến <b>trung tâm thể thao</b> để <b>chơi quần vợt</b>."
    ],
    [
     "💪",
-    "Dad is fast, and Mum is clever. They both play very well.",
+    "Dad is fast, and Mom is clever. They both play very well.",
     "Bố thì nhanh, còn mẹ thì khéo. Cả hai đều chơi rất giỏi."
    ],
    [
@@ -295,7 +295,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "📖",
-    "We look at Mum's recipe book and choose three dishes.",
+    "We look at Mom's recipe book and choose three dishes.",
     "Hai đứa xem sách dạy nấu ăn của mẹ và chọn ba món."
    ],
    [
@@ -335,7 +335,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "😄",
-    "Mum says, \"Yoga, tennis and a home-cooked meal. Best Sunday ever!\"",
+    "Mom says, \"Yoga, tennis and a home-cooked meal. Best Sunday ever!\"",
     "Mẹ nói: \"Yoga, quần vợt và một bữa cơm nhà nấu. Chủ nhật tuyệt nhất!\""
    ],
    [
@@ -347,48 +347,48 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "Cinema Saturday",
+  "title": "Movie Theater Saturday",
   "ic": "🎬",
-  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), excited. Unit 15: cinema, shopping centre, watch films, father, mother, brother, sister.",
+  "tip": "Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), excited. Unit 15: movie theater, shopping center, watch movies, father, mother, brother, sister.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about our family's cinema trip.",
+    "Today, I'm going to tell you about our family's movie theater trip.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về chuyến đi rạp chiếu phim của gia đình."
    ],
    [
     "🎬",
-    "This Saturday, the whole family goes to the <b>cinema</b> together!",
+    "This Saturday, the whole family goes to the <b>movie theater</b> together!",
     "Thứ Bảy này, cả gia đình đi <b>rạp chiếu phim</b> cùng nhau!"
    ],
    [
     "🎬",
-    "We love to <b>watch films</b> at the <b>cinema</b>. The screen is so big!",
+    "We love to <b>watch movies</b> at the <b>movie theater</b>. The screen is so big!",
     "Bọn tớ thích <b>xem phim</b> ở <b>rạp chiếu phim</b>. Màn hình to lắm!"
    ],
    [
     "🎬",
-    "My <b>father</b> likes action films. My <b>mother</b> likes love stories.",
+    "My <b>father</b> likes action movies. My <b>mother</b> likes love stories.",
     "<b>Bố</b> thích phim hành động. <b>Mẹ</b> thích phim tình cảm."
    ],
    [
     "🎬",
-    "My <b>brother</b> and I want a cartoon. My little <b>sister</b> wants a princess film!",
+    "My <b>brother</b> and I want a cartoon. My little <b>sister</b> wants a princess movie!",
     "<b>Anh trai</b> và tớ muốn xem hoạt hình. <b>Em gái</b> muốn xem phim công chúa!"
    ],
    [
     "😄",
-    "We choose a family film with animals and adventures. Everyone agrees!",
+    "We choose a family movie with animals and adventures. Everyone agrees!",
     "Bọn tớ chọn phim gia đình về động vật và phiêu lưu. Mọi người đồng ý!"
    ],
    [
     "🛍️",
-    "After the <b>cinema</b>, we walk to the <b>shopping centre</b> next door.",
+    "After the <b>movie theater</b>, we walk to the <b>shopping center</b> next door.",
     "Sau khi xem phim ở <b>rạp chiếu phim</b>, bọn tớ đi bộ đến <b>trung tâm mua sắm</b> cạnh đó."
    ],
    [
     "🌟",
-    "A <b>cinema</b> trip with the family is the best Saturday treat!",
+    "A <b>movie theater</b> trip with the family is the best Saturday treat!",
     "Một chuyến đi <b>rạp chiếu phim</b> cùng gia đình là phần thưởng tuyệt nhất cho thứ Bảy!"
    ]
   ],
@@ -398,21 +398,21 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "Cinema Saturday",
+  "title": "Movie Theater Saturday",
   "ic": "🎬",
   "group": "u15-2",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), excited. Unit 15: cinema, shopping centre, watch films, father, mother, brother, sister.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Bài dễ, chỉ câu khẳng định. Từ cũ: Saturday (u3), excited. Unit 15: movie theater, shopping center, watch movies, father, mother, brother, sister.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about our family's cinema trip.",
+    "Today, I'm going to tell you about our family's movie theater trip.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về chuyến đi xem phim của gia đình tớ."
    ],
    [
     "🎬",
-    "This Saturday, the whole family goes to the <b>cinema</b> together!",
+    "This Saturday, the whole family goes to the <b>movie theater</b> together!",
     "Thứ Bảy này, cả nhà cùng đi <b>rạp chiếu phim</b>!"
    ],
    [
@@ -422,17 +422,17 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🍿",
-    "We love to <b>watch films</b> at the <b>cinema</b>. The screen is so big!",
+    "We love to <b>watch movies</b> at the <b>movie theater</b>. The screen is so big!",
     "Cả nhà thích <b>xem phim</b> ở <b>rạp chiếu phim</b>. Màn hình to lắm!"
    ],
    [
     "📋",
-    "At the ticket desk, we look at the list of films.",
+    "At the ticket desk, we look at the list of movies.",
     "Ở quầy vé, cả nhà xem danh sách phim."
    ],
    [
     "🏎️",
-    "My <b>father</b> likes action films. He wants a film with fast cars.",
+    "My <b>father</b> likes action movies. He wants a movie with fast cars.",
     "<b>Bố</b> thích phim hành động. Bố muốn xem phim có xe đua."
    ],
    [
@@ -447,17 +447,17 @@ SPEAK_TASKS("u15", [
    ],
    [
     "👸",
-    "My little <b>sister</b> wants a princess film!",
+    "My little <b>sister</b> wants a princess movie!",
     "<b>Em gái</b> nhỏ của tớ muốn xem phim công chúa!"
    ],
    [
     "🤔",
-    "Everyone wants a different film. What a problem!",
+    "Everyone wants a different movie. What a problem!",
     "Mỗi người muốn xem một phim khác nhau. Khó quá!"
    ],
    [
     "💡",
-    "Then my <b>mother</b> sees a family film with animals and adventures.",
+    "Then my <b>mother</b> sees a family movie with animals and adventures.",
     "Rồi <b>mẹ</b> thấy một bộ phim gia đình về động vật và phiêu lưu."
    ],
    [
@@ -472,12 +472,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "💺",
-    "We sit in the middle of the <b>cinema</b>.",
+    "We sit in the middle of the <b>movie theater</b>.",
     "Cả nhà ngồi ở giữa <b>rạp chiếu phim</b>."
    ],
    [
     "🦁",
-    "The film is about a little lion and his friends.",
+    "The movie is about a little lion and his friends.",
     "Phim kể về một chú sư tử nhỏ và các bạn của chú."
    ],
    [
@@ -487,7 +487,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🛍️",
-    "After the <b>cinema</b>, we walk to the <b>shopping centre</b> next door.",
+    "After the <b>movie theater</b>, we walk to the <b>shopping center</b> next door.",
     "Xem phim xong, cả nhà đi bộ sang <b>trung tâm mua sắm</b> bên cạnh."
    ],
    [
@@ -497,12 +497,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🧸",
-    "My little <b>sister</b> buys a toy lion, just like the one in the film.",
+    "My little <b>sister</b> buys a toy lion, just like the one in the movie.",
     "<b>Em gái</b> nhỏ mua một con sư tử đồ chơi, giống hệt chú sư tử trong phim."
    ],
    [
     "🚗",
-    "On the way home, we talk about our favourite part of the film.",
+    "On the way home, we talk about our favorite part of the movie.",
     "Trên đường về, cả nhà kể về đoạn phim mình thích nhất."
    ],
    [
@@ -512,7 +512,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🌟",
-    "A <b>cinema</b> trip with the family is the best Saturday treat!",
+    "A <b>movie theater</b> trip with the family is the best Saturday treat!",
     "Đi <b>rạp chiếu phim</b> cùng gia đình là món quà thứ Bảy tuyệt nhất!"
    ]
   ]
@@ -521,7 +521,7 @@ SPEAK_TASKS("u15", [
   "type": "show",
   "title": "Tom's Brother Plays Tennis",
   "ic": "🎾",
-  "tip": "Từ cũ: Britain (u1), different. Unit 15: sports centre, swimming pool, play tennis, do yoga, watch films, cinema, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: Britain (u1), different. Unit 15: sports center, swimming pool, play tennis, do yoga, watch movies, movie theater, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -535,12 +535,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎾",
-    "\"Does Jack <b>play tennis</b> at the <b>sports centre</b>?\" I ask Tom.",
+    "\"Does Jack <b>play tennis</b> at the <b>sports center</b>?\" I ask Tom.",
     "\"Anh Jack có <b>chơi quần vợt</b> ở <b>trung tâm thể thao</b> không?\" Tớ hỏi Tom."
    ],
    [
     "🤔",
-    "\"No, he doesn't! Jack doesn't go to the <b>sports centre</b>. He plays in the park.\"",
+    "\"No, he doesn't! Jack doesn't go to the <b>sports center</b>. He plays in the park.\"",
     "\"Không! Anh Jack không đến <b>trung tâm thể thao</b>. Anh chơi trong công viên.\""
    ],
    [
@@ -550,17 +550,17 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🧘",
-    "\"No, Dad doesn't swim. But Mum <b>does yoga</b> and Dad reads books.\"",
+    "\"No, Dad doesn't swim. But Mom <b>does yoga</b> and Dad reads books.\"",
     "\"Không, bố không bơi. Nhưng mẹ <b>tập yoga</b> và bố đọc sách.\""
    ],
    [
     "🎬",
-    "\"Does your family <b>watch films</b> at the <b>cinema</b>?\" \"Not every week!\"",
+    "\"Does your family <b>watch movies</b> at the <b>movie theater</b>?\" \"Not every week!\"",
     "\"Gia đình bạn có <b>xem phim</b> ở <b>rạp chiếu phim</b> không?\" \"Không phải mỗi tuần!\""
    ],
    [
     "😄",
-    "\"This Sunday we go. My little <b>sister</b> wants a princess film!\" Tom laughs.",
+    "\"This Sunday we go. My little <b>sister</b> wants a princess movie!\" Tom laughs.",
     "\"Chủ nhật này bọn tớ đi. <b>Em gái</b> nhỏ muốn xem phim công chúa!\" Tom cười."
    ]
   ],
@@ -575,7 +575,7 @@ SPEAK_TASKS("u15", [
   "group": "u15-3",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Britain (u1), different. Unit 15: sports centre, swimming pool, play tennis, do yoga, watch films, cinema, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Britain (u1), different. Unit 15: sports center, swimming pool, play tennis, do yoga, watch movies, movie theater, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -599,7 +599,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "❓",
-    "\"Does Jack <b>play tennis</b> at the <b>sports centre</b>?\" I ask Tom.",
+    "\"Does Jack <b>play tennis</b> at the <b>sports center</b>?\" I ask Tom.",
     "\"Anh Jack có <b>chơi quần vợt</b> ở <b>trung tâm thể thao</b> không?\" tớ hỏi Tom."
    ],
    [
@@ -609,7 +609,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🤔",
-    "\"Why doesn't he go to the <b>sports centre</b>?\" \"It's far, and the park is free!\" Tom laughs.",
+    "\"Why doesn't he go to the <b>sports center</b>?\" \"It's far, and the park is free!\" Tom laughs.",
     "\"Sao anh ấy không đến <b>trung tâm thể thao</b>?\" \"Xa lắm, mà công viên thì miễn phí!\" Tom cười."
    ],
    [
@@ -639,7 +639,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎬",
-    "\"Does your family <b>watch films</b> at the <b>cinema</b>?\" I ask.",
+    "\"Does your family <b>watch movies</b> at the <b>movie theater</b>?\" I ask.",
     "\"Gia đình bạn có <b>xem phim</b> ở <b>rạp chiếu phim</b> không?\" tớ hỏi."
    ],
    [
@@ -649,17 +649,17 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎉",
-    "\"But this Sunday, we're going to the <b>cinema</b>!\"",
+    "\"But this Sunday, we're going to the <b>movie theater</b>!\"",
     "\"Nhưng Chủ nhật này, cả nhà tớ sẽ đi <b>rạp chiếu phim</b>!\""
    ],
    [
     "👸",
-    "\"My little <b>sister</b> wants a princess film. Jack doesn't want it!\"",
+    "\"My little <b>sister</b> wants a princess movie. Jack doesn't want it!\"",
     "\"<b>Em gái</b> tớ muốn xem phim công chúa. Anh Jack thì không muốn!\""
    ],
    [
     "😂",
-    "Tom laughs. \"So Jack is going to <b>play tennis</b> first and come to the <b>cinema</b> late!\"",
+    "Tom laughs. \"So Jack is going to <b>play tennis</b> first and come to the <b>movie theater</b> late!\"",
     "Tom cười. \"Thế nên anh Jack sẽ <b>chơi quần vợt</b> trước rồi đến <b>rạp chiếu phim</b> muộn!\""
    ],
    [
@@ -691,23 +691,23 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "The Sports Centre Day",
+  "title": "The Sports Center Day",
   "ic": "🤸",
-  "tip": "Từ cũ: Saturday, swim, play badminton (u5). Unit 15: sports centre, swimming pool, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: Saturday, swim, play badminton (u5). Unit 15: sports center, swimming pool, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a busy day at the sports centre.",
+    "Today, I'm going to tell you about a busy day at the sports center.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về một ngày bận rộn ở trung tâm thể thao."
    ],
    [
     "🤸",
-    "This Saturday, the whole family visits the <b>sports centre</b>.",
+    "This Saturday, the whole family visits the <b>sports center</b>.",
     "Thứ Bảy này, cả gia đình đến thăm <b>trung tâm thể thao</b>."
    ],
    [
     "🏊",
-    "Dad asks, \"Is the <b>swimming pool</b> at the <b>sports centre</b>?\" \"Yes, it is!\"",
+    "Dad asks, \"Is the <b>swimming pool</b> at the <b>sports center</b>?\" \"Yes, it is!\"",
     "Bố hỏi: \"<b>Bể bơi</b> có ở <b>trung tâm thể thao</b> không?\" \"Có!\""
    ],
    [
@@ -717,7 +717,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎾",
-    "Mum and Dad <b>play tennis</b>. \"Does Mum <b>play tennis</b> well?\" \"Yes, she does!\"",
+    "Mom and Dad <b>play tennis</b>. \"Does Mom <b>play tennis</b> well?\" \"Yes, she does!\"",
     "Mẹ và bố <b>chơi quần vợt</b>. \"Mẹ có <b>chơi quần vợt</b> giỏi không?\" \"Có!\""
    ],
    [
@@ -732,7 +732,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🌟",
-    "The <b>sports centre</b> has something for everyone. We all love it!",
+    "The <b>sports center</b> has something for everyone. We all love it!",
     "<b>Trung tâm thể thao</b> có thứ gì đó cho mọi người. Cả nhà đều thích!"
    ]
   ],
@@ -742,21 +742,21 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "The Sports Centre Day",
+  "title": "The Sports Center Day",
   "ic": "🤸",
   "group": "u15-4",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Saturday, swim, play badminton (u5). Unit 15: sports centre, swimming pool, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Saturday, swim, play badminton (u5). Unit 15: sports center, swimming pool, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a busy day at the sports centre.",
+    "Today, I'm going to tell you about a busy day at the sports center.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về một ngày bận rộn ở trung tâm thể thao."
    ],
    [
     "🤸",
-    "This Saturday, the whole family visits the new <b>sports centre</b> in our town.",
+    "This Saturday, the whole family visits the new <b>sports center</b> in our town.",
     "Thứ Bảy này, cả nhà tớ đến <b>trung tâm thể thao</b> mới trong thị trấn."
    ],
    [
@@ -766,7 +766,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "😮",
-    "The <b>sports centre</b> is very big. There are lots of rooms!",
+    "The <b>sports center</b> is very big. There are lots of rooms!",
     "<b>Trung tâm thể thao</b> rất to. Có thật nhiều phòng!"
    ],
    [
@@ -781,12 +781,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎾",
-    "Mum and Dad <b>play tennis</b>.",
+    "Mom and Dad <b>play tennis</b>.",
     "Mẹ và bố <b>chơi quần vợt</b>."
    ],
    [
     "🤔",
-    "\"Does Mum <b>play tennis</b> well?\" my <b>sister</b> asks. \"Yes, she does! She always wins!\"",
+    "\"Does Mom <b>play tennis</b> well?\" my <b>sister</b> asks. \"Yes, she does! She always wins!\"",
     "\"Mẹ có <b>chơi quần vợt</b> giỏi không ạ?\" <b>em gái</b> tớ hỏi. \"Có chứ! Mẹ lúc nào cũng thắng!\""
    ],
    [
@@ -856,7 +856,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🌟",
-    "The <b>sports centre</b> has something for everyone. We all love it!",
+    "The <b>sports center</b> has something for everyone. We all love it!",
     "<b>Trung tâm thể thao</b> có trò cho tất cả mọi người. Cả nhà đều thích!"
    ]
   ]
@@ -865,7 +865,7 @@ SPEAK_TASKS("u15", [
   "type": "show",
   "title": "The Saturday Mix-Up",
   "ic": "📱",
-  "tip": "Từ cũ: different. Unit 15: cinema, shopping centre, sports centre, swimming pool, watch films, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: different. Unit 15: movie theater, shopping center, sports center, swimming pool, watch movies, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -884,22 +884,22 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎬",
-    "\"My mum thinks your dad is at the <b>cinema</b> today!\" \"No, he isn't!\"",
+    "\"My mom thinks your dad is at the <b>movie theater</b> today!\" \"No, he isn't!\"",
     "\"Mẹ tớ nghĩ bố bạn đang ở <b>rạp chiếu phim</b> hôm nay!\" \"Không phải đâu!\""
    ],
    [
     "🤔",
-    "\"Doesn't your dad go to the <b>cinema</b>?\" \"No. He doesn't watch films. He swims!\"",
+    "\"Doesn't your dad go to the <b>movie theater</b>?\" \"No. He doesn't watch movies. He swims!\"",
     "\"Bố bạn không đi <b>rạp chiếu phim</b> à?\" \"Không. Bố không xem phim. Bố bơi!\""
    ],
    [
     "🧘",
-    "\"And my <b>mother</b> thinks your mum is at the <b>sports centre</b> <b>doing yoga</b>!\"",
+    "\"And my <b>mother</b> thinks your mom is at the <b>sports center</b> <b>doing yoga</b>!\"",
     "\"Và mẹ tớ nghĩ mẹ bạn đang ở <b>trung tâm thể thao</b> <b>tập yoga</b>!\""
    ],
    [
     "🥘",
-    "\"Mum doesn't <b>do yoga</b> today! She's home <b>cooking meals</b> for dinner.\"",
+    "\"Mom doesn't <b>do yoga</b> today! She's home <b>cooking meals</b> for dinner.\"",
     "\"Mẹ hôm nay không <b>tập yoga</b>! Mẹ ở nhà <b>nấu các bữa ăn</b> cho bữa tối.\""
    ],
    [
@@ -919,7 +919,7 @@ SPEAK_TASKS("u15", [
   "group": "u15-5",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: different. Unit 15: cinema, shopping centre, sports centre, swimming pool, watch films, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: different. Unit 15: movie theater, shopping center, sports center, swimming pool, watch movies, play tennis, do yoga, cook meals, brother, sister, father, mother. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -928,7 +928,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "📱",
-    "On Saturday morning, Mum's phone rings. It's Lan, and she wants to talk to me.",
+    "On Saturday morning, Mom's phone rings. It's Lan, and she wants to talk to me.",
     "Sáng thứ Bảy, điện thoại của mẹ đổ chuông. Là Lan, bạn ấy muốn nói chuyện với tớ."
    ],
    [
@@ -943,12 +943,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "📕",
-    "\"Your dad left his book at our house last week. My mum wants to give it back.\"",
+    "\"Your dad left his book at our house last week. My mom wants to give it back.\"",
     "\"Tuần trước bố bạn để quên sách ở nhà tớ. Mẹ tớ muốn trả lại.\""
    ],
    [
     "🎬",
-    "\"But my <b>mother</b> thinks your dad is at the <b>cinema</b> today!\"",
+    "\"But my <b>mother</b> thinks your dad is at the <b>movie theater</b> today!\"",
     "\"Nhưng <b>mẹ</b> tớ nghĩ hôm nay bố bạn ở <b>rạp chiếu phim</b>!\""
    ],
    [
@@ -958,22 +958,22 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🤔",
-    "\"Doesn't your dad go to the <b>cinema</b>?\" \"No. He doesn't <b>watch films</b> much. He swims!\"",
+    "\"Doesn't your dad go to the <b>movie theater</b>?\" \"No. He doesn't <b>watch movies</b> much. He swims!\"",
     "\"Bố bạn không đi <b>rạp chiếu phim</b> à?\" \"Không. Bố tớ ít <b>xem phim</b> lắm. Bố đi bơi!\""
    ],
    [
     "🧘",
-    "\"And my <b>mother</b> thinks your mum is at the <b>sports centre</b>, <b>doing yoga</b>!\"",
+    "\"And my <b>mother</b> thinks your mom is at the <b>sports center</b>, <b>doing yoga</b>!\"",
     "\"Còn <b>mẹ</b> tớ nghĩ mẹ bạn đang ở <b>trung tâm thể thao</b>, <b>tập yoga</b>!\""
    ],
    [
     "🥘",
-    "\"Mum doesn't <b>do yoga</b> today! She's at home, <b>cooking meals</b> for the week.\"",
+    "\"Mom doesn't <b>do yoga</b> today! She's at home, <b>cooking meals</b> for the week.\"",
     "\"Hôm nay mẹ tớ không <b>tập yoga</b>! Mẹ ở nhà <b>nấu ăn</b> cho cả tuần.\""
    ],
    [
     "😮",
-    "\"Really? My mum is at the <b>sports centre</b> now. She can't find your mum!\"",
+    "\"Really? My mom is at the <b>sports center</b> now. She can't find your mom!\"",
     "\"Thật á? Mẹ tớ đang ở <b>trung tâm thể thao</b>. Mẹ tớ không tìm thấy mẹ bạn!\""
    ],
    [
@@ -988,7 +988,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "💡",
-    "\"Tell your mum to come to my house,\" I say. \"My mum is here all day.\"",
+    "\"Tell your mom to come to my house,\" I say. \"My mom is here all day.\"",
     "\"Bảo mẹ bạn đến nhà tớ đi,\" tớ nói. \"Mẹ tớ ở nhà cả ngày.\""
    ],
    [
@@ -998,12 +998,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "📕",
-    "Lan's mum gives Dad's book to my mum.",
+    "Lan's mom gives Dad's book to my mom.",
     "Mẹ Lan đưa cuốn sách của bố cho mẹ tớ."
    ],
    [
     "🍲",
-    "My mum says, \"Please stay for lunch! I'm <b>cooking meals</b> anyway.\"",
+    "My mom says, \"Please stay for lunch! I'm <b>cooking meals</b> anyway.\"",
     "Mẹ tớ nói: \"Ở lại ăn trưa nhé! Đằng nào mình cũng đang <b>nấu ăn</b> mà.\""
    ],
    [
@@ -1018,7 +1018,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🗣️",
-    "Lan's mum laughs. \"I went to the <b>cinema</b> and the <b>sports centre</b>, and you weren't there!\"",
+    "Lan's mom laughs. \"I went to the <b>movie theater</b> and the <b>sports center</b>, and you weren't there!\"",
     "Mẹ Lan cười. \"Mình đến <b>rạp chiếu phim</b> rồi đến <b>trung tâm thể thao</b>, mà chẳng thấy ai!\""
    ],
    [
@@ -1037,7 +1037,7 @@ SPEAK_TASKS("u15", [
   "type": "show",
   "title": "Where Does She Go on Sundays?",
   "ic": "🌞",
-  "tip": "Từ cũ: Sunday, ask, different. Unit 15: sports centre, swimming pool, cinema, shopping centre, play tennis, watch films, cook meals, do yoga, father, mother, brother, sister. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: Sunday, ask, different. Unit 15: sports center, swimming pool, movie theater, shopping center, play tennis, watch movies, cook meals, do yoga, father, mother, brother, sister. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1051,22 +1051,22 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎾",
-    "\"My mum goes to the <b>sports centre</b>. She <b>plays tennis</b>,\" says Lan.",
+    "\"My mom goes to the <b>sports center</b>. She <b>plays tennis</b>,\" says Lan.",
     "\"Mẹ tớ đến <b>trung tâm thể thao</b>. Mẹ <b>chơi quần vợt</b>,\" Lan nói."
    ],
    [
     "🛍️",
-    "\"My <b>mother</b> goes to the <b>shopping centre</b>,\" says Nam. \"She shops for the family.\"",
+    "\"My <b>mother</b> goes to the <b>shopping center</b>,\" says Nam. \"She shops for the family.\"",
     "\"<b>Mẹ</b> tớ đến <b>trung tâm mua sắm</b>,\" Nam nói. \"Mẹ mua sắm cho gia đình.\""
    ],
    [
     "🧘",
-    "\"My mum doesn't go out. She <b>does yoga</b> at home on Sundays,\" says Minh.",
+    "\"My mom doesn't go out. She <b>does yoga</b> at home on Sundays,\" says Minh.",
     "\"Mẹ tớ không ra ngoài. Mẹ <b>tập yoga</b> ở nhà vào Chủ nhật,\" Minh nói."
    ],
    [
     "🎬",
-    "\"Does your mum <b>watch films</b>?\" Miss Hoa asks Tom. \"No, she cooks! She <b>cooks meals</b> all day!\"",
+    "\"Does your mom <b>watch movies</b>?\" Miss Hoa asks Tom. \"No, she cooks! She <b>cooks meals</b> all day!\"",
     "\"Mẹ bạn có <b>xem phim</b> không?\" Cô Hoa hỏi Tom. \"Không, mẹ nấu ăn! Mẹ <b>nấu các bữa ăn</b> cả ngày!\""
    ],
    [
@@ -1076,7 +1076,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🌟",
-    "My mum? She goes to the <b>swimming pool</b>! She says water makes her happy.",
+    "My mom? She goes to the <b>swimming pool</b>! She says water makes her happy.",
     "Mẹ tớ? Mẹ đến <b>bể bơi</b>! Mẹ nói nước làm mẹ vui."
    ]
   ],
@@ -1091,7 +1091,7 @@ SPEAK_TASKS("u15", [
   "group": "u15-6",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Sunday, ask, different. Unit 15: sports centre, swimming pool, cinema, shopping centre, play tennis, watch films, cook meals, do yoga, father, mother, brother, sister. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: Sunday, ask, different. Unit 15: sports center, swimming pool, movie theater, shopping center, play tennis, watch movies, cook meals, do yoga, father, mother, brother, sister. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
@@ -1115,7 +1115,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎾",
-    "\"My mum goes to the <b>sports centre</b>. She <b>plays tennis</b>,\" says Lan.",
+    "\"My mom goes to the <b>sports center</b>. She <b>plays tennis</b>,\" says Lan.",
     "\"Mẹ em đến <b>trung tâm thể thao</b>. Mẹ <b>chơi quần vợt</b> ạ,\" Lan nói."
    ],
    [
@@ -1130,17 +1130,17 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🛍️",
-    "\"My <b>mother</b> goes to the <b>shopping centre</b>,\" says Nam. \"She shops for the family.\"",
+    "\"My <b>mother</b> goes to the <b>shopping center</b>,\" says Nam. \"She shops for the family.\"",
     "\"<b>Mẹ</b> em đến <b>trung tâm mua sắm</b>,\" Nam nói. \"Mẹ mua đồ cho cả nhà.\""
    ],
    [
     "🛒",
-    "\"Do you go with her?\" \"Yes, I do. I push the trolley!\"",
+    "\"Do you go with her?\" \"Yes, I do. I push the cart!\"",
     "\"Em có đi cùng không?\" \"Có ạ. Em đẩy xe hàng!\""
    ],
    [
     "🧘",
-    "\"My mum doesn't go out. She <b>does yoga</b> at home on Sundays,\" says Minh.",
+    "\"My mom doesn't go out. She <b>does yoga</b> at home on Sundays,\" says Minh.",
     "\"Mẹ em không ra ngoài. Chủ nhật mẹ <b>tập yoga</b> ở nhà,\" Minh nói."
    ],
    [
@@ -1150,7 +1150,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🎬",
-    "\"Does your mum <b>watch films</b> on Sundays?\" Miss Hoa asks Tom.",
+    "\"Does your mom <b>watch movies</b> on Sundays?\" Miss Hoa asks Tom.",
     "\"Mẹ em có <b>xem phim</b> vào Chủ nhật không?\" cô Hoa hỏi Tom."
    ],
    [
@@ -1165,7 +1165,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "👩‍🏫",
-    "Then Miss Hoa looks at me. \"And your mum? Where does she go?\"",
+    "Then Miss Hoa looks at me. \"And your mom? Where does she go?\"",
     "Rồi cô Hoa nhìn tớ. \"Còn mẹ em? Mẹ em đi đâu?\""
    ],
    [
@@ -1175,7 +1175,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🏊",
-    "\"My mum goes to the <b>swimming pool</b>,\" I say.",
+    "\"My mom goes to the <b>swimming pool</b>,\" I say.",
     "\"Mẹ em đi <b>bể bơi</b> ạ,\" tớ nói."
    ],
    [
@@ -1185,7 +1185,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🤔",
-    "\"Can you swim too?\" asks Nam. \"Yes! My mum teaches me.\"",
+    "\"Can you swim too?\" asks Nam. \"Yes! My mom teaches me.\"",
     "\"Bạn cũng biết bơi à?\" Nam hỏi. \"Ừ! Mẹ dạy tớ đấy.\""
    ],
    [
@@ -1200,7 +1200,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "💖",
-    "That evening, I give my mum a big hug.",
+    "That evening, I give my mom a big hug.",
     "Tối hôm đó, tớ ôm mẹ thật chặt."
    ]
   ]
@@ -1219,7 +1219,7 @@ SPEAK_TASKS("u15", [
     "Lan"
    ]
   },
-  "tip": "Hội thoại Akiko và Lan. Từ cũ: Japan (u1). Unit 15: cinema, shopping centre, sports centre, swimming pool, cook meals, do yoga, play tennis, watch films, father, mother, brother, sister. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Akiko và Lan. Từ cũ: Japan (u1). Unit 15: movie theater, shopping center, sports center, swimming pool, cook meals, do yoga, play tennis, watch movies, father, mother, brother, sister. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1228,37 +1228,37 @@ SPEAK_TASKS("u15", [
    ],
    [
     "B",
-    "Dad goes to the <b>sports centre</b>. He <b>plays tennis</b> with his friends.",
+    "Dad goes to the <b>sports center</b>. He <b>plays tennis</b> with his friends.",
     "Bố đến <b>trung tâm thể thao</b>. Bố <b>chơi quần vợt</b> với bạn bè."
    ],
    [
     "A",
-    "And your <b>mother</b>? Does she go to the <b>shopping centre</b>?",
+    "And your <b>mother</b>? Does she go to the <b>shopping center</b>?",
     "Còn <b>mẹ</b> bạn? Mẹ có đến <b>trung tâm mua sắm</b> không?"
    ],
    [
     "B",
-    "No, she doesn't! Mum <b>does yoga</b> and <b>cooks meals</b> at home. What about in Japan?",
+    "No, she doesn't! Mom <b>does yoga</b> and <b>cooks meals</b> at home. What about in Japan?",
     "Không! Mẹ <b>tập yoga</b> và <b>nấu các bữa ăn</b> ở nhà. Ở Nhật Bản thì sao?"
    ],
    [
     "A",
-    "My <b>father</b> goes to the <b>swimming pool</b>. And Mum goes to the <b>cinema</b>!",
+    "My <b>father</b> goes to the <b>swimming pool</b>. And Mom goes to the <b>movie theater</b>!",
     "<b>Bố</b> tớ đến <b>bể bơi</b>. Và mẹ đi <b>rạp chiếu phim</b>!"
    ],
    [
     "B",
-    "Does your <b>mother</b> <b>watch films</b> alone? Doesn't that feel lonely?",
+    "Does your <b>mother</b> <b>watch movies</b> alone? Doesn't that feel lonely?",
     "<b>Mẹ</b> bạn có <b>xem phim</b> một mình không? Không thấy cô đơn à?"
    ],
    [
     "A",
-    "No! She goes with my <b>sister</b>. They both love films. What do your kids do?",
+    "No! She goes with my <b>sister</b>. They both love movies. What do your kids do?",
     "Không! Mẹ đi cùng <b>chị gái</b> tớ. Cả hai đều thích phim. Các bạn thì làm gì?"
    ],
    [
     "B",
-    "My <b>brother</b> and I go to the <b>sports centre</b> too — to <b>play table tennis</b>!",
+    "My <b>brother</b> and I go to the <b>sports center</b> too — to <b>play table tennis</b>!",
     "<b>Anh trai</b> và tớ cũng đến <b>trung tâm thể thao</b> — để <b>chơi bóng bàn</b>!"
    ]
   ],
@@ -1283,7 +1283,7 @@ SPEAK_TASKS("u15", [
   "group": "u15-7",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Akiko và Lan. Từ cũ: Japan (u1). Unit 15: cinema, shopping centre, sports centre, swimming pool, cook meals, do yoga, play tennis, watch films, father, mother, brother, sister. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Akiko và Lan. Từ cũ: Japan (u1). Unit 15: movie theater, shopping center, sports center, swimming pool, cook meals, do yoga, play tennis, watch movies, father, mother, brother, sister. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
@@ -1292,7 +1292,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "B",
-    "Dad goes to the <b>sports centre</b>. He <b>plays tennis</b> with his friends.",
+    "Dad goes to the <b>sports center</b>. He <b>plays tennis</b> with his friends.",
     "Bố tớ đến <b>trung tâm thể thao</b>. Bố <b>chơi quần vợt</b> với bạn bè."
    ],
    [
@@ -1307,12 +1307,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "And your <b>mother</b>? Does she go to the <b>shopping centre</b>?",
+    "And your <b>mother</b>? Does she go to the <b>shopping center</b>?",
     "Còn <b>mẹ</b> bạn? Mẹ có đi <b>trung tâm mua sắm</b> không?"
    ],
    [
     "B",
-    "No, she doesn't. Mum <b>does yoga</b> and <b>cooks meals</b> at home.",
+    "No, she doesn't. Mom <b>does yoga</b> and <b>cooks meals</b> at home.",
     "Không. Mẹ tớ <b>tập yoga</b> và <b>nấu ăn</b> ở nhà."
    ],
    [
@@ -1337,7 +1337,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "Yes, he does. There's a <b>swimming pool</b> near our flat.",
+    "Yes, he does. There's a <b>swimming pool</b> near our apartment.",
     "Có chứ. Gần căn hộ nhà tớ có một <b>bể bơi</b>."
    ],
    [
@@ -1347,32 +1347,32 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "Mum goes to the <b>cinema</b>! She loves <b>watching films</b>.",
+    "Mom goes to the <b>movie theater</b>! She loves <b>watching movies</b>.",
     "Mẹ tớ đi <b>rạp chiếu phim</b>! Mẹ rất thích <b>xem phim</b>."
    ],
    [
     "B",
-    "Does your <b>mother</b> <b>watch films</b> alone? Doesn't she feel lonely?",
+    "Does your <b>mother</b> <b>watch movies</b> alone? Doesn't she feel lonely?",
     "<b>Mẹ</b> bạn <b>xem phim</b> một mình à? Mẹ không thấy buồn sao?"
    ],
    [
     "A",
-    "No! She goes with my big <b>sister</b>. They both love films.",
+    "No! She goes with my big <b>sister</b>. They both love movies.",
     "Không! Mẹ đi với <b>chị gái</b> tớ. Cả hai đều mê phim."
    ],
    [
     "B",
-    "What films do they like?",
+    "What movies do they like?",
     "Họ thích phim gì?"
    ],
    [
     "A",
-    "Funny films and cartoons. My <b>sister</b> always laughs very loudly!",
+    "Funny movies and cartoons. My <b>sister</b> always laughs very loudly!",
     "Phim hài và phim hoạt hình. <b>Chị gái</b> tớ lúc nào cũng cười rất to!"
    ],
    [
     "B",
-    "Ha ha! My <b>brother</b> and I go to the <b>sports centre</b> too.",
+    "Ha ha! My <b>brother</b> and I go to the <b>sports center</b> too.",
     "Ha ha! <b>Anh trai</b> và tớ cũng đi <b>trung tâm thể thao</b>."
    ],
    [
@@ -1411,21 +1411,21 @@ SPEAK_TASKS("u15", [
     "Nam"
    ]
   },
-  "tip": "Hội thoại Mai và Nam. Từ cũ: Saturday, fun. Unit 15: cinema, shopping centre, sports centre, swimming pool, cook meals, do yoga, play tennis, watch films, brother, sister, father, mother. Có câu hỏi và phủ định.",
+  "tip": "Hội thoại Mai và Nam. Từ cũ: Saturday, fun. Unit 15: movie theater, shopping center, sports center, swimming pool, cook meals, do yoga, play tennis, watch movies, brother, sister, father, mother. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Nam, what do you do on Saturdays? Do you go to the <b>sports centre</b>?",
+    "Nam, what do you do on Saturdays? Do you go to the <b>sports center</b>?",
     "Nam, thứ Bảy bạn làm gì? Bạn có đến <b>trung tâm thể thao</b> không?"
    ],
    [
     "B",
-    "No, I don't. I usually go to the <b>cinema</b> with my <b>brother</b>. We love films!",
+    "No, I don't. I usually go to the <b>movie theater</b> with my <b>brother</b>. We love movies!",
     "Không. Tớ thường đến <b>rạp chiếu phim</b> với <b>anh trai</b>. Bọn tớ thích phim lắm!"
    ],
    [
     "A",
-    "Can I come with you this Saturday? I want to <b>watch films</b> too!",
+    "Can I come with you this Saturday? I want to <b>watch movies</b> too!",
     "Thứ Bảy này tớ có thể đi cùng không? Tớ cũng muốn <b>xem phim</b>!"
    ],
    [
@@ -1435,7 +1435,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "Yes, she lets me. After the <b>cinema</b>, can we go to the <b>shopping centre</b>?",
+    "Yes, she lets me. After the <b>movie theater</b>, can we go to the <b>shopping center</b>?",
     "Có, mẹ cho phép. Sau <b>rạp chiếu phim</b>, bọn mình có thể đến <b>trung tâm mua sắm</b> không?"
    ],
    [
@@ -1450,7 +1450,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "B",
-    "The more the better! Let's all meet at ten o'clock at the <b>cinema</b> entrance.",
+    "The more the better! Let's all meet at ten o'clock at the <b>movie theater</b> entrance.",
     "Càng đông càng vui! Bọn mình hẹn gặp nhau lúc mười giờ ở cửa vào <b>rạp chiếu phim</b>."
    ]
   ],
@@ -1475,31 +1475,31 @@ SPEAK_TASKS("u15", [
   "group": "u15-8",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Mai và Nam. Từ cũ: Saturday, fun. Unit 15: cinema, shopping centre, sports centre, swimming pool, cook meals, do yoga, play tennis, watch films, brother, sister, father, mother. Có câu hỏi và phủ định.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Hội thoại Mai và Nam. Từ cũ: Saturday, fun. Unit 15: movie theater, shopping center, sports center, swimming pool, cook meals, do yoga, play tennis, watch movies, brother, sister, father, mother. Có câu hỏi và phủ định.",
   "lines": [
    [
     "A",
-    "Nam, what do you do on Saturdays? Do you go to the <b>sports centre</b>?",
+    "Nam, what do you do on Saturdays? Do you go to the <b>sports center</b>?",
     "Nam ơi, thứ Bảy bạn làm gì? Bạn có đi <b>trung tâm thể thao</b> không?"
    ],
    [
     "B",
-    "No, I don't. I usually go to the <b>cinema</b> with my <b>brother</b>. We love films!",
+    "No, I don't. I usually go to the <b>movie theater</b> with my <b>brother</b>. We love movies!",
     "Không. Tớ thường đi <b>rạp chiếu phim</b> với <b>anh trai</b>. Hai anh em mê phim lắm!"
    ],
    [
     "A",
-    "What films do you like?",
+    "What movies do you like?",
     "Bạn thích phim gì?"
    ],
    [
     "B",
-    "Cartoons and adventure films. This Saturday, there's a new film about dinosaurs!",
+    "Cartoons and adventure movies. This Saturday, there's a new movie about dinosaurs!",
     "Phim hoạt hình và phim phiêu lưu. Thứ Bảy này có phim mới về khủng long!"
    ],
    [
     "A",
-    "Dinosaurs? Cool! Can I come with you? I want to <b>watch films</b> too!",
+    "Dinosaurs? Cool! Can I come with you? I want to <b>watch movies</b> too!",
     "Khủng long á? Hay quá! Tớ đi cùng được không? Tớ cũng muốn <b>xem phim</b>!"
    ],
    [
@@ -1524,12 +1524,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "B",
-    "Great! After the <b>cinema</b>, what do you want to do?",
+    "Great! After the <b>movie theater</b>, what do you want to do?",
     "Tuyệt! Xem phim ở <b>rạp chiếu phim</b> xong, bạn muốn làm gì?"
    ],
    [
     "A",
-    "Can we go to the <b>shopping centre</b>? I want to buy a present for my dad.",
+    "Can we go to the <b>shopping center</b>? I want to buy a present for my dad.",
     "Mình đi <b>trung tâm mua sắm</b> được không? Tớ muốn mua quà cho bố."
    ],
    [
@@ -1559,7 +1559,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "Is the film long? My <b>sister</b> is only six.",
+    "Is the movie long? My <b>sister</b> is only six.",
     "Phim có dài không? <b>Em gái</b> tớ mới sáu tuổi thôi."
    ],
    [
@@ -1579,7 +1579,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "How about ten o'clock at the <b>cinema</b> entrance?",
+    "How about ten o'clock at the <b>movie theater</b> entrance?",
     "Mười giờ ở cửa <b>rạp chiếu phim</b> nhé?"
    ],
    [
@@ -1591,38 +1591,38 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "The Cinema Mix-Up",
+  "title": "The Movie Theater Mix-Up",
   "ic": "🎬",
-  "tip": "Từ cũ: film, ticket, busy. Unit 15: cinema, shopping centre, sports centre, swimming pool, watch films, play tennis, do yoga, cook meals. Có câu phủ định và câu hỏi.",
+  "tip": "Từ cũ: movie, ticket, busy. Unit 15: movie theater, shopping center, sports center, swimming pool, watch movies, play tennis, do yoga, cook meals. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a mix-up at the cinema.",
+    "Today, I'm going to tell you about a mix-up at the movie theater.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về một lần nhầm lẫn ở rạp chiếu phim."
    ],
    [
     "🎬",
-    "Lan and I go to the <b>cinema</b> at the <b>shopping centre</b> on Saturday.",
+    "Lan and I go to the <b>movie theater</b> at the <b>shopping center</b> on Saturday.",
     "Lan và tớ đến <b>rạp chiếu phim</b> ở <b>trung tâm mua sắm</b> thứ Bảy."
    ],
    [
     "🎬",
-    "We want to <b>watch films</b>. But which film? \"Isn't the robot film on today?\" I ask.",
+    "We want to <b>watch movies</b>. But which movie? \"Isn't the robot movie on today?\" I ask.",
     "Bọn tớ muốn <b>xem phim</b>. Nhưng phim nào? \"Phim rô-bốt có chiếu hôm nay không?\" Tớ hỏi."
    ],
    [
     "🤔",
-    "\"No, it isn't! That's next week,\" says Lan. \"Then what films are on?\"",
+    "\"No, it isn't! That's next week,\" says Lan. \"Then what movies are on?\"",
     "\"Không! Phim đó tuần sau mà,\" Lan nói. \"Vậy thì có phim gì?\""
    ],
    [
     "🐬",
-    "The only film on is an animal film about dolphins. We don't really want that.",
+    "The only movie on is an animal movie about dolphins. We don't really want that.",
     "Phim duy nhất đang chiếu là phim động vật về cá heo. Bọn tớ không thích lắm."
    ],
    [
     "🏊",
-    "\"Let's go to the <b>swimming pool</b>! It's also in the <b>shopping centre</b>!\" says Lan.",
+    "\"Let's go to the <b>swimming pool</b>! It's also in the <b>shopping center</b>!\" says Lan.",
     "\"Mình đến <b>bể bơi</b> đi! Cũng ở trong <b>trung tâm mua sắm</b>!\" Lan nói."
    ],
    [
@@ -1632,7 +1632,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "😄",
-    "We didn't <b>watch films</b>, but the <b>swimming pool</b> was great! Same <b>shopping centre</b>!",
+    "We didn't <b>watch movies</b>, but the <b>swimming pool</b> was great! Same <b>shopping center</b>!",
     "Bọn tớ không <b>xem phim</b>, nhưng <b>bể bơi</b> thật tuyệt! Cùng một <b>trung tâm mua sắm</b>!"
    ]
   ],
@@ -1642,46 +1642,46 @@ SPEAK_TASKS("u15", [
  },
  {
   "type": "show",
-  "title": "The Cinema Mix-Up",
+  "title": "The Movie Theater Mix-Up",
   "ic": "🎬",
   "group": "u15-9",
   "level": "🌿 Level 2",
   "levelNote": "Challenge",
-  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: film, ticket, busy. Unit 15: cinema, shopping centre, sports centre, swimming pool, watch films, play tennis, do yoga, cook meals. Có câu phủ định và câu hỏi.",
+  "tip": "Level 2: cùng chuyện, kể dài hơn (22 câu). Từ cũ: movie, ticket, busy. Unit 15: movie theater, shopping center, sports center, swimming pool, watch movies, play tennis, do yoga, cook meals. Có câu phủ định và câu hỏi.",
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a mix-up at the cinema.",
+    "Today, I'm going to tell you about a mix-up at the movie theater.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về một lần nhầm lẫn ở rạp chiếu phim."
    ],
    [
     "🎬",
-    "On Saturday, Lan and I go to the <b>cinema</b> at the <b>shopping centre</b>.",
+    "On Saturday, Lan and I go to the <b>movie theater</b> at the <b>shopping center</b>.",
     "Thứ Bảy, Lan và tớ đi <b>rạp chiếu phim</b> ở <b>trung tâm mua sắm</b>."
    ],
    [
     "🤖",
-    "We want to <b>watch</b> the new robot <b>film</b>. We talked about it all week!",
+    "We want to <b>watch</b> the new robot <b>movie</b>. We talked about it all week!",
     "Bọn tớ muốn <b>xem</b> bộ <b>phim</b> rô-bốt mới. Cả tuần bọn tớ toàn nói về nó!"
    ],
    [
     "🎒",
-    "Before we leave, Mum puts two swimsuits in my bag, one for me and one for Lan.",
+    "Before we leave, Mom puts two swimsuits in my bag, one for me and one for Lan.",
     "Trước khi đi, mẹ cho hai bộ đồ bơi vào cặp tớ, một bộ cho tớ, một bộ cho Lan."
    ],
    [
     "🤔",
-    "\"Why?\" I ask. \"Just in case!\" Mum smiles.",
+    "\"Why?\" I ask. \"Just in case!\" Mom smiles.",
     "\"Sao thế ạ?\" tớ hỏi. \"Phòng khi cần thôi!\" mẹ mỉm cười."
    ],
    [
     "🚌",
-    "We take the bus to the <b>shopping centre</b>. It's very busy today.",
+    "We take the bus to the <b>shopping center</b>. It's very busy today.",
     "Bọn tớ đi xe buýt đến <b>trung tâm mua sắm</b>. Hôm nay đông lắm."
    ],
    [
     "🎟️",
-    "At the <b>cinema</b>, I look at the film list. \"Isn't the robot film on today?\" I ask.",
+    "At the <b>movie theater</b>, I look at the movie list. \"Isn't the robot movie on today?\" I ask.",
     "Ở <b>rạp chiếu phim</b>, tớ xem danh sách phim. \"Hôm nay không chiếu phim rô-bốt ạ?\" tớ hỏi."
    ],
    [
@@ -1696,7 +1696,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "🐬",
-    "The only film on today is about dolphins. We don't really want that.",
+    "The only movie on today is about dolphins. We don't really want that.",
     "Phim duy nhất chiếu hôm nay là phim về cá heo. Bọn tớ không thích lắm."
    ],
    [
@@ -1706,7 +1706,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "💡",
-    "Then she has an idea. \"Let's go to the <b>swimming pool</b>! It's in the <b>shopping centre</b> too!\"",
+    "Then she has an idea. \"Let's go to the <b>swimming pool</b>! It's in the <b>shopping center</b> too!\"",
     "Rồi bạn ấy nảy ra một ý. \"Mình đi <b>bể bơi</b> đi! Bể bơi cũng ở trong <b>trung tâm mua sắm</b> mà!\""
    ],
    [
@@ -1731,17 +1731,17 @@ SPEAK_TASKS("u15", [
    ],
    [
     "😂",
-    "\"Do we need a dolphin film? No, we don't. We are dolphins!\" Lan laughs.",
+    "\"Do we need a dolphin movie? No, we don't. We are dolphins!\" Lan laughs.",
     "\"Mình có cần xem phim cá heo không? Không cần. Mình là cá heo mà!\" Lan cười."
    ],
    [
     "🍦",
-    "After swimming, we buy ice cream at the <b>shopping centre</b>.",
+    "After swimming, we buy ice cream at the <b>shopping center</b>.",
     "Bơi xong, bọn tớ mua kem ở <b>trung tâm mua sắm</b>."
    ],
    [
     "🏠",
-    "At home, I tell Mum about the mix-up.",
+    "At home, I tell Mom about the mix-up.",
     "Về nhà, tớ kể cho mẹ nghe chuyện nhầm lẫn."
    ],
    [
@@ -1751,12 +1751,12 @@ SPEAK_TASKS("u15", [
    ],
    [
     "📅",
-    "Next Saturday, we're going to <b>watch</b> the robot <b>film</b> for sure.",
+    "Next Saturday, we're going to <b>watch</b> the robot <b>movie</b> for sure.",
     "Thứ Bảy tuần sau, bọn tớ nhất định sẽ <b>xem</b> phim rô-bốt."
    ],
    [
     "😄",
-    "We didn't <b>watch films</b> today, but the <b>swimming pool</b> was great!",
+    "We didn't <b>watch movies</b> today, but the <b>swimming pool</b> was great!",
     "Hôm nay bọn tớ không được <b>xem phim</b>, nhưng <b>bể bơi</b> thì tuyệt vời!"
    ]
   ]

@@ -1046,7 +1046,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🎤",
-    "Then we're <b>singing songs</b> — all our favourite songs from this week at camp.",
+    "Then we're <b>singing songs</b> — all our favorite songs from this week at camp.",
     "Rồi bọn tớ đang <b>hát</b> — tất cả các bài hát yêu thích trong tuần này ở trại."
    ],
    [
@@ -1115,7 +1115,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🎤",
-    "Then we're <b>singing songs</b>, all our favourite songs from this week.",
+    "Then we're <b>singing songs</b>, all our favorite songs from this week.",
     "Rồi chúng tớ <b>hát</b>, tất cả những bài hát yêu thích trong tuần."
    ],
    [
@@ -1352,7 +1352,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "A",
-    "Oh yes! It's Akiko's group. They're practising for tonight.",
+    "Oh yes! It's Akiko's group. They're practicing for tonight.",
     "À đúng rồi! Đó là nhóm của Akiko. Họ đang tập cho tối nay."
    ],
    [
@@ -1612,7 +1612,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "📸",
-    "\"No! Morning light is the best for photos!\" She takes one of me in my pyjamas!",
+    "\"No! Morning light is the best for photos!\" She takes one of me in my pajamas!",
     "\"Không! Ánh sáng buổi sáng đẹp nhất để chụp!\" Bạn ấy chụp ảnh tớ trong bộ đồ ngủ!"
    ],
    [
@@ -1701,7 +1701,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "😳",
-    "Then she takes a photo of me in my pyjamas! Everyone laughs.",
+    "Then she takes a photo of me in my pajamas! Everyone laughs.",
     "Rồi bạn ấy chụp ảnh tớ đang mặc đồ ngủ! Mọi người cười ồ."
    ],
    [
