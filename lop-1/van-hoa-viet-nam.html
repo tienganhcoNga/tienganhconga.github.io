@@ -557,7 +557,7 @@ function speak(t,onend,queue){
 
 /* ===== Chọn phần theo địa chỉ (#country, #nature…, #big, #answers) ===== */
 /* 🏮 Our Vietnam!: bài Ôn tập nói sp-vn (lop-1/on-tap-noi.html) nằm luôn trong trang này, khung tự giãn (trang ôn mở với ?embed) */
-const VNT={id:'vn-talk',ic:'🎤',en:'Our Vietnam! Talk',vi:'8 bài nói về Việt Nam'};
+const VNT={id:'vn-talk',ic:'🎤',en:'Our Vietnam! Talk',vi:'38 bài nói về Việt Nam'};
 /* 8 bài nói Speeches (van-hoa-bai-noi.js) trùng y hệt Level 2 của Our Vietnam! Talk nên bỏ khỏi trang (16/12); link cũ #speak mở Our Vietnam! Talk */
 const ALL=PARTS.concat([VNT,BIG]);
 window.addEventListener('message',e=>{const d=e.data;if(!d||!('rvH' in d||'rvStage' in d))return;document.querySelectorAll('.rev-frame').forEach(f=>{if(f.contentWindow!==e.source)return;if('rvStage' in d){f.classList.toggle('rev-full',!!d.rvStage);document.documentElement.style.overflow=d.rvStage?'hidden':'';return;}f.style.height=Math.max(400,d.rvH+10)+'px';});});
