@@ -1,6 +1,6 @@
 /* Từ vựng Lớp 2. SỬA TỪ Ở ĐÂY, không sửa trong trang. Dùng ở lop-2/giao-an-lop-2.html.
    h1–h16: 16 Unit (mã h… để không trùng g… của Lớp 1). Mức: khó hơn Lớp 1, dễ hơn Lớp 3. Mỗi Unit khoảng 20 từ, nhiều cụm động từ, câu ví dụ dài hơn, có thì quá khứ.
-   w1–w16: 🌍 My World (Tự nhiên và Xã hội bằng tiếng Anh), mỗi bài 12 từ, đi kèm Unit cùng số.
+   w1–w16: phần 🌍 My World (Tự nhiên và Xã hội bằng tiếng Anh) nằm trong Unit cùng số, mỗi phần 12 từ.
    Mỗi từ: [hình, từ tiếng Anh, nghĩa, câu ví dụ (từ chính trong <b>…</b>), nghĩa câu]. Cách ghi hình: xem đầu file assets/vocab.js. */
 LopHocVocab.add("lop-2", {
   h1: { n:"Unit 1", en:"At my birthday party", vi:"Ở tiệc sinh nhật của tớ", ic:"🥳", w:[
@@ -356,7 +356,7 @@ LopHocVocab.add("lop-2", {
     ["🌻","garden","khu vườn","We have a small <b>garden</b> behind the house.","Nhà tớ có một khu vườn nhỏ phía sau."],
     ["i:garden-soil.svg","soil","đất","Most plants grow in <b>soil</b>.","Hầu hết cây mọc trong đất."],
     ["i:seeds.svg","seeds","hạt giống","Did you put the <b>seeds</b> in the pot?","Cậu đã bỏ hạt giống vào chậu chưa?"],
-    ["🌱","grow","mọc, lớn lên","Plants don't <b>grow</b> without water.","Cây không lớn được nếu thiếu nước."],
+    ["i:grow.svg","grow","mọc, lớn lên","Plants don't <b>grow</b> without water.","Cây không lớn được nếu thiếu nước."],
     ["i:plant-roots.svg","roots","rễ","The <b>roots</b> are under the ground.","Rễ nằm dưới mặt đất."],
     ["🍃","leaves","lá","Why are the <b>leaves</b> yellow?","Sao lá lại vàng thế nhỉ?"],
     ["☀️","sunlight","ánh nắng","This plant needs more <b>sunlight</b>.","Cây này cần thêm ánh nắng."],
@@ -368,7 +368,7 @@ LopHocVocab.add("lop-2", {
   ]},
   w3: { n:"My World 3", en:"Animal homes", vi:"Động vật sống ở đâu", ic:"🐢", w:[
     ["🏞️","land","đất liền, trên cạn","Elephants live on <b>land</b>.","Voi sống trên cạn."],
-    ["🌊","ocean","đại dương","Is the <b>ocean</b> very deep?","Đại dương có sâu lắm không?"],
+    ["i:ocean.svg","ocean","đại dương","Is the <b>ocean</b> very deep?","Đại dương có sâu lắm không?"],
     ["🌲","forest","khu rừng","Many monkeys live in the <b>forest</b>.","Nhiều chú khỉ sống trong rừng."],
     ["i:nest.svg","nest","tổ chim","Don't touch the bird's <b>nest</b>!","Đừng chạm vào tổ chim!"],
     ["i:cave.svg","cave","hang động","It's dark inside the <b>cave</b>.","Trong hang tối om."],
@@ -405,7 +405,7 @@ LopHocVocab.add("lop-2", {
     ["📚","library","thư viện","Don't run in the <b>library</b>.","Đừng chạy trong thư viện."],
     ["🦸","character","nhân vật","Who is your favorite <b>character</b>?","Cậu thích nhân vật nào nhất?"],
     ["🔖","bookmark","cái đánh dấu sách","I made a <b>bookmark</b> from red paper.","Tớ làm cái đánh dấu sách bằng giấy đỏ."],
-    ["🤝","share","chia sẻ, dùng chung","Can we <b>share</b> this book?","Mình đọc chung quyển này được không?"],
+    ["i:share.svg","share","chia sẻ, dùng chung","Can we <b>share</b> this book?","Mình đọc chung quyển này được không?"],
     ["🤫","quiet","yên lặng","The room isn't <b>quiet</b> today.","Hôm nay phòng không yên lặng chút nào."]
   ]},
   w6: { n:"My World 6", en:"Jobs in my family", vi:"Nghề nghiệp của người lớn", ic:"💼", w:[
@@ -454,10 +454,10 @@ LopHocVocab.add("lop-2", {
     ["i:market-stall.svg","market","chợ","Grandma goes to the <b>market</b> every morning.","Sáng nào bà cũng đi chợ."],
     ["👩‍💼","seller","người bán hàng","The <b>seller</b> has fresh fish today.","Hôm nay cô bán hàng có cá tươi."],
     ["🛍️","customer","khách hàng","There aren't many <b>customers</b> yet.","Vẫn chưa có nhiều khách."],
-    ["💵","money","tiền","How much <b>money</b> do you have?","Cậu có bao nhiêu tiền?"],
+    ["i:money.svg","money","tiền","How much <b>money</b> do you have?","Cậu có bao nhiêu tiền?"],
     ["💰","change","tiền thừa, tiền trả lại","Don't forget your <b>change</b>!","Đừng quên tiền thừa nhé!"],
     ["💎","expensive","đắt","This robot is too <b>expensive</b>.","Con rô-bốt này đắt quá."],
-    ["🏷️","cheap","rẻ","Bananas are <b>cheap</b> today.","Hôm nay chuối rẻ."],
+    ["i:cheap.svg","cheap","rẻ","Bananas are <b>cheap</b> today.","Hôm nay chuối rẻ."],
     ["👉","choose","chọn","Can I <b>choose</b> one snack?","Con chọn một món ăn vặt được không ạ?"],
     ["🥬","fresh","tươi","Are these vegetables <b>fresh</b>?","Rau này có tươi không ạ?"],
     ["🍚","need","cần","We <b>need</b> rice and eggs.","Nhà mình cần gạo và trứng."],
@@ -523,11 +523,11 @@ LopHocVocab.add("lop-2", {
   w14: { n:"My World 14", en:"Clean home, clean school", vi:"Giữ sạch nhà ở, giữ vệ sinh trường học", ic:"🧹", w:[
     ["i:messy.svg","messy","bừa bộn","My room is so <b>messy</b>!","Phòng con bừa bộn quá!"],
     ["i:tidy-up.svg","tidy up","dọn gọn gàng","Let's <b>tidy up</b> together.","Mình cùng dọn dẹp nhé."],
-    ["🧹","sweep","quét","Can you <b>sweep</b> under the desk?","Con quét dưới gầm bàn được không?"],
+    ["i:dust.svg","dust","lau bụi","Can you <b>dust</b> the shelf, please?","Con lau bụi trên kệ giúp mẹ nhé?"],
     ["i:mop.svg","mop","lau sàn","Don't walk here! Dad is <b>mopping</b> the floor.","Đừng đi vào! Bố đang lau sàn."],
     ["🧽","wipe","lau","I <b>wipe</b> the board after class.","Tan học tớ lau bảng."],
-    ["🛏️","make the bed","dọn giường","Did you <b>make the bed</b>?","Con dọn giường chưa?"],
-    ["🗑️","take out the trash","đổ rác","Who will <b>take out the trash</b> today?","Hôm nay ai đổ rác nhỉ?"],
+    ["👕","hang up","treo lên","Don't forget to <b>hang up</b> your coat.","Con nhớ treo áo khoác lên nhé."],
+    ["🧸","put away","cất đi","Did you <b>put away</b> your toys?","Con cất đồ chơi chưa?"],
     ["i:sort-trash.svg","sort the trash","phân loại rác","We <b>sort the trash</b> into three bins.","Nhà tớ phân loại rác vào ba thùng."],
     ["✨","neat","gọn gàng, ngăn nắp","Her desk is always <b>neat</b>.","Bàn của bạn ấy lúc nào cũng gọn gàng."],
     ["🧤","gloves","găng tay","Put on your <b>gloves</b> first.","Đeo găng tay vào trước đã."],
@@ -553,13 +553,13 @@ LopHocVocab.add("lop-2", {
     ["🌀","typhoon","bão nhiệt đới","Is the <b>typhoon</b> near us?","Bão có gần chỗ mình không ạ?"],
     ["i:flood.svg","flood","lũ lụt","Don't play in <b>flood</b> water.","Đừng nghịch nước lũ."],
     ["⚡","lightning","tia chớp, sét","I saw <b>lightning</b> in the sky.","Tớ thấy tia chớp trên trời."],
-    ["💨","strong wind","gió mạnh","The <b>strong wind</b> took my hat!","Gió mạnh cuốn mất mũ của tớ!"],
+    ["🌬️","strong wind","gió mạnh","The <b>strong wind</b> took my hat!","Gió mạnh cuốn mất mũ của tớ!"],
     ["i:dry-season.svg","drought","hạn hán","There's no water for the rice in a <b>drought</b>.","Khi hạn hán, lúa không có nước."],
     ["i:landslide.svg","landslide","sạt lở đất","Heavy rain can cause a <b>landslide</b>.","Mưa to có thể gây sạt lở đất."],
     ["📺","weather forecast","dự báo thời tiết","Did you watch the <b>weather forecast</b>?","Bố xem dự báo thời tiết chưa ạ?"],
     ["🏠","stay inside","ở trong nhà","<b>Stay inside</b> when there's a storm.","Hãy ở trong nhà khi có bão."],
     ["⛰️","high ground","chỗ đất cao","We go to <b>high ground</b> in a flood.","Khi có lũ, mình lên chỗ đất cao."],
-    ["🎒","emergency bag","túi đồ khẩn cấp","What's in your <b>emergency bag</b>?","Trong túi khẩn cấp của cậu có gì?"],
+    ["i:emergency-bag.svg","emergency bag","túi đồ khẩn cấp","What's in your <b>emergency bag</b>?","Trong túi khẩn cấp của cậu có gì?"],
     ["🚁","rescue team","đội cứu hộ","The <b>rescue team</b> isn't far away.","Đội cứu hộ không còn xa nữa."]
   ]}
 });

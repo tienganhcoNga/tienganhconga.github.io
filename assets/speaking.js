@@ -785,7 +785,7 @@
   function picTalk(r) {
     if (!window.PicTalk || !PicTalk.has(r.units)) return "";
     var ws = {}; r.units.forEach(function (id) { if (D.units[id]) ws[id] = D.units[id].w; });
-    return PicTalk.html({ units: r.units, start: r.fresh && r.fresh[r.fresh.length - 1], words: ws, meta: D.units, icon: icon });
+    return PicTalk.html({ units: r.units, start: r.ptStart || r.fresh && r.fresh[r.fresh.length - 1], words: ws, meta: D.units, icon: icon });
   }
   function taskView(r, ti) {
     var t = r.tasks[ti], T = TYPES[t.type], L = lines(t), pi = prevTi(r, ti), ni = nextTi(r, ti);
@@ -1199,7 +1199,7 @@
     var all = '<button class="btn all" type="button" data-g="allwords" aria-label="Listen to all">🔊 All</button>';
     if (!r.groupCards) return { cls: "sk-words", id: "words", extra: all, body: '<div class="sk-wcards">' + P.map(card).join("") + "</div>" };
     /* r.groupCards: bài gồm nhiều nhóm từ (vd. Starter của Tiếng Anh dạy Mỹ thuật). Mỗi nhóm một khung thu gọn được
-       (bấm tiêu đề để mở / gọn, mũi tên ▾). Mặc định chỉ mở nhóm đầu; máy nhớ nhóm đang mở trong localStorage "lophoc.wgrp.<bài>". */
+       (bấm tiêu đề để mở / gọn, mũi tên ▾). Mặc định chỉ mở nhóm đầu (openCards:true: mở hết, vd. Lớp 2); máy nhớ nhóm đang mở trong localStorage "lophoc.wgrp.<bài>". */
     var openSet = null; try { openSet = JSON.parse(localStorage.getItem("lophoc.wgrp." + r.id) || "null"); } catch (e) {}
     var groups = [];
     P.forEach(function (x, k) { if (!groups.length || groups[groups.length - 1].g !== x.g) groups.push({ g: x.g, items: [] }); groups[groups.length - 1].items.push(card(x, k)); });
@@ -1209,7 +1209,7 @@
       ".sk-wgrp>summary::after{content:'▾';margin-left:auto;color:var(--accent);font-size:1.5rem;line-height:1;transition:transform .2s}.sk-wgrp:not([open])>summary::after{transform:rotate(-90deg)}" +
       ".sk-wgrp>.sk-wcards{padding:0 12px 12px}</style>" +
       groups.map(function (G, i) {
-        var u = D.units[G.g] || { ic: "", en: G.g }, open = openSet ? openSet.indexOf(G.g) >= 0 : i === 0;
+        var u = D.units[G.g] || { ic: "", en: G.g }, open = openSet ? openSet.indexOf(G.g) >= 0 : i === 0 || !!r.openCards;
         return '<details class="sk-wgrp" data-wg="' + esc(G.g) + '"' + (open ? " open" : "") + '><summary><span aria-hidden="true">' + icon(u.ic) + "</span><span>" + esc(u.en) + vi(u.vi) + '</span></summary>' +
           '<div class="sk-wcards">' + G.items.join("") + "</div></details>";
       }).join("") };

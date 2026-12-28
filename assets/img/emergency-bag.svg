@@ -1,0 +1,2 @@
+<!-- Túi khẩn cấp màu đỏ có chữ thập trắng, cạnh đèn pin — i:emergency-bag.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="emergency bag"><g stroke="#3b2f2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M40 34V24q0-10 10-10h20q10 0 10 10v10" fill="none" stroke-width="7"/><rect x="10" y="34" width="100" height="74" rx="12" fill="#e23b3b"/><path d="M52 48h16v14h14v16H68v14H52V78H38V62h14z" fill="#fff"/><path d="M94 86h12v32H94zM90 74h20l-4 12H94z" fill="#ffd54a"/></g></svg>

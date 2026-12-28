@@ -449,8 +449,8 @@ a.btn{display:inline-block;color:inherit;text-decoration:none;margin:8px 6px 0 0
           <div class="gcols">
             <div class="gbox"><h3>Có gì trong Lớp 2?</h3><ul>
               <li><b>📚 Giáo án lớp 2</b>: 🗺️ Lộ trình · 📒 <i>Words I know</i> (ôn từ lớp dưới) · <b>16 Unit</b>, sau mỗi 4 Unit có một bài 🎤 <b>Speaking</b> ôn lại.</li>
-              <li><b>🌍 My World</b>: 16 bài Tự nhiên và Xã hội bằng tiếng Anh, mỗi bài đi kèm một Unit bé vừa học.</li>
-              <li>Mỗi Unit: khoảng 20 từ có câu ví dụ, trò chơi, Picture talk, 10 bài nói (mỗi bài 2 Level) và bước <b>🏠 Home</b> có tập viết từ, viết câu, hỏi – đáp.</li></ul></div>
+              <li><b>🌍 My World</b> (Tự nhiên và Xã hội bằng tiếng Anh) nằm luôn trong từng Unit: học bãi biển thì học luôn con vật sống ở đâu. Có thêm 💡 Learn và ✏️ câu đố.</li>
+              <li>Mỗi Unit: khoảng 20 từ và 12 từ My World, có câu ví dụ, trò chơi, Picture talk, 14 bài nói (mỗi bài 2 Level) và bước <b>🏠 Home</b> có tập viết từ, viết câu, hỏi – đáp.</li></ul></div>
             <div class="gbox"><h3>Mẹo</h3><ul>
               <li>Cho bé nói thuộc <b>Level 1</b> trước, tuần sau nói lại bài đó ở <b>Level 2</b>.</li>
               <li>Bé kể xong, ba mẹ hỏi thêm một câu “Why?” hoặc “What happened next?”.</li></ul></div>
@@ -594,19 +594,14 @@ const GRADES=[
    ['country','Our country: Đất nước & Lịch sử','🗺️'],['nature','Nature: Danh lam & Thiên nhiên','⛰️'],['weather','Weather in Vietnam: Thời tiết Việt Nam','🌦️'],['geography','Land and sea: Địa lý Việt Nam','🧭'],['places','Famous places: Địa điểm nổi tiếng','🏛️'],
    ['arts','Culture and art: Văn hóa & Nghệ thuật','🎨'],['festivals','Festivals: Lễ hội & Di sản','🏮'],['hello','Hello, Vietnam!: Hội thoại chào hỏi','👋'],['food','Yummy food: Hội thoại món ăn','🍜'],['trip','Around Vietnam: Hội thoại đi chơi','🧳'],['fun','Fun days: Hội thoại ngày vui','🏡'],['proud','Proud of Vietnam: Tự hào quê hương','🌾'],['world','Around the world: Vòng quanh thế giới','🌏'],['same','Same and different: Giống và khác','🔍'],['kind','Be kind: Tôn trọng & thân thiện','🤗'],['green','Our green Earth: Trái Đất xanh','🌱'],['vn-talk','Our Vietnam! Talk: 50 bài nói về Việt Nam','🎤'],['big','Big quiz: 10 câu ngẫu nhiên','⭐']]}]},
  /* Lớp 2, Lớp 3: danh sách Unit ở 🗺️ Lộ trình của trang */
- {id:'lop-2',ico:'✏️',name:'Lớp 2',c:'lacquer',note:'16 Unit · My World 16 bài · Ôn nói',lessons:[
+ {id:'lop-2',ico:'✏️',name:'Lớp 2',c:'lacquer',note:'16 Unit (có Tự nhiên và Xã hội) · Ôn nói',lessons:[
   {id:'giao-an',ic:'📚',name:'Giáo án lớp 2',en:'Lessons',file:'lop-2/giao-an-lop-2.html',answers:true,mix:1,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['known','📒 Words I know: ôn từ Lớp 1','📒'],
-   ['u1','Unit 1: At my birthday party','🥳'],['u2','Unit 2: In the backyard','🏡'],['u3','Unit 3: At the seaside','🏖️'],['u4','Unit 4: In the countryside','🌄'],
-   ['r1','Speaking 1: Review 1','🌈'],['u5','Unit 5: In the classroom','🏫'],['u6','Unit 6: On the farm','🚜'],['u7','Unit 7: In the kitchen','🍳'],
-   ['u8','Unit 8: In the village','🏘️'],['r2','Speaking 2: Review 2','🌟'],['u9','Unit 9: In the grocery store','🛒'],['u10','Unit 10: At the zoo','🦓'],
-   ['u11','Unit 11: In the playground','🛴'],['u12','Unit 12: At the cafe','🍰'],['r3','Speaking 3: Review 3','🎡'],['u13','Unit 13: In the math class','🧮'],
-   ['u14','Unit 14: At home','🏠'],['u15','Unit 15: In the clothes shop','👚'],['u16','Unit 16: At the campsite','🏕️'],['r4','Speaking 4: Review 4','🎒']]},
-  {id:'my-world',ic:'🌍',name:'My World: Tự nhiên và Xã hội',en:'My World',file:'lop-2/giao-an-lop-2.html',answers:true,topics:[
-   ['world1',"My World 1: My family tree",'🌳'],['world2',"My World 2: Plants around me",'🌱'],['world3',"My World 3: Animal homes",'🐢'],['world4',"My World 4: Breathe in, breathe out",'💨'],
-   ['world5',"My World 5: Big days at school",'🏫'],['world6',"My World 6: Jobs in my family",'💼'],['world7',"My World 7: A safe kitchen",'⚠️'],['world8',"My World 8: On the road",'🚦'],
-   ['world9',"My World 9: Buying and selling",'🛍️'],['world10',"My World 10: Save animal homes",'🌏'],['world11',"My World 11: Safe at school",'🤕'],['world12',"My World 12: Water in, water out",'💧'],
-   ['world13',"My World 13: Bones and muscles",'🦴'],['world14',"My World 14: Clean home, clean school",'🧹'],['world15',"My World 15: Seasons and clothes",'🍂'],['world16',"My World 16: Storm ready",'⛈️']]}]},
+   ['u1','Unit 1: At my birthday party · My family tree','🥳'],['u2','Unit 2: In the backyard · Plants around me','🏡'],['u3','Unit 3: At the seaside · Animal homes','🏖️'],['u4','Unit 4: In the countryside · Breathe in, breathe out','🌄'],
+   ['r1','Speaking 1: Review 1','🌈'],['u5','Unit 5: In the classroom · Big days at school','🏫'],['u6','Unit 6: On the farm · Jobs in my family','🚜'],['u7','Unit 7: In the kitchen · A safe kitchen','🍳'],
+   ['u8','Unit 8: In the village · On the road','🏘️'],['r2','Speaking 2: Review 2','🌟'],['u9','Unit 9: In the grocery store · Buying and selling','🛒'],['u10','Unit 10: At the zoo · Save animal homes','🦓'],
+   ['u11','Unit 11: In the playground · Safe at school','🛴'],['u12','Unit 12: At the cafe · Water in, water out','🍰'],['r3','Speaking 3: Review 3','🎡'],['u13','Unit 13: In the math class · Bones and muscles','🧮'],
+   ['u14','Unit 14: At home · Clean home, clean school','🏠'],['u15','Unit 15: In the clothes shop · Seasons and clothes','👚'],['u16','Unit 16: At the campsite · Storm ready','🏕️'],['r4','Speaking 4: Review 4','🎒']]}]},
  {id:'lop-3',ico:'📘',name:'Lớp 3',c:'plum',note:'20 Unit · My World 16 chủ đề · Art 12 chủ đề · Ôn nói · My Reading 15 truyện',lessons:[
   {id:'giao-an',ic:'📚',name:'Giáo án lớp 3',en:'Lessons',file:'lop-3/giao-an-lop-3.html',answers:true,mix:1,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['known','📒 Words I know: ôn từ Lớp 1, Lớp 2','📒'],
