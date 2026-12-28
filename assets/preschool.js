@@ -850,9 +850,9 @@
     if (!u.speech) return "";
     var S = segs(u), L = spList(u), s = spCur(u), hasTalk = !!picTalk(u), say = hasTalk && SP.say;
     var pick = (L.length > 1 || hasTalk) ? '<div class="sp-pick" role="group" aria-label="Choose a speech">' +
-      (hasTalk ? '<button class="chip" type="button" data-sp="say" aria-pressed="' + !!say + '"><span class="sp-thumb" aria-hidden="true">🗣️</span><small>Say: ' + esc(u.en) + '</small></button>' : "") +
+      (hasTalk ? '<button class="chip" type="button" data-sp="say" aria-pressed="' + !!say + '"><span class="sp-no">1</span><span class="sp-thumb" aria-hidden="true">🗣️</span><small>Say: ' + esc(u.en) + '</small></button>' : "") +
       L.map(function (x, k) {
-        return '<button class="chip" type="button" data-sp="pick" data-k="' + k + '" aria-pressed="' + (!say && x === s) + '"><span class="sp-thumb" aria-hidden="true">' + (x.intro && x.lines && x.lines.length ? introIc(x, u) : x.lines && x.lines[0] && x.lines[0][0] || u.ic || "🎤") + '</span><small>' + esc(x.t) + '</small></button>'; }).join("") + "</div>" : "";
+        return '<button class="chip" type="button" data-sp="pick" data-k="' + k + '" aria-pressed="' + (!say && x === s) + '"><span class="sp-no">' + (k + (hasTalk ? 2 : 1)) + '</span><span class="sp-thumb" aria-hidden="true">' + (x.intro && x.lines && x.lines.length ? introIc(x, u) : x.lines && x.lines[0] && x.lines[0][0] || u.ic || "🎤") + '</span><small>' + esc(x.t) + '</small></button>'; }).join("") + "</div>" : "";
     if (say) return KID.panel("speech", { cls: "speech", id: "speech", extra: talkExtra(), body: pick + talkBody(u) +
       '<div class="u-nav"><span></span><button class="btn primary" type="button" data-sp="pick" data-k="0">' + esc(L[0].t) + " →</button></div>" });
     var modes = [["listen", "👂", "Listen", "Listen and look"], ["repeat", "🦜", "Repeat", "Listen and say it"],

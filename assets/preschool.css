@@ -379,3 +379,7 @@ img.ani{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}
 .g-opts{max-width:min(520px,max(280px,calc((100vh - 330px) * 1.6)))}
 .g-opts.n2{max-width:min(360px,max(240px,calc((100vh - 330px) * 1.9)))}
 .g-opts.n4{max-width:min(620px,max(320px,calc((100vh - 330px) * 3.6)))}
+
+/* số thứ tự bài nói trên góc thẻ chọn bài (giống .sk-no của speaking.css) */
+.sp-pick .chip{position:relative}
+.sp-no{position:absolute;top:6px;left:6px;z-index:1;min-width:1.9em;height:1.9em;padding:0 .45em;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:800;font-size:.95rem;line-height:1}
