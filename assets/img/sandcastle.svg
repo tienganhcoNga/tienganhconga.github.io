@@ -1,0 +1,4 @@
+<!-- Lâu đài cát ba tháp có cờ đỏ, cạnh xô và xẻng. Dùng: i:sandcastle.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="sandcastle">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><ellipse cx="64" cy="112" rx="58" ry="10" fill="#F3D28B" stroke="none"/><path d="M64 34V12L82 19L64 26" fill="#EF5350"/><path d="M50 110V38h7v6h5v-6h5v6h5v-6h7V110Z" fill="#F0C46C"/><path d="M18 110V58h7v6h5v-6h7v6h5v-6h7V110ZM79 110V58h7v6h5v-6h7v6h5v-6h7V110Z" fill="#E9B451"/><path d="M54 110V92Q54 82 64 82Q74 82 74 92V110Z" fill="#8D5A2B"/><path d="M64 54v8M33 76v8M94 76v8" stroke-width="6"/></g>
+</svg>

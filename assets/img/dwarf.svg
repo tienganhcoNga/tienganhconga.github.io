@@ -1,0 +1,4 @@
+<!-- Chú lùn: mũ đỏ nhọn, râu trắng dài, tay cầm cuốc nhỏ. Dùng: i:dwarf.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="dwarf">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M104 46V116" stroke="#7A4A22" stroke-width="7"/><path d="M84 50Q104 34 124 52Q104 46 84 50Z" fill="#C9CED6"/><path d="M34 72H94L98 112H30Z" fill="#4C9BD6"/><path d="M34 112H60V122H26Q26 114 34 112ZM68 112H94Q102 114 102 122H68Z" fill="#7A4A22"/><path d="M30 80Q22 92 28 100M94 80L104 86" fill="none" stroke-width="5"/><circle cx="104" cy="88" r="6" fill="#FFD9B8"/><path d="M38 44H90V64H38Z" fill="#FFD9B8"/><path d="M36 56Q50 64 64 58Q78 64 92 56Q96 90 64 106Q32 90 36 56Z" fill="#fff"/><path d="M30 46Q38 14 70 4Q92 22 98 46Q64 38 30 46Z" fill="#E5393F"/><circle cx="53" cy="50" r="2.5" fill="#1D2A44"/><circle cx="75" cy="50" r="2.5" fill="#1D2A44"/><circle cx="64" cy="57" r="6" fill="#F5A98A"/></g>
+</svg>

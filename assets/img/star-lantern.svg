@@ -1,0 +1,4 @@
+<!-- Đèn ông sao năm cánh giấy bóng đỏ trong vòng tròn, cán tre. Dùng: i:star-lantern.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="star lantern">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M64 92V126" stroke-width="9"/><path d="M64 92V126" stroke="#C98F45" stroke-width="4"/><circle cx="64" cy="56" r="49" stroke-width="7"/><circle cx="64" cy="56" r="49" stroke="#FFC93C" stroke-width="3"/><path d="M64.0 8.0L75.8 39.8L109.7 41.2L83.0 62.2L92.2 94.8L64.0 76.0L35.8 94.8L45.0 62.2L18.3 41.2L52.2 39.8Z" fill="#EF3B3B"/><path d="M64 56L64.0 10.0M64 56L107.7 41.8M64 56L91.0 93.2M64 56L37.0 93.2M64 56L20.3 41.8" stroke="#FFD54F" stroke-width="2.500"/><circle cx="64" cy="56" r="10" fill="#FFE082" stroke-width="3"/></g>
+</svg>

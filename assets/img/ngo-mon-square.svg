@@ -1,0 +1,4 @@
+<!-- Quảng trường Ngọ Môn (Huế): cổng thành đá có lối đi, lầu Ngũ Phụng mái vàng và xanh ở trên, sân rộng phía trước. Dùng: i:ngo-mon-square.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ngo Mon Square">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 98H124V120H4Z" fill="#E9D9B4"/><path d="M4 109H124M34 98L22 120M94 98L106 120M64 98V120" stroke="#B99F68" stroke-width="2"/><path d="M8 60H120V98H8Z" fill="#B98A62"/><path d="M56 98V80Q64 70 72 80V98ZM34 98V84H44V98ZM84 98V84H94V98Z" fill="#4A3324"/><path d="M14 46H40V60H14ZM88 46H114V60H88Z" fill="#C4492F"/><path d="M46 40H82V60H46Z" fill="#C4492F"/><path d="M52 24H76V32H52Z" fill="#C4492F"/><path d="M6 48Q14 45 18 34H36Q42 45 46 48ZM82 48Q88 45 92 34H110Q114 45 122 48Z" fill="#4FA568"/><path d="M36 42Q46 40 50 30H78Q82 40 92 42Z" fill="#FFC52E"/><path d="M44 26Q52 23 56 12H72Q76 23 84 26Z" fill="#FFC52E"/></g>
+</svg>
