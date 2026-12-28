@@ -1,6 +1,6 @@
 /* 💡 Learn của Lớp 3 dạng "chuyến đi" như Lớp 2 (cô Ngà dặn 2026-12-29). Khung chạy ở assets/learn-trip.js (nạp trước file này), câu bài giảng ở NC_DATA[mã].learn đầu file bài nói.
    TRIP3[mã]: t = các chặng (cách ghi như TRIP trong learn-trip.js; "|x" = chặng dùng câu đố chữ), a = câu đố chữ của từng chặng, q = câu đố chữ (đáp án đúng đứng đầu).
-   Khóa trong khung có thêm "l3-" để sao của bé không lẫn với Lớp 2. ✏️ Practice vẫn là bước riêng; các câu "I can say" nằm dưới chuyến đi. */
+   Khóa trong khung có thêm "l3-" để sao của bé không lẫn với Lớp 2. Các bước còn lại ghép ở extra trong trang lop-3/giao-an-lop-3.html. */
 (function () {
   "use strict";
   if (!window.LearnTrip) return;
@@ -64,9 +64,8 @@
     if (!d || !d.learn || !T) return steps;
     NC_DATA[id] = { learn: d.learn, sets: [["", "", T.q.map(function (x) { return { q: x.q, v: x.v, o: x.o, x: x.x, xv: x.xv, pic: pic(x.pic) }; })]] };
     LT.TRIP[id] = T.t; LT.ASK[id] = T.a;
-    var say = steps.filter(function (s) { return s.k === "say"; })[0], prac = steps.filter(function (s) { return s.k === "prac"; });
+    var prac = steps.filter(function (s) { return s.k === "prac"; });
     var out = LT.wrap(steps.filter(function (s) { return s.k !== "say" && s.k !== "prac"; }), Object.assign({}, r, { id: id }));
-    out.forEach(function (s) { if (s.k === "learn" && say) s.body += '<div class="learn-say">' + say.body + "</div>"; });
     return out.concat(prac);
   };
 })();

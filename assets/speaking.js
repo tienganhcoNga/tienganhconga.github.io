@@ -853,6 +853,8 @@
        hai nút giống hệt nhau đứng sát nhau dễ khiến bé bấm nhầm qua bài khác (cô dặn 2026-12-05). */
     /* D.extra(r) → [{ k, ic, t, say, vi, body }]: bước riêng của trang (💡 Learn, 📖 Read, ✏️ Practice… ở Lớp 4 nâng cao, assets/nang-cao.js), đứng trước bước Speak */
     var EX = D.extra ? D.extra(r) || [] : [];
+    /* e.into:"home" → không thành bước riêng mà nối vào cuối bước đó (Lớp 3: ✏️ Write nằm trong 🏠 Home) */
+    EX = EX.filter(function (e) { if (!e.into) return true; if (parts[e.into]) parts[e.into].body += e.body; return false; });
     EX.forEach(function (e) { parts[e.k] = { body: e.body }; STEP_INFO[e.k] = e; });
     /* D.stepOrder: thứ tự các bước riêng của trang (Lớp 3: Listen, Say, Read, Practice, Speak, Play, Write, Home) */
     STEP = KID.use((D.stepOrder || ["words", "games"].concat(EX.map(function (e) { return e.k; }), ["talk", "home", "hwk", "rev"])).filter(function (k) { return parts[k]; }).map(function (k) { return STEP_INFO[k]; }), STEP);
