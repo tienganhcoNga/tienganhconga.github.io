@@ -1,0 +1,2 @@
+<!-- Viên gạch lát nền: nền gạch vuông hai màu, một viên đang được đặt vào. Dùng: i:floor-tiles.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="tile"><g stroke="#3E2F25" stroke-width="4" stroke-linejoin="round"><path d="M8 44h36v36H8zM44 80h36v36H44zM80 44" fill="#F4C95D"/><path d="M44 44h36v36H44zM8 80h36v36H8zM80 80h36v36H80z" fill="#fff"/><rect x="80" y="44" width="36" height="36" fill="#CFC6BD" stroke-dasharray="7 6"/><path d="M84 8l34 8-8 34-34-8z" fill="#F4C95D"/></g></svg>

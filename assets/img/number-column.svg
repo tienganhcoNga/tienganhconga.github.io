@@ -1,0 +1,2 @@
+<!-- column: bảng ba cột, cột giữa được tô màu và có mũi tên chỉ xuống -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="column"><g stroke="#2b3a4a" stroke-width="4" stroke-linejoin="round"><path fill="#fff" d="M14 36h100v84H14z"/><path fill="#f7a93b" d="M47 36h34v84H47z"/><path fill="none" d="M14 64h100M14 92h100"/><path fill="#e2483d" d="M58 6h12v12h9L64 32 49 18h9z"/></g></svg>

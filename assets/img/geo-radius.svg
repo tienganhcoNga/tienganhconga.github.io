@@ -1,0 +1,2 @@
+<!-- Hình tròn, bán kính tô đỏ. Dùng: i:geo-radius.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="radius"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="64" cy="64" r="52" fill="#BFE0FA"/><path d="M64 64H114" stroke="#E53935" stroke-width="9"/><circle cx="64" cy="64" r="6" fill="#3B2F2A"/></g></svg>

@@ -1,0 +1,2 @@
+<!-- Tam giác, chiều cao tô đỏ, có góc vuông ở chân. Dùng: i:geo-height.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="height"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 104L48 20L118 104z" fill="#BFE0FA"/><path d="M48 90h14v14" stroke-width="3"/><path d="M48 24V102" stroke="#E53935" stroke-width="9"/></g></svg>

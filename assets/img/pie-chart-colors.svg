@@ -1,0 +1,2 @@
+<!-- pie chart: biểu đồ hình quạt tròn, một nửa xanh, một phần tư vàng, một phần tư đỏ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="pie chart"><g stroke="#2b3a4a" stroke-width="4" stroke-linejoin="round"><path fill="#4aa3df" d="M64 64V12a52 52 0 0 0 0 104z"/><path fill="#ffce4f" d="M64 64V12a52 52 0 0 1 52 52z"/><path fill="#e8604c" d="M64 64h52a52 52 0 0 1-52 52z"/></g></svg>

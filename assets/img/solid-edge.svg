@@ -1,0 +1,2 @@
+<!-- Khối lập phương, một cạnh tô đỏ. Dùng: i:solid-edge.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="edge"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 42H84V114H12z" fill="#ECEFF1"/><path d="M12 42L44 12H116L84 42z" fill="#fff"/><path d="M84 42L116 12V84L84 114z" fill="#CFD8DC"/><path d="M84 42V114" stroke="#E53935" stroke-width="12"/></g></svg>

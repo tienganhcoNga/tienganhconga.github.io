@@ -1,0 +1,2 @@
+<!-- Sơ đồ đoạn thẳng: một thanh dài, một thanh ngắn, phần hơn tô đỏ. Dùng: i:bar-diagram.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="diagram"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="8" y="26" width="72" height="28" fill="#8CC4F0"/><rect x="80" y="26" width="40" height="28" fill="#E53935"/><rect x="8" y="74" width="72" height="28" fill="#8CC4F0"/><path d="M80 54V74" stroke-dasharray="4 7" stroke-width="3"/></g></svg>

@@ -1,0 +1,2 @@
+<!-- Khối hộp xếp từ các khối vuông nhỏ. Dùng: i:solid-volume.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="volume"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 42H84V114H12z" fill="#FFD766"/><path d="M12 42L44 12H116L84 42z" fill="#FFECB3"/><path d="M84 42L116 12V84L84 114z" fill="#FFB300"/><path stroke-width="3" d="M36 42V114M60 42V114M12 66H84M12 90H84M36 42L68 12M60 42L92 12M23 32H95M33 22H105M84 66L116 36M84 90L116 60M95 32V104M105 22V94"/></g></svg>

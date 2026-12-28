@@ -1,0 +1,2 @@
+<!-- Tử số: phân số bằng khối, ô trên tô đậm, ô dưới để trắng. Dùng: i:frac-top.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="numerator"><g stroke="#3E2F25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="42" y="8" width="44" height="44" rx="8" fill="#FF8A1F"/><path d="M26 64H102" stroke-width="8"/><rect x="42" y="76" width="44" height="44" rx="8" fill="#fff" stroke-dasharray="7 7"/><path d="M6 30h22M20 21l9 9-9 9" fill="none" stroke="#D93A2B" stroke-width="6"/></g></svg>

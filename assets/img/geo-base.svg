@@ -1,0 +1,2 @@
+<!-- Tam giác, cạnh đáy tô đỏ. Dùng: i:geo-base.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="base"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 104L48 20L118 104z" fill="#BFE0FA"/><path d="M10 104H118" stroke="#E53935" stroke-width="11"/></g></svg>

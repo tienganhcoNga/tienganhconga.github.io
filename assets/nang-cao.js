@@ -7,19 +7,30 @@
                   Đọc: câu viết sẵn, 2 phần (data.sets: [[tên, nghĩa, [câu…]]…])
      📝 Write     viết đoạn văn có gợi ý           data.write: { t, tv, ask:[[câu hỏi, nghĩa]…], words:"…", model:[[câu, nghĩa]…] }
    Dữ liệu: window.NC_DATA = { mã bài: {…} } trong assets/nang-cao/toan.js và doc.js.
-   Một câu hỏi: { q, v, pic?, o:[đáp án đúng, sai, sai…] (máy tự xáo) hoặc n: số phải gõ, u?: đơn vị, x: giải thích, xv: nghĩa }.
+   Một câu hỏi: { q, v, pic?, o:[đáp án đúng, sai, sai…] (máy tự xáo) hoặc n: số phải gõ (được là số thập phân), u?: đơn vị, x: giải thích, xv: nghĩa }.
    Kiểm tra mọi đề do máy sinh: node assets/nang-cao/kiem-tra.js */
 (function () {
   "use strict";
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var vi = function (t) { return t ? '<span class="vi-t" lang="vi">' + esc(t) + "</span>" : ""; };
+  /* trang ghi SPEAK.frac:true (Toán lớp 5): 3/4 hiện thành phân số có gạch ngang, 2 3/4 là hỗn số */
+  var FR = function () { return !!(window.SPEAK && SPEAK.frac); };
+  var fr = function (h) { return FR() ? h.replace(/(^|[^\d\/])(\d+)\/(\d+)(?![\d\/])/g, '$1<span class="nc-fr" role="img" aria-label="$2/$3"><span>$2</span><span>$3</span></span>').replace(/(\d+) (<span class="nc-fr".*?<\/span><\/span>)/g, '<span style="white-space:nowrap">$1$2</span>') : h; };
+  var vi = function (t) { return t ? '<span class="vi-t" lang="vi">' + fr(esc(t)) + "</span>" : ""; };
   var SPK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
   var DATA = function () { return window.NC_DATA || {}; }, Q = null, CUR = null;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ---------- giọng đọc: đổi ký hiệu toán thành lời ---------- */
+  var ORD = ",,half,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth,eleventh,twelfth,thirteenth,fourteenth,fifteenth,sixteenth,seventeenth,eighteenth,nineteenth,twentieth".split(","); ORD[100] = "hundredth"; ORD[1000] = "thousandth";
+  function frWords(t) {
+    return t.replace(/(\d) (?=\d+\/\d)/g, "$1 and ").replace(/(\d+)\/(\d+)/g, function (m, a, b) { return ORD[b] ? a + " " + (+a === 1 ? ORD[b] : b === "2" ? "halves" : ORD[b] + "s") : a + " over " + b; })
+      .replace(/km\/h/g, "kilometers per hour").replace(/m\/min/g, "meters per minute").replace(/m\/s/g, "meters per second")
+      .replace(/([kcdm]?)m([²³])/g, function (m, p, e) { return (e === "²" ? "square " : "cubic ") + ({ k: "kilo", c: "centi", d: "deci", m: "milli" }[p] || "") + "meters"; })
+      .replace(/(\d) dm\b/g, "$1 decimeters").replace(/(\d) ha\b/g, "$1 hectares").replace(/(\d) L\b/g, "$1 liters").replace(/(\d) mL\b/g, "$1 milliliters").replace(/≈/g, " is about ");
+  }
   function words(t) {
-    return String(t).replace(/<[^>]+>/g, "").replace(/(\d),(?=\d{3})/g, "$1").replace(/_{2,}/g, " what ").replace(/×/g, " times ").replace(/÷/g, " divided by ")
+    t = String(t).replace(/<[^>]+>/g, ""); if (FR()) t = frWords(t);
+    return t.replace(/(\d),(?=\d{3})/g, "$1").replace(/_{2,}/g, " what ").replace(/×/g, " times ").replace(/÷/g, " divided by ")
       .replace(/\s[−–]\s/g, " minus ").replace(/\+/g, " plus ").replace(/=/g, " equals ").replace(/cm²/g, "square centimeters").replace(/(\d) cm\b/g, "$1 centimeters")
       .replace(/(\d) mm\b/g, "$1 millimeters").replace(/(\d) km\b/g, "$1 kilometers").replace(/(\d) kg\b/g, "$1 kilograms").replace(/(\d) g\b/g, "$1 grams").replace(/(\d) m\b/g, "$1 meters")
       .replace(/ > /g, " is greater than ").replace(/ < /g, " is less than ").replace(/1\/2/g, "one half").replace(/1\/3/g, "one third").replace(/1\/4/g, "one quarter").replace(/1\/(\d)/g, "one over $1");
@@ -48,7 +59,7 @@
   var IMG = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") + "img/";
   function icon(s) { return s.indexOf("i:") === 0 ? '<img src="' + esc(IMG + s.slice(2)) + '" alt="" style="width:1.3em;height:1.3em">' : s.indexOf("n:") === 0 ? '<span class="sk-nb">' + esc(s.slice(2)) + "</span>" : s; }
   function line(en, v, ic) {
-    return '<button type="button" class="nc-ln" data-nc="say" data-say="' + esc(en.replace(/<[^>]+>/g, "")) + '">' + (ic ? '<span class="nc-i" aria-hidden="true">' + icon(ic) + "</span>" : "") + "<span>" + en + vi(v) + "</span></button>";
+    return '<button type="button" class="nc-ln" data-nc="say" data-say="' + esc(en.replace(/<[^>]+>/g, "")) + '">' + (ic ? '<span class="nc-i" aria-hidden="true">' + icon(ic) + "</span>" : "") + "<span>" + fr(en) + vi(v) + "</span></button>";
   }
   function learnBody(d) {
     return '<div class="nc-ex">' + d.learn.map(function (x, k) {
@@ -89,10 +100,10 @@
     var c = Q.L[Q.i], x = c.x;
     return '<div class="nc-top"><span>Question ' + (Q.i + 1) + " of " + Q.L.length + vi("Câu " + (Q.i + 1) + " trên " + Q.L.length) + '</span></div>' +
       (x.pic ? '<div class="nc-pic">' + x.pic + "</div>" : "") +
-      '<div class="nc-qt"><button class="say" type="button" data-nc="say" data-say="' + esc(x.q) + '" aria-label="Listen">' + SPK + "</button><p>" + esc(x.q) + vi(x.v) + "</p></div>" +
+      '<div class="nc-qt"><button class="say" type="button" data-nc="say" data-say="' + esc(x.q) + '" aria-label="Listen">' + SPK + "</button><p>" + fr(esc(x.q)) + vi(x.v) + "</p></div>" +
       /* phần Từ và câu: nghĩa của lựa chọn chỉ hiện sau khi trả lời, để Song ngữ không lộ đáp án */
-      (c.o ? '<div class="nc-os' + (Q.d.sets && Q.lv ? " nc-hv" : "") + '">' + c.o.map(function (o, k) { var t = ot(o[0]); return '<button type="button" class="nc-o" data-nc="opt" data-k="' + k + '"><i>' + "ABCD"[k] + "</i><span>" + esc(t[0]) + vi(t[1]) + "</span></button>"; }).join("") + "</div>"
-        : '<form class="nc-f"><label><input id="ncIn" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Your answer">' + (x.u ? " <b>" + esc(x.u) + "</b>" : "") + '</label><button class="btn primary" type="submit">Check</button></form>') +
+      (c.o ? '<div class="nc-os' + (Q.d.sets && Q.lv ? " nc-hv" : "") + '">' + c.o.map(function (o, k) { var t = ot(o[0]); return '<button type="button" class="nc-o" data-nc="opt" data-k="' + k + '"><i>' + "ABCD"[k] + "</i><span>" + fr(esc(t[0])) + vi(t[1]) + "</span></button>"; }).join("") + "</div>"
+        : '<form class="nc-f"><label><input id="ncIn" inputmode="' + (FR() ? "decimal" : "numeric") + '" autocomplete="off" maxlength="11" aria-label="Your answer">' + (x.u ? " <b>" + esc(x.u) + "</b>" : "") + '</label><button class="btn primary" type="submit">Check</button></form>') +
       '<div class="nc-fb" id="ncFb" aria-live="polite"></div>';
   }
   function paint() { var b = document.getElementById("ncQ"); if (b) b.innerHTML = qView(); }
@@ -100,7 +111,7 @@
     var x = Q.L[Q.i].x, b = document.getElementById("ncFb"); if (!b) return;
     b.className = "nc-fb " + (ok ? "ok" : "no");
     b.innerHTML = "<p><b>" + (ok ? "✅ Correct!" : show ? "📘 Let's look at the answer." : "🔁 Not quite. Try again!") + "</b>" + vi(ok ? "Đúng rồi!" : show ? "Cùng xem lời giải nhé." : "Chưa đúng, con thử lại nhé!") + "</p>" +
-      (ok || show ? "<p>" + esc(x.x) + vi(x.xv) + '</p><button class="btn primary" type="button" data-nc="next">Next ▶</button>' : "");
+      (ok || show ? "<p>" + fr(esc(x.x)) + vi(x.xv) + '</p><button class="btn primary" type="button" data-nc="next">Next ▶</button>' : "");
     if (ok || show) { var hv = document.querySelector(".nc-hv"); if (hv) hv.classList.remove("nc-hv"); Q.done = true; Q.res[Q.i] = ok && !Q.miss; var n = b.querySelector("[data-nc=next]"); if (n) n.focus({ preventScroll: true }); }
   }
 
@@ -118,8 +129,9 @@
   document.addEventListener("input", function (e) { if (e.target.id === "ncText") try { localStorage.setItem(writeKey(), e.target.value); } catch (x) {} });
   document.addEventListener("submit", function (e) {
     if (!e.target.classList.contains("nc-f")) return; e.preventDefault(); if (!Q || Q.done) return;
-    var inp = document.getElementById("ncIn"), raw = inp.value.replace(/[\s.,]/g, ""); if (!/^\d+$/.test(raw)) { inp.focus(); return; }
-    var ok = +raw === Q.L[Q.i].x.n;
+    var inp = document.getElementById("ncIn"), raw = inp.value.replace(/\s/g, ""), n = Q.L[Q.i].x.n; if (!/^\d*([.,]\d+)*$/.test(raw) || !/\d/.test(raw)) { inp.focus(); return; }
+    /* dấu chấm, dấu phẩy: nhận cả kiểu ngăn hàng nghìn (12,345) lẫn kiểu số thập phân (3.5 hay 3,5) */
+    var ok = (/^\d{1,3}([.,]\d{3})+$/.test(raw) && +raw.replace(/[.,]/g, "") === n) || Math.abs(+raw.replace(/[.,](?=.*[.,])/g, "").replace(",", ".") - n) < 1e-9;
     if (ok) { inp.disabled = true; inp.classList.add("right"); e.target.querySelector("button").hidden = true; feedback(true); }
     else { Q.miss++; if (Q.miss >= 2) { inp.disabled = true; e.target.querySelector("button").hidden = true; } feedback(false, Q.miss >= 2); if (Q.miss < 2) inp.select(); }
   });
@@ -166,6 +178,7 @@
     ".nc-f{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#ncIn{font:inherit;font-size:1.5rem;font-weight:800;width:7.5em;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}.nc-f .btn[hidden]{display:none}.nc-f b{font-size:1.2rem}.nc-f .btn{min-height:50px;font-size:1.1rem;padding:8px 22px}" +
     "html.bi .nc-hv .vi-t{display:none}" +
     ".nc-fb{border-radius:14px;margin-top:14px;font-size:1.08rem}.nc-fb.ok,.nc-fb.no{padding:12px 14px}.nc-fb.ok{background:var(--ok-soft)}.nc-fb.no{background:var(--gold-soft)}.nc-fb .btn{margin-top:10px;min-height:46px;font-size:1.05rem;padding:8px 20px}" +
+    ".nc-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.82em;margin:0 .15em}.nc-fr span:first-child{border-bottom:2px solid currentColor;padding:0 .2em .06em}.nc-fr span:last-child{padding:.08em .2em 0}" +
     ".nc-end{text-align:center;display:grid;gap:12px;justify-items:center;padding:12px}" +
     ".nc-wr{max-width:860px;display:grid;gap:12px}.nc-ask{margin:0;padding-left:1.4em;font-size:1.1rem;display:grid;gap:4px}.nc-wb{display:flex;flex-wrap:wrap;gap:8px}.nc-wr textarea{font:inherit;font-size:1.15rem;line-height:1.7;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);resize:vertical}.nc-row{display:flex;flex-wrap:wrap;gap:10px}.nc-story[hidden]{display:none}" +
     "html.bi .btn.primary .vi-t{color:inherit;opacity:.9}@media(max-width:560px){.nc-os{grid-template-columns:1fr}.nc-card,.nc-story,.nc-q{padding:12px}}";

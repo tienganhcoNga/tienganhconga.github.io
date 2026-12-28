@@ -1,0 +1,2 @@
+<!-- Khối lập phương, một đỉnh tô đỏ. Dùng: i:solid-vertex.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="vertex"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 42H84V114H12z" fill="#ECEFF1"/><path d="M12 42L44 12H116L84 42z" fill="#fff"/><path d="M84 42L116 12V84L84 114z" fill="#CFD8DC"/><circle cx="84" cy="42" r="13" fill="#E53935"/></g></svg>
