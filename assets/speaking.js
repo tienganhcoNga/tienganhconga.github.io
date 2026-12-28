@@ -86,6 +86,7 @@
     }).join("") + "</span>";
   }
 
+  if (D && !D.icon) D.icon = function (s) { return icon(s); }; /* nang-cao.js dùng chung hình của từ */
   function icon(s) {
     s = String(s || "");
     if (s.indexOf("c:") === 0) return '<span class="sk-sw" style="background:' + esc(s.slice(2)) + '"></span>';

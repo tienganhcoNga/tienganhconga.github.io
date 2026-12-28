@@ -6482,7 +6482,9 @@ Object.assign(window.LOPHOC_VI.dict, {
 /* Giáo án Lớp 5 (lop-5/) */
 Object.assign(window.LOPHOC_VI.dict, {
  "Tell your story, share your ideas and dream big.": "Kể chuyện của em, nói ý kiến của em và ước mơ thật lớn.",
- "Year 5": "Năm 5", "All about me": "Tất cả về em", "All About Me": "Tất cả về em", "Tell people who you are": "Giới thiệu mình với mọi người",
+ "Year 5": "Năm 5",
+ /* chữ trong bảng ở bước Real Life */
+ "1 metric ton": "1 tấn", "Bags": "Số túi", "Cost (dong)": "Giá tiền (đồng)", "Hours": "Giờ", "Kilometers": "Ki-lô-mét", "Gardeners": "Số người làm vườn", "Tens": "Chục", "Ones": "Đơn vị", "Tenths": "Phần mười", "Hundredths": "Phần trăm", "Thousandths": "Phần nghìn", "Clothes": "Quần áo", "Shoes": "Giày", "Total": "Tổng", "Unit": "Đơn vị đo", "Equals": "Bằng", "Minutes": "Phút", "Find": "Cần tìm", "Do this": "Cách làm", "distance": "quãng đường", "time": "thời gian", "speed": "vận tốc", "speed × time": "vận tốc × thời gian", "distance ÷ speed": "quãng đường : vận tốc", "distance ÷ time": "quãng đường : thời gian", "Step": "Bước", "What to do": "Cách làm", "My brother": "Anh trai tớ", "All about me": "Tất cả về em", "All About Me": "Tất cả về em", "Tell people who you are": "Giới thiệu mình với mọi người",
  "Unit 1 · Tell people who you are": "Unit 1 · Giới thiệu mình với mọi người", "Can you tell me about yourself? – Sure! I live in ___.": "Cậu giới thiệu về mình được không? – Được chứ! Tớ sống ở ___."
 });
 
