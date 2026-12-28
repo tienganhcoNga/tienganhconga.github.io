@@ -523,6 +523,7 @@
 
   /* Nhóm Level: các bài liền nhau có cùng group (vd. "speech") dùng chung một tab, chọn Level bằng nút trong bài.
      Mỗi bài trong nhóm ghi thêm level:"🌱 Level 1" (tên nút) và levelNote (dòng nhỏ dưới nút). */
+  var tabNo = 0;
   function sameGroup(r, a, b) { var x = r.tasks[a], y = r.tasks[b]; return a === b || !!(x && y && x.group && x.group === y.group); }
   function groupOf(r, ti) { var out = []; r.tasks.forEach(function (t, k) { if (sameGroup(r, ti, k)) out.push(k); }); return out; }
   function nextTi(r, ti) { var j = ti + 1; while (j < r.tasks.length && sameGroup(r, ti, j)) j++; return j < r.tasks.length ? j : -1; }
@@ -857,9 +858,11 @@
       /* mục chỉ có từ và trò chơi (tasks rỗng) thì không có phần bài nói */
       KID.panel("talk", r.tasks.length ? { cls: "sk-talk", body: '<div class="sk-tabs" role="tablist">' + r.tasks.map(function (t, k) {
         var T = TYPES[t.type];
+        if (k === 0) tabNo = 0;
         if (k > 0 && sameGroup(r, k - 1, k)) return ""; /* nhóm Level: chỉ một tab */
         /* thẻ chọn bài nói: loại bài (Talk together…) và ngay dưới là tên bài (tóm tắt đề bài) */
-        return '<button class="sk-tab" type="button" role="tab" data-ti="' + k + '" data-type="' + t.type + '" aria-selected="' + sameGroup(r, k, cur.ti) + '"><span class="sk-thumb" aria-hidden="true">' + icon(t.ic || T.ic) + '</span><span class="sk-tab-body"><b>' + esc(T.en) + "</b>" + vi(T.vi) + "<small>" + (t.badge ? esc(t.badge) + " · " : "") + fill(t.title) + "</small></span></button>";
+        tabNo++; /* số thứ tự bài trên góc thẻ (cô dặn 2026-12-28); nhóm Level tính là một bài */
+        return '<button class="sk-tab" type="button" role="tab" data-ti="' + k + '" data-type="' + t.type + '" aria-selected="' + sameGroup(r, k, cur.ti) + '"><span class="sk-no">' + tabNo + '</span><span class="sk-thumb" aria-hidden="true">' + icon(t.ic || T.ic) + '</span><span class="sk-tab-body"><b>' + esc(T.en) + "</b>" + vi(T.vi) + "<small>" + (t.badge ? esc(t.badge) + " · " : "") + fill(t.title) + "</small></span></button>";
       }).join("") + "</div>" +
       (D.picTalk ? picTalk(r) : "") + /* 🎨 Picture talk trong bước Speak (D.picTalk: Giáo án lớp 1…, cô dặn 2026-12-15) */
       '<div id="taskBox">' + taskView(r, cur.ti) + "</div>" } : null) +
