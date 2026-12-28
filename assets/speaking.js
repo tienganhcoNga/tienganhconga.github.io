@@ -810,6 +810,7 @@
     hwk: { k: "hwk", ic: "🏠", t: "Home", say: "Homework time! Let's play and talk at home.", vi: "Bài tập về nhà" },
     rev: { k: "rev", ic: "🌟", t: "Review", say: "Great job! Let's review and talk!", vi: "Ôn tập nói" }
   };
+  if (D.homework && D.homework.say) { STEP_INFO.home.say = D.homework.say[0]; STEP_INFO.home.vi = D.homework.say[1]; } /* lời dẫn riêng của bước Home (Lớp 2) */
   /* 🌟 Review: bài nào là chỗ ôn ghi rev:"on-tap-noi.html#r1" (đường dẫn tính từ trang này) → bước cuối chứa luôn bài Ôn tập nói đó
      trong khung tự giãn (trang ôn mở với ?embed, tự báo chiều cao). Lớp 1: lop-1/giao-an-lop-1.html. */
   function revPart(r, key) {
