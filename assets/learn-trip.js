@@ -222,7 +222,7 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   window.LearnTrip = {
-    TRIP: TRIP, NAME: NAME, ASK: ASK, build: build,
+    TRIP: TRIP, NAME: NAME, ASK: ASK, SC: SC, build: build,
     wrap: function (steps, r) {
       var d = (window.NC_DATA || {})[r.id], T = TRIP[r.id];
       if (!d || !d.learn || !T || T.length !== d.learn.length) return steps;
