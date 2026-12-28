@@ -146,6 +146,9 @@ window.L4_SPEAK={r1:'Speaking 1',r2:'Speaking 2',r3:'Speaking 3',r4:'Speaking 4'
 <script src="../assets/lop4-words.js?v=20261229us"></script>
 <script src="../assets/lop4-dialogues.js?v=20261205story"></script>
 <script src="../assets/lop4-unit-talks.js?v=20261229us"></script>
+<script src="../assets/nang-cao/toan.js?v=20261229us"></script>
+<script src="../assets/nang-cao/lop-4-units.js?v=20261229a"></script>
+<script src="../assets/nang-cao.js?v=20261229l4"></script>
 <script src="../assets/word-games.js?v=20261216fx"></script>
 <script>
 (function(){
@@ -252,6 +255,7 @@ var G={id:null,type:"spell",qs:[],i:0,score:0,tries:0};
    Mỗi lần chỉ hiện một bước (data-step), vào bước nào máy đọc lời hướng dẫn, cuối bước có nút ▶ to, xong bước được ⭐ (localStorage). */
 var KID=window.KID, STEP=null;
 var STEP_INFO={words:{k:"words",ic:"📚",t:"Words",say:"Tap a word and listen!",vi:"Bấm vào từ để nghe"},pats:{k:"pats",ic:"💬",t:"Say",say:"Listen and say the sentences!",vi:"Nghe rồi nói theo các mẫu câu"},
+  life:{k:"life",ic:"🔎",t:"Discover",say:"Let's discover something new!",vi:"Khám phá: một câu chuyện, một chuyện Sử Việt, một bài Toán. Mỗi buổi một thẻ là vừa."},
   dlg:{k:"dlg",ic:"🗣️",t:"Talk",say:"Listen to the dialogue. Then act it out!",vi:"Nghe hội thoại rồi đóng vai"},
   dlg2:{k:"dlg",ic:"🗣️",t:"Talk",say:"Let's speak! Listen first, then say it.",vi:"Cùng nói nào: nghe mẫu trước rồi nói theo"},play:{k:"play",ic:"🎮",t:"Play",say:"Let's play with the words!",vi:"Cùng chơi với từ"},
   hwk:{k:"hwk",ic:"🏠",t:"Home",say:"Homework time! Let's practice at home.",vi:"Bài tập về nhà"},
@@ -268,11 +272,15 @@ function unitView(id){
   var u=U[id], k=ORDER.indexOf(id), sp=speakOf(id), prev=ORDER[k-1], next=ORDER[k+1];
   var dl=UT[id]&&UT[id].length?talkFrame(id):dialogs(id);
   /* Khong dua nut cuoi buoc (K.next END): cuoi trang da co nut "Unit sau ->" o .u-nav roi, bo cho khoi trung */
-  STEP=KID.use([STEP_INFO.words,STEP_INFO.pats,dl?(UT[id]?STEP_INFO.dlg2:STEP_INFO.dlg):null,STEP_INFO.play,STEP_INFO.hwk,REV[id]?STEP_INFO.rev:null],STEP);
+  /* 🔎 Discover: đọc và viết · Sử Việt · Toán, như Real Life của Lớp 5 (assets/nang-cao/lop-4-units.js, máy chạy assets/nang-cao.js) */
+  var life=NC_DATA["l4-"+id];if(life&&!life.life[0].write.words)life.life[0].write.words=u.w.slice(0,8).map(function(w){return w[1]+"="+w[2].replace(/,/g," /")}).join(", ");
+  life=life?NangCao.steps({id:"l4-"+id})[0]:null;
+  STEP=KID.use([STEP_INFO.words,STEP_INFO.pats,life?STEP_INFO.life:null,dl?(UT[id]?STEP_INFO.dlg2:STEP_INFO.dlg):null,STEP_INFO.play,STEP_INFO.hwk,REV[id]?STEP_INFO.rev:null],STEP);
   return '<div class="u-head"><span class="u-ic" aria-hidden="true">'+u.ic+'</span><div><div class="u-n">'+esc(u.n)+'</div><h2>'+esc(u.en)+viT(u.vi)+'</h2><div class="u-vi">'+u.w.length+' words</div></div></div>'+'<div class="goal">🎯 <b>After this unit, I can say:</b>'+viT('Học xong Unit này con nói được:',1)+' '+u.p.map(function(p){return '<i>'+esc(p[0].split(" – ")[0])+'</i>'}).join(" · ")+'</div>'+
   KID.bar()+
   KID.panel("words",{id:"wordsBlock",extra:'<button class="btn all" type="button" id="playWords" aria-label="Listen to all">🔊 All</button>',body:'<div class="words">'+u.w.map(function(w){return '<button class="word" type="button" data-t="'+esc(w[1])+'"><span class="ic" aria-hidden="true">'+icon(w[0])+'</span><span class="w">'+esc(w[1])+ukT(w[1])+'</span>'+viT(w[2])+'</button>'}).join("")+'</div>'})+
   KID.panel("pats",{extra:'<button class="btn all" type="button" id="playPat" aria-label="Listen to all">🔊 All</button>',body:'<div class="pats">'+u.p.map(function(p){return '<button class="pat" type="button" data-t="'+esc(p[0])+'"><span class="say" aria-hidden="true">'+SPK+'</span><span><span class="q">'+esc(p[0])+'</span>'+viT(p[1])+'</span></button>'}).join("")+'</div>'})+
+  KID.panel("life",life?{body:life.body}:null)+
   KID.panel("dlg",dl?{id:"dlgBlock",body:dl}:null)+
   KID.panel("play",{cls:"game-wrap",body:'<div class="gtabs" role="tablist">'+[["spell","✍️ Write the word"]].concat(window.WordGames?WordGames.list(false,{sentences:u.p.map(function(p){return p[0]})}).map(function(g){return [g[0],g[1]+" "+g[2]]}):[]).map(function(x){var m=/^(\S+)\s+(.*)$/.exec(x[1]);return '<button class="chip gt" type="button" data-game="'+x[0]+'" aria-pressed="'+(G.type===x[0])+'"><span class="e" aria-hidden="true">'+m[1]+'</span><small>'+esc(m[2])+'</small></button>'}).join("")+'</div><div class="game" id="game" aria-live="polite"></div>'+(sp?'<div class="sp-link"><span class="e" aria-hidden="true">🎤</span><p><b>Speaking time!</b> After this unit, practice with <b>'+esc(SPK_N[sp])+'</b>: use the words from all the units you have learnt.'+viT('Học xong Unit này, con ôn nói với bài '+SPK_N[sp]+': gom từ của tất cả các Unit đã học.')+'</p><a class="btn primary" href="on-tap-noi.html#'+sp+'">Go to '+esc(SPK_N[sp])+' →</a></div>':'')})+
   KID.panel("hwk",{body:hwFrame(id)})+
@@ -440,7 +448,7 @@ window.addEventListener("hashchange",function(){route();var m=$("#unit");if(m&&d
 </script>
 <script src="../assets/pin.js?v=20261127e"></script>
 <script src="../assets/voice.js?v=20261127stop"></script>
-<script src="../assets/bilingual.js?v=20261229us"></script>
+<script src="../assets/bilingual.js?v=20261229l4"></script>
 <script src="../assets/kidnav.js?v=20261128hero"></script>
 <script src="../assets/flags.js?v=20261205a"></script>
 </body>

@@ -6,7 +6,7 @@
      ✏️ Practice  10 câu tự chấm. Toán: đề do máy sinh, bấm "New questions" là có đề mới (data.gen: [[hàm Level 1…],[hàm Level 2…]]);
                   Đọc: câu viết sẵn, 2 phần (data.sets: [[tên, nghĩa, [câu…]]…])
      🌏 Real Life Lớp 5: tình huống đời sống lồng kiến thức môn học, dùng từ của Unit   data.life: [{ ic, t, tv, from (mã bài môn), words:"kho/mã",
-                  scene:[[hình, câu, nghĩa]…], learn:[thẻ…] (như Learn), sets:[[tên, nghĩa, [câu…]]…], more:"t1" (đề máy ra của bài Toán đó), ask:[[câu hỏi mở, nghĩa, câu trả lời mẫu, nghĩa]…], write? }…]
+                  scene:[[hình, câu, nghĩa]…], learn, ask có thể bỏ trống (Lớp 4, bước Discover: assets/nang-cao/lop-4-units.js), learn:[thẻ…] (như Learn), sets:[[tên, nghĩa, [câu…]]…], more:"t1" (đề máy ra của bài Toán đó), ask:[[câu hỏi mở, nghĩa, câu trả lời mẫu, nghĩa]…], write? }…]
      📝 Write     viết đoạn văn có gợi ý           data.write: { t, tv, ask:[[câu hỏi, nghĩa]…], words:"…", model:[[câu, nghĩa]…] }
    Dữ liệu: window.NC_DATA = { mã bài: {…} } trong assets/nang-cao/toan.js và doc.js.
    Một câu hỏi: { q, v, pic?, o:[đáp án đúng, sai, sai…] (máy tự xáo) hoặc n: số phải gõ (được là số thập phân), u?: đơn vị, x: giải thích, xv: nghĩa }.
@@ -86,7 +86,7 @@
     start(d, 0);
     var lv = d.gen ? [["🌱 Level 1", "Mức 1: làm quen"], ["🌳 Level 2", "Mức 2: thử sức"]] : (d.sets || []);
     if (d.more) lv = lv.concat([["🎲 More practice 1", "Luyện thêm, mức 1"], ["🎲 More practice 2", "Luyện thêm, mức 2"]]);
-    return '<div class="nc-lv" role="group" aria-label="Level">' + lv.map(function (x, i) {
+    return '<div class="nc-lv" role="group" aria-label="Level"' + (lv.length < 2 ? " hidden" : "") + ">" + lv.map(function (x, i) {
       return '<button type="button" class="nc-lb" data-nc="lv" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(x[0]) + vi(x[1]) + "</button>"; }).join("") +
       '</div><div class="nc-q" id="ncQ">' + qView() + "</div>";
   }
@@ -130,11 +130,11 @@
   }
   function lifeView(d) {
     var x = d.life[LI], nx = d.life[LI + 1], go = function (i, p, t, v) { return '<div class="nc-go"><button class="btn primary big" type="button" data-nc="life" data-i="' + i + '" data-p="' + p + '">' + t + vi(v) + "</button></div>"; };
-    var top = '<div class="nc-lv nc-pt" role="group" aria-label="Part">' + [["👂 Listen and learn", "Buổi 1: nghe và hiểu"], ["🧩 Solve and talk", "Buổi 2: giải quyết và nói"]].map(function (y, p) { return '<button type="button" class="nc-lb nc-lt" data-nc="life" data-i="' + LI + '" data-p="' + p + '" aria-pressed="' + (p === LP) + '">' + y[0] + vi(y[1]) + "</button>"; }).join("") + "</div>";
+    var top = '<div class="nc-lv nc-pt" role="group" aria-label="Part">' + [["👂 Listen and learn", "Buổi 1: nghe và hiểu"], x.ask ? ["🧩 Solve and talk", "Buổi 2: giải quyết và nói"] : x.write ? ["🧩 Answer and write", "Phần 2: trả lời và viết"] : ["🧩 Your turn", "Phần 2: đến lượt con"]].map(function (y, p) { return '<button type="button" class="nc-lb nc-lt" data-nc="life" data-i="' + LI + '" data-p="' + p + '" aria-pressed="' + (p === LP) + '">' + y[0] + vi(y[1]) + "</button>"; }).join("") + "</div>";
     if (!LP) return top + '<div class="nc-story"><div class="nc-st"><h4>' + esc(x.t) + vi(x.tv) + '</h4><button class="btn primary" type="button" data-nc="all" data-playall>▶ Listen</button></div>' + x.scene.map(function (l) { return line(l[1], l[2], l[0]); }).join("") + "</div>" +
-      '<h3 class="nc-dt">💡 Think it through' + vi("Cùng tìm hiểu") + "</h3>" + learnBody(x) + lifeWords(x) + go(LI, 1, "🧩 Solve and talk ▶", "Sang phần giải quyết");
+      (x.learn ? '<h3 class="nc-dt">💡 Think it through' + vi("Cùng tìm hiểu") + "</h3>" + learnBody(x) : "") + lifeWords(x) + go(LI, 1, x.ask ? "🧩 Solve and talk ▶" : "🧩 Your turn ▶", x.ask ? "Sang phần giải quyết" : "Đến lượt con");
     return top + '<h3 class="nc-dt">🧩 Solve it' + vi("Tự giải quyết") + "</h3>" + pracBody(x) +
-      '<h3 class="nc-dt">💬 Your turn to talk' + vi("Đến lượt con nói. Trả lời thật về con, câu dưới chỉ là gợi ý.") + '</h3><div class="nc-ex">' + x.ask.map(function (a) { return '<section class="nc-card">' + line("<b>" + a[0] + "</b>", a[1], "🙋") + line(a[2], a[3], "💡") + "</section>"; }).join("") + "</div>" +
+      (!x.ask ? "" : '<h3 class="nc-dt">💬 Your turn to talk' + vi("Đến lượt con nói. Trả lời thật về con, câu dưới chỉ là gợi ý.") + '</h3><div class="nc-ex">' + x.ask.map(function (a) { return '<section class="nc-card">' + line("<b>" + a[0] + "</b>", a[1], "🙋") + line(a[2], a[3], "💡") + "</section>"; }).join("") + "</div>") +
       (x.write ? '<h3 class="nc-dt">📝 Write' + vi("Tự viết") + "</h3>" + writeBody(x) : "") + (nx ? go(LI + 1, 0, nx.ic + " " + esc(nx.t) + " ▶", nx.tv) : "");
   }
   function lifeBody(r, d) {
@@ -206,7 +206,7 @@
     ".nc-ln{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:7px 10px;font-size:1.12rem;line-height:1.5;cursor:pointer}" +
     ".nc-ln:hover,.nc-ln.on{background:var(--accent-soft)}.nc-ln b{color:var(--accent)}.nc-i{flex:none;font-size:1.5rem;line-height:1.2}" +
     ".nc-pic{display:flex;justify-content:center;margin:4px 0 12px}.nc-pic svg{width:min(100%,280px);height:auto;max-height:230px}.nc-pic table{border-collapse:collapse;font-size:1.05rem}.nc-pic td,.nc-pic th{border:1px solid var(--line);padding:6px 14px;background:var(--surface)}" +
-    ".nc-lv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.nc-lb{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;cursor:pointer;min-height:46px}.nc-lb[aria-pressed=true],.nc-lb[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft)}" +
+    ".nc-lv[hidden]{display:none!important}.nc-lv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.nc-lb{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;cursor:pointer;min-height:46px}.nc-lb[aria-pressed=true],.nc-lb[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft)}" +
     ".nc-go{text-align:center;margin-top:20px}.nc-pt .nc-lb{padding:6px 16px;border-radius:999px}#ncLife{scroll-margin-top:90px}" +
     ".nc-dt{margin:22px 0 10px;font-family:var(--f-display);font-size:1.35rem;line-height:1.25}.nc-ws{display:flex;flex-wrap:wrap;gap:8px}.nc-w{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:6px 12px;min-height:46px;font-weight:700;font-size:1.05rem;line-height:1.25;cursor:pointer}.nc-w:hover{border-color:var(--accent)}.nc-wx{margin-top:8px}" +
     ".nc-top{font-weight:700;color:var(--muted);margin-bottom:10px}.nc-qt{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}.nc-qt p{flex:1;font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,3.2vw,1.5rem);line-height:1.35}" +
