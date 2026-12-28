@@ -461,13 +461,13 @@ a.btn{display:inline-block;color:inherit;text-decoration:none;margin:8px 6px 0 0
           <p class="gintro">Cho bé lớp 3, là bước đệm lên Lớp 4: bé <b>nói vì sao</b>, hỏi lại và kể câu chuyện dài hơn.</p>
           <div class="gcols">
             <div class="gbox"><h3>Có gì trong Lớp 3?</h3><ul>
-              <li><b>📚 Giáo án lớp 3</b>: 🗺️ Lộ trình · 📒 <i>Words I know</i> · 📖 <i>All words</i> · <b>20 Unit</b>, mỗi Unit có chuyến đi khám phá 💡 <i>Learn</i>, nghe, nói, đọc, viết; sau mỗi 4 Unit có một bài 🎤 <b>Speaking</b>.</li>
-              <li><b>🌍 My World</b>: 16 chủ đề Tự nhiên và Xã hội bằng tiếng Anh.</li>
-              <li><b>🎨 Art</b>: 12 chủ đề Mỹ thuật bằng tiếng Anh: xem tranh, vẽ, nặn, xé dán, kể về tranh của mình.</li>
+              <li><b>📚 Giáo án lớp 3</b>: 🗺️ Lộ trình · 📒 <i>Words I know</i> · 📖 <i>All words</i> · <b>20 Unit</b>, mỗi Unit chỉ 5 bước: 👂 <i>Listen</i> → 🎮 <i>Play</i> → 🌏 <i>Real Life</i> → 🎤 <i>Speak</i> → 🏠 <i>Home</i>; sau mỗi 4 Unit có một bài 🎤 <b>Speaking</b>.</li>
+              <li><b>🌏 Real Life</b> trong từng Unit: chuyến đi khám phá, 1–2 chuyện đời thường và một truyện ngắn. Bé dùng từ mới của Unit và gặp luôn kiến thức Tự nhiên và Xã hội, Mỹ thuật.</li>
               <li><b>📖 My Reading</b>: 15 truyện ngắn tự viết, có câu hỏi, bài nói và phần viết.</li>
               <li>Mỗi Unit: khoảng 16 từ có câu ví dụ, trò chơi, Picture talk, 10 bài nói (mỗi bài 2 Level) và bước <b>🏠 Home</b> có tập viết từ, viết câu, hỏi – đáp.</li></ul></div>
             <div class="gbox"><h3>Mẹo</h3><ul>
-              <li>Cho bé nói thuộc <b>Level 1</b> trước, tuần sau nói lại bài đó ở <b>Level 2</b>.</li>
+              <li>Mỗi buổi chỉ một phần nhỏ. Không cần học thuộc, bé gặp nhiều lần thì tự nhớ.</li>
+              <li>Bài nói: nghe và nói theo <b>Level 1</b> trước, bài nào thích thì nói tiếp <b>Level 2</b>.</li>
               <li>Bé kể xong, ba mẹ hỏi thêm một câu “Why?” hoặc “What happened next?”.</li></ul></div>
           </div>
         </div>
@@ -600,7 +600,7 @@ const GRADES=[
    ['u8','Unit 8: In the village · On the road','🏘️'],['r2','Speaking 2: Review 2','🌟'],['u9','Unit 9: In the grocery store · Buying and selling','🛒'],['u10','Unit 10: At the zoo · Save animal homes','🦓'],
    ['u11','Unit 11: In the playground · Safe at school','🛴'],['u12','Unit 12: At the cafe · Water in, water out','🍰'],['r3','Speaking 3: Review 3','🎡'],['u13','Unit 13: In the math class · Bones and muscles','🧮'],
    ['u14','Unit 14: At home · Clean home, clean school','🏠'],['u15','Unit 15: In the clothes shop · Seasons and clothes','👚'],['u16','Unit 16: At the campsite · Storm ready','🏕️'],['r4','Speaking 4: Review 4','🎒']]}]},
- {id:'lop-3',ico:'📘',name:'Lớp 3',c:'plum',note:'20 Unit · My World 16 chủ đề · Art 12 chủ đề · Ôn nói · My Reading 15 truyện',lessons:[
+ {id:'lop-3',ico:'📘',name:'Lớp 3',c:'plum',note:'20 Unit có Real Life · Ôn nói · My Reading 15 truyện',lessons:[
   {id:'giao-an',ic:'📚',name:'Giáo án lớp 3',en:'Lessons',file:'lop-3/giao-an-lop-3.html',answers:true,mix:1,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['known','📒 Words I know: ôn từ Lớp 1, Lớp 2','📒'],
    ['u1','Unit 1: Hello','👋'],['u2','Unit 2: Our names','📛'],['u3','Unit 3: Our friends','🧑‍🤝‍🧑'],['u4','Unit 4: Our bodies','🙆'],
@@ -610,15 +610,6 @@ const GRADES=[
    ['u14','Unit 14: My bedroom','🛏️'],['u15','Unit 15: At the dining table','🍽️'],['u16','Unit 16: My pets','🐾'],['r4','Speaking 4: Review 4','🏠'],
    ['u17','Unit 17: Our toys','🧸'],['u18','Unit 18: Playing and doing','🤹'],['u19','Unit 19: Outdoor activities','🏕️'],['u20','Unit 20: At the zoo','🦒'],
    ['r5','Speaking 5: Review 5','🐅']]},
-  {id:'my-world',ic:'🌍',name:'My World: Tự nhiên và Xã hội',en:'My World',file:'lop-3/giao-an-lop-3.html',answers:true,topics:[
-   ['world1','My World 1: How we breathe','💨'],['world2','My World 2: My heart and blood','❤️'],['world3','My World 3: Water in my body','💧'],['world4','My World 4: My clever brain','🧠'],
-   ['world5','My World 5: My big family','🌳'],['world6','My World 6: Stay safe','🚦'],['world7','My World 7: My school day','🏫'],['world8','My World 8: Where I live','🏙️'],
-   ['world9','My World 9: People at work','👩‍🌾'],['world10','My World 10: A clean world','♻️'],['world11','My World 11: Parts of a plant','🌿'],['world12','My World 12: Flowers and fruits','🌺'],
-   ['world13','My World 13: Small animals','🐞'],['world14','My World 14: Fish, birds and mammals','🐬'],['world15','My World 15: Sun, Earth and Moon','🌞'],['world16','My World 16: Our Earth','🌏']]},
-  {id:'art',ic:'🎨',name:'Art: Mỹ thuật',en:'Art',file:'lop-3/giao-an-lop-3.html',answers:true,topics:[
-   ['art1','Art 1: Look at a picture','🖼️'],['art2','Art 2: Draw a face','👩‍🎨'],['art3','Art 3: My school in a picture','🏫'],['art4','Art 4: Fruit and leaves','🍃'],
-   ['art5','Art 5: Patterns and colors','🔷'],['art6','Art 6: Tet and festival pictures','🐉'],['art7','Art 7: Statues and big letters','🗿'],['art8','Art 8: Vases and flowers','💐'],
-   ['art9','Art 9: Bottles, bowls and teapots','🍶'],['art10','Art 10: Animals in art','🐘'],['art11','Art 11: Clay and paper fun','✂️'],['art12','Art 12: Summer pictures and our art show','🌻']]},
   {id:'my-reading',ic:'📖',name:'My Reading: đọc truyện',en:'My Reading',file:'lop-3/my-reading.html',answers:true,topics:[
    ['lo-trinh','🗺️ Lộ trình và cách học'],['b1',"Reading 1: I Can Do It",'💪'],['b2',"Reading 2: My Warm Home",'🏡'],['b3',"Reading 3: A New School Day",'🏫'],['b4',"Reading 4: Good Neighbors",'🏘️'],['b5',"Reading 5: My Grandparents' Village",'🌾'],['b6',"Reading 6: From North to South",'🚂'],['b7',"Reading 7: Friends in the Mountains",'⛰️'],['b8',"Reading 8: City Days, Country Days",'🏙️'],['b9',"Reading 9: Heroes of Our Country",'🎖️'],['b10',"Reading 10: Little Inventors",'💡'],['b11',"Reading 11: Music, Art, and Magic",'🎭'],['b12',"Reading 12: Festival Fun",'🏮'],['b13',"Reading 13: Ready, Set, Go!",'🏅'],['b14',"Reading 14: One Big House",'🌍'],['b15',"Reading 15: Sky and Earth",'🌈']]}]},
  {id:'lop-4',ico:'🏫',name:'Lớp 4',c:'jade',note:'Từ vựng 20 Unit · Ôn nói · Ôn thi HK1 · Ôn thi IOE · Nâng cao',lessons:[

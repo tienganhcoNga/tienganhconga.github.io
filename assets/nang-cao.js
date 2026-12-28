@@ -7,7 +7,7 @@
                   Đọc: câu viết sẵn, 2 phần (data.sets: [[tên, nghĩa, [câu…]]…])
      🌏 Real Life Lớp 5: tình huống đời sống lồng kiến thức môn học, dùng từ của Unit   data.life: [{ ic, t, tv, from (mã bài môn), words:"kho/mã",
                   scene:[[hình, câu, nghĩa]…], learn, ask có thể bỏ trống (Lớp 4, bước Discover: assets/nang-cao/lop-4-units.js), learn:[thẻ…] (như Learn), sets:[[tên, nghĩa, [câu…]]…], more:"t1" (đề máy ra của bài Toán đó), ask:[[câu hỏi mở, nghĩa, câu trả lời mẫu, nghĩa]…], write? }…]
-                  Thẻ tự dựng: { ic, t, tv, body: hàm trả về HTML } (Lớp 3: chuyến đi, truyện; ghép trong extra của trang)
+                  Thẻ tự dựng: { ic, t, tv, body: hàm trả về HTML }; thẻ truyện { ic, t, tv, story: data có read, sets } (chỉ khi window.NC_FLOW: Lớp 3, mỗi màn hình một thẻ)
      📝 Write     viết đoạn văn có gợi ý           data.write: { t, tv, ask:[[câu hỏi, nghĩa]…], words:"…", model:[[câu, nghĩa]…] }
    Dữ liệu: window.NC_DATA = { mã bài: {…} } trong assets/nang-cao/toan.js và doc.js.
    Một câu hỏi: { q, v, pic?, o:[đáp án đúng, sai, sai…] (máy tự xáo) hoặc n: số phải gõ (được là số thập phân), u?: đơn vị, x: giải thích, xv: nghĩa }.
@@ -129,7 +129,26 @@
     return '<h3 class="nc-dt">🔤 Words you\'ll meet' + vi("Những từ sẽ gặp trong bài, bấm để nghe") + '</h3><div class="nc-ws">' + W.map(function (w) {
       return '<button type="button" class="nc-w" data-nc="word" data-say="' + esc(w[1]) + '" data-ex="' + esc(w[3] || "") + '" data-exv="' + esc(w[4] || "") + '">' + '<span class="nc-i" aria-hidden="true">' + (window.SPEAK && SPEAK.icon ? SPEAK.icon(w[0]) : icon(w[0])) + "</span><span>" + esc(w[1]) + vi(w[2]) + "</span></button>"; }).join("") + '</div><div class="nc-wx" id="ncWx" aria-live="polite"></div>';
   }
+  /* window.NC_FLOW (Lớp 3): mỗi màn hình một thẻ, Back / Next luôn thấy; LP là số trang */
+  function qPage(x, k) { start(x, k); return '<h3 class="nc-dt">' + esc(x.sets[k][0]) + vi(x.sets[k][1]) + '</h3><div class="nc-q" id="ncQ">' + qView() + "</div>"; }
+  function box(t, tv, p, L) { return '<div class="nc-story"><div class="nc-st"><h4>' + esc(t) + vi(tv) + '</h4><button class="btn primary" type="button" data-nc="all" data-playall>▶ Listen</button></div>' + '<div class="nc-two">' + (p ? '<div class="nc-pic">' + pic(p) + "</div>" : "") + "<div>" + L.map(function (l) { return line(l[0], l[1], l[2]); }).join("") + "</div></div></div>"; }
+  function flowPages(x) {
+    if (x.body) return [x.body];
+    var P = x.story ? [function () { return readBody(x.story); }] : [function () { return box(x.t, x.tv, "", x.scene.map(function (l) { return [l[1], l[2], l[0]]; })); }]
+      .concat(x.learn.map(function (c) { return function () { return box(c.t, c.tv, c.pic, c.s); }; }));
+    if (x.words) P.push(function () { return lifeWords(x); });
+    (x.story || x).sets.forEach(function (s, k) { P.push(function () { return qPage(x.story || x, k); }); });
+    if (x.ask) P.push(function () { return '<h3 class="nc-dt">💬 Your turn to talk' + vi("Đến lượt con nói. Trả lời thật về con, câu dưới chỉ là gợi ý.") + '</h3><div class="nc-ex">' + x.ask.map(function (a) { return '<section class="nc-card">' + line("<b>" + a[0] + "</b>", a[1], "🙋") + line(a[2], a[3], "💡") + "</section>"; }).join("") + "</div>"; });
+    return P;
+  }
+  function flowView(d) {
+    var P = flowPages(d.life[LI]), nx = d.life[LI + 1], end = LP >= P.length - 1, b = function (i, p, c, t) { return '<button class="' + c + '" type="button" data-nc="life" data-i="' + i + '" data-p="' + p + '">' + t + "</button>"; };
+    return '<div class="nc-fl' + (end && !nx ? "" : " nc-more") + '">' + P[LP]() + '<div class="nc-nav">' + (LP ? b(LI, LP - 1, "btn big", "◀ Back" + vi("Lùi")) : "<span></span>") +
+      (P.length > 1 ? '<span class="nc-dots" aria-label="' + (LP + 1) + " of " + P.length + '">' + P.map(function (y, i) { return "<i" + (i === LP ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" : "") +
+      (!end ? b(LI, LP + 1, "btn primary big", "Next ▶" + vi("Tiếp")) : nx ? b(LI + 1, 0, "btn primary big go-next", nx.ic + " " + esc(nx.t) + " ▶" + vi(nx.tv)) : "<span></span>") + "</div></div>";
+  }
   function lifeView(d) {
+    if (window.NC_FLOW) return flowView(d);
     var x = d.life[LI], nx = d.life[LI + 1], go = function (i, p, t, v) { return '<div class="nc-go"><button class="btn primary big" type="button" data-nc="life" data-i="' + i + '" data-p="' + p + '">' + t + vi(v) + "</button></div>"; };
     if (x.body) return x.body() + (nx ? go(LI + 1, 0, nx.ic + " " + esc(nx.t) + " ▶", nx.tv).replace("btn primary big", "btn primary big go-next") : "");
     var top = '<div class="nc-lv nc-pt" role="group" aria-label="Part">' + [["👂 Listen and learn", "Buổi 1: nghe và hiểu"], x.ask ? ["🧩 Solve and talk", "Buổi 2: giải quyết và nói"] : x.write ? ["🧩 Answer and write", "Phần 2: trả lời và viết"] : ["🧩 Your turn", "Phần 2: đến lượt con"]].map(function (y, p) { return '<button type="button" class="nc-lb nc-lt" data-nc="life" data-i="' + LI + '" data-p="' + p + '" aria-pressed="' + (p === LP) + '">' + y[0] + vi(y[1]) + "</button>"; }).join("") + "</div>";
@@ -174,7 +193,8 @@
     else if (a === "life") {
       LI = +b.getAttribute("data-i"); LP = +b.getAttribute("data-p"); var box = document.getElementById("ncLife"), down = !b.classList.contains("nc-lt"); box.innerHTML = lifeView(DATA()[CUR]);
       Array.prototype.forEach.call(document.querySelectorAll(".nc-lt[role=tab]"), function (x, i) { x.setAttribute("aria-selected", String(i === LI)); });
-      if (down) box.parentNode.scrollIntoView({ block: "start" });
+      if (window.NC_FLOW) { var rc = box.getBoundingClientRect(), pt = box.parentNode.getBoundingClientRect().top; if (pt < 60 || rc.bottom > window.innerHeight) window.scrollBy(0, pt - 74); }
+      else if (down) box.parentNode.scrollIntoView({ block: "start" });
     }
     else if (a === "word") {
       var ex = b.getAttribute("data-ex"); speak(b.getAttribute("data-say") + ". " + ex);
@@ -192,7 +212,7 @@
     }
     else if (a === "next") {
       Q.i++; Q.miss = 0; Q.done = false; paint();
-      if (Q.i >= Q.L.length) { window.KID.mark(Q.d.scene || Q.d.story ? "life" : "prac"); speak(window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length }).say); }
+      if (Q.i >= Q.L.length) { window.KID.mark(Q.d.scene || window.NC_FLOW ? "life" : "prac"); speak(window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length }).say); }
       else { var i = document.getElementById("ncIn"); if (i) i.focus({ preventScroll: true }); }
     }
     else if (a === "mine") { var t = document.getElementById("ncText"); if (t.value.trim()) speak(t.value); else t.focus(); }
@@ -210,6 +230,7 @@
     ".nc-pic{display:flex;justify-content:center;margin:4px 0 12px}.nc-pic svg{width:min(100%,280px);height:auto;max-height:230px}.nc-pic table{border-collapse:collapse;font-size:1.05rem}.nc-pic td,.nc-pic th{border:1px solid var(--line);padding:6px 14px;background:var(--surface)}" +
     ".nc-lv[hidden]{display:none!important}.nc-lv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.nc-lb{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;cursor:pointer;min-height:46px}.nc-lb[aria-pressed=true],.nc-lb[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft)}" +
     ".nc-go{text-align:center;margin-top:20px}.nc-pt .nc-lb{padding:6px 16px;border-radius:999px}#ncLife{scroll-margin-top:90px}" +
+    ".nc-fl .nc-dt{margin-top:4px}.nc-fl>.nc-story,.nc-fl>.nc-q{max-width:none}.nc-nav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 8px;margin-top:8px;background:var(--surface)}.nc-nav .btn{min-height:50px}.nc-nav .vi-t,.nc-fl .nc-st h4 .vi-t{display:none}html.bi .nc-nav .vi-t,html.bi .nc-fl .nc-st h4 .vi-t{display:inline;margin-left:8px}.nc-two>div:last-child{flex:1}@media(min-width:700px){.nc-two{display:flex;gap:18px;align-items:center}.nc-two>.nc-pic{flex:0 0 200px;margin:0}}.nc-fl:has(.lt) .nc-nav{position:static}@media(max-width:620px){.nc-nav .nc-dots{display:none}.nc-nav .btn:not(.go-next){white-space:nowrap;padding:8px 16px}.nc-nav .go-next{font-size:1.05rem}.kstep:has(.nc-fl) .nc-lt[role=tab]{padding:6px 12px}.kstep:has(.nc-fl) .nc-lt[role=tab][aria-selected=false]{font-size:0}.kstep:has(.nc-fl) .nc-lt[role=tab][aria-selected=false]>span[aria-hidden]{font-size:1.5rem}.kstep:has(.nc-fl) .nc-lt[role=tab][aria-selected=false] .vi-t{display:none}.nc-fl .nc-st{flex-wrap:nowrap}}.nc-dots{display:flex;gap:7px}.nc-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.nc-dots i.on{background:var(--accent);transform:scale(1.3)}.kstep:has(.nc-more) .step-next{display:none}.kstep:has(.nc-fl)>.step-head{display:none}" +
     ".nc-dt{margin:22px 0 10px;font-family:var(--f-display);font-size:1.35rem;line-height:1.25}.nc-ws{display:flex;flex-wrap:wrap;gap:8px}.nc-w{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:6px 12px;min-height:46px;font-weight:700;font-size:1.05rem;line-height:1.25;cursor:pointer}.nc-w:hover{border-color:var(--accent)}.nc-wx{margin-top:8px}" +
     ".nc-top{font-weight:700;color:var(--muted);margin-bottom:10px}.nc-qt{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}.nc-qt p{flex:1;font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,3.2vw,1.5rem);line-height:1.35}" +
     ".nc-os{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nc-o{display:flex;gap:12px;align-items:center;text-align:left;min-height:62px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:var(--surface);font-weight:700;font-size:1.12rem;line-height:1.3;cursor:pointer}" +
@@ -225,8 +246,6 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   window.NangCao = {
-    /* 📖 bài đọc kèm câu hỏi, dùng làm một thẻ trong Real Life (Lớp 3) */
-    story: function (d) { d.story = 1; return readBody(d) + '<h3 class="nc-dt">✏️ Questions' + vi("Trả lời câu hỏi") + "</h3>" + pracBody(d); },
     steps: function (r) {
       var d = DATA()[r.id]; CUR = r.id; if (!d) return [];
       var out = [];
