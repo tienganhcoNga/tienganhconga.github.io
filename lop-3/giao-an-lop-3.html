@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi" data-grade="lop-3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giáo án tiếng Anh lớp 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261215w">
+<script src="../assets/cta.js?v=20261216fx" defer></script>
+<link rel="stylesheet" href="../assets/speaking.css?v=20261228so">
+<style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}html.bi .btn.primary .vi-t{color:inherit;opacity:.9}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Grade 3 · English Plan</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+  </header>
+</div>
+<nav class="nav" aria-label="Các bài"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer><a href="../index.html">← Về trang chủ</a></footer></div>
+
+<script src="../assets/pos-art.js?v=20261127b"></script>
+<script src="../assets/vocab.js?v=20261128voc"></script>
+<script src="../assets/vocab/lop-1.js?v=20261218cl"></script>
+<script src="../assets/vocab/lop-2.js?v=20261229a"></script>
+<script src="../assets/vocab/lop-3.js?v=20261229a"></script>
+<script>
+/* Giáo án tiếng Anh lớp 3. Bài nói: thư mục giao-an-lop-3/ (xem SPEAK_TASKS trong assets/speaking.js). Từ vựng: assets/vocab/lop-3.js.
+   Mức: khó hơn Lớp 2, dễ hơn Lớp 4. Bài học chỉ có tiếng Anh; tiếng Việt ở 🗺️ Lộ trình, 🔒 Cẩm nang và nút Song ngữ.
+   Thêm Unit: thêm từ vào file từ vựng, mẫu câu vào assets/vocab/lop-3-pat.js, file bài nói u2.js…, một dòng trong reviews, homework.talk, và GRADES ở index.html. */
+window.SPEAK={taskDir:'giao-an-lop-3/', picTalk:true,
+ pageName:'Giáo án lớp 3',
+ title:"My English <span>Year 3</span>",
+ lead:"Talk about your day, your friends and your world.",
+ kid:'Nam', rate:0.93, waitWord:600, guideName:'Lộ trình', guideLock:true,
+ guideTitle:'Giáo án tiếng Anh lớp 3',
+ guideSub:'', guideTypes:false, cards:true, games:true, dropGames:["listen","look","fill","say"],
+ tableTitle:'Lịch học', tableHead:['Bài','Khi nào','Nội dung','Bài nói'],
+ hello:"Hello, everyone. My name is {name}. I'm eight years old.",
+ units:LopHocVocab.mix(LopHocVocab.units("lop-3"), LopHocVocab.units("lop-1", { prefix:"p", only:/^g[0-9]+$/ }), LopHocVocab.units("lop-2", { prefix:"p", only:/^h[0-9]+$/ })),
+ guide:"<h3>Khối này học gì?</h3><p>Lớp 3 nối tiếp Lớp 2 và là bước đệm lên Lớp 4: mỗi Unit khoảng 16 từ mới, câu dài hơn, có because, when, so. Mỗi Unit có 10 bài nói, mỗi bài 2 Level.</p><h3>Danh sách Unit</h3><p>✅ là Unit đã có bài, các Unit khác đang soạn.</p><ol style=\"list-style:none;padding-left:0\"><li><b>Unit 1:</b> Hello · Xin chào ✅</li><li><b>Unit 2:</b> Our names · Tên chúng mình</li><li><b>Unit 3:</b> Our friends · Bạn bè</li><li><b>Unit 4:</b> Our bodies · Cơ thể</li><li><b>Unit 5:</b> My hobbies · Sở thích</li><li><b>Unit 6:</b> Our school · Trường học</li><li><b>Unit 7:</b> Classroom instructions · Nội quy, hiệu lệnh trong lớp</li><li><b>Unit 8:</b> My school things · Đồ dùng học tập</li><li><b>Unit 9:</b> Colours · Màu sắc</li><li><b>Unit 10:</b> Break time activities · Giờ ra chơi</li><li><b>Unit 11:</b> My family · Gia đình</li><li><b>Unit 12:</b> Jobs · Nghề nghiệp</li><li><b>Unit 13:</b> My house · Ngôi nhà</li><li><b>Unit 14:</b> My bedroom · Phòng ngủ</li><li><b>Unit 15:</b> At the dining table · Bàn ăn</li><li><b>Unit 16:</b> My pets · Thú cưng</li><li><b>Unit 17:</b> Our toys · Đồ chơi</li><li><b>Unit 18:</b> Playing and doing · Chơi và làm</li><li><b>Unit 19:</b> Outdoor activities · Hoạt động ngoài trời</li><li><b>Unit 20:</b> At the zoo · Sở thú</li></ol><h3>Một Unit học trong 2 tuần</h3><ol><li><b>Buổi 1:</b> 👂 Listen: nghe từ và câu ví dụ, rồi chơi 1–2 trò ở 🎮 Play.</li><li><b>Buổi 2:</b> 🎨 Picture talk và bài hội thoại, đổi vai.</li><li><b>Buổi 3:</b> chọn 1 bài nói Level 1, lên 🌟 On stage ghi âm.</li><li><b>Tuần sau:</b> nói lại bài đó ở Level 2, thêm 2–3 bài mới.</li><li><b>Mỗi ngày ở nhà:</b> 2–3 trò trong bước 🏠 Home, tập viết từ và câu.</li></ol>",
+ homework:{ key:"lophoc.hw.l3", maxWords:9,
+  /* 🙋 Ask and answer và câu thêm cho ✏️ Fill, 🧩 Make a sentence */
+  qa:function(g){ return {"k1":[["How are you today?","I'm great, thank you. And you?","Hôm nay cậu thế nào?","Tớ khỏe lắm, cảm ơn cậu. Còn cậu?"],["Are you the new student?","Yes, I am. My name is Lucy.","Cậu là học sinh mới à?","Ừ, đúng rồi. Tớ tên là Lucy."],["Is he your neighbor?","No, he isn't. He's my classmate.","Bạn ấy là hàng xóm của cậu à?","Không. Bạn ấy là bạn cùng lớp của tớ."],["Can I join your game?","Of course! Come and play with us.","Tớ chơi cùng được không?","Tất nhiên! Lại đây chơi với bọn tớ."],["Why are you so tired?","Because I played football all afternoon.","Sao cậu mệt thế?","Vì tớ đá bóng cả buổi chiều."],["What do you say in the evening?","I say, \"Good evening!\"","Buổi tối cậu chào thế nào?","Tớ nói: \"Chào buổi tối!\""]]}[g]||[]; },
+  sentences:function(g){ return {"k1":[["I waved, but he didn't wave back.","Tớ vẫy tay mà bạn ấy không vẫy lại."],["Let me introduce you to my friends.","Để tớ giới thiệu cậu với các bạn tớ."],["She is shy, so she speaks quietly.","Bạn ấy ngại nên nói rất khẽ."],["Do you want to join our game?","Cậu có muốn chơi cùng bọn tớ không?"],["We shake hands when we meet.","Chúng tớ bắt tay khi gặp nhau."]]}[g]||[]; },
+  talk:{"k1":[["Hello!","Good morning! How are you today?"],["Ba mẹ giả làm người hàng xóm mới đến gõ cửa.","Hello! I'm your new neighbor.","Nice to meet you! Please come in."],["Do you wave or shake hands?","I wave to my friends, and I shake hands with my teacher."],["Why is she smiling?","She's smiling because she has a new friend."],"join, introduce, tired, shy, see you later: dùng khi đón con tan học hoặc khi có khách"]}
+ },
+ reviews:[
+ {"id":"known","teach":true,"noHome":true,"n":"Words I know","ic":"📒","title":"Words I Know","span":"Words from last year · play a game every day","when":"Mỗi buổi 5 phút đầu: chơi 1 trò chơi ôn từ lớp dưới","units":["pg1","pg2","pg3","pg4","pg5","pg6","pg7","pg8","pg9","pg10","pg11","pg12","pg13","pg14","pg15","pg16","ph1"],"fresh":[],"noCards":true,"tasks":[]},
+ {"id":"u1","auto":0,"keepOrder":true,"n":"Unit 1","ic":"👋","title":"Hello","span":"Say hello, meet new friends","when":"Tuần 1–2","units":["k1"],"fresh":["k1"],"tf":1,"tv":"ff907c6f","tl":[["show","My New Classmate"],["show","My Friendly Street"],["me","Hello, It's Me!"],["talk","On the First Day"],["show","The Wrong Classroom"],["show","A Call from Grandma"],["show","Hello Around the World"],["show","The Shy Boy Next Door"],["story","The Lion Who Never Said Hello"],["show","My Hello Mission"]]}
+ ]};
+</script>
+<script src="../assets/pin.js?v=20261215lg"></script>
+<script src="../assets/bilingual.js?v=20261229l23"></script>
+<script src="../assets/voice.js?v=20261127stop"></script>
+<script src="../assets/homework.js?v=20261215th6"></script>
+<script src="../assets/steps.js?v=20261202cheer"></script>
+<script src="../assets/mystery.js?v=20261202mbx"></script>
+<script src="../assets/word-games.js?v=20261216fx"></script>
+<script src="../assets/more-games.js?v=20261215pos"></script>
+<script src="../assets/scene-games.js?v=20261215fit"></script>
+<script src="../assets/vocab/lop-3-pat.js?v=20261229a"></script>
+<script src="../assets/pictalk.js?v=20261215pl"></script>
+<script src="../assets/speaking.js?v=20261228so"></script>
+<script src="../assets/kidnav.js?v=20261128hero"></script>
+<script src="../assets/flags.js?v=20261205a"></script>
+</body>
+</html>

@@ -5,6 +5,9 @@
    pats: mẫu cho chữ có số thay đổi (vd. "77 words · Units 1–3"). */
 window.LOPHOC_VI = {
  pats: [
+  [/^(\d+) sentences?$/i, "$1 câu"],
+  [/^Grade ([23]) · English Plan$/i, "Lớp $1 · Giáo án tiếng Anh"],
+  [/^My English Year (\d)$/i, "Năm học tiếng Anh thứ $1 của em"],
   [/^(\d+) words? · Units? (.+)$/i, "$1 từ · Unit $2"],
   [/^(\d+) words?$/i, "$1 từ"],
   [/^(\d+) words? · Stage (\d+) · Units? (.+)$/i, "$1 từ · Giai đoạn $2 · Unit $3"],
@@ -6284,4 +6287,14 @@ Object.assign(window.LOPHOC_VI.more = window.LOPHOC_VI.more || {}, {
  "How do you ask the way?": "Con hỏi đường thế nào?",
  "A big one → A small one": "Quả to → Quả nhỏ",
  "I go to sleep at nine → eight / ten": "Tớ đi ngủ lúc chín giờ → tám / mười giờ"
+});
+
+/* Giáo án Lớp 2, Lớp 3 (lop-2/, lop-3/) và tên trò chơi còn thiếu nghĩa */
+Object.assign(window.LOPHOC_VI.dict, {
+ "Age": "Tuổi", "Ask and answer": "Hỏi và đáp", "Trace and write": "Tô rồi viết", "Write the sentence": "Viết câu",
+ "Build a castle": "Xây lâu đài", "Feed the monster": "Cho quái vật ăn", "Magic wand": "Đũa phép", "Spider climb": "Nhện leo tơ", "Sunflower garden": "Vườn hoa hướng dương", "Witch's potion": "Nồi thuốc phù thủy",
+ "At my birthday party": "Ở tiệc sinh nhật của tớ", "The ___ is yummy.": "___ ngon lắm.",
+ "Longer stories, new words and lots of talking.": "Chuyện dài hơn, thêm từ mới và nói thật nhiều.",
+ "Talk about your day, your friends and your world.": "Kể về một ngày của em, bạn bè và thế giới quanh em.",
+ "Year 2": "Năm 2", "Year 3": "Năm 3"
 });

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi" data-grade="lop-2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giáo án tiếng Anh lớp 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261215w">
+<script src="../assets/cta.js?v=20261216fx" defer></script>
+<link rel="stylesheet" href="../assets/speaking.css?v=20261228so">
+<style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}html.bi .btn.primary .vi-t{color:inherit;opacity:.9}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Grade 2 · English Plan</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+  </header>
+</div>
+<nav class="nav" aria-label="Các bài"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer><a href="../index.html">← Về trang chủ</a></footer></div>
+
+<script src="../assets/pos-art.js?v=20261127b"></script>
+<script src="../assets/vocab.js?v=20261128voc"></script>
+<script src="../assets/vocab/lop-1.js?v=20261218cl"></script>
+<script src="../assets/vocab/lop-2.js?v=20261229a"></script>
+<script>
+/* Giáo án tiếng Anh lớp 2. Bài nói: thư mục giao-an-lop-2/ (xem SPEAK_TASKS trong assets/speaking.js). Từ vựng: assets/vocab/lop-2.js.
+   Mức: khó hơn Lớp 1, dễ hơn Lớp 3. Bài học chỉ có tiếng Anh; tiếng Việt ở 🗺️ Lộ trình, 🔒 Cẩm nang và nút Song ngữ.
+   Thêm Unit: thêm từ vào file từ vựng, mẫu câu vào assets/vocab/lop-2-pat.js, file bài nói u2.js…, một dòng trong reviews, homework.talk, và GRADES ở index.html. */
+window.SPEAK={taskDir:'giao-an-lop-2/', picTalk:true,
+ pageName:'Giáo án lớp 2',
+ title:"My English <span>Year 2</span>",
+ lead:"Longer stories, new words and lots of talking.",
+ kid:'Nam', rate:0.9, waitWord:600, guideName:'Lộ trình', guideLock:true,
+ guideTitle:'Giáo án tiếng Anh lớp 2',
+ guideSub:'', guideTypes:false, cards:true, games:true, dropGames:["listen","look","fill","say"],
+ tableTitle:'Lịch học', tableHead:['Bài','Khi nào','Nội dung','Bài nói'],
+ hello:"Hello, everyone. My name is {name}. I'm seven years old.",
+ units:LopHocVocab.mix(LopHocVocab.units("lop-2"), LopHocVocab.units("lop-1", { prefix:"p", only:/^g[0-9]+$/ })),
+ guide:"<h3>Khối này học gì?</h3><p>Lớp 2 nối tiếp Lớp 1 và khó hơn một bậc: mỗi Unit khoảng 20 từ mới, câu dài hơn, bé kể được chuyện đã xảy ra (I made, we played). Mỗi Unit có 10 bài nói, mỗi bài 2 Level.</p><h3>Danh sách Unit</h3><p>✅ là Unit đã có bài, các Unit khác đang soạn.</p><ol style=\"list-style:none;padding-left:0\"><li><b>Unit 1:</b> At my birthday party · Tiệc sinh nhật ✅</li><li><b>Unit 2:</b> In the backyard · Sân sau nhà</li><li><b>Unit 3:</b> At the seaside · Bãi biển</li><li><b>Unit 4:</b> In the countryside · Miền quê</li><li><b>Unit 5:</b> In the classroom · Lớp học</li><li><b>Unit 6:</b> On the farm · Nông trại</li><li><b>Unit 7:</b> In the kitchen · Nhà bếp</li><li><b>Unit 8:</b> In the village · Làng quê</li><li><b>Unit 9:</b> In the grocery store · Cửa hàng thực phẩm</li><li><b>Unit 10:</b> At the zoo · Sở thú</li><li><b>Unit 11:</b> In the playground · Sân chơi</li><li><b>Unit 12:</b> At the café · Quán cà phê</li><li><b>Unit 13:</b> In the maths class · Giờ Toán</li><li><b>Unit 14:</b> At home · Ở nhà</li><li><b>Unit 15:</b> In the clothes shop · Cửa hàng quần áo</li><li><b>Unit 16:</b> At the campsite · Khu cắm trại</li></ol><h3>Một Unit học trong 2 tuần</h3><ol><li><b>Buổi 1:</b> 👂 Listen: nghe từ và câu ví dụ, rồi chơi 1–2 trò ở 🎮 Play.</li><li><b>Buổi 2:</b> 🎨 Picture talk và bài hội thoại, đổi vai.</li><li><b>Buổi 3:</b> chọn 1 bài nói Level 1, lên 🌟 On stage ghi âm.</li><li><b>Tuần sau:</b> nói lại bài đó ở Level 2, thêm 2–3 bài mới.</li><li><b>Mỗi ngày ở nhà:</b> 2–3 trò trong bước 🏠 Home, tập viết từ và câu.</li></ol>",
+ homework:{ key:"lophoc.hw.l2", maxWords:8,
+  /* 🙋 Ask and answer và câu thêm cho ✏️ Fill, 🧩 Make a sentence */
+  qa:function(g){ return {"h1":[["Is the pizza yummy?","Yes, it is. I want one more slice!","Pizza có ngon không?","Có. Tớ muốn thêm một miếng nữa!"],["Would you like some popcorn?","No, thank you. I'm full.","Cậu ăn bỏng ngô không?","Không, cảm ơn cậu. Tớ no rồi."],["When is your birthday party?","It's on Saturday.","Tiệc sinh nhật của cậu khi nào?","Vào thứ Bảy."],["How many balloons do we need?","We need ten balloons.","Mình cần bao nhiêu quả bóng bay?","Mình cần mười quả."],["Can I unwrap my present now?","Not yet! Let's cut the cake first.","Con mở quà bây giờ được không ạ?","Chưa đâu! Mình cắt bánh trước đã."],["What did you wish for?","It's a secret!","Cậu ước điều gì thế?","Bí mật!"]]}[g]||[]; },
+  sentences:function(g){ return {"h1":[["The popcorn is yummy.","Bỏng ngô ngon lắm."],["We decorated the room with balloons.","Chúng tớ trang trí phòng bằng bóng bay."],["She blew out seven candles.","Bạn ấy thổi tắt bảy cây nến."],["I didn't unwrap my present.","Tớ chưa mở quà."],["Did you invite your friends?","Cậu có mời các bạn không?"]]}[g]||[]; },
+  talk:{"h1":[["Party!","Yes, a birthday party! Who do you want to invite?"],["Ba mẹ bày đĩa ra bàn nhưng thiếu một cái.","Is everything ready?","No, we need one more plate!"],["Pasta or pizza?","Pizza, please! It's my favorite."],["What are they doing at the party?","They are playing musical chairs, and everyone is laughing."],"invite, guest, slice, ribbon, unwrap: nói khi gói quà hoặc cắt bánh"]}
+ },
+ reviews:[
+ {"id":"known","teach":true,"noHome":true,"n":"Words I know","ic":"📒","title":"Words I Know","span":"Words from last year · play a game every day","when":"Mỗi buổi 5 phút đầu: chơi 1 trò chơi ôn từ lớp dưới","units":["pg1","pg2","pg3","pg4","pg5","pg6","pg7","pg8","pg9","pg10","pg11","pg12","pg13","pg14","pg15","pg16"],"fresh":[],"noCards":true,"tasks":[]},
+ {"id":"u1","auto":0,"keepOrder":true,"n":"Unit 1","ic":"🥳","title":"At my birthday party","span":"Letter P p · Pasta, Popcorn, Pizza!","when":"Tuần 1–2","units":["h1"],"fresh":["h1"],"tf":1,"tv":"b1cd4b38","tl":[["show","Getting Ready for My Party"],["show","My Birthday Wish"],["me","My Pizza Party"],["talk","Welcome to My Party!"],["show","The Surprise Party"],["show","Musical Chairs"],["show","The Mystery Box"],["show","Oops! My Pasta!"],["story","The Little Pig's Party"],["show","A Party for Everyone"]]}
+ ]};
+</script>
+<script src="../assets/pin.js?v=20261215lg"></script>
+<script src="../assets/bilingual.js?v=20261229l23"></script>
+<script src="../assets/voice.js?v=20261127stop"></script>
+<script src="../assets/homework.js?v=20261215th6"></script>
+<script src="../assets/steps.js?v=20261202cheer"></script>
+<script src="../assets/mystery.js?v=20261202mbx"></script>
+<script src="../assets/word-games.js?v=20261216fx"></script>
+<script src="../assets/more-games.js?v=20261215pos"></script>
+<script src="../assets/scene-games.js?v=20261215fit"></script>
+<script src="../assets/vocab/lop-2-pat.js?v=20261229a"></script>
+<script src="../assets/pictalk.js?v=20261215pl"></script>
+<script src="../assets/speaking.js?v=20261228so"></script>
+<script src="../assets/kidnav.js?v=20261128hero"></script>
+<script src="../assets/flags.js?v=20261205a"></script>
+</body>
+</html>

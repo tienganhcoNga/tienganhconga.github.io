@@ -13,7 +13,7 @@
   //  "lop-1":    "2022",   // Lớp 1 (dùng chung mã với Mầm non)
   //  "lop-4":    "9041"    // Lớp 4
   };
-  var GRADE_NAMES = { "mau-giao": "Mầm non", "lop-1": "Lớp 1", "lop-4": "Lớp 4" };
+  var GRADE_NAMES = { "mau-giao": "Mầm non", "lop-1": "Lớp 1", "lop-2": "Lớp 2", "lop-3": "Lớp 3", "lop-4": "Lớp 4" };
 
   var KEY = "lophoc-answers-unlocked", GKEY = "lophoc-grade-";
   var mem = {}, subs = [];
