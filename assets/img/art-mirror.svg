@@ -1,0 +1,2 @@
+<!-- Gương soi cầm tay. Dùng: i:art-mirror.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="mirror"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M56 86h16l4 32q-12 8-24 0z" fill="#C2185B"/><ellipse cx="64" cy="48" rx="42" ry="44" fill="#EC407A"/><ellipse cx="64" cy="48" rx="31" ry="33" fill="#D6F0FA"/><path d="M46 52l22-26M56 64l28-32" stroke="#fff" stroke-width="6"/></g></svg>

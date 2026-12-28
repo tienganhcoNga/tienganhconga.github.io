@@ -1,0 +1,4 @@
+<!-- Bảng xanh trong lớp có khung gỗ, phấn và khăn lau. Dùng: i:class-board.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="board">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20H120V92H8Z" fill="#B97A3F"/><path d="M17 29H111V83H17Z" fill="#2F7D5B"/><path d="M14 92H114V101H14Z" fill="#8A5A2B"/><path d="M76 84H100V92H76Z" fill="#F29BB0"/></g><path d="M28 48q8-12 16 0t16 0 16 0M28 66H70" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="50" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M34 90H48" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

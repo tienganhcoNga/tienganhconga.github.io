@@ -1,0 +1,4 @@
+<!-- Tháp Rùa trên gò cỏ giữa Hồ Gươm, một chú rùa bơi. Dùng: i:hoan-kiem.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Hoan Kiem Lake">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="82" width="120" height="38" rx="8" fill="#6BC3B0"/><path d="M24 88Q32 74 64 74Q96 74 104 88Z" fill="#7DB85A"/><path d="M36 52H92V77H36Z" fill="#E3D9BE"/><path d="M44 32H84V52H44Z" fill="#E3D9BE"/><path d="M52 18H76V32H52Z" fill="#E3D9BE"/><path d="M48 18L64 6L80 18Z" fill="#A89F86"/><path d="M42 77V66q5-7 10 0V77M59 77V66q5-7 10 0V77M76 77V66q5-7 10 0V77M50 52V44q4-6 8 0V52M70 52V44q4-6 8 0V52" fill="#5B5442" stroke-width="2.5"/><path d="M40 106Q42 94 56 94Q70 94 72 106Z" fill="#3F7F4F"/><circle cx="80" cy="102" r="6" fill="#9CCB86"/></g><path d="M14 108H28M90 114H112" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

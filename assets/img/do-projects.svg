@@ -1,0 +1,4 @@
+<!-- Bảng dự án của học sinh có tranh ảnh, biểu đồ, bên cạnh là kéo và hồ dán -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="do projects">
+<g stroke="#3b3550" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 14l22 6v72l-22 8zM118 14l-22 6v72l22 8z" fill="#ffb347"/><path d="M32 20h64v72H32z" fill="#fff8e6"/><rect x="40" y="28" width="22" height="20" fill="#7ccf86"/><path d="M68 32h20M68 40h20M68 48h14" fill="none"/><path d="M42 84V70h10v14zM56 84V60h10v24zM70 84V66h10v18z" fill="#5aa9dc"/><path d="M78 120V98l6-10h10l6 10v22z" fill="#fff"/><path d="M78 104h22v10H78z" fill="#ef5a4c"/><path d="M22 118l34-22M22 100l34 18" stroke="#8a93a5" stroke-width="6"/><circle cx="17" cy="97" r="7" fill="none" stroke="#e24a7a" stroke-width="5"/><circle cx="17" cy="120" r="5" fill="none" stroke="#e24a7a" stroke-width="5"/></g>
+</svg>

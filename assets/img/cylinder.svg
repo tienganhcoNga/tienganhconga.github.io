@@ -1,0 +1,2 @@
+<!-- Hình trụ có sáng tối. Dùng: i:cylinder.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="cylinder"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M26 28v74q0 16 38 16t38-16V28z" fill="#F2B84B"/><path d="M78 42q24-3 24-14v74q0 11-24 14z" fill="#C98A1E" stroke="none"/><path d="M26 28v74q0 16 38 16t38-16V28"/><ellipse cx="64" cy="28" rx="38" ry="16" fill="#FFE1A0"/></g></svg>

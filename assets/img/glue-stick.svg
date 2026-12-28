@@ -1,0 +1,4 @@
+<!-- Thỏi keo dán khô mở nắp, nắp để bên cạnh, một vệt keo. Dùng: i:glue-stick.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="glue stick">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M36 30Q36 18 50 18Q64 18 64 30V48H36Z" fill="#fff"/><path d="M32 46H68V58H32Z" fill="#F5C542"/><path d="M28 58H72V108H28Z" fill="#2F9E6E"/><path d="M28 74H72V92H28Z" fill="#FFF3C4"/><path d="M32 108H68V118H32Z" fill="#F5C542"/><path d="M86 84Q86 78 92 78H108Q114 78 114 84V118H86Z" fill="#F5C542"/></g><path d="M84 40q8-10 14 0t16-2" fill="none" stroke="#B8C4D6" stroke-width="7" stroke-linecap="round"/>
+</svg>

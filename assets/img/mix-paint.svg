@@ -1,0 +1,2 @@
+<!-- Hai vũng màu đỏ và vàng chồng lên nhau thành màu cam, có cọ khuấy. Dùng: i:mix-paint.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="mix"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="42" cy="80" r="36" fill="#E53935"/><circle cx="86" cy="80" r="36" fill="#FDD835"/><path d="M64 51.500a36 36 0 0 1 0 57a36 36 0 0 1 0-57z" fill="#FB8C00"/><path d="M64 84l-6-20 6-6 9 6z" fill="#FB8C00"/><path d="M60 60L88 6l10 5L71 65z" fill="#C58B4E"/></g></svg>

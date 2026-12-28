@@ -1,0 +1,4 @@
+<!-- Đi dọc theo hành lang: mũi tên đi thẳng giữa hành lang -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="go along">
+<g stroke="#3b3550" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8h116v112H6z" fill="#f6e6c5"/><path d="M6 120L46 74h36l40 46z" fill="#d9a066"/><path d="M46 34h36v40H46z" fill="#fff8e6"/><path d="M6 8l40 26M122 8L82 34" fill="none"/><path d="M14 111V44l18 7v40zM114 111V44l-18 7v40z" fill="#5aa9dc"/></g><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M64 114V56M46 72l18-18 18 18" stroke="#3b3550" stroke-width="17"/><path d="M64 114V56M46 72l18-18 18 18" stroke="#35b45b" stroke-width="10"/></g>
+</svg>

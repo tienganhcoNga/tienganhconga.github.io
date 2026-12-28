@@ -1,0 +1,4 @@
+<!-- Đi qua: mũi tên đi ngang qua trước cửa phòng rồi đi tiếp -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="go past">
+<g stroke="#3b3550" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M34 10h60v76H34z" fill="#f6e6c5"/><path d="M46 24h36v62H46z" fill="#5aa9dc"/><circle cx="74" cy="56" r="2.5" fill="#3b3550"/><path d="M6 86h116v34H6z" fill="#d9a066"/></g><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 103h98M96 88l17 15-17 15" stroke="#3b3550" stroke-width="17"/><path d="M14 103h98M96 88l17 15-17 15" stroke="#35b45b" stroke-width="10"/></g>
+</svg>

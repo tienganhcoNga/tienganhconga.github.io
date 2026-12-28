@@ -1,0 +1,4 @@
+<!-- Gọt bút chì màu xanh có lưỡi dao, bút chì cắm vào và vỏ bút xoăn. Dùng: i:pencil-sharpener.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="pencil sharpener">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M66 50L112 14L122 28L78 66Z" fill="#F5C542"/><path d="M112 14L118 9Q126 14 126 23L122 28Z" fill="#F29BB0"/><path d="M18 58H86V106H18Z" fill="#3E8EDE"/><path d="M30 58H74L66 92H38Z" fill="#DCE5EE"/><circle cx="52" cy="74" r="5" fill="#8A97A8"/><path d="M24 66V98M80 66V98" stroke-width="3"/><path d="M92 92Q108 78 118 92Q122 106 106 108Q96 108 100 98" fill="#EBB97F"/></g>
+</svg>

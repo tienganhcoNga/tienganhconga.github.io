@@ -1,0 +1,4 @@
+<!-- Cầu thang, mũi tên xanh đi lên -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="upstairs">
+<g stroke="#3b3550" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 118V98h24V78h24V58h24V38h34v80z" fill="#c9d3e6"/></g><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 70L62 22M36 18l27 3 2 27" stroke="#3b3550" stroke-width="17"/><path d="M14 70L62 22M36 18l27 3 2 27" stroke="#35b45b" stroke-width="10"/></g>
+</svg>

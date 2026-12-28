@@ -1,0 +1,2 @@
+<!-- Hình cầu có sáng tối. Dùng: i:sphere.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="sphere"><g stroke="#3B2F2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="64" cy="64" r="54" fill="#4F9BE0"/><path d="M100 24a54 54 0 1 1-74 78q66 0 74-78z" fill="#2B6CB0" stroke="none"/><ellipse cx="44" cy="42" rx="14" ry="10" fill="#fff" stroke="none" transform="rotate(-35 44 42)"/><circle cx="64" cy="64" r="54"/></g></svg>

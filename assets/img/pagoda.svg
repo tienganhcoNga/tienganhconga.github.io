@@ -1,0 +1,4 @@
+<!-- Ngôi chùa Việt mái cong hai tầng, cột đỏ, bậc thềm. Dùng: i:pagoda.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="pagoda">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M46 38H82V54H46Z" fill="#FFF3C4"/><path d="M24 38Q34 35 44 18H84Q94 35 104 38Q64 43 24 38Z" fill="#C4492F"/><path d="M28 72H100V104H28Z" fill="#FFF3C4"/><path d="M6 72Q20.5 69 35 52H93Q107.5 69 122 72Q64 77 6 72Z" fill="#C4492F"/><path d="M54 82H74V104H54Z" fill="#7A4A22"/><path d="M36 76V104M92 76V104" stroke="#C4492F" stroke-width="7"/><path d="M20 104H108V112H20ZM12 112H116V121H12Z" fill="#C9CED6"/></g>
+</svg>

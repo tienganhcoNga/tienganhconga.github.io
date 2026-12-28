@@ -1,7 +1,7 @@
 /* Kiểm tra dữ liệu Lớp 4 nâng cao: node assets/nang-cao/kiem-tra.js (chạy ở thư mục lop-hoc). Không nạp vào trang. */
 const fs = require("fs"), vm = require("vm"), path = require("path"), dir = __dirname;
 const ctx = { console, Math, Object, String, Set, Array }; ctx.window = ctx; vm.createContext(ctx);
-["toan.js", "doc.js", "ioe-np.js"].forEach(f => { const p = path.join(dir, f); if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx); });
+["toan.js", "doc.js", "ioe-np.js", "lop-5-khoa-hoc.js", "lop-5-my-thuat.js", "lop-5-am-nhac.js"].forEach(f => { const p = path.join(dir, f); if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx); });
 let bad = 0, n = 0; const say = (...a) => { if (bad++ < 40) console.log("LỖI", ...a); };
 const ev = s => eval(s.replace(/,/g, "").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-"));
 function check(id, x) {

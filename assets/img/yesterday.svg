@@ -1,0 +1,4 @@
+<!-- Tờ lịch hai ô ngày: ô trước được khoanh đỏ, mũi tên từ hôm nay quay ngược lại ô trước. Dùng: i:yesterday.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="yesterday">
+<g stroke="#1D2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="44" width="112" height="74" rx="8" fill="#fff"/><path d="M8 52Q8 44 16 44H112Q120 44 120 52V62H8Z" fill="#3E8EDE"/><path d="M64 62V118" stroke-width="3"/><path d="M30 38V50M98 38V50"/><circle cx="36" cy="90" r="17" fill="#FFD9D9" stroke="#EF4B4B" stroke-width="6"/><rect x="80" y="78" width="24" height="24" rx="4" fill="#DCE5EE" stroke-width="3"/></g><path d="M92 34Q64 2 40 24" fill="none" stroke="#EF4B4B" stroke-width="7" stroke-linecap="round"/><path d="M30 36L34 14L52 28Z" fill="#EF4B4B"/>
+</svg>

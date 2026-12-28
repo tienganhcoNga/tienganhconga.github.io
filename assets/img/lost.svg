@@ -1,0 +1,4 @@
+<!-- Bạn nhỏ bị lạc, cầm bản đồ, mặt lo lắng, trên đầu có dấu hỏi -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="lost">
+<g stroke="#3b3550" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M34 120V98q0-14 30-14t30 14v22z" fill="#5aa9dc"/><circle cx="64" cy="58" r="27" fill="#ffd9b8"/><path d="M37 56q0-28 27-28t27 28q-12-10-27-10T37 56z" fill="#4a2f22"/><path d="M34 94l20 6 20-6 20 6v24l-20-6-20 6-20-6z" fill="#fff3c4"/><path d="M54 100v24M74 94v24" fill="none" stroke-width="2.5"/><path d="M56 75q8-7 16 0M48 57l9-4M80 57l-9-4" fill="none"/></g><circle cx="54" cy="63" r="3" fill="#3b3550"/><circle cx="74" cy="63" r="3" fill="#3b3550"/><g fill="none" stroke="#ef5a4c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20q0-10 10-10t10 9q0 7-10 12M96 20q0-10 10-10t10 9q0 7-10 12"/><path d="M22 42v.1M106 42v.1"/></g>
+</svg>
