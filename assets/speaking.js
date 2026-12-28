@@ -395,7 +395,7 @@
       var u = D.units[id]; if (!u) return "";
       var isNew = r.fresh.indexOf(id) >= 0;
       return '<details class="sk-ug' + (isNew ? " new" : "") + '"' + (isNew ? " open" : "") + '><summary><span aria-hidden="true">' + u.ic + "</span> <b>" + esc(u.n) + "</b> " + esc(u.en) +
-        (isNew ? ' <span class="sk-new">NEW</span>' : "") + ' <span class="muted">· ' + u.w.length + "</span></summary>" +
+        (isNew ? ' <span class="sk-new">NEW</span>' : "") + ' <span class="muted">· ' + u.w.length + "</span>" + vi(u.vi, true) + "</summary>" +
         '<div class="sk-chips">' + u.w.map(function (w) {
           return '<button class="sk-chip" type="button" data-say="' + esc(w[1]) + '"><span class="ic" aria-hidden="true">' + icon(w[0]) + "</span>" + esc(w[1]) + vi(w[2], true) + "</button>";
         }).join("") + "</div></details>";

@@ -1,0 +1,2 @@
+<!-- Cầu thang, mũi tên đỏ chỉ lên trên. Dùng: "i:stairs-up.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="upstairs"><g stroke="#2A3550" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 118V98h28V74h28V50h28V26h28v92z" fill="#D9A566"/><path d="M8 98h28M36 74h28M64 50h28M92 26h28" stroke="#8A5527" stroke-width="7"/><path d="M8 74L52 30l-12-12h36v36L64 42 20 86z" fill="#E8413C" transform="translate(-4 -12)"/></g></svg>

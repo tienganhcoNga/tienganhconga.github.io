@@ -45,7 +45,7 @@
       Object.keys(g).forEach(function (id) {
         if (opt.only && (opt.only.test ? !opt.only.test(id) : opt.only.indexOf(id) < 0)) return;
         var u = g[id];
-        out[pre + id] = { n: u.n, en: u.en, ic: u.ic, w: copyW(u.w, short) };
+        out[pre + id] = { n: u.n, en: u.en, vi: u.vi, ic: u.ic, w: copyW(u.w, short) };
       });
       return out;
     },

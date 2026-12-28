@@ -460,7 +460,8 @@ a.btn{display:inline-block;color:inherit;text-decoration:none;margin:8px 6px 0 0
           <p class="gintro">Cho bé lớp 3, là bước đệm lên Lớp 4: bé <b>nói vì sao</b>, hỏi lại và kể câu chuyện dài hơn.</p>
           <div class="gcols">
             <div class="gbox"><h3>Có gì trong Lớp 3?</h3><ul>
-              <li><b>📚 Giáo án lớp 3</b>: 🗺️ Lộ trình · 📒 <i>Words I know</i> (ôn từ lớp dưới) · <b>Unit 1</b> · 🌍 <b>My World 1</b>: Tự nhiên và Xã hội bằng tiếng Anh (hô hấp). Các bài sau đang soạn tiếp.</li>
+              <li><b>📚 Giáo án lớp 3</b>: 🗺️ Lộ trình · 📒 <i>Words I know</i> · 📖 <i>All words</i> · <b>20 Unit</b>, mỗi Unit có nghe, nói, đọc, viết; sau mỗi 4 Unit có một bài 🎤 <b>Speaking</b>.</li>
+              <li><b>🌍 My World</b>: 16 chủ đề Tự nhiên và Xã hội bằng tiếng Anh.</li>
               <li>Mỗi Unit: khoảng 16 từ có câu ví dụ, trò chơi, Picture talk, 10 bài nói (mỗi bài 2 Level) và bước <b>🏠 Home</b> có tập viết từ, viết câu, hỏi – đáp.</li></ul></div>
             <div class="gbox"><h3>Mẹo</h3><ul>
               <li>Cho bé nói thuộc <b>Level 1</b> trước, tuần sau nói lại bài đó ở <b>Level 2</b>.</li>
@@ -588,19 +589,28 @@ const GRADES=[
    ['arts','Culture and art: Văn hóa & Nghệ thuật','🎨'],['festivals','Festivals: Lễ hội & Di sản','🏮'],['hello','Hello, Vietnam!: Hội thoại chào hỏi','👋'],['food','Yummy food: Hội thoại món ăn','🍜'],['trip','Around Vietnam: Hội thoại đi chơi','🧳'],['fun','Fun days: Hội thoại ngày vui','🏡'],['proud','Proud of Vietnam: Tự hào quê hương','🌾'],['world','Around the world: Vòng quanh thế giới','🌏'],['same','Same and different: Giống và khác','🔍'],['kind','Be kind: Tôn trọng & thân thiện','🤗'],['green','Our green Earth: Trái Đất xanh','🌱'],['vn-talk','Our Vietnam! Talk: 50 bài nói về Việt Nam','🎤'],['big','Big quiz: 10 câu ngẫu nhiên','⭐']]}]},
  /* Lớp 2, Lớp 3: danh sách Unit ở 🗺️ Lộ trình của trang */
  {id:'lop-2',ico:'✏️',name:'Lớp 2',c:'lacquer',note:'16 Unit · Ôn nói',lessons:[
-  {id:'giao-an',ic:'📚',name:'Giáo án lớp 2',en:'Lessons',file:'lop-2/giao-an-lop-2.html',answers:true,topics:[
+  {id:'giao-an',ic:'📚',name:'Giáo án lớp 2',en:'Lessons',file:'lop-2/giao-an-lop-2.html',answers:true,mix:1,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['known','📒 Words I know: ôn từ Lớp 1','📒'],
    ['u1','Unit 1: At my birthday party','🥳'],['u2','Unit 2: In the backyard','🏡'],['u3','Unit 3: At the seaside','🏖️'],['u4','Unit 4: In the countryside','🌄'],
    ['r1','Speaking 1: Review 1','🌈'],['u5','Unit 5: In the classroom','🏫'],['u6','Unit 6: On the farm','🚜'],['u7','Unit 7: In the kitchen','🍳'],
    ['u8','Unit 8: In the village','🏘️'],['r2','Speaking 2: Review 2','🌟'],['u9','Unit 9: In the grocery store','🛒'],['u10','Unit 10: At the zoo','🦓'],
    ['u11','Unit 11: In the playground','🛴'],['u12','Unit 12: At the cafe','🍰'],['r3','Speaking 3: Review 3','🎡'],['u13','Unit 13: In the math class','🧮'],
    ['u14','Unit 14: At home','🏠'],['u15','Unit 15: In the clothes shop','👚'],['u16','Unit 16: At the campsite','🏕️'],['r4','Speaking 4: Review 4','🎒']]}]},
- {id:'lop-3',ico:'📘',name:'Lớp 3',c:'plum',note:'1 Unit · My World 1 chủ đề · Ôn nói (đang soạn tiếp)',lessons:[
-  {id:'giao-an',ic:'📚',name:'Giáo án lớp 3',en:'Lessons',file:'lop-3/giao-an-lop-3.html',answers:true,topics:[
+ {id:'lop-3',ico:'📘',name:'Lớp 3',c:'plum',note:'20 Unit · My World 16 chủ đề · Ôn nói',lessons:[
+  {id:'giao-an',ic:'📚',name:'Giáo án lớp 3',en:'Lessons',file:'lop-3/giao-an-lop-3.html',answers:true,mix:1,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['known','📒 Words I know: ôn từ Lớp 1, Lớp 2','📒'],
-   ['u1','Unit 1: Hello','👋']]},
+   ['u1','Unit 1: Hello','👋'],['u2','Unit 2: Our names','📛'],['u3','Unit 3: Our friends','🧑‍🤝‍🧑'],['u4','Unit 4: Our bodies','🙆'],
+   ['r1','Speaking 1: Review 1','🌟'],['u5','Unit 5: My hobbies','🧩'],['u6','Unit 6: Our school','🏫'],['u7','Unit 7: Classroom instructions','🙋'],
+   ['u8','Unit 8: My school things','🎒'],['r2','Speaking 2: Review 2','🎩'],['u9','Unit 9: Colors','🎨'],['u10','Unit 10: Break Time Activities','🔔'],
+   ['u11','Unit 11: My Family','👨‍👩‍👧‍👦'],['u12','Unit 12: Jobs','💼'],['r3','Speaking 3: Review 3','🌈'],['u13','Unit 13: My house','🏡'],
+   ['u14','Unit 14: My bedroom','🛏️'],['u15','Unit 15: At the dining table','🍽️'],['u16','Unit 16: My pets','🐾'],['r4','Speaking 4: Review 4','🏠'],
+   ['u17','Unit 17: Our toys','🧸'],['u18','Unit 18: Playing and doing','🤹'],['u19','Unit 19: Outdoor activities','🏕️'],['u20','Unit 20: At the zoo','🦒'],
+   ['r5','Speaking 5: Review 5','🐅']]},
   {id:'my-world',ic:'🌍',name:'My World: Tự nhiên và Xã hội',en:'My World',file:'lop-3/giao-an-lop-3.html',answers:true,topics:[
-   ['world1','My World 1: How we breathe','💨']]}]},
+   ['world1','My World 1: How we breathe','💨'],['world2','My World 2: My heart and blood','❤️'],['world3','My World 3: Water in my body','💧'],['world4','My World 4: My clever brain','🧠'],
+   ['world5','My World 5: My big family','🌳'],['world6','My World 6: Stay safe','🚦'],['world7','My World 7: My school day','🏫'],['world8','My World 8: Where I live','🏙️'],
+   ['world9','My World 9: People at work','👩‍🌾'],['world10','My World 10: A clean world','♻️'],['world11','My World 11: Parts of a plant','🌿'],['world12','My World 12: Flowers and fruits','🌺'],
+   ['world13','My World 13: Small animals','🐞'],['world14','My World 14: Fish, birds and mammals','🐬'],['world15','My World 15: Sun, Earth and Moon','🌞'],['world16','My World 16: Our Earth','🌏']]}]},
  {id:'lop-4',ico:'🏫',name:'Lớp 4',c:'jade',note:'Từ vựng 20 Unit · Ôn nói · Ôn thi HK1 · Ôn thi IOE · Nâng cao',lessons:[
   {id:'units',ic:'📗',name:'Từ vựng & Lộ trình',en:'Units',file:'lop-4/units-lop-4.html',answers:false,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['tu-dien','📒 Tất cả từ vựng','📒'],['s','Starter: Hello again!','👋'],['u1','Unit 1: My friends','🌏'],['u2','Unit 2: Time and daily routines','⏰'],['u3','Unit 3: My week','📅'],
@@ -670,8 +680,10 @@ function groupOf(tid){
   if(/^sp-/.test(tid))return 'Toán, Khoa học, Chủ đề, Truyện';
   return '';
 }
-const grouped=l=>new Set(l.topics.map(t=>groupOf(t[0])).filter(Boolean)).size>1;
-const grpOf=(l,tid)=>grouped(l)?groupOf(tid):'';
+/* Giáo án xen Unit với Speaking (Lớp 2, Lớp 3): mỗi nhóm là 4 Unit và bài Speaking của nhóm đó */
+const mixGrp=(l,tid)=>{const m=tid.match(/^([ur])(\d+)$/);if(!m)return '';const k=m[1]==='r'?+m[2]:Math.ceil(m[2]/4);return 'Unit '+(4*k-3)+'–'+4*k;};
+const grouped=l=>!!l.mix||new Set(l.topics.map(t=>groupOf(t[0])).filter(Boolean)).size>1;
+const grpOf=(l,tid)=>l.mix?mixGrp(l,tid):grouped(l)?groupOf(tid):'';
 /* Hình + tên ngắn của một bài: "Stage 1 · Unit 1: Hello!" trong nhóm Stage 1 → <b>Unit 1</b> Hello! */
 function topicLabel(t,grp){
   let name=t[1],ic=t[2]||'';
@@ -710,7 +722,7 @@ function openSec(g,l){
   openSecs.add(g.id+'/'+l.id);
   if(grouped(l)){
     const here=cur&&cur.l===l?grpOf(l,cur.t):'';
-    const gn=here||l.topics.map(t=>groupOf(t[0])).find(Boolean);
+    const gn=here||l.topics.map(t=>grpOf(l,t[0])).find(Boolean);
     openGrps.add(g.id+'/'+l.id+'/'+gn);
   }
 }

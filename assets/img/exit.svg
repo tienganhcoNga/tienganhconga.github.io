@@ -1,0 +1,2 @@
+<!-- Biển lối thoát màu xanh: người chạy ra cửa. Dùng: "i:exit.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="exit"><rect x="4" y="22" width="120" height="84" rx="8" fill="#2E9E4F" stroke="#14532D" stroke-width="4"/><path d="M78 34h32v60H78z" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M54 52L42 72l14 8-6 16M42 72l-8 12H20M54 52l-16-2-8 10M54 52l8 12h12"/></g><circle cx="60" cy="38" r="8" fill="#fff"/></svg>

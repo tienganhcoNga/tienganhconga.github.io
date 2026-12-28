@@ -1,0 +1,2 @@
+<!-- Gọt bút chì màu đỏ đang gọt bút vàng, có vụn gỗ. Dùng: "i:sharpener.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="sharpener"><g stroke="#2A3550" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 50h48v24H4z" fill="#FFC83D"/><path d="M4 50h12v24H4z" fill="#F48FB1"/><path d="M50 34h62v56H50l8-28z" fill="#E8413C"/><path d="M68 44l36 8v16l-36 8z" fill="#D7DEE8"/><circle cx="86" cy="60" r="5" fill="#2A3550"/><path d="M72 92c-8 8-2 24 12 22s16-16 6-18-14 10-4 12" fill="#F3D3A2"/></g></svg>

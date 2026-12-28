@@ -1,0 +1,2 @@
+<!-- Chai nhựa trong màu xanh nhạt, nắp đỏ, nhãn trắng. Dùng: "i:plastic-bottle.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="plastic bottle"><g stroke="#1F5E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M54 22h20v12c0 8 16 12 16 26v52c0 6-4 10-10 10H48c-6 0-10-4-10-10V60c0-14 16-18 16-26z" fill="#B3E5FC"/><rect x="51" y="6" width="26" height="16" rx="3" fill="#E5484D"/><rect x="38" y="66" width="52" height="26" fill="#FFFFFF"/><path d="M48 104h32M50 52c2-4 6-6 8-8" fill="none"/></g></svg>

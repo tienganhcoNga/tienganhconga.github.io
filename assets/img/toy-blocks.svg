@@ -1,0 +1,2 @@
+<!-- Các khối gỗ xếp hình chồng lên nhau. Dùng: "i:toy-blocks.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="blocks"><g stroke="#3A2A20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="78" width="40" height="40" rx="3" fill="#E8413C"/><rect x="50" y="78" width="40" height="40" rx="3" fill="#2F9FD6"/><rect x="30" y="38" width="40" height="40" rx="3" fill="#4DAF50"/><path d="M50 6l22 32H28z" fill="#FFC83D"/><path d="M92 118V98c0-8 28-8 28 0v20z" fill="#F08A24"/></g></svg>

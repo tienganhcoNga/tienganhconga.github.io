@@ -1,0 +1,2 @@
+<!-- Trái Đất với đường xích đạo màu đỏ. Dùng: "i:equator.svg" (w12-16) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="equator"><g stroke="#4A3B33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="64" r="54" fill="#4FA8E8" /><path d="M31.6 37q27 -18.9 43.2 0q-5.4 27 -27 24.3q-16.2 0 -16.2 -24.3zM69.4 77.5q24.3 -10.8 32.4 2.7q-5.4 24.3 -24.3 27z" fill="#66BB6A" stroke-width="2"/><path d="M10 66c26 14 82 14 108 0" fill="none" stroke="#E53935" stroke-width="10"/></g></svg>

@@ -1,0 +1,2 @@
+<!-- Cầu thang, mũi tên xanh chỉ xuống dưới. Dùng: "i:stairs-down.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="downstairs"><g stroke="#2A3550" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 118V98h28V74h28V50h28V26h28v92z" fill="#D9A566"/><path d="M8 98h28M36 74h28M64 50h28M92 26h28" stroke="#8A5527" stroke-width="7"/><path d="M76 18L32 62l12 12H8V38l12 12L64 6z" fill="#2F7FD6"/></g></svg>

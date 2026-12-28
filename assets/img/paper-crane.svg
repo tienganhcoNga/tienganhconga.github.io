@@ -1,0 +1,2 @@
+<!-- Hạc giấy gấp origami màu hồng. Dùng: "i:paper-crane.svg" -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="paper crane"><g stroke="#2A3550" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 84L10 40l14 2z" fill="#F48FB1"/><path d="M84 84l34-56-20 14z" fill="#F48FB1"/><path d="M44 84L64 10l20 74z" fill="#FFC1D8"/><path d="M64 10l34 46-14 28z" fill="#EC5F93"/><path d="M34 72l30 46 32-50-32 20z" fill="#FFC1D8"/><path d="M64 88v30l32-50z" fill="#EC5F93"/></g></svg>
