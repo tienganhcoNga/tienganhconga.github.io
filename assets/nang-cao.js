@@ -1,0 +1,178 @@
+/* Lớp 4 nâng cao: các bước riêng của 2 trang lop-4/toan-nang-cao.html (Toán) và lop-4/doc-nang-cao.html (Đọc – viết).
+   speaking.js lo Listen, Play, Speak; file này thêm (qua SPEAK.extra = NangCao.steps):
+     💡 Learn     bài giảng từng bước              data.learn: [{ t, tv, pic?, s:[[câu, nghĩa]…] }]
+     📖 Read      bài đọc                          data.read:  { t, tv, l:[[hình, câu, nghĩa]…] }
+     ✏️ Practice  10 câu tự chấm. Toán: đề do máy sinh, bấm "New questions" là có đề mới (data.gen: [[hàm Level 1…],[hàm Level 2…]]);
+                  Đọc: câu viết sẵn, 2 phần (data.sets: [[tên, nghĩa, [câu…]]…])
+     📝 Write     viết đoạn văn có gợi ý           data.write: { t, tv, ask:[[câu hỏi, nghĩa]…], words:"…", model:[[câu, nghĩa]…] }
+   Dữ liệu: window.NC_DATA = { mã bài: {…} } trong assets/nang-cao/toan.js và doc.js.
+   Một câu hỏi: { q, v, pic?, o:[đáp án đúng, sai, sai…] (máy tự xáo) hoặc n: số phải gõ, u?: đơn vị, x: giải thích, xv: nghĩa }.
+   Kiểm tra mọi đề do máy sinh: node assets/nang-cao/kiem-tra.js */
+(function () {
+  "use strict";
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var vi = function (t) { return t ? '<span class="vi-t" lang="vi">' + esc(t) + "</span>" : ""; };
+  var SPK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+  var DATA = function () { return window.NC_DATA || {}; }, Q = null, CUR = null;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- giọng đọc: đổi ký hiệu toán thành lời ---------- */
+  function words(t) {
+    return String(t).replace(/<[^>]+>/g, "").replace(/(\d),(?=\d{3})/g, "$1").replace(/_{2,}/g, " what ").replace(/×/g, " times ").replace(/÷/g, " divided by ")
+      .replace(/\s[−–]\s/g, " minus ").replace(/\+/g, " plus ").replace(/=/g, " equals ").replace(/cm²/g, "square centimetres").replace(/(\d) cm\b/g, "$1 centimetres")
+      .replace(/(\d) mm\b/g, "$1 millimetres").replace(/(\d) km\b/g, "$1 kilometres").replace(/(\d) kg\b/g, "$1 kilograms").replace(/(\d) g\b/g, "$1 grams").replace(/(\d) m\b/g, "$1 metres")
+      .replace(/ > /g, " is greater than ").replace(/ < /g, " is less than ").replace(/1\/2/g, "one half").replace(/1\/3/g, "one third").replace(/1\/4/g, "one quarter").replace(/1\/(\d)/g, "one over $1");
+  }
+  var TOK = 0;
+  function speak(t, end) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(words(t)), sp = 1; try { sp = parseFloat(localStorage.getItem("lophoc.speed")) || 1; } catch (e) {}
+    u.lang = "en-US"; u.rate = 0.9 * sp; if (window.LopHocVoice) LopHocVoice.apply(u, 0);
+    if (end) u.onend = end;
+    window.__ncUtt = u; speechSynthesis.speak(u);
+  }
+  function unlight() { Array.prototype.forEach.call(document.querySelectorAll(".nc-ln.on"), function (e) { e.classList.remove("on"); }); }
+  function readAll(box) {
+    var L = Array.prototype.slice.call(box.querySelectorAll(".nc-ln")), id = TOK, i = 0;
+    (function next() {
+      if (id !== TOK) return; unlight(); var el = L[i++]; if (!el || !el.isConnected) return;
+      el.classList.add("on"); speak(el.getAttribute("data-say"), function () { setTimeout(next, 250); });
+    })();
+  }
+  document.addEventListener("lophoc:stop", function () { TOK++; unlight(); });
+
+  /* ---------- 💡 Learn, 📖 Read ---------- */
+  /* hình trong bài đọc: emoji, "i:<file>.svg" (assets/img/) hoặc "n:chữ" */
+  var IMG = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") + "img/";
+  function icon(s) { return s.indexOf("i:") === 0 ? '<img src="' + esc(IMG + s.slice(2)) + '" alt="" style="width:1.3em;height:1.3em">' : s.indexOf("n:") === 0 ? '<span class="sk-nb">' + esc(s.slice(2)) + "</span>" : s; }
+  function line(en, v, ic) {
+    return '<button type="button" class="nc-ln" data-nc="say" data-say="' + esc(en.replace(/<[^>]+>/g, "")) + '">' + (ic ? '<span class="nc-i" aria-hidden="true">' + icon(ic) + "</span>" : "") + "<span>" + en + vi(v) + "</span></button>";
+  }
+  function learnBody(d) {
+    return '<div class="nc-ex">' + d.learn.map(function (x, k) {
+      return '<section class="nc-card"><h4><span class="nc-no">' + (k + 1) + "</span><span>" + esc(x.t) + vi(x.tv) + "</span></h4>" + (x.pic ? '<div class="nc-pic">' + x.pic + "</div>" : "") +
+        x.s.map(function (s) { return line(s[0], s[1]); }).join("") + "</section>"; }).join("") + "</div>";
+  }
+  function readBody(d) {
+    return '<div class="nc-story"><div class="nc-st"><h4>' + esc(d.read.t) + vi(d.read.tv) + '</h4><button class="btn primary" type="button" data-nc="all" data-playall>▶ Listen to the story</button></div>' +
+      d.read.l.map(function (x) { return line(x[1], x[2], x[0]); }).join("") + "</div>";
+  }
+
+  /* ---------- ✏️ Practice ---------- */
+  function pracBody(d) {
+    start(d, 0);
+    return '<div class="nc-lv" role="group" aria-label="Level">' + (d.gen ? [["🌱 Level 1", "Mức 1: làm quen"], ["🌳 Level 2", "Mức 2: thử sức"]] : d.sets).map(function (x, i) {
+      return '<button type="button" class="nc-lb" data-nc="lv" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(x[0]) + vi(x[1]) + "</button>"; }).join("") +
+      '</div><div class="nc-q" id="ncQ">' + qView() + "</div>";
+  }
+  function start(d, lv) {
+    var L;
+    if (d.gen) { L = []; var G = d.gen[lv], seen = {}, i = 0, tries = 0;
+      while (L.length < 10 && tries++ < 300) { var x = G[i % G.length](), key = x.q + (x.pic || ""); if (seen[key]) { if (tries % 5 === 0) i++; continue; } seen[key] = 1; L.push(x); i++; }
+    } else L = d.sets[lv][2];
+    Q = { d: d, lv: lv, i: 0, res: [], miss: 0, done: false, L: L.map(function (x) { return { x: x, o: x.o ? shuffle(x.o.map(function (t, k) { return [t, k === 0]; })) : null }; }) };
+  }
+  function ot(o) { return Array.isArray(o) ? [o[0], o[1]] : [o, ""]; }
+  function qView() {
+    if (Q.i >= Q.L.length) {
+      var S = window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length, res: Q.res });
+      return '<div class="nc-end">' + S.html + '<button class="btn primary big" type="button" data-nc="again">' + (Q.d.gen ? "🎲 New questions" : "🔁 Try again") + "</button></div>";
+    }
+    var c = Q.L[Q.i], x = c.x;
+    return '<div class="nc-top"><span>Question ' + (Q.i + 1) + " of " + Q.L.length + vi("Câu " + (Q.i + 1) + " trên " + Q.L.length) + '</span></div>' +
+      (x.pic ? '<div class="nc-pic">' + x.pic + "</div>" : "") +
+      '<div class="nc-qt"><button class="say" type="button" data-nc="say" data-say="' + esc(x.q) + '" aria-label="Listen">' + SPK + "</button><p>" + esc(x.q) + vi(x.v) + "</p></div>" +
+      /* phần Từ và câu: nghĩa của lựa chọn chỉ hiện sau khi trả lời, để Song ngữ không lộ đáp án */
+      (c.o ? '<div class="nc-os' + (Q.d.sets && Q.lv ? " nc-hv" : "") + '">' + c.o.map(function (o, k) { var t = ot(o[0]); return '<button type="button" class="nc-o" data-nc="opt" data-k="' + k + '"><i>' + "ABCD"[k] + "</i><span>" + esc(t[0]) + vi(t[1]) + "</span></button>"; }).join("") + "</div>"
+        : '<form class="nc-f"><label><input id="ncIn" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Your answer">' + (x.u ? " <b>" + esc(x.u) + "</b>" : "") + '</label><button class="btn primary" type="submit">Check</button></form>') +
+      '<div class="nc-fb" id="ncFb" aria-live="polite"></div>';
+  }
+  function paint() { var b = document.getElementById("ncQ"); if (b) b.innerHTML = qView(); }
+  function feedback(ok, show) {
+    var x = Q.L[Q.i].x, b = document.getElementById("ncFb"); if (!b) return;
+    b.className = "nc-fb " + (ok ? "ok" : "no");
+    b.innerHTML = "<p><b>" + (ok ? "✅ Correct!" : show ? "📘 Let's look at the answer." : "🔁 Not quite. Try again!") + "</b>" + vi(ok ? "Đúng rồi!" : show ? "Cùng xem lời giải nhé." : "Chưa đúng, con thử lại nhé!") + "</p>" +
+      (ok || show ? "<p>" + esc(x.x) + vi(x.xv) + '</p><button class="btn primary" type="button" data-nc="next">Next ▶</button>' : "");
+    if (ok || show) { var hv = document.querySelector(".nc-hv"); if (hv) hv.classList.remove("nc-hv"); Q.done = true; Q.res[Q.i] = ok && !Q.miss; var n = b.querySelector("[data-nc=next]"); if (n) n.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- 📝 Write ---------- */
+  function writeKey() { return "lophoc.nc.write." + CUR; }
+  function writeBody(d) {
+    var w = d.write, old = ""; try { old = localStorage.getItem(writeKey()) || ""; } catch (e) {}
+    return '<div class="nc-wr"><h4>' + esc(w.t) + vi(w.tv) + '</h4><ul class="nc-ask">' + w.ask.map(function (a) { return "<li>" + esc(a[0]) + vi(a[1]) + "</li>"; }).join("") + "</ul>" +
+      '<p class="nc-wb">' + w.words.split(", ").map(function (x) { return '<span class="chip">' + esc(x) + "</span>"; }).join(" ") + "</p>" +
+      '<textarea id="ncText" rows="8" spellcheck="true" aria-label="Write here" placeholder="Write here…">' + esc(old) + "</textarea>" +
+      '<div class="nc-row"><button class="btn primary" type="button" data-nc="mine">🔊 Listen to my writing</button><button class="btn" type="button" data-nc="model" aria-expanded="false">👀 See an example</button></div>' +
+      '<div class="nc-story" id="ncModel" hidden>' + w.model.map(function (m) { return line(m[0], m[1]); }).join("") + "</div></div>";
+  }
+
+  document.addEventListener("input", function (e) { if (e.target.id === "ncText") try { localStorage.setItem(writeKey(), e.target.value); } catch (x) {} });
+  document.addEventListener("submit", function (e) {
+    if (!e.target.classList.contains("nc-f")) return; e.preventDefault(); if (!Q || Q.done) return;
+    var inp = document.getElementById("ncIn"), raw = inp.value.replace(/[\s.,]/g, ""); if (!/^\d+$/.test(raw)) { inp.focus(); return; }
+    var ok = +raw === Q.L[Q.i].x.n;
+    if (ok) { inp.disabled = true; inp.classList.add("right"); e.target.querySelector("button").hidden = true; feedback(true); }
+    else { Q.miss++; if (Q.miss >= 2) { inp.disabled = true; e.target.querySelector("button").hidden = true; } feedback(false, Q.miss >= 2); if (Q.miss < 2) inp.select(); }
+  });
+  /* bấm bất kỳ chỗ nào khác thì chuỗi đọc cả bài tự dừng */
+  document.addEventListener("click", function (e) { if (!e.target.closest("[data-nc=all]")) { TOK++; unlight(); } }, true);
+  window.addEventListener("hashchange", function () { TOK++; });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-nc]"); if (!b) return;
+    var a = b.getAttribute("data-nc");
+    if (a === "say") { if (b.classList.contains("nc-ln")) { b.classList.add("on"); speak(b.getAttribute("data-say"), function () { b.classList.remove("on"); }); } else speak(b.getAttribute("data-say")); }
+    else if (a === "all") { TOK++; readAll(b.closest(".nc-story")); }
+    else if (a === "lv" || a === "again") {
+      start(Q.d, a === "lv" ? +b.getAttribute("data-i") : Q.lv);
+      Array.prototype.forEach.call(document.querySelectorAll(".nc-lb"), function (x, i) { x.setAttribute("aria-pressed", String(i === Q.lv)); }); paint();
+    }
+    else if (a === "opt" && !Q.done) {
+      var o = Q.L[Q.i].o[+b.getAttribute("data-k")];
+      if (o[1]) { b.classList.add("right"); Array.prototype.forEach.call(document.querySelectorAll(".nc-o"), function (x) { x.disabled = true; }); feedback(true); }
+      else { Q.miss++; b.classList.add("wrong"); b.disabled = true; feedback(false); }
+    }
+    else if (a === "next") {
+      Q.i++; Q.miss = 0; Q.done = false; paint();
+      if (Q.i >= Q.L.length) { window.KID.mark("prac"); speak(window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length }).say); }
+      else { var i = document.getElementById("ncIn"); if (i) i.focus({ preventScroll: true }); }
+    }
+    else if (a === "mine") { var t = document.getElementById("ncText"); if (t.value.trim()) speak(t.value); else t.focus(); }
+    else if (a === "model") { var m = document.getElementById("ncModel"); m.hidden = !m.hidden; b.setAttribute("aria-expanded", String(!m.hidden)); }
+  });
+
+  var css = ".nc-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}" +
+    ".nc-card,.nc-story,.nc-q{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--bg)}" +
+    ".nc-q{max-width:760px}.nc-story{max-width:860px}" +
+    ".nc-card h4,.nc-story h4,.nc-wr h4{margin:0 0 10px;font-family:var(--f-display);font-size:1.3rem;line-height:1.25;display:flex;gap:10px;align-items:center}.nc-story h4,.nc-wr h4{display:block;margin:0}" +
+    ".nc-no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-size:1.05rem}" +
+    ".nc-st{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}" +
+    ".nc-ln{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:7px 10px;font-size:1.12rem;line-height:1.5;cursor:pointer}" +
+    ".nc-ln:hover,.nc-ln.on{background:var(--accent-soft)}.nc-ln b{color:var(--accent)}.nc-i{flex:none;font-size:1.5rem;line-height:1.2}" +
+    ".nc-pic{display:flex;justify-content:center;margin:4px 0 12px}.nc-pic svg{width:min(100%,280px);height:auto;max-height:230px}.nc-pic table{border-collapse:collapse;font-size:1.05rem}.nc-pic td,.nc-pic th{border:1px solid var(--line);padding:6px 14px;background:var(--surface)}" +
+    ".nc-lv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.nc-lb{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;cursor:pointer;min-height:46px}.nc-lb[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}" +
+    ".nc-top{font-weight:700;color:var(--muted);margin-bottom:10px}.nc-qt{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}.nc-qt p{flex:1;font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,3.2vw,1.5rem);line-height:1.35}" +
+    ".nc-os{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nc-o{display:flex;gap:12px;align-items:center;text-align:left;min-height:62px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:var(--surface);font-weight:700;font-size:1.12rem;line-height:1.3;cursor:pointer}" +
+    ".nc-o:hover:not(:disabled){border-color:var(--accent)}.nc-o i{flex:none;font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}" +
+    ".nc-o.right,#ncIn.right{border-color:var(--ok);background:var(--ok-soft)}.nc-o.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.65}.nc-o:disabled{cursor:default}" +
+    ".nc-f{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#ncIn{font:inherit;font-size:1.5rem;font-weight:800;width:7.5em;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}.nc-f .btn[hidden]{display:none}.nc-f b{font-size:1.2rem}.nc-f .btn{min-height:50px;font-size:1.1rem;padding:8px 22px}" +
+    "html.bi .nc-hv .vi-t{display:none}" +
+    ".nc-fb{border-radius:14px;margin-top:14px;font-size:1.08rem}.nc-fb.ok,.nc-fb.no{padding:12px 14px}.nc-fb.ok{background:var(--ok-soft)}.nc-fb.no{background:var(--gold-soft)}.nc-fb .btn{margin-top:10px;min-height:46px;font-size:1.05rem;padding:8px 20px}" +
+    ".nc-end{text-align:center;display:grid;gap:12px;justify-items:center;padding:12px}" +
+    ".nc-wr{max-width:860px;display:grid;gap:12px}.nc-ask{margin:0;padding-left:1.4em;font-size:1.1rem;display:grid;gap:4px}.nc-wb{display:flex;flex-wrap:wrap;gap:8px}.nc-wr textarea{font:inherit;font-size:1.15rem;line-height:1.7;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);resize:vertical}.nc-row{display:flex;flex-wrap:wrap;gap:10px}.nc-story[hidden]{display:none}" +
+    "html.bi .btn.primary .vi-t{color:inherit;opacity:.9}@media(max-width:560px){.nc-os{grid-template-columns:1fr}.nc-card,.nc-story,.nc-q{padding:12px}}";
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+  window.NangCao = {
+    steps: function (r) {
+      var d = DATA()[r.id]; CUR = r.id; if (!d) return [];
+      var out = [];
+      if (d.learn) out.push({ k: "learn", ic: "💡", t: "Learn", say: "Let's learn how to do it.", vi: "Xem cách làm từng bước, bấm vào câu để nghe", body: learnBody(d) });
+      if (d.read) out.push({ k: "read", ic: "📖", t: "Read", say: "Listen and read the story.", vi: "Nghe và đọc bài, bấm vào câu để nghe lại", body: readBody(d) });
+      if (d.gen || d.sets) out.push({ k: "prac", ic: "✏️", t: "Practice", say: "Now it's your turn. Take your time!", vi: "Đến lượt con làm bài, cứ từ từ nhé", body: pracBody(d) });
+      if (d.write) out.push({ k: "write", ic: "📝", t: "Write", say: "Now write your own paragraph.", vi: "Con tự viết một đoạn văn", body: writeBody(d) });
+      return out;
+    }
+  };
+})();

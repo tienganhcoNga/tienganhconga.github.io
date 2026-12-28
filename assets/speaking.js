@@ -849,12 +849,15 @@
     if (D.only) Object.keys(parts).forEach(function (k) { if (D.only.indexOf(k) < 0) parts[k] = null; });
     /* Không đưa nút 🏆 cuối bước (K.next END): cuối trang đã có nút "Bài sau →" ở .u-nav rồi,
        hai nút giống hệt nhau đứng sát nhau dễ khiến bé bấm nhầm qua bài khác (cô dặn 2026-12-05). */
-    STEP = KID.use(["words", "games", "talk", "home", "hwk", "rev"].filter(function (k) { return parts[k]; }).map(function (k) { return STEP_INFO[k]; }), STEP);
+    /* D.extra(r) → [{ k, ic, t, say, vi, body }]: bước riêng của trang (💡 Learn, 📖 Read, ✏️ Practice… ở Lớp 4 nâng cao, assets/nang-cao.js), đứng trước bước Speak */
+    var EX = D.extra ? D.extra(r) || [] : [];
+    EX.forEach(function (e) { parts[e.k] = { body: e.body }; STEP_INFO[e.k] = e; });
+    STEP = KID.use(["words", "games"].concat(EX.map(function (e) { return e.k; }), ["talk", "home", "hwk", "rev"]).filter(function (k) { return parts[k]; }).map(function (k) { return STEP_INFO[k]; }), STEP);
     return '<div class="u-head"><span class="u-ic" aria-hidden="true">' + r.ic + '</span><div><div class="u-n">' + esc(r.n) + " · " + esc(r.span) + "</div><h2>" + esc(r.title) + "</h2>" + vi(r.when) +
       /* các Unit của bài ôn: hàng icon nhỏ ngay dưới tên bài (bài chỉ một Unit thì không cần) */
       (r.units.length > 1 ? '<div class="sk-map" aria-label="Units">' + r.units.map(function (id) { var u = D.units[id]; return '<span class="' + (r.fresh.indexOf(id) >= 0 ? "new" : "") + '" title="' + esc(u.n + ": " + u.en) + '">' + u.ic + "</span>"; }).join("") + "</div>" : "") + "</div></div>" +
       KID.bar() +
-      KID.panel("words", parts.words) + KID.panel("games", parts.games) +
+      KID.panel("words", parts.words) + KID.panel("games", parts.games) + EX.map(function (e) { return KID.panel(e.k, parts[e.k]); }).join("") +
       /* mục chỉ có từ và trò chơi (tasks rỗng) thì không có phần bài nói */
       KID.panel("talk", r.tasks.length ? { cls: "sk-talk", body: '<div class="sk-tabs" role="tablist">' + r.tasks.map(function (t, k) {
         var T = TYPES[t.type];

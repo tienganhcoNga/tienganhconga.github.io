@@ -5,6 +5,8 @@
    pats: mẫu cho chữ có số thay đổi (vd. "77 words · Units 1–3"). */
 window.LOPHOC_VI = {
  pats: [
+  [/^Maths (\d+)$/, "Toán $1"],
+  [/^Reading (\d+)$/, "Đọc $1"],
   [/^(\d+) sentences?$/i, "$1 câu"],
   [/^Grade ([235]) · English Plan$/i, "Lớp $1 · Giáo án tiếng Anh"],
   [/^My English Year (\d)$/i, "Năm học tiếng Anh thứ $1 của em"],
@@ -6297,7 +6299,16 @@ Object.assign(window.LOPHOC_VI.dict, {
  "Longer stories, new words and lots of talking.": "Chuyện dài hơn, thêm từ mới và nói thật nhiều.",
  "Talk about your day, your friends and your world.": "Kể về một ngày của em, bạn bè và thế giới quanh em.",
  "Year 2": "Năm 2", "Year 3": "Năm 3",
- "The air goes into my ___.": "Không khí đi vào ___ của tớ.", "My World 1": "Thế giới quanh em 1", "How we breathe": "Hô hấp", "How We Breathe": "Hô hấp", "Lungs, fresh air, healthy habits": "Phổi, không khí trong lành, thói quen tốt"
+ "The air goes into my ___.": "Không khí đi vào ___ của tớ.", "My World 1": "Thế giới quanh em 1", "How we breathe": "Hô hấp", "How We Breathe": "Hô hấp", "Lungs, fresh air, healthy habits": "Phổi, không khí trong lành, thói quen tốt",
+ "beach": "bãi biển", "coins": "đồng xu", "dear": "thân mến", "friendly": "thân thiện", "kind": "tốt bụng", "like a drum": "như tiếng trống", "look after": "chăm sóc", "more crowded": "đông đúc hơn", "news": "tin tức", "noisier": "ồn ào hơn", "quieter": "yên tĩnh hơn", "shake": "run", "smile": "mỉm cười", "stairs": "cầu thang", "together": "cùng nhau", "visit": "đến thăm", "wide": "rộng",
+ "Maths Challenge": "Toán nâng cao", "Reading Challenge": "Đọc và viết nâng cao", "Grade 4 · Challenge": "Lớp 4 · Nâng cao", "Learn maths in English, one step at a time.": "Học Toán bằng tiếng Anh, từng bước một.",
+ "Read a story, think about it, then write your own.": "Đọc một câu chuyện, ngẫm nghĩ rồi tự viết bài của mình.", "Learn": "Học cách làm", "Read": "Đọc bài", "Practice": "Luyện tập",
+ "Write": "Viết", "New questions": "Đề mới", "Listen to the story": "Nghe cả bài", "Listen to my writing": "Nghe bài con viết",
+ "See an example": "Xem bài mẫu", "Numbers to 1,000": "Các số đến 1 000", "Times Tables and Division": "Bảng nhân, bảng chia", "Fractions and Leftovers": "Một phần mấy, chia có dư",
+ "Two-Step Problems": "Bài toán hai phép tính", "Shapes and Perimeter": "Hình học và chu vi", "Time and Calendar": "Thời gian, số La Mã", "Measuring and Money": "Đo lường và tiền",
+ "Numbers to 100,000": "Các số đến 100 000", "Area": "Diện tích", "Charts and Finding One": "Biểu đồ, rút về đơn vị", "Growing Up": "Lớn lên mỗi ngày",
+ "A Warm Home": "Mái ấm gia đình", "Off to School": "Tới trường", "Our Neighbourhood": "Xóm giềng", "My Hometown": "Quê hương",
+ "North, Central, South": "Bắc, Trung, Nam", "One Big Family": "Anh em một nhà", "City and Countryside": "Thành phố và làng quê"
 });
 
 /* Giáo án Lớp 5 (lop-5/) */

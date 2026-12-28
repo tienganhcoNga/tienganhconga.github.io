@@ -476,7 +476,9 @@ a.btn{display:inline-block;color:inherit;text-decoration:none;margin:8px 6px 0 0
               <li><b>🎤 Ôn tập nói</b>: nằm ngay trong Unit, bước 🌟 Review cuối Unit 3, 5, 7… 19, Big Show ở Unit 20; mỗi lần 5 kiểu bài nói.</li>
               <li><b>🏠 Bài tập về nhà</b>: nằm ngay trong từng Unit (Starter và Unit 1–20), bước <b>🏠 Home</b>. 12 dạng tự chấm: nghe, nhìn, nối, đánh vần, gõ từ, điền từ vào mẫu câu, xếp câu, hỏi – đáp…; có phiếu in.</li>
               <li><b>🔤 Tiếng Anh IOE</b>: từ vựng, ngữ pháp, ngày tháng, hội thoại, luyện đề, đề thi thử, tập chép, game ôn thêm.</li>
-              <li><b>🥁 Sử Việt IOE</b>: dòng thời gian, đoán nhân vật, địa danh, ngày lễ, mẹo nhớ, luyện đề 45 câu.</li></ul></div>
+              <li><b>🥁 Sử Việt IOE</b>: dòng thời gian, đoán nhân vật, địa danh, ngày lễ, mẹo nhớ, luyện đề 45 câu.</li>
+              <li><b>➗ Toán nâng cao</b> (không bắt buộc): 10 bài Toán bằng tiếng Anh, có bài giảng từng bước, đề luyện 2 mức do máy ra mới mỗi lần, bài nói.</li>
+              <li><b>📖 Đọc và viết nâng cao</b> (không bắt buộc): 8 bài đọc theo chủ điểm, câu hỏi hiểu bài, luyện từ và câu, tập viết đoạn văn, bài nói.</li></ul></div>
             <div class="gbox"><h3>Một tuần ở nhà gợi ý</h3><ul>
               <li><b>Sau buổi học trên lớp:</b> mở Unit vừa học, nghe lại từ và hội thoại, chơi 3 trò luyện từ.</li>
               <li><b>Các ngày sau:</b> vào bước <b>🏠 Home</b> của Unit đó, mỗi ngày 2–3 bài (khoảng 15 phút); bài <b>🙋 Ask and answer</b>: ba mẹ đọc câu hỏi, con trả lời cả câu.</li>
@@ -589,7 +591,7 @@ const GRADES=[
  {id:'lop-3',ico:'📘',name:'Lớp 3',c:'plum',note:'Tiếng Anh · Tự nhiên và Xã hội (đang soạn tiếp)',lessons:[
   {id:'giao-an',ic:'📚',name:'Giáo án lớp 3',en:'Lessons',file:'lop-3/giao-an-lop-3.html',answers:true,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['known','📒 Words I know: ôn từ Lớp 1, Lớp 2','📒'],['u1','Unit 1: Hello','👋'],['world1','My World 1: How we breathe','💨']]}]},
- {id:'lop-4',ico:'🏫',name:'Lớp 4',c:'jade',note:'Từ vựng 20 Unit · Ôn nói · Ôn thi HK1 · Ôn thi IOE',lessons:[
+ {id:'lop-4',ico:'🏫',name:'Lớp 4',c:'jade',note:'Từ vựng 20 Unit · Ôn nói · Ôn thi HK1 · Ôn thi IOE · Nâng cao',lessons:[
   {id:'units',ic:'📗',name:'Từ vựng & Lộ trình',en:'Units',file:'lop-4/units-lop-4.html',answers:false,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['tu-dien','📒 Tất cả từ vựng','📒'],['s','Starter: Hello again!','👋'],['u1','Unit 1: My friends','🌏'],['u2','Unit 2: Time and daily routines','⏰'],['u3','Unit 3: My week','📅'],
    ['u4','Unit 4: My birthday party','🎂'],['u5','Unit 5: Things we can do','🎸'],['u6','Unit 6: Our school facilities','🏫'],['u7','Unit 7: Our timetables','🗓️'],['u8','Unit 8: My favourite subjects','⭐'],
@@ -600,7 +602,11 @@ const GRADES=[
   {id:'tieng-anh',ic:'🔤',name:'Tiếng Anh IOE',en:'IOE English',file:'lop-4/tieng-anh-ioe.html',answers:true,topics:[
    ['vocab','Từ vựng','🔤'],['grammar','Ngữ pháp','🧩'],['dates','Ngày & tháng','📅'],['talk','Hội thoại','💬'],['practice','Luyện đề','✏️'],['exam','Đề thi thử','📝'],['copy','Tập chép','✍️'],['games','Game ôn thêm','🎮']]},
   {id:'su-viet',ic:'🥁',name:'Sử Việt IOE',en:'IOE History',file:'lop-4/su-viet-ioe.html',answers:true,topics:[
-   ['timeline','Dòng thời gian','🕰️'],['heroes','Đoán nhân vật','🦸'],['places','Địa danh','🏯'],['days','Ngày lễ','🎉'],['tips','Mẹo nhớ & từ vựng','💡'],['quiz','Luyện đề 45 câu','❓']]}]},
+   ['timeline','Dòng thời gian','🕰️'],['heroes','Đoán nhân vật','🦸'],['places','Địa danh','🏯'],['days','Ngày lễ','🎉'],['tips','Mẹo nhớ & từ vựng','💡'],['quiz','Luyện đề 45 câu','❓']]},
+  {id:'toan-nang-cao',ic:'➗',name:'Toán nâng cao',en:'Maths Challenge',file:'lop-4/toan-nang-cao.html',answers:true,topics:[
+   ['lo-trinh','🗺️ Lộ trình và cách học'],['m1','Maths 1: Numbers to 1,000','🔢'],['m2','Maths 2: Times Tables and Division','✖️'],['m3','Maths 3: Fractions and Leftovers','🍕'],['m4','Maths 4: Two-Step Problems','🧩'],['m5','Maths 5: Shapes and Perimeter','📐'],['m6','Maths 6: Time and Calendar','⏰'],['m7','Maths 7: Measuring and Money','⚖️'],['m8','Maths 8: Numbers to 100,000','💯'],['m9','Maths 9: Area','🟩'],['m10','Maths 10: Charts and Finding One','📊']]},
+  {id:'doc-nang-cao',ic:'📖',name:'Đọc và viết nâng cao',en:'Reading Challenge',file:'lop-4/doc-nang-cao.html',answers:true,topics:[
+   ['lo-trinh','🗺️ Lộ trình và cách học'],['t1','Reading 1: Growing Up','🌱'],['t2','Reading 2: A Warm Home','🏡'],['t3','Reading 3: Off to School','🎒'],['t4','Reading 4: Our Neighbourhood','🤝'],['t5','Reading 5: My Hometown','🌾'],['t6','Reading 6: North, Central, South','🗺️'],['t7','Reading 7: One Big Family','🏘️'],['t8','Reading 8: City and Countryside','🏙️']]}]},
  {id:'lop-5',ico:'🎓',name:'Lớp 5',c:'sky',note:'Tiếng Anh · Unit 1 (đang soạn tiếp)',lessons:[
   {id:'giao-an',ic:'📚',name:'Giáo án lớp 5',en:'Lessons',file:'lop-5/giao-an-lop-5.html',answers:true,topics:[
    ['lo-trinh','🗺️ Lộ trình cả năm'],['known','📒 Words I know: ôn từ Lớp 4','📒'],['u1','Unit 1: All about me','🙋']]}]},
