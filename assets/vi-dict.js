@@ -6,7 +6,7 @@
 window.LOPHOC_VI = {
  pats: [
   [/^(\d+) sentences?$/i, "$1 câu"],
-  [/^Grade ([23]) · English Plan$/i, "Lớp $1 · Giáo án tiếng Anh"],
+  [/^Grade ([235]) · English Plan$/i, "Lớp $1 · Giáo án tiếng Anh"],
   [/^My English Year (\d)$/i, "Năm học tiếng Anh thứ $1 của em"],
   [/^(\d+) words? · Units? (.+)$/i, "$1 từ · Unit $2"],
   [/^(\d+) words?$/i, "$1 từ"],
@@ -6298,4 +6298,11 @@ Object.assign(window.LOPHOC_VI.dict, {
  "Talk about your day, your friends and your world.": "Kể về một ngày của em, bạn bè và thế giới quanh em.",
  "Year 2": "Năm 2", "Year 3": "Năm 3",
  "The air goes into my ___.": "Không khí đi vào ___ của tớ.", "My World 1": "Thế giới quanh em 1", "How we breathe": "Hô hấp", "How We Breathe": "Hô hấp", "Lungs, fresh air, healthy habits": "Phổi, không khí trong lành, thói quen tốt"
+});
+
+/* Giáo án Lớp 5 (lop-5/) */
+Object.assign(window.LOPHOC_VI.dict, {
+ "Tell your story, share your ideas and dream big.": "Kể chuyện của em, nói ý kiến của em và ước mơ thật lớn.",
+ "Year 5": "Năm 5", "All about me": "Tất cả về em", "All About Me": "Tất cả về em", "Tell people who you are": "Giới thiệu mình với mọi người",
+ "Unit 1 · Tell people who you are": "Unit 1 · Giới thiệu mình với mọi người", "Can you tell me about yourself? – Sure! I live in ___.": "Cậu giới thiệu về mình được không? – Được chứ! Tớ sống ở ___."
 });

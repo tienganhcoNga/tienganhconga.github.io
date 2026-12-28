@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi" data-grade="lop-5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giáo án tiếng Anh lớp 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/course.css?v=20261215w">
+<script src="../assets/cta.js?v=20261216fx" defer></script>
+<link rel="stylesheet" href="../assets/speaking.css?v=20261228so">
+<style>:root{--accent:var(--sky);--accent-soft:var(--sky-soft)}html.bi .btn.primary .vi-t{color:inherit;opacity:.9}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Grade 5 · English Plan</div>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pLead"></p>
+  </header>
+</div>
+<nav class="nav" aria-label="Các bài"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
+<main class="wrap" id="view"></main>
+<div class="wrap"><footer><a href="../index.html">← Về trang chủ</a></footer></div>
+
+<script src="../assets/pos-art.js?v=20261127b"></script>
+<script src="../assets/vocab.js?v=20261128voc"></script>
+<script src="../assets/lop4-words.js?v=20261218class"></script>
+<script src="../assets/vocab/lop-5.js?v=20261229l5"></script>
+<script>
+/* Giáo án tiếng Anh lớp 5. Bài nói: thư mục giao-an-lop-5/ (xem SPEAK_TASKS trong assets/speaking.js). Từ vựng: assets/vocab/lop-5.js.
+   Mức: khó hơn Lớp 4. Bài học chỉ có tiếng Anh; tiếng Việt ở 🗺️ Lộ trình, 🔒 Cẩm nang và nút Song ngữ.
+   Thêm Unit: thêm từ vào file từ vựng, mẫu câu vào assets/vocab/lop-5-pat.js, file bài nói u2.js…, một dòng trong reviews, homework, và GRADES ở index.html. */
+/* 📒 Words I know: từ Lớp 4 (assets/lop4-words.js), thêm chữ p trước mã Unit để không trùng */
+var L4P={},L4K=[];Object.keys(L4.units).forEach(function(k){L4P["p4"+k]=L4.units[k];L4K.push("p4"+k);});
+window.SPEAK={taskDir:'giao-an-lop-5/', picTalk:true,
+ pageName:'Giáo án lớp 5',
+ title:"My English <span>Year 5</span>",
+ lead:"Tell your story, share your ideas and dream big.",
+ kid:'Nam', rate:0.93, waitWord:600, guideName:'Lộ trình', guideLock:true,
+ guideTitle:'Giáo án tiếng Anh lớp 5',
+ guideSub:'', guideTypes:false, cards:true, games:true, dropGames:["listen","look","fill","say"],
+ tableTitle:'Lịch học', tableHead:['Bài','Khi nào','Nội dung','Bài nói'],
+ hello:"Hello, everyone. My name is {name}. I'm ten years old.",
+ units:LopHocVocab.mix(LopHocVocab.units("lop-5"), L4P),
+ guide:"<h3>Khối này học gì?</h3><p>Lớp 5 nối tiếp Lớp 4 và chuẩn bị cho bé lên cấp hai: mỗi Unit khoảng 18 từ, câu dài hơn, bé kể chuyện đã xảy ra, nói dự định, nêu ý kiến và lý do. Mỗi Unit có 10 bài nói, mỗi bài 2 Level.</p><h3>Danh sách Unit</h3><p>✅ là Unit đã có bài, các Unit khác đang soạn. Dòng nghiêng là mẫu câu chính.</p><ol style=\"list-style:none;padding-left:0\"><li><b>Unit 1:</b> All about me · Tất cả về em ✅<br><i>Can you tell me about yourself? What's your favourite…?</i></li><li><b>Unit 2:</b> Our homes · Nhà của chúng mình<br><i>Do you live in…? What's your address?</i></li><li><b>Unit 3:</b> My foreign friends · Bạn bè nước ngoài<br><i>What nationality is she? What's he like?</i></li><li><b>Unit 4:</b> Our free-time activities · Thời gian rảnh<br><i>What do you like doing…? always, usually, often, sometimes</i></li><li><b>Unit 5:</b> My future job · Nghề nghiệp tương lai<br><i>What would you like to be? Because I'd like to…</i></li><li><b>Unit 6:</b> Our school rooms · Các phòng ở trường<br><i>Could you tell me the way to…? upstairs, downstairs</i></li><li><b>Unit 7:</b> Our favourite school activities · Hoạt động yêu thích ở trường<br><i>Why does he like…? Because he thinks it's…</i></li><li><b>Unit 8:</b> In our classroom · Trong lớp học<br><i>Where are the…? Whose… is this?</i></li><li><b>Unit 9:</b> Our outdoor activities · Hoạt động ngoài trời<br><i>Were you at…? What did you do yesterday?</i></li><li><b>Unit 10:</b> Our school trip · Chuyến tham quan<br><i>Did they go to…? What did they do there?</i></li><li><b>Unit 11:</b> Family time · Thời gian bên gia đình<br><i>Did you…? What did your family do in…?</i></li><li><b>Unit 12:</b> Our Tet holiday · Tết của chúng mình<br><i>Will you… for Tet? Where will you go?</i></li><li><b>Unit 13:</b> Our special days · Những ngày đặc biệt<br><i>What will you do on…? What food will you have?</i></li><li><b>Unit 14:</b> Staying healthy · Sống khỏe<br><i>How does she stay healthy? How often…?</i></li><li><b>Unit 15:</b> Our health · Sức khỏe<br><i>What's the matter? You should…</i></li><li><b>Unit 16:</b> Seasons and the weather · Mùa và thời tiết<br><i>How's the weather in…? What do you usually wear?</i></li><li><b>Unit 17:</b> Stories for children · Truyện thiếu nhi<br><i>Who are the main characters? How did he…?</i></li><li><b>Unit 18:</b> Means of transport · Phương tiện đi lại<br><i>Where do you want to visit? How can I get to…?</i></li><li><b>Unit 19:</b> Places of interest · Địa điểm tham quan<br><i>What do you think of…? How far is it from… to…?</i></li><li><b>Unit 20:</b> Our summer holidays · Kỳ nghỉ hè<br><i>What are you going to do this summer?</i></li></ol><h3>Học một Unit trong 2 tuần</h3><ol><li><b>Buổi 1:</b> 5 phút ôn 📒 Words I know, nghe 9 từ đầu, chơi 2 trò.</li><li><b>Buổi 2:</b> 9 từ còn lại, Picture talk, bé hỏi – cô đáp rồi đổi vai.</li><li><b>Buổi 3:</b> bài nói 1–3 ở Level 1 (chỉ có câu khẳng định).</li><li><b>Buổi 4:</b> bài hội thoại, đóng vai và đổi vai.</li><li><b>Buổi 5:</b> bé chọn 2 bài trong các bài 5–10, nói Level 1 rồi Level 2.</li><li><b>Buổi 6:</b> bé tự nói về mình không nhìn chữ, làm bước 🏠 Home.</li></ol>",
+ homework:{ key:"lophoc.hw.l5", maxWords:10,
+  /* 🙋 Ask and answer và câu thêm cho ✏️ Fill, 🧩 Make a sentence */
+  qa:function(g){ return {"v1":[["Can you tell me about yourself?","Sure! I'm ten, I'm in Class 5A and I love table tennis.","Cậu giới thiệu về mình được không?","Được chứ! Tớ mười tuổi, học lớp 5A và rất thích bóng bàn."],["Do you live in the city or in the countryside?","I live in the city, but my hometown is in the countryside.","Cậu sống ở thành phố hay nông thôn?","Tớ sống ở thành phố, nhưng quê tớ ở nông thôn."],["What's your favourite animal?","It's the dolphin, because it's clever and playful.","Con vật cậu thích nhất là gì?","Là cá heo, vì cá heo thông minh và tinh nghịch."],["Do you have a nickname?","No, I don't. What's yours?","Cậu có biệt danh không?","Không. Biệt danh của cậu là gì?"],["What are you good at?","I'm good at drawing, but I'm not very good at singing.","Cậu giỏi việc gì?","Tớ vẽ giỏi, nhưng hát thì không hay lắm."],["What's your dream?","I want to be a sea scientist and work with dolphins.","Ước mơ của cậu là gì?","Tớ muốn làm nhà khoa học biển và làm việc với cá heo."]]}[g]||[]; },
+  sentences:function(g){ return {"v1":[["My cousin lives in the countryside.","Em họ tớ sống ở nông thôn."],["Pink isn't my favourite colour.","Màu hồng không phải màu tớ thích nhất."],["Are you good at table tennis?","Cậu chơi bóng bàn có giỏi không?"],["I'm curious about how dolphins talk.","Tớ tò mò không biết cá heo nói chuyện thế nào."],["We have a lot in common.","Bọn mình có nhiều điểm chung."],["She wasn't confident, but she tried.","Bạn ấy không tự tin, nhưng bạn ấy vẫn thử."]]}[g]||[]; },
+  talk:{"v1":[["I like dolphins.","Me too! They're so clever. Why do you like them?"],["Ba mẹ cầm thìa làm micro, giả làm người dẫn chương trình phỏng vấn bé.","Good evening! Can you tell me about yourself?","Sure! My name is Nam, and I'm in Class 5A."],["Do you want to live in the city or in the countryside?","I want to live in the countryside because the air is fresh."],["Why does everyone like him?","Because he's cheerful, and he's good at telling jokes."],"nickname, hobby, good at, curious, have a lot in common: dùng khi cả nhà ăn cơm và kể về bạn mới của con"]}
+ },
+ reviews:[
+ {"id":"known","teach":true,"noHome":true,"n":"Words I know","ic":"📒","title":"Words I Know","span":"Words from last year · play a game every day","when":"Mỗi buổi 5 phút đầu: chơi 1 trò chơi ôn từ Lớp 4","units":L4K,"fresh":[],"noCards":true,"tasks":[]},
+ {"id":"u1","auto":0,"keepOrder":true,"n":"Unit 1","ic":"🙋","title":"All About Me","span":"Tell people who you are","when":"Tuần 1–2","units":["v1"],"fresh":["v1"],"tf":1,"tv":"be523e89","tl":[["show","My Hometown by the River"],["me","A Few of My Favourite Things"],["show","My Cousin and I"],["talk","The New Partner"],["show","The Nickname I Didn't Like"],["show","The Pink Football Boots"],["show","The Great Sandwich Mistake"],["show","The Dolphin and the Blue Hat"],["story","The Pink Crow"],["show","Can You Tell Me About Yourself?"]]}
+ ]};
+</script>
+<script src="../assets/pin.js?v=20261229l5"></script>
+<script src="../assets/bilingual.js?v=20261229l5b"></script>
+<script src="../assets/voice.js?v=20261127stop"></script>
+<script src="../assets/homework.js?v=20261215th6"></script>
+<script src="../assets/steps.js?v=20261202cheer"></script>
+<script src="../assets/mystery.js?v=20261202mbx"></script>
+<script src="../assets/word-games.js?v=20261216fx"></script>
+<script src="../assets/more-games.js?v=20261215pos"></script>
+<script src="../assets/scene-games.js?v=20261215fit"></script>
+<script src="../assets/vocab/lop-5-pat.js?v=20261229l5"></script>
+<script src="../assets/pictalk.js?v=20261215pl"></script>
+<script src="../assets/speaking.js?v=20261228so"></script>
+<script src="../assets/kidnav.js?v=20261128hero"></script>
+<script src="../assets/flags.js?v=20261205a"></script>
+</body>
+</html>
