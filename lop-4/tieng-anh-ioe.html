@@ -152,38 +152,42 @@ h3.sub{margin:30px 0 12px;font-size:1.4rem;color:var(--sky)}
 .score{font-weight:700;color:var(--sky)}
 
 /* Grammar */
-.preps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.prep{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
-.prep:hover{border-color:var(--sky)}
-.prep svg{width:100%;height:auto;display:block;background:var(--sky-soft);border-radius:10px;margin-bottom:6px}
-.prep b{font-family:var(--f-display);font-size:1.25rem;color:var(--lacquer)}
-.prep span{font-size:.88rem;color:var(--muted)}
-.d-box{fill:var(--gold-soft);stroke:var(--ink);stroke-width:1.6}
-.d-ball{fill:var(--lacquer);stroke:var(--ink);stroke-width:1.4}
-.d-ln{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round}
-.d-wood{fill:var(--jade);opacity:.75;stroke:var(--ink);stroke-width:1.4}
-
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.colcard{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:14px 16px;min-width:0}
-.colcard .big{font-family:var(--f-display);font-weight:800;font-size:2rem;color:var(--c);line-height:1}
-.colcard ul{margin:8px 0 0;padding-left:18px}
-.colcard li{margin:2px 0}
-.tenses{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.tense{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.tense .name{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
-.tense .form{background:var(--c-soft);border-radius:8px;padding:6px 10px;font-weight:600}
-.signals{display:flex;flex-wrap:wrap;gap:6px}
-.signals span{border:1px dashed var(--c);border-radius:999px;padding:0 10px;font-size:.88rem;font-weight:600}
-.tbl{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden;font-size:.95rem}
-.tbl th,.tbl td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{background:var(--sky-soft);font-family:var(--f-display);font-size:1rem}
-.tbl td:first-child{font-weight:700;color:var(--jade)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
-.traps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+/* 8 bài ngữ pháp: thanh bước chép từ course.css (trang này không nạp course.css) */
+#grammar{--accent:var(--sky);--accent-soft:var(--sky-soft)}
+#gTopics,nav.steps{scroll-margin-top:70px}
+#gTopics .chip{text-align:left;line-height:1.3;padding:8px 14px;border-radius:16px;min-height:44px}
+#gBox .block{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+#gBox .step-head{display:flex;margin-bottom:12px}
+#gBox .nc-card{min-width:0}
+#gBox .nc-pic svg{max-height:150px}
+.g-next{text-align:center;margin-top:18px}
+nav.steps{display:flex;align-items:center;margin:4px 0 18px;overflow-x:auto;padding:12px 4px 10px;scrollbar-width:none}
+nav.steps::-webkit-scrollbar{display:none}
+.stp{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:8px 4px;border:3px solid var(--line);background:var(--surface);border-radius:22px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.stp .e{font-size:2.2rem;line-height:1.1}
+.stp b{font-family:var(--f-display);font-size:.95rem;line-height:1.2}
+.stp .vi-t{white-space:nowrap;font-size:.68rem}
+.stp[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 4px 0 var(--accent);transform:translateY(-2px)}
+.stp .star{position:absolute;top:-12px;right:-8px;font-style:normal;font-size:1.35rem;display:none}
+.stp.is-done .star{display:block}
+.stp-line{flex:1 1 14px;min-width:10px;border-top:4px dotted var(--line)}
+.kstep{display:none}
+.kstep.on{display:block}
+.step-head{flex-wrap:wrap;align-items:center;gap:8px 10px}
+.step-head h3{display:flex;align-items:center;gap:6px;font-size:1.35rem;color:var(--accent)}
+.step-head .st-ic{font-size:1.7rem;line-height:1}
+.step-head .say{width:46px;height:46px}
+.step-head .say svg{width:24px;height:24px}
+.st-say{font-weight:700;color:var(--muted);flex:1 1 160px;min-width:0}
+.st-x{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.step-next{display:flex;justify-content:center;margin-top:22px}
+.go-next{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;font-size:1.25rem;padding:6px 24px;border-radius:999px;border:0;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:goNudge 1.8s ease-in-out infinite}
+.go-next span{font-size:1.5rem;line-height:1}
+@keyframes goNudge{50%{transform:translateX(7px)}}
+@media (max-width:560px){ .stp{width:62px;padding:6px 2px;border-radius:16px} .stp .e{font-size:1.7rem} .stp b{font-size:.78rem} .stp-line{min-width:6px} .go-next{font-size:1.15rem;padding:6px 20px} .step-head h3{font-size:1.2rem} .st-say{flex-basis:100%;order:3} .st-x{order:2} }
+@media (prefers-reduced-motion: reduce){ .go-next{animation:none} .stp[aria-current="true"]{transform:none} }
 .trap{background:var(--lacquer-soft);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .trap b{color:var(--lacquer)}
-.trap .ok{color:var(--ok);font-weight:700}
-.trap .no{color:var(--bad);text-decoration:line-through}
 
 /* Dates */
 .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
@@ -287,7 +291,6 @@ footer{margin:48px 0 40px;color:var(--muted);font-size:.85rem}
 
 @media (max-width:760px){
   .art{width:52px}
-  .cols3,.tenses{grid-template-columns:1fr}
   .dialogs{grid-template-columns:1fr}
 }
 
@@ -357,22 +360,10 @@ html.bi button .vi-t,html.bi a .vi-t{color:inherit;opacity:.8}html.bi .explain .
 
   <section id="grammar">
     <div class="sec-head"><h2>Grammar<span class="vi-t in" lang="vi">Ngữ pháp trọng tâm</span></h2>
-      <p class="muted">Prepositions in pictures, four tenses, questions and answers, and common IOE traps.<span class="vi-t" lang="vi">Giới từ vẽ thành tranh, 4 thì cần nhớ, bảng hỏi đáp và những bẫy IOE hay gặp.</span></p></div>
+      <p class="muted">Choose a topic. Learn first, then practice.<span class="vi-t" lang="vi">Chọn một bài. Xem bài giảng trước, rồi làm phần luyện tập.</span></p></div>
 
-    <h3 class="sub">Where is the ball?<span class="vi-t in" lang="vi">Giới từ chỉ vị trí: quả bóng ở đâu?</span></h3>
-    <div class="preps" id="preps"></div>
-
-    <h3 class="sub">AT · ON · IN for time<span class="vi-t in" lang="vi">AT · ON · IN chỉ thời gian</span></h3>
-    <div class="cols3" id="timePreps"></div>
-
-    <h3 class="sub">Four tenses to remember<span class="vi-t in" lang="vi">4 thì cần nhớ</span></h3>
-    <div class="tenses" id="tenses"></div>
-
-    <h3 class="sub">Common questions and answers<span class="vi-t in" lang="vi">Bảng hỏi – đáp hay ra thi</span></h3>
-    <div class="tbl-wrap"><table class="tbl" id="qaTable"><thead><tr><th>Topic<span class="vi-t in" lang="vi">Chủ điểm</span></th><th>Question<span class="vi-t in" lang="vi">Hỏi</span></th><th>Answer<span class="vi-t in" lang="vi">Đáp</span></th></tr></thead><tbody></tbody></table></div>
-
-    <h3 class="sub">IOE traps<span class="vi-t in" lang="vi">Bẫy IOE</span></h3>
-    <div class="traps" id="traps"></div>
+    <div class="chips" id="gTopics" role="group" aria-label="Grammar topics"></div>
+    <div id="gBox"></div>
   </section>
 
   <section id="dates">
@@ -444,8 +435,11 @@ html.bi button .vi-t,html.bi a .vi-t{color:inherit;opacity:.8}html.bi .explain .
   <footer>Tài liệu ôn thi IOE Tiếng Anh lớp 4. <a href="../index.html">← Home<span class="vi-t in" lang="vi">Về trang chủ</span></a></footer>
 </main>
 
-<script src="../assets/bilingual.js?v=20261229nc"></script>
+<script src="../assets/bilingual.js?v=20261229us"></script>
 <script src="../assets/pin.js?v=20261127e"></script>
+<script src="../assets/steps.js?v=20261202cheer"></script>
+<script src="../assets/nang-cao/ioe-np.js?v=5b930b3e"></script>
+<script src="../assets/nang-cao.js?v=fae17f52"></script>
 <script>
 (function(){
 "use strict";
@@ -476,7 +470,7 @@ function speak(text,opt){
   speechSynthesis.speak(u);
 }
 const sayBtn=(text,label)=>`<button class="say" type="button" data-say="${esc(text)}" aria-label="Listen: ${esc(label||text)}">${SPK}</button>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say);}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&!b.dataset.nc){e.stopPropagation();speak(b.dataset.say);}});
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').replace(/\s*([?.!,])\s*$/,'').trim();
@@ -629,77 +623,19 @@ $('#vQuiz').addEventListener('click',e=>{
 });
 
 /* ---------- Grammar ---------- */
-const PREPS=[
- ['in','ở trong','The ball is in the box.'],['on','ở trên (sát mặt)','The ball is on the box.'],['under','ở dưới','The ball is under the table.'],['behind','ở phía sau','The ball is behind the box.'],
- ['next to','ở sát bên cạnh','The ball is next to the box.'],['near','ở gần (không sát bằng next to)','The ball is near the box.'],['between … and …','ở giữa hai vật','The ball is between the red box and the blue box.'],['in front of','ở phía trước (nhớ chữ "of")','The ball is in front of the box.']];
-function prepSVG(k){
-  const box=(x,w)=>`<rect class="d-box" x="${x}" y="50" width="${w}" height="45" rx="3"/><path class="d-ln" d="M${x} 50 l-8 -10 M${x+w} 50 l8 -10"/>`;
-  const ball=(x,y,r=12)=>`<circle class="d-ball" cx="${x}" cy="${y}" r="${r}"/><path class="d-ln" d="M${x-r+3} ${y-3} q${r-3} 8 ${2*r-6} 0" stroke-width="1"/>`;
-  const ground='<path class="d-ln" d="M6 96 H154" opacity=".5"/>';
-  let s='';
-  switch(k){
-   case 'in': s=box(55,50).replace('d-box','d-box')+ball(80,62)+`<rect class="d-box" x="55" y="66" width="50" height="29" rx="3"/>`;break;
-   case 'on': s=box(55,50)+ball(80,37);break;
-   case 'under': s=`<rect class="d-wood" x="35" y="40" width="90" height="9" rx="2"/><rect class="d-wood" x="42" y="49" width="7" height="46"/><rect class="d-wood" x="111" y="49" width="7" height="46"/>`+ball(80,83);break;
-   case 'behind': s=ball(96,46)+box(55,50);break;
-   case 'next to': s=box(45,50)+ball(108,83);break;
-   case 'near': s=box(30,50)+ball(132,83);break;
-   case 'between … and …': s=`<rect class="d-box" x="14" y="55" width="42" height="40" rx="3" style="fill:var(--lacquer-soft)"/><rect class="d-box" x="104" y="55" width="42" height="40" rx="3" style="fill:var(--sky-soft)"/>`+ball(80,83);break;
-   case 'in front of': s=box(55,50)+ball(80,88,14);break;
-  }
-  return `<svg viewBox="0 0 160 106" aria-hidden="true">${ground}${s}</svg>`;
+/* 8 bài, trình bày như Toán nâng cao: dữ liệu ở assets/nang-cao/ioe-np.js, máy chạy assets/nang-cao.js + steps.js */
+const GTOPICS=[['np1','📦','Where is it?','Vị trí'],['np2','⏰','At, on, in','Thời gian, nơi chốn'],['np3','🔁','Present simple','Hiện tại đơn'],['np4','🏃','Present continuous','Hiện tại tiếp diễn'],
+ ['np5','⏪','Past simple','Quá khứ đơn'],['np6','🔮','Be going to','Tương lai gần'],['np7','💬','Questions and answers','Hỏi và đáp'],['np8','⚠️','IOE traps','Bẫy IOE']];
+let gCur=0;
+KID.setup({store:'lophoc.ioe.steps',id:()=>GTOPICS[gCur][0],stop:()=>{if(hasSpeech)speechSynthesis.cancel();},say:t=>speak(t)});
+function renderGrammar(){
+  $('#gTopics').innerHTML=GTOPICS.map(([id,ic,en,vi],i)=>`<button class="chip" type="button" data-gt="${i}" aria-pressed="${i===gCur}">${ic} ${T((i+1)+'. '+en,vi,1)}</button>`).join('');
+  const st=NangCao.steps({id:GTOPICS[gCur][0]});KID.use(st,'learn');
+  const n=GTOPICS[gCur+1];
+  $('#gBox').innerHTML=KID.bar()+st.map(x=>KID.panel(x.k,{body:x.body+(x.k==='prac'&&n?`<p class="g-next"><button class="btn" type="button" data-gt="${gCur+1}">Next topic: ${n[1]} ${T(n[2],n[3])} ▶</button></p>`:'')})).join('');
 }
-$('#preps').innerHTML=PREPS.map(([k,vi,sen])=>`<button class="prep" type="button" data-say="${esc(sen)}">${prepSVG(k)}<b>${esc(k)}</b><span>${esc(vi)}</span><span class="en">${esc(sen)}</span></button>`).join('');
-
-const TIMEP=[
- {p:'AT',c:'--lacquer',use:'Giờ, ban đêm, dịp lễ, giờ ra chơi, nơi chốn quen thuộc',ex:["at 7 o'clock","at six thirty",'at night','at Christmas / at Tet','at break time','at home / at school','be good at drawing']},
- {p:'ON',c:'--gold',use:'Thứ, ngày cụ thể (có ngày + tháng), ngày lễ có chữ Day',ex:['on Monday / on Mondays','on May 5th','on the second of September','on Christmas Day',"on Children's Day",'on a farm (nông trại)']},
- {p:'IN',c:'--sky',use:'Tháng, năm, mùa, buổi trong ngày, trong một nơi',ex:['in May','in 2024','in summer','in the morning / afternoon / evening','in a hospital / in a factory','in the north of Vietnam']}];
-$('#timePreps').innerHTML=TIMEP.map(t=>`<div class="colcard" style="--c:var(${t.c})"><div class="big">${t.p}</div><p class="muted">${esc(t.use)}</p><ul>${t.ex.map(x=>`<li><span class="en">${esc(x)}</span></li>`).join('')}</ul></div>`).join('')+
- `<div class="colcard" style="--c:var(--jade);grid-column:1/-1"><b>Cụm từ cần thuộc lòng:</b> <span class="en">listen to (music / the teacher)</span> · <span class="en">look at (the board)</span> · <span class="en">work at / in (a hospital)</span> · <span class="en">stand up / sit down</span> · <span class="en">borrow sth from sb</span> (mượn của ai) · <span class="en">lend sth to sb</span> (cho ai mượn)</div>`;
-
-const TENSES=[
- {n:'Hiện tại đơn',en:'Present Simple',c:'--jade',use:'Thói quen, việc lặp lại, sự thật.',form:'I / You / We / They + V · He / She / It + V-s/es',sig:['every day','usually','often','on Mondays','at the weekend'],ex:['He gets up at six o\'clock every morning.','My sister usually goes to school at 6:45 a.m.'],trap:'He / She + động từ thêm s: gets, goes, teaches. Có does / doesn\'t thì động từ về nguyên mẫu.'},
- {n:'Hiện tại tiếp diễn',en:'Present Continuous',c:'--sky',use:'Việc đang xảy ra lúc nói.',form:'am / is / are + V-ing',sig:['Look!','Listen!','Be quiet!','now','right now','at the moment'],ex:['What is she doing? – She\'s flying a kite.','Look! The boys are running in the schoolyard.'],trap:'Gấp đôi phụ âm: run → running, swim → swimming. Bỏ e: ride → riding, dance → dancing.'},
- {n:'Quá khứ đơn',en:'Past Simple',c:'--lacquer',use:'Việc đã xảy ra và kết thúc.',form:'was / were · V-ed · động từ bất quy tắc',sig:['yesterday','last Sunday','last summer','two days ago','ten years ago'],ex:['Where were you yesterday? – I was at the zoo.','We went to the zoo and saw many tigers.'],trap:'I / He / She / It → was. You / We / They → were. go → went, see → saw, have → had, eat → ate, drink → drank, draw → drew, buy → bought.'},
- {n:'Tương lai gần',en:'Be going to',c:'--gold',use:'Kế hoạch, dự định.',form:'am / is / are + going to + V',sig:['this summer','this weekend','next week','tomorrow'],ex:['What are you going to do this summer?','I am going to visit Ha Long Bay this summer.'],trap:'Sau going to là động từ nguyên mẫu: going to have (không phải having).'}];
-$('#tenses').innerHTML=TENSES.map(t=>`<div class="tense" style="--c:var(${t.c});--c-soft:var(${t.c}-soft)"><div class="name"><h3>${t.n}</h3><span class="en">${t.en}</span></div>
- <p>${esc(t.use)}</p><div class="form">${esc(t.form)}</div><div class="signals">${t.sig.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
- ${t.ex.map(x=>`<div class="line">${sayBtn(x)}<div class="t en">${esc(x)}</div></div>`).join('')}<p class="muted" style="font-size:.9rem">⚠️ ${esc(t.trap)}</p></div>`).join('');
-
-const QA=[
- ['Quốc gia','Where are you from?<br>What nationality are you?',"I'm from + nước<br>I'm + quốc tịch","I'm from Japan. / I'm Japanese."],
- ['Thứ','What day is it today?',"It's + thứ","It's Monday."],
- ['Ngày tháng','What is the date today?<br>What date is it today?',"It's the + số thứ tự + of + tháng","It's the 5th of October."],
- ['Sinh nhật',"When's your birthday?","It's in + tháng<br>It's on the + ngày + of + tháng","It's in August. / It's on the 7th of August."],
- ['Trường lớp',"What's the name of your school?<br>Where is your school?<br>Which class are you in?","My school is …<br>It's in / on + đường<br>I'm in class …","It's on Tran Hung Dao Street. / I'm in class 4A."],
- ['Môn học','What subjects do you have today?<br>When do you have English?','I have + môn<br>I have it on + thứ','I have Maths, English and Art.'],
- ['Sở thích','What do you like doing?<br>What is his hobby?','I like + V-ing<br>His hobby is + V-ing','I like cooking. / His hobby is playing football.'],
- ['Khả năng','What can you do?<br>Can you + V?',"I can + V<br>Yes, I can. / No, I can't.","Can you play the piano? – No, I can't."],
- ['Giờ giấc','What time is it?<br>What time do you get up?',"It's + giờ<br>I get up at + giờ","It's half past seven. / I get up at six o'clock."],
- ['Nghề nghiệp','What does your father do?<br>Where does a doctor work?','He is a + nghề<br>A doctor works in a hospital','A farmer works on a farm.'],
- ['Đồ ăn',"What's your favourite food?<br>Would you like some …?",'My favourite food is …<br>Yes, please. / No, thanks.','Would you like some bread? – Yes, please.'],
- ['Ngoại hình','What does he look like?<br>Who is taller, A or B?','He is tall and slim.<br>A is taller than B.','Nam is taller than Tony.'],
- ['Vị trí','Where is the + nơi?',"It's + giới từ + nơi","Where is the bookshop? – It's next to the pharmacy."],
- ['Giá tiền','How much is the + vật số ít?<br>How much are the + vật số nhiều?',"It's + giá<br>They're + giá","How much is this jumper? – It's 100,000 VND."],
- ['Quá khứ','Where were you yesterday?<br>What did you do?','I was at + nơi<br>I + V-ed / bất quy tắc','I was at the zoo. / I went to the zoo.'],
- ['Dự định','What are you going to do this summer?',"I'm going to + V","I'm going to visit Da Nang."]];
-$('#qaTable tbody').innerHTML=QA.map(([t,q,a,ex])=>`<tr><td>${t}</td><td><span class="en">${q}</span></td><td>${a}<br><small class="muted">VD: ${esc(ex)}</small></td></tr>`).join('');
-
-const TRAPS=[
- ['Tên nước ≠ quốc tịch','He is from <span class="ok">Japan</span>. He is <span class="ok">Japanese</span>.','<span class="no">I am from Japanese.</span>'],
- ['Nhạc cụ có THE, thể thao không có','play <span class="ok">the</span> piano, play <span class="ok">the</span> guitar · play football','<span class="no">play the football</span>'],
- ['Nông trại dùng ON','A farmer works <span class="ok">on</span> a farm.','<span class="no">in a farm</span>'],
- ['Was / Were','I / He / She <span class="ok">was</span> · You / We / They <span class="ok">were</span>','<span class="no">They was at home.</span>'],
- ['He / She thêm s','He <span class="ok">gets</span> up at six. She <span class="ok">teaches</span> English.','<span class="no">He get up …</span>'],
- ['Có does / can thì động từ giữ nguyên','Does he <span class="ok">go</span>? · She can <span class="ok">dance</span>.','<span class="no">Does he goes? · can drives</span>'],
- ['Không dùng is + like','She <span class="ok">likes</span> swimming.','<span class="no">She is like swimming.</span>'],
- ['Ngày + tháng dùng ON, chỉ tháng dùng IN','<span class="ok">on</span> the tenth of December · <span class="ok">in</span> November','<span class="no">in the fifth of May</span>'],
- ['Giờ dùng AT, ban đêm cũng AT','<span class="ok">at</span> six o\'clock · <span class="ok">at</span> night · <span class="ok">in</span> the morning','<span class="no">in night</span>'],
- ['An trước nguyên âm','<span class="ok">an</span> hour · <span class="ok">an</span> office · <span class="ok">an</span> apple','<span class="no">a hour</span>'],
- ['Wednesday có chữ d','We<span class="ok">d</span>nesday · Fe<span class="ok">b</span>ruary · Thursday','<span class="no">Wenesday</span>'],
- ['Borrow / Lend','<span class="ok">borrow</span> from = mượn của ai · <span class="ok">lend</span> to = cho ai mượn','Can I borrow your book? · Can you lend me your pen?']];
-$('#traps').innerHTML=TRAPS.map(([h,ok,no])=>`<div class="trap"><b>${h}</b><span>✔ ${ok}</span><span>✘ ${no}</span></div>`).join('');
+$('#grammar').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(!b)return;if(hasSpeech)speechSynthesis.cancel();gCur=+b.dataset.gt;renderGrammar();if(b.closest('#gBox'))$('#gTopics').scrollIntoView({block:'start'});});
+renderGrammar();
 
 /* ---------- Dates ---------- */
 const DAYS=[['Monday','Mon.','/ˈmʌn.deɪ/','Thứ Hai','Dễ nhầm với Money'],['Tuesday','Tue.','/ˈtjuːz.deɪ/','Thứ Ba','Hay nhầm với Thursday'],['Wednesday','Wed.','/ˈwenz.deɪ/','Thứ Tư','Khó nhất: hay thiếu chữ "d"'],['Thursday','Thu.','/ˈθɜːz.deɪ/','Thứ Năm','Chú ý âm "th"'],['Friday','Fri.','/ˈfraɪ.deɪ/','Thứ Sáu',''],['Saturday','Sat.','/ˈsæt.ə.deɪ/','Thứ Bảy',''],['Sunday','Sun.','/ˈsʌn.deɪ/','Chủ nhật','']];
@@ -792,73 +728,73 @@ const ORDER=[
  [['monkeys','because','like','are','funny','they','I','.'],['I like monkeys because they are funny.']],
  [['works','hospital','in','a','nurse','A','big','.'],['A nurse works in a big hospital.']]];
 const MCQ=[
- ['My birthday is ___ the tenth of December.',['in','on','at','to'],1,'Có ngày + tháng → dùng on.'],
- ['Can your little sister ride a bike? – No, she ___.',['can',"isn't","can't","doesn't"],2,"Hỏi bằng Can thì trả lời bằng can / can't."],
- ['Tony is from Sydney. He is ___.',['England','America','Australian','Australia'],2,'Sau "He is" là quốc tịch: Australian.'],
- ['He ___ up at six o\'clock every morning.',['get','gets','getting','to get'],1,'Chủ ngữ He, hiện tại đơn → động từ thêm s.'],
- ['Where ___ you yesterday, Linda? – I was at home.',['was','were','are','is'],1,'You + quá khứ → were.'],
- ['Where ___ you and your classmates yesterday morning?',['was','were','are'],1,'Nhiều người + yesterday → were.'],
- ['Our school festival is ___ November.',['in','on','at'],0,'Chỉ có tháng → in.'],
- ['His birthday party is ___ the second of December.',['in','on','at'],1,'Có ngày + tháng → on.'],
- ['Can your brother play ___ guitar?',['a','the','an'],1,'Nhạc cụ đi với the.'],
- ['Nam ___ a Technology lesson at the moment.',['has','had','is having'],2,'"at the moment" → hiện tại tiếp diễn.'],
- ['Fish and vegetables ___ delicious and healthy.',['is','are','was'],1,'Hai thứ (số nhiều) → are.'],
- ['Last year, he ___ short, but now he is very tall.',['is','was','were'],1,'Last year + He → was.'],
- ['The bakery is ___ to the bookshop.',['next','between','opposite'],0,'Cụm "next to" = bên cạnh.'],
- ['How much ___ this yellow skirt over there?',['is','are','was'],0,'"this skirt" số ít → is.'],
- ['What did you ___ at the zoo last Sunday?',['see','saw','seeing'],0,'Đã có did → động từ nguyên mẫu.'],
- ['A hardworking farmer works ___ a large farm.',['in','on','at'],1,'Nông trại dùng on: on a farm.'],
- ['My brother wants to learn how to ___.',['skate','skating','skates'],0,'Sau how to → động từ nguyên mẫu.'],
- ['Look! That boy is ___ after the bus.',['runing','running','runs'],1,'run → running (gấp đôi n).'],
- ["She doesn't ___ beef and noodles.",['likes','liking','like'],2,"Đã có doesn't → động từ nguyên mẫu."],
- ['We are going to ___ a big party next weekend.',['have','having','has'],0,'be going to + động từ nguyên mẫu.'],
- ['Where ___ you last night?',['was','were','did'],1,'You → were.'],
- ['Where were you last night? – I ___ at home.',['am','was','were'],1,'I + quá khứ → was.'],
- ['Which month has 31 days?',['June','September','October','November'],2,'Mẹo nắm tay: October là khớp nhô lên.'],
- ['Which is the third month of the year?',['January','March','May','April'],1,'Tháng thứ ba là March.'],
- ['Does April have 31 days?',["Yes, it does.","No, it doesn't.","Yes, it is.","No, it isn't."],1,'April có 30 ngày. Hỏi bằng Does thì trả lời bằng does / doesn\'t.'],
- ['Where does a farmer work?',['in a school','on a farm','in a factory','in a hospital'],1,'A farmer works on a farm.'],
- ['How many days are there in a week?',['There are 5 days.','There are 7 days.','There are 24 days.','There are 31 days.'],1,'Một tuần có 7 ngày.']];
+ ['My birthday is ___ the tenth of December.',['in','on','at','to'],1,["There is a date and a month, so use on.",'Có ngày + tháng → dùng on.']],
+ ['Can your little sister ride a bike? – No, she ___.',['can',"isn't","can't","doesn't"],2,["A question with can needs an answer with can or can't.","Hỏi bằng Can thì trả lời bằng can / can't."]],
+ ['Tony is from Sydney. He is ___.',['England','America','Australian','Australia'],2,["After \"He is\", say the nationality: Australian.",'Sau "He is" là quốc tịch: Australian.']],
+ ['He ___ up at six o\'clock every morning.',['get','gets','getting','to get'],1,["He needs a verb with s in the present simple.",'Chủ ngữ He, hiện tại đơn → động từ thêm s.']],
+ ['Where ___ you yesterday, Linda? – I was at home.',['was','were','are','is'],1,["You goes with were in the past.",'You + quá khứ → were.']],
+ ['Where ___ you and your classmates yesterday morning?',['was','were','are'],1,["You and your classmates are many people, so use were.",'Nhiều người + yesterday → were.']],
+ ['Our school festival is ___ November.',['in','on','at'],0,["There is only a month, so use in.",'Chỉ có tháng → in.']],
+ ['His birthday party is ___ the second of December.',['in','on','at'],1,["There is a date and a month, so use on.",'Có ngày + tháng → on.']],
+ ['Can your brother play ___ guitar?',['a','the','an'],1,["Musical instruments need the.",'Nhạc cụ đi với the.']],
+ ['Nam ___ a Technology lesson at the moment.',['has','had','is having'],2,["\"At the moment\" means now, so use the present continuous.",'"at the moment" → hiện tại tiếp diễn.']],
+ ['Fish and vegetables ___ delicious and healthy.',['is','are','was'],1,["Two things are plural, so use are.",'Hai thứ (số nhiều) → are.']],
+ ['Last year, he ___ short, but now he is very tall.',['is','was','were'],1,["\"Last year\" is in the past, and he goes with was.",'Last year + He → was.']],
+ ['The bakery is ___ to the bookshop.',['next','between','opposite'],0,["The words go together: next to.",'Cụm "next to" = bên cạnh.']],
+ ['How much ___ this yellow skirt over there?',['is','are','was'],0,["\"This skirt\" is one thing, so use is.",'"this skirt" số ít → is.']],
+ ['What did you ___ at the zoo last Sunday?',['see','saw','seeing'],0,["After did, use the plain verb.",'Đã có did → động từ nguyên mẫu.']],
+ ['A hardworking farmer works ___ a large farm.',['in','on','at'],1,["We say on a farm.",'Nông trại dùng on: on a farm.']],
+ ['My brother wants to learn how to ___.',['skate','skating','skates'],0,["After \"how to\", use the plain verb.",'Sau how to → động từ nguyên mẫu.']],
+ ['Look! That boy is ___ after the bus.',['runing','running','runs'],1,["Double the n: run, running.",'run → running (gấp đôi n).']],
+ ["She doesn't ___ beef and noodles.",['likes','liking','like'],2,["After doesn't, use the plain verb.","Đã có doesn't → động từ nguyên mẫu."]],
+ ['We are going to ___ a big party next weekend.',['have','having','has'],0,["After \"be going to\", use the plain verb.",'be going to + động từ nguyên mẫu.']],
+ ['Where ___ you last night?',['was','were','did'],1,["You goes with were.",'You → were.']],
+ ['Where were you last night? – I ___ at home.',['am','was','were'],1,["I goes with was in the past.",'I + quá khứ → was.']],
+ ['Which month has 31 days?',['June','September','October','November'],2,["Try the knuckle trick: October is on a knuckle, so it has 31 days.",'Mẹo nắm tay: October là khớp nhô lên.']],
+ ['Which is the third month of the year?',['January','March','May','April'],1,["The third month is March.",'Tháng thứ ba là March.']],
+ ['Does April have 31 days?',["Yes, it does.","No, it doesn't.","Yes, it is.","No, it isn't."],1,["April has 30 days. A question with does needs an answer with does or doesn't.",'April có 30 ngày. Hỏi bằng Does thì trả lời bằng does / doesn\'t.']],
+ ['Where does a farmer work?',['in a school','on a farm','in a factory','in a hospital'],1,["A farmer works on a farm.",'A farmer works on a farm.']],
+ ['How many days are there in a week?',['There are 5 days.','There are 7 days.','There are 24 days.','There are 31 days.'],1,["There are seven days in a week.",'Một tuần có 7 ngày.']]];
 const VERB=[
- ['Look! The English teacher ___ (talk) to Tony in the school yard.',[['is talking',"'s talking"]],'"Look!" → hiện tại tiếp diễn.'],
- ['Listen! The children ___ (sing) a happy song for New Year.',[['are singing']],'"Listen!" + số nhiều → are + V-ing.'],
- ['Yesterday ___ (be) the fourth of October.',[['was']],'Yesterday + số ít → was.'],
- ['Mai ___ (go) fishing with her brother two days ago.',[['went']],'"ago" → quá khứ. go → went.'],
- ['Quan ___ (have) PE and Vietnamese yesterday afternoon.',[['had']],'have → had.'],
- ['They ___ (drink) orange juice in the dining room now.',[['are drinking']],'"now" → hiện tại tiếp diễn.'],
- ['Who ___ (be) taller, Linda or Mai? – Linda is taller.',[['is']],'Câu so sánh ở hiện tại → is.'],
- ['They ___ (be) at the sweet shop yesterday morning.',[['were']],'They + yesterday → were.'],
- ['Nam ___ (wear) a black jacket and grey trousers right now.',[['is wearing']],'"right now" → is + V-ing.'],
- ['The tiger ___ (sleep) under the green tree at the moment.',[['is sleeping']],'"at the moment" → is + V-ing.'],
- ['My mother is a teacher. She ___ (teach) English at our school.',[['teaches']],'She + hiện tại đơn; teach tận cùng "ch" → thêm es.'],
- ['Look! Nam and Phong ___ (swim) in the swimming pool.',[['are swimming']],'"Look!" + số nhiều → are; swim gấp đôi m.'],
- ['My sister usually ___ (go) to school at 6:45 a.m.',[['goes']],'"usually" → hiện tại đơn; go tận cùng "o" → thêm es.'],
- ['Where ___ (be) you yesterday afternoon?',[['were']],'You + yesterday → were.'],
- ['She can ___ (dance), but she cannot ___ (sing).',[['dance'],['sing']],'Sau can / cannot → động từ nguyên mẫu.'],
- ['Listen! The girl ___ (play) the piano in the music room.',[['is playing']],'"Listen!" + số ít → is + V-ing.'],
- ['What ___ your brother ___ (do) yesterday? – He ___ (draw) a picture of a monkey.',[['did'],['do'],['drew']],'Có yesterday → mượn did, động từ chính nguyên mẫu. draw → drew.'],
- ['Tony likes ___ (ride) a bike in the park on Sundays.',[['riding']],'like + V-ing; ride bỏ e → riding.'],
- ['We ___ (not have) English on Wednesdays.',[["don't have",'do not have']],'Hiện tại đơn phủ định với We → do not.'],
- ['Yesterday, my family ___ (go) to the zoo and ___ (see) many tigers.',[['went'],['saw']],'go → went, see → saw.'],
- ['Does your mother ___ (cook) dinner every evening?',[['cook']],'Đã có Does → động từ nguyên mẫu.'],
- ['Be quiet! The baby ___ (sleep) in the bedroom.',[['is sleeping']],'"Be quiet!" → hiện tại tiếp diễn.'],
- ["Linda's hobby is ___ (collect) stamps.",[['collecting']],'hobby is + V-ing.'],
- ['Last summer, they ___ (visit) Ha Long Bay by boat.',[['visited']],'"Last summer" → quá khứ, thêm ed.'],
- ['Tom and Peter ___ (be) in the classroom right now.',[['are']],'Hai người + now → are.'],
- ['He ___ (not skip) with his friends yesterday because he was tired.',[["didn't skip",'did not skip']],'Quá khứ phủ định: did not + động từ nguyên mẫu.']];
+ ['Look! The English teacher ___ (talk) to Tony in the school yard.',[['is talking',"'s talking"]],["\"Look!\" tells us it is happening now.",'"Look!" → hiện tại tiếp diễn.']],
+ ['Listen! The children ___ (sing) a happy song for New Year.',[['are singing']],["\"Listen!\" tells us it is happening now. Children are many, so use are.",'"Listen!" + số nhiều → are + V-ing.']],
+ ['Yesterday ___ (be) the fourth of October.',[['was']],["Yesterday is in the past. It is one day, so use was.",'Yesterday + số ít → was.']],
+ ['Mai ___ (go) fishing with her brother two days ago.',[['went']],["\"Ago\" tells us about the past. Go changes to went.",'"ago" → quá khứ. go → went.']],
+ ['Quan ___ (have) PE and Vietnamese yesterday afternoon.',[['had']],["Have changes to had.",'have → had.']],
+ ['They ___ (drink) orange juice in the dining room now.',[['are drinking']],["\"Now\" tells us to use the present continuous.",'"now" → hiện tại tiếp diễn.']],
+ ['Who ___ (be) taller, Linda or Mai? – Linda is taller.',[['is']],["We are comparing people now, so use is.",'Câu so sánh ở hiện tại → is.']],
+ ['They ___ (be) at the sweet shop yesterday morning.',[['were']],["They goes with were in the past.",'They + yesterday → were.']],
+ ['Nam ___ (wear) a black jacket and grey trousers right now.',[['is wearing']],["\"Right now\" tells us to use is and a verb with ing.",'"right now" → is + V-ing.']],
+ ['The tiger ___ (sleep) under the green tree at the moment.',[['is sleeping']],["\"At the moment\" tells us to use is and a verb with ing.",'"at the moment" → is + V-ing.']],
+ ['My mother is a teacher. She ___ (teach) English at our school.',[['teaches']],["She needs an ending. Teach ends in ch, so add es.",'She + hiện tại đơn; teach tận cùng "ch" → thêm es.']],
+ ['Look! Nam and Phong ___ (swim) in the swimming pool.',[['are swimming']],["\"Look!\" tells us it is happening now. They are two people, so use are. Double the m.",'"Look!" + số nhiều → are; swim gấp đôi m.']],
+ ['My sister usually ___ (go) to school at 6:45 a.m.',[['goes']],["\"Usually\" tells us it is a habit. Go ends in o, so add es.",'"usually" → hiện tại đơn; go tận cùng "o" → thêm es.']],
+ ['Where ___ (be) you yesterday afternoon?',[['were']],["You goes with were in the past.",'You + yesterday → were.']],
+ ['She can ___ (dance), but she cannot ___ (sing).',[['dance'],['sing']],["After can and cannot, use the plain verb.",'Sau can / cannot → động từ nguyên mẫu.']],
+ ['Listen! The girl ___ (play) the piano in the music room.',[['is playing']],["\"Listen!\" tells us it is happening now. One girl goes with is.",'"Listen!" + số ít → is + V-ing.']],
+ ['What ___ your brother ___ (do) yesterday? – He ___ (draw) a picture of a monkey.',[['did'],['do'],['drew']],["Yesterday needs did, and then the plain verb. Draw changes to drew.",'Có yesterday → mượn did, động từ chính nguyên mẫu. draw → drew.']],
+ ['Tony likes ___ (ride) a bike in the park on Sundays.',[['riding']],["After like, use a verb with ing. Drop the e: riding.",'like + V-ing; ride bỏ e → riding.']],
+ ['We ___ (not have) English on Wednesdays.',[["don't have",'do not have']],["We goes with do not in the present simple.",'Hiện tại đơn phủ định với We → do not.']],
+ ['Yesterday, my family ___ (go) to the zoo and ___ (see) many tigers.',[['went'],['saw']],["Go changes to went, and see changes to saw.",'go → went, see → saw.']],
+ ['Does your mother ___ (cook) dinner every evening?',[['cook']],["After does, use the plain verb.",'Đã có Does → động từ nguyên mẫu.']],
+ ['Be quiet! The baby ___ (sleep) in the bedroom.',[['is sleeping']],["\"Be quiet!\" tells us it is happening now.",'"Be quiet!" → hiện tại tiếp diễn.']],
+ ["Linda's hobby is ___ (collect) stamps.",[['collecting']],["After \"hobby is\", use a verb with ing.",'hobby is + V-ing.']],
+ ['Last summer, they ___ (visit) Ha Long Bay by boat.',[['visited']],["\"Last summer\" is in the past, so add ed.",'"Last summer" → quá khứ, thêm ed.']],
+ ['Tom and Peter ___ (be) in the classroom right now.',[['are']],["Two people and now: use are.",'Hai người + now → are.']],
+ ['He ___ (not skip) with his friends yesterday because he was tired.',[["didn't skip",'did not skip']],["To say no in the past, use did not and the plain verb.",'Quá khứ phủ định: did not + động từ nguyên mẫu.']]];
 const ERR=[
- ['She is like swimming and playing badminton.',[1,2],'is like → likes','Không dùng is và like cùng lúc.'],
- ['Does he goes to school by bike every day?',[2],'goes → go','Đã có Does → động từ nguyên mẫu.'],
- ['They was at the school library yesterday afternoon.',[1],'was → were','They đi với were.'],
- ['Listen! The birds sings in the garden.',[3],'sings → are singing','"Listen!" → hiện tại tiếp diễn.'],
- ['My father can drives a car very well.',[3],'drives → drive','Sau can → động từ nguyên mẫu.'],
- ['A hour has 60 minutes.',[0],'A → An','hour đọc bắt đầu bằng nguyên âm → an hour.'],
- ['A farmer works in a farm.',[3],'in → on','Nông trại dùng on a farm.'],
- ['I am from Japanese.',[3],'Japanese → Japan','Sau from là tên nước.'],
- ['My birthday is in the fifth of May.',[3],'in → on','Có ngày + tháng → on.'],
- ['We get up in six o\'clock.',[3],'in → at','Giờ dùng at.'],
- ['He get up at six o\'clock every morning.',[1],'get → gets','He + hiện tại đơn → thêm s.'],
- ['Can your brother play guitar?',[3],'play guitar → play the guitar','Nhạc cụ đi với the.']];
+ ['She is like swimming and playing badminton.',[1,2],'is like → likes',["Don't use is and like together.",'Không dùng is và like cùng lúc.']],
+ ['Does he goes to school by bike every day?',[2],'goes → go',["After does, use the plain verb.",'Đã có Does → động từ nguyên mẫu.']],
+ ['They was at the school library yesterday afternoon.',[1],'was → were',["They goes with were.",'They đi với were.']],
+ ['Listen! The birds sings in the garden.',[3],'sings → are singing',["\"Listen!\" tells us it is happening now.",'"Listen!" → hiện tại tiếp diễn.']],
+ ['My father can drives a car very well.',[3],'drives → drive',["After can, use the plain verb.",'Sau can → động từ nguyên mẫu.']],
+ ['A hour has 60 minutes.',[0],'A → An',["The h in hour is silent, so say an hour.",'hour đọc bắt đầu bằng nguyên âm → an hour.']],
+ ['A farmer works in a farm.',[3],'in → on',["We say on a farm.",'Nông trại dùng on a farm.']],
+ ['I am from Japanese.',[3],'Japanese → Japan',["After from, say the country.",'Sau from là tên nước.']],
+ ['My birthday is in the fifth of May.',[3],'in → on',["There is a date and a month, so use on.",'Có ngày + tháng → on.']],
+ ['We get up in six o\'clock.',[3],'in → at',["Use at with a clock time.",'Giờ dùng at.']],
+ ['He get up at six o\'clock every morning.',[1],'get → gets',["He needs a verb with s.",'He + hiện tại đơn → thêm s.']],
+ ['Can your brother play guitar?',[3],'play guitar → play the guitar',["Musical instruments need the.",'Nhạc cụ đi với the.']]];
 
 /* ---------- Practice UI ---------- */
 const MODES=[
@@ -873,6 +809,8 @@ $('#pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mode]')
 function scoreText(){const m=MODES.find(x=>x.id===mode);const s=done[mode]||{};const ok=Object.values(s).filter(v=>v==='ok').length;return T(`Right first time: ${ok}/${m.n}`,'đúng ngay lần đầu');}
 function mark(i,first){done[mode]=done[mode]||{};if(!(i in done[mode]))done[mode][i]=first?'ok':'retry';else if(done[mode][i]==='miss'&&first===true){done[mode][i]='retry';}$('#pScore').innerHTML=scoreText();}
 function miss(i){done[mode]=done[mode]||{};if(!(i in done[mode]))done[mode][i]='miss';}
+/* lời giải: [tiếng Anh, nghĩa] */
+const why=x=>T(esc(x[0]),esc(x[1]),1);
 function explainHTML(text,bad){return `<div class="explain ${bad?'bad':''}"><span>${text}</span></div>`;}
 function renderPanel(){
   const m=MODES.find(x=>x.id===mode); done[mode]={};
@@ -905,20 +843,20 @@ $('#pPanel').addEventListener('click',e=>{
   }
   if(mode==='mcq'){
     const b=e.target.closest('.opt');if(!b)return;const q=MCQ[i];const ok=+b.dataset.k===q[2];
-    if(ok){b.classList.add('right');item.dataset.solved=1;mark(i,!item.dataset.missed);item.insertAdjacentHTML('beforeend',explainHTML('✔ '+esc(q[3])));speak(q[0].replace('___',q[1][q[2]]));}
+    if(ok){b.classList.add('right');item.dataset.solved=1;mark(i,!item.dataset.missed);item.insertAdjacentHTML('beforeend',explainHTML('✔ '+why(q[3])));speak(q[0].replace('___',q[1][q[2]]));}
     else{b.classList.add('wrong');item.dataset.missed=1;miss(i);}
   }
   if(mode==='verb'&&e.target.closest('[data-check]')) checkVerb(item,i);
   if(mode==='err'){
     const t=e.target.closest('.tok');if(!t)return;const q=ERR[i];
-    if(q[1].includes(+t.dataset.k)){q[1].forEach(k=>item.querySelector(`.tok[data-k="${k}"]`).classList.add('right'));item.dataset.solved=1;mark(i,!item.dataset.missed);item.insertAdjacentHTML('beforeend',explainHTML(`✔ Correct: <b>${esc(q[2])}</b> · ${esc(q[3])}`));}
+    if(q[1].includes(+t.dataset.k)){q[1].forEach(k=>item.querySelector(`.tok[data-k="${k}"]`).classList.add('right'));item.dataset.solved=1;mark(i,!item.dataset.missed);item.insertAdjacentHTML('beforeend',explainHTML(`✔ Correct: <b>${esc(q[2])}</b> · ${why(q[3])}`));}
     else{t.classList.add('wrong');item.dataset.missed=1;miss(i);shakeIt(t);}
   }
 });
 function checkVerb(item,i){
   const q=VERB[i];const ins=[...item.querySelectorAll('.vin')];let all=true;
   ins.forEach((inp,k)=>{const ok=q[1][k].some(a=>norm(a)===norm(inp.value));inp.classList.toggle('right',ok);inp.classList.toggle('wrong',!ok);if(!ok)all=false;});
-  if(all){item.dataset.solved=1;ins.forEach(x=>x.readOnly=true);mark(i,!item.dataset.missed);item.querySelector('[data-check]').remove();item.insertAdjacentHTML('beforeend',explainHTML('✔ '+esc(q[2])));}
+  if(all){item.dataset.solved=1;ins.forEach(x=>x.readOnly=true);mark(i,!item.dataset.missed);item.querySelector('[data-check]').remove();item.insertAdjacentHTML('beforeend',explainHTML('✔ '+why(q[2])));}
   else{item.dataset.missed=1;miss(i);
     if(!item.querySelector('.explain')) item.insertAdjacentHTML('beforeend',`<div class="explain bad"><span>Not quite. Try again!<span class="vi-t in" lang="vi">Chưa đúng, thử lại nhé.</span> <button class="btn" type="button" data-show style="padding:0 8px">🔒 Show answer<span class="vi-t in" lang="vi">Xem đáp án</span></button></span></div>`);}
 }
@@ -928,7 +866,7 @@ $('#pPanel').addEventListener('click',e=>{
   const item=b.closest('.item');const i=+item.dataset.i;const q=VERB[i];
   item.querySelectorAll('.vin').forEach((inp,k)=>{inp.value=q[1][k][0];inp.classList.remove('wrong');inp.classList.add('right');inp.readOnly=true;});
   item.dataset.solved=1;const c=item.querySelector('[data-check]');if(c)c.remove();
-  b.closest('.explain').outerHTML=explainHTML('Answer: '+q[1].map(a=>'<b>'+esc(a[0])+'</b>').join(' / ')+' · '+esc(q[2]),true);
+  b.closest('.explain').outerHTML=explainHTML('Answer: '+q[1].map(a=>'<b>'+esc(a[0])+'</b>').join(' / ')+' · '+why(q[2]),true);
 });
 $('#pPanel').addEventListener('keydown',e=>{
   if(mode==='verb'&&e.key==='Enter'&&e.target.classList.contains('vin')){e.preventDefault();const item=e.target.closest('.item');if(!item.dataset.solved)checkVerb(item,+item.dataset.i);}
