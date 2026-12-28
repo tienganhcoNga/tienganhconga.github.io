@@ -1,0 +1,15 @@
+<!-- Chú bộ đội đội mũ cối, chào. Dùng: i:soldier.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="soldier" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 124 Q26 88 50 84 H78 Q102 88 102 124 Z" fill="#4f7a3a"/>
+<path d="M52 84 L64 98 L76 84" fill="#6b9650"/><path d="M64 98 V124" fill="none"/>
+<path d="M50 85 l-10 1 v8 l12 -2 Z M78 85 l10 1 v8 l-12 -2 Z" fill="#c8372d"/>
+<rect x="55" y="72" width="18" height="15" rx="4" fill="#f0bd8f"/>
+<circle cx="64" cy="56" r="24" fill="#f7cda3"/>
+<path d="M98 116 L112 78 L92 50 L86 55 L97 78 L86 98" fill="#4f7a3a"/>
+<path d="M92 50 L80 41 Q76 44 80 48 L86 55 Z" fill="#f7cda3"/>
+<path d="M36 45 Q38 14 64 14 Q90 14 92 45 Z" fill="#5f8a45"/>
+<path d="M28 46 Q64 32 100 46 Q100 51 94 51 Q64 42 34 51 Q28 51 28 46 Z" fill="#4f7a3a"/>
+<path d="M64 19 l2.6 5.6 6 .7 -4.5 4.1 1.2 6 -5.3 -3 -5.3 3 1.2 -6 -4.5 -4.1 6 -.7 Z" fill="#ffd23f" stroke="#c8372d" stroke-width="2"/>
+<circle cx="55" cy="58" r="2.6" fill="#2b2b2b" stroke="none"/><circle cx="73" cy="58" r="2.6" fill="#2b2b2b" stroke="none"/>
+<path d="M56 67 Q64 74 72 67" fill="none"/>
+</svg>
