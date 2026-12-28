@@ -128,8 +128,8 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
   <header class="hero">
     <div class="eyebrow">Grade 1 · Vietnam<span class="vi-t in">Lớp 1 · Việt Nam</span></div>
     <h1><span class="r">Vietnam</span> <span class="y">Quiz</span><span class="vi-t">Câu đố văn hóa truyền thống Việt Nam</span></h1>
-    <p class="lead">Our country, nature, famous places, culture, festivals, chats with new friends, the world around us, and our green Earth. Tap 🔊 to listen!<span class="vi-t">Đất nước, thiên nhiên, địa điểm nổi tiếng, văn hóa, lễ hội, trò chuyện với bạn mới, thế giới quanh ta và Trái Đất xanh. Bấm 🔊 để nghe đọc!</span></p>
-    <p class="note" lang="vi">Bộ câu hỏi về văn hóa truyền thống Việt Nam cho lớp 1: 44 câu đố trong 7 phần, cộng 7 phần hội thoại (56 câu điền câu, 4 lựa chọn, dùng từ vựng Lớp 1) về các bạn nhỏ nước ngoài sang Việt Nam giao lưu. Có thêm thẻ hoạt động nhìn – chạm – làm: bản sắc Việt Nam, thế giới quanh ta, sống tử tế và bảo vệ Trái Đất. Bật <b>🇻🇳 Song ngữ</b> để xem câu hỏi bằng tiếng Việt. Đáp án và bảng lễ hội ở mục 🔒 Đáp án.</p>
+    <p class="lead">Our country, nature, weather, land and sea, famous places, culture, festivals, chats with new friends, the world around us, and our green Earth. Tap 🔊 to listen!<span class="vi-t">Đất nước, thiên nhiên, thời tiết, địa lý, địa điểm nổi tiếng, văn hóa, lễ hội, trò chuyện với bạn mới, thế giới quanh ta và Trái Đất xanh. Bấm 🔊 để nghe đọc!</span></p>
+    <p class="note" lang="vi">Bộ câu hỏi về văn hóa truyền thống Việt Nam cho lớp 1: 60 câu đố trong 9 phần, cộng 7 phần hội thoại (56 câu điền câu, 4 lựa chọn, dùng từ vựng Lớp 1) về các bạn nhỏ nước ngoài sang Việt Nam giao lưu. Có thêm thẻ hoạt động nhìn – chạm – làm: bản sắc Việt Nam, thế giới quanh ta, sống tử tế và bảo vệ Trái Đất. Bật <b>🇻🇳 Song ngữ</b> để xem câu hỏi bằng tiếng Việt. Đáp án và bảng lễ hội ở mục 🔒 Đáp án.</p>
   </header>
 </div>
 <nav class="nav" aria-label="Parts"><div class="wrap" id="units"><a class="home" href="../index.html">← Trang chủ</a></div></nav>
@@ -152,7 +152,7 @@ html.bi .btn.primary .vi-t{color:inherit;opacity:.9}
             o = 3 lựa chọn [hình, tiếng Anh, tiếng Việt], a = số thứ tự đáp án đúng (0 = A, 1 = B, 2 = C),
             f/fv = một câu giải thích hiện ra khi bé chọn đúng.
    Hình: emoji (chỉ dùng emoji bản 12 trở xuống để máy Windows 10 hiện được),
-         "t:S" = chữ cái to, "f:vn" / "f:blue" / "f:yellow" = lá cờ vẽ sẵn, "lotus" = hoa sen vẽ sẵn. */
+         "t:S" = chữ cái to, "i:frost.svg" = hình trong assets/img, "f:vn" / "f:blue" / "f:yellow" = lá cờ vẽ sẵn, "lotus" = hoa sen vẽ sẵn. */
 const PARTS=[
  {id:'country',ic:'🗺️',en:'Our country',vi:'Đất nước & Lịch sử Việt Nam',qs:[
   {q:'On the map, which letter does Vietnam look like?',qv:'Trên bản đồ, đất nước Việt Nam giống chữ cái nào?',
@@ -189,6 +189,68 @@ const PARTS=[
   {q:'Mountains, rivers, caves and seas made by nature are called…',qv:'Núi non, sông ngòi, hang động, biển cả do tự nhiên tạo ra gọi là gì?',
    o:[['🎠','A playground','Khu vui chơi'],['🏞️','Natural scenery','Quang cảnh thiên nhiên'],['🏬','A shopping centre','Trung tâm thương mại']],a:1,
    f:'People did not make them. Nature made them!',fv:'Con người không làm ra chúng, thiên nhiên tạo ra chúng.'}]},
+ {id:'weather',ic:'🌦️',en:'Weather in Vietnam',vi:'Thời tiết Việt Nam',
+  cardsT:['One country, many kinds of weather','Một đất nước, nhiều kiểu thời tiết'],cards:[
+   ['🍂','The north: four seasons','Miền Bắc: bốn mùa','Spring, summer, autumn and winter. Winter is cold, so put on your coat!','Xuân, hạ, thu, đông. Mùa đông lạnh, con mặc áo khoác vào nhé!'],
+   ['🌀','The middle: sun and storms','Miền Trung: nắng và bão','Summer is very hot. In autumn, there are big storms. Make a wind sound: whoosh!','Mùa hè rất nóng, mùa thu hay có bão. Con làm tiếng gió nào: vù vù!'],
+   ['☀️','The south: two seasons','Miền Nam: hai mùa','There is a rainy season and a dry season. It is warm all year!','Có mùa mưa và mùa khô. Quanh năm ấm áp!'],
+   ['⛰️','The high mountains','Vùng núi cao','It is cool up there, even in summer. Rub your hands and say “Brrr!”','Trên đó mát, cả vào mùa hè. Con xoa tay và nói “Brrr!”'],
+   ['🎤','Be a weather reporter!','Làm người dẫn bản tin thời tiết!','Look outside. Say “Good morning! Today it’s sunny.” or “Today it’s rainy.”','Con nhìn ra ngoài và nói “Good morning! Today it’s sunny.” hoặc “Today it’s rainy.”']],qs:[
+  {q:'How many seasons are there in Hà Nội?',qv:'Hà Nội có mấy mùa?',
+   o:[['t:2','Two','Hai mùa'],['t:3','Three','Ba mùa'],['t:4','Four','Bốn mùa']],a:2,
+   f:'Hà Nội has spring, summer, autumn and winter.',fv:'Hà Nội có xuân, hạ, thu, đông.'},
+  {q:'Ho Chi Minh City has two seasons. What are they?',qv:'Thành phố Hồ Chí Minh có hai mùa. Đó là những mùa nào?',
+   o:[['🌧️','The rainy season and the dry season','Mùa mưa và mùa khô'],['🌸','Spring and autumn','Mùa xuân và mùa thu'],['⛄','Winter and spring','Mùa đông và mùa xuân']],a:0,
+   f:'The rainy season is from about May to November.',fv:'Mùa mưa kéo dài khoảng từ tháng 5 đến tháng 11.'},
+  {q:'It’s January in Hà Nội. What do you wear?',qv:'Đang là tháng Một ở Hà Nội. Con mặc gì?',
+   o:[['👙','A swimsuit','Đồ bơi'],['🧥','A warm coat','Áo khoác ấm'],['🕶️','Shorts and sunglasses','Quần đùi và kính râm']],a:1,
+   f:'January is in winter. It’s cold in the north!',fv:'Tháng Một là mùa đông. Miền Bắc lạnh lắm!'},
+  {q:'Where can you see white frost, and sometimes a little snow?',qv:'Ở đâu có thể thấy sương muối trắng, đôi khi có chút tuyết?',
+   o:[['🏙️','Ho Chi Minh City','Thành phố Hồ Chí Minh'],['🏝️','Phú Quốc','Phú Quốc'],['i:frost.svg','Sa Pa','Sa Pa']],a:2,
+   f:'Sa Pa is high in the mountains, so winter is very cold there.',fv:'Sa Pa ở trên núi cao nên mùa đông rất lạnh.'},
+  {q:'Which part of Vietnam gets the most storms?',qv:'Miền nào ở Việt Nam có nhiều bão nhất?',
+   o:[['🌀','The middle, by the sea','Miền Trung, ven biển'],['🌾','The south','Miền Nam'],['☕','The Central Highlands','Tây Nguyên']],a:0,
+   f:'Big storms often come in from the sea in autumn.',fv:'Vào mùa thu, bão lớn thường từ biển vào.'},
+  {q:'A big storm is coming! What do you do?',qv:'Bão lớn sắp về! Con làm gì?',
+   o:[['🏖️','Go to the beach','Ra biển chơi'],['🏠','Stay inside with my family','Ở trong nhà với gia đình'],['🌳','Stand under a tree','Đứng dưới gốc cây']],a:1,
+   f:'Stay inside, away from the windows. Never stand under a tree!',fv:'Con ở trong nhà, tránh xa cửa sổ. Không bao giờ đứng dưới gốc cây!'},
+  {q:'In spring in the north, floors and walls get wet, but nobody spilled water! What is this weather called?',qv:'Mùa xuân ở miền Bắc, sàn và tường ướt mà không ai làm đổ nước! Thời tiết này gọi là gì?',
+   o:[['❄️','Snow','Tuyết'],['💧','Nồm','Nồm'],['🌀','A storm','Bão']],a:1,
+   f:'The warm, wet air turns into water on the cold floor.',fv:'Không khí ấm, ẩm gặp sàn lạnh thì đọng thành nước.'},
+  {q:'It’s hot in summer. Which city in the mountains is nice and cool?',qv:'Mùa hè nóng nực, thành phố nào trên núi mát mẻ, dễ chịu?',
+   o:[['🌲','Đà Lạt','Đà Lạt'],['🏙️','Ho Chi Minh City','Thành phố Hồ Chí Minh'],['🏖️','Nha Trang','Nha Trang']],a:0,
+   f:'Đà Lạt is cool all year. It has pine trees and lots of flowers.',fv:'Đà Lạt mát quanh năm, có rừng thông và rất nhiều hoa.'}]},
+ {id:'geography',ic:'🧭',en:'Land and sea',vi:'Địa lý Việt Nam',
+  cardsT:['Let’s look at the map!','Cùng xem bản đồ nào!'],cards:[
+   ['i:vietnam-map.svg','North, middle, south','Bắc, Trung, Nam','Vietnam is long. Touch your head: the north! Touch your tummy: the middle! Touch your toes: the south!','Việt Nam rất dài. Chạm đầu: miền Bắc! Chạm bụng: miền Trung! Chạm ngón chân: miền Nam!'],
+   ['⛰️','Mountains','Núi','Most of our land is hills and mountains. Put your hands up high like a mountain!','Phần lớn đất nước mình là đồi núi. Con giơ hai tay lên cao thành ngọn núi!'],
+   ['🏞️','Two big rivers','Hai con sông lớn','The Red River is in the north. The Mekong River is in the south. Move your arms like water!','Sông Hồng ở miền Bắc, sông Mê Kông ở miền Nam. Con uốn tay như dòng nước!'],
+   ['🌊','The long coast','Bờ biển dài','The sea is in the east. Our coast is more than 3,000 kilometers long!','Biển ở phía đông. Bờ biển nước mình dài hơn 3.000 ki-lô-mét!'],
+   ['🏝️','Our islands','Biển đảo quê hương','Vietnam has thousands of islands. Hoàng Sa and Trường Sa are far out in the sea.','Việt Nam có hàng nghìn hòn đảo. Hoàng Sa và Trường Sa ở ngoài biển xa.']],qs:[
+  {q:'Vietnam has three main parts. What are they?',qv:'Việt Nam có ba miền chính. Đó là những miền nào?',
+   o:[['i:vietnam-map.svg','The north, the middle and the south','Miền Bắc, miền Trung và miền Nam'],['🌙','The sun, the moon and the stars','Mặt trời, mặt trăng và các vì sao'],['🚦','Red, yellow and green','Đỏ, vàng và xanh']],a:0,
+   f:'Hà Nội is in the north, Huế is in the middle, and Ho Chi Minh City is in the south.',fv:'Hà Nội ở miền Bắc, Huế ở miền Trung, Thành phố Hồ Chí Minh ở miền Nam.'},
+  {q:'What is on the east side of Vietnam?',qv:'Phía đông của Việt Nam là gì?',
+   o:[['🏜️','A desert','Sa mạc'],['🌊','The sea','Biển'],['🧊','Ice','Băng']],a:1,
+   f:'The sun comes up over the sea in the east.',fv:'Mặt trời mọc trên biển ở phía đông.'},
+  {q:'Which country is north of Vietnam?',qv:'Nước nào ở phía bắc Việt Nam?',
+   o:[['🐘','Laos','Lào'],['🐼','China','Trung Quốc'],['🦘','Australia','Úc']],a:1,
+   f:'China is in the north. Laos and Cambodia are in the west.',fv:'Trung Quốc ở phía bắc. Lào và Cam-pu-chia ở phía tây.'},
+  {q:'Which big river in the south is called “Nine Dragons”?',qv:'Con sông lớn nào ở miền Nam còn gọi là “Cửu Long” (chín con rồng)?',
+   o:[['🌉','The Red River','Sông Hồng'],['🚣','The Perfume River','Sông Hương'],['i:floating-market.svg','The Mekong River','Sông Mê Kông']],a:2,
+   f:'People sell fruit from boats on this river!',fv:'Trên sông này, mọi người bán trái cây ngay trên thuyền!'},
+  {q:'What grows best on the flat, wet land by the big rivers?',qv:'Ở vùng đồng bằng ẩm ướt cạnh sông lớn, cây gì được trồng nhiều nhất?',
+   o:[['🌾','Rice','Lúa'],['🌵','Cactuses','Xương rồng'],['🌲','Pine trees','Cây thông']],a:0,
+   f:'Our rice comes from the Mekong Delta and the Red River Delta.',fv:'Lúa gạo của mình đến từ đồng bằng sông Cửu Long và đồng bằng sông Hồng.'},
+  {q:'Lots of coffee grows on the red soil of…',qv:'Cà phê được trồng rất nhiều trên đất đỏ ở…',
+   o:[['🏝️','Phú Quốc Island','Đảo Phú Quốc'],['☕','The Central Highlands','Tây Nguyên'],['🏙️','Hà Nội','Hà Nội']],a:1,
+   f:'The Central Highlands have red soil, coffee trees and big waterfalls.',fv:'Tây Nguyên có đất đỏ, cây cà phê và những thác nước lớn.'},
+  {q:'Hoàng Sa and Trường Sa are part of Vietnam. What are they?',qv:'Hoàng Sa và Trường Sa là của Việt Nam. Đó là gì?',
+   o:[['⛰️','Mountains','Núi'],['🏙️','Cities','Thành phố'],['🏝️','Islands','Quần đảo']],a:2,
+   f:'They are islands far out in the sea. Children send letters to the soldiers there.',fv:'Đó là hai quần đảo ở ngoài biển xa. Các bạn nhỏ gửi thư cho các chú bộ đội ở đó.'},
+  {q:'You take a train from Hà Nội to Ho Chi Minh City. Which way do you go?',qv:'Con đi tàu từ Hà Nội vào Thành phố Hồ Chí Minh. Con đi về hướng nào?',
+   o:[['⬆️','North','Hướng bắc'],['⬇️','South','Hướng nam'],['➡️','East','Hướng đông']],a:1,
+   f:'On a map, north is at the top and south is at the bottom.',fv:'Trên bản đồ, phía bắc ở trên, phía nam ở dưới.'}]},
  {id:'places',ic:'🏛️',en:'Famous places',vi:'Địa điểm nổi tiếng & Di sản kiến trúc',qs:[
   {q:'At which lake in Hà Nội did the king give the sword back to the Golden Turtle?',qv:'Hồ nước ở giữa Thủ đô Hà Nội gắn với chuyện trả gươm cho Rùa Vàng tên là gì?',
    o:[['🦢','West Lake','Hồ Tây'],['🐢','Hoàn Kiếm Lake','Hồ Hoàn Kiếm'],['🌲','Xuân Hương Lake','Hồ Xuân Hương']],a:1,
@@ -535,6 +597,7 @@ function ico(s){
   if(s==='🎋')return TRUNG;
   if(s==='🛶')return BOAT;
   if(s==='🐳')return WHALE;
+  if(s.startsWith('i:'))return `<img src="../assets/img/${esc(s.slice(2))}" alt="" style="width:1.2em;height:1.2em;vertical-align:-.2em">`;
   if(s.startsWith('t:'))return `<span class="lt">${esc(s.slice(2))}</span>`;
   if(s==='f:vn')return flag('#DA251D',star(30,20,11,'#FFDD00'));
   if(s==='f:blue')return flag('#2F6FC0',star(30,20,11,'#FFFFFF'));
@@ -557,7 +620,7 @@ function speak(t,onend,queue){
 
 /* ===== Chọn phần theo địa chỉ (#country, #nature…, #big, #answers) ===== */
 /* 🏮 Our Vietnam!: bài Ôn tập nói sp-vn (lop-1/on-tap-noi.html) nằm luôn trong trang này, khung tự giãn (trang ôn mở với ?embed) */
-const VNT={id:'vn-talk',ic:'🎤',en:'Our Vietnam! Talk',vi:'38 bài nói về Việt Nam'};
+const VNT={id:'vn-talk',ic:'🎤',en:'Our Vietnam! Talk',vi:'50 bài nói về Việt Nam'};
 /* 8 bài nói Speeches (van-hoa-bai-noi.js) trùng y hệt Level 2 của Our Vietnam! Talk nên bỏ khỏi trang (16/12); link cũ #speak mở Our Vietnam! Talk */
 const ALL=PARTS.concat([VNT,BIG]);
 window.addEventListener('message',e=>{const d=e.data;if(!d||!('rvH' in d||'rvStage' in d))return;document.querySelectorAll('.rev-frame').forEach(f=>{if(f.contentWindow!==e.source)return;if('rvStage' in d){f.classList.toggle('rev-full',!!d.rvStage);document.documentElement.style.overflow=d.rvStage?'hidden':'';return;}f.style.height=Math.max(400,d.rvH+10)+'px';});});
@@ -713,7 +776,7 @@ if(window.LopHocPIN){
       `<li><b>Phần mở rộng</b> theo 3 mảng: Giữ bản sắc (Proud of Vietnam), Khám phá thế giới (Around the world, Same and different), Công dân toàn cầu nhỏ tuổi (Be kind, Our green Earth). Mỗi phần có thẻ hoạt động <i>nhìn – chạm – làm</i> (nặn tò he, vẽ bưu thiếp, hát dân ca, cuốn gỏi cuốn, chào kiểu các nước, lời hứa với Trái Đất…), làm ở nhà, ở lớp hay trong ngày hội văn hóa, rồi mới chơi câu đố.</li><li>Mỗi lần làm 1 phần (5–8 câu). Bấm 🔊 để nghe câu hỏi và 3 lựa chọn bằng tiếng Anh; bật <b>🇻🇳 Song ngữ</b> nếu con cần đọc tiếng Việt.</li>`+
       `<li>Chọn sai thì đáp án đó mờ đi, con chọn lại. Sao ⭐ tính theo số câu đúng ngay lần đầu.</li>`+
       `<li>Sau mỗi câu đúng có một câu giải thích ngắn: đọc cùng con, hỏi thêm “Con đã đến đó chưa?”, “Nhà mình có tranh Đông Hồ không?”.</li>`+
-      `<li><b>Hội thoại</b> (7 phần, 56 câu, dùng từ vựng Lớp 1): các bạn nhỏ nước ngoài Ben, Lucy, Tom sang Việt Nam giao lưu với Mai, Nam, Linh. Con đọc cả đoạn rồi chọn câu đúng điền vào chỗ trống. Gợi ý: nhìn câu NGAY SAU chỗ trống (ví dụ trả lời “Yes, I can” thì câu hỏi phải là “Can you…?”). Chơi xong, ba mẹ đóng vai một bạn, con đóng vai bạn kia, đọc to cả đoạn.</li><li><b>⭐ Big quiz</b> lấy ngẫu nhiên 10 câu trong cả 100 câu, mỗi lần chơi một khác.</li></ul></div>`;
+      `<li><b>Hội thoại</b> (7 phần, 56 câu, dùng từ vựng Lớp 1): các bạn nhỏ nước ngoài Ben, Lucy, Tom sang Việt Nam giao lưu với Mai, Nam, Linh. Con đọc cả đoạn rồi chọn câu đúng điền vào chỗ trống. Gợi ý: nhìn câu NGAY SAU chỗ trống (ví dụ trả lời “Yes, I can” thì câu hỏi phải là “Can you…?”). Chơi xong, ba mẹ đóng vai một bạn, con đóng vai bạn kia, đọc to cả đoạn.</li><li><b>⭐ Big quiz</b> lấy ngẫu nhiên 10 câu trong tất cả các câu, mỗi lần chơi một khác.</li></ul></div>`;
   });
 }
 })();
