@@ -7,6 +7,7 @@
                   Đọc: câu viết sẵn, 2 phần (data.sets: [[tên, nghĩa, [câu…]]…])
      🌏 Real Life Lớp 5: tình huống đời sống lồng kiến thức môn học, dùng từ của Unit   data.life: [{ ic, t, tv, from (mã bài môn), words:"kho/mã",
                   scene:[[hình, câu, nghĩa]…], learn, ask có thể bỏ trống (Lớp 4, bước Discover: assets/nang-cao/lop-4-units.js), learn:[thẻ…] (như Learn), sets:[[tên, nghĩa, [câu…]]…], more:"t1" (đề máy ra của bài Toán đó), ask:[[câu hỏi mở, nghĩa, câu trả lời mẫu, nghĩa]…], write? }…]
+                  Thẻ tự dựng: { ic, t, tv, body: hàm trả về HTML } (Lớp 3: chuyến đi, truyện; ghép trong extra của trang)
      📝 Write     viết đoạn văn có gợi ý           data.write: { t, tv, ask:[[câu hỏi, nghĩa]…], words:"…", model:[[câu, nghĩa]…] }
    Dữ liệu: window.NC_DATA = { mã bài: {…} } trong assets/nang-cao/toan.js và doc.js.
    Một câu hỏi: { q, v, pic?, o:[đáp án đúng, sai, sai…] (máy tự xáo) hoặc n: số phải gõ (được là số thập phân), u?: đơn vị, x: giải thích, xv: nghĩa }.
@@ -191,7 +192,7 @@
     }
     else if (a === "next") {
       Q.i++; Q.miss = 0; Q.done = false; paint();
-      if (Q.i >= Q.L.length) { window.KID.mark(Q.d.scene ? "life" : "prac"); speak(window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length }).say); }
+      if (Q.i >= Q.L.length) { window.KID.mark(Q.d.scene || Q.d.story ? "life" : "prac"); speak(window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length }).say); }
       else { var i = document.getElementById("ncIn"); if (i) i.focus({ preventScroll: true }); }
     }
     else if (a === "mine") { var t = document.getElementById("ncText"); if (t.value.trim()) speak(t.value); else t.focus(); }
@@ -224,6 +225,8 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   window.NangCao = {
+    /* 📖 bài đọc kèm câu hỏi, dùng làm một thẻ trong Real Life (Lớp 3) */
+    story: function (d) { d.story = 1; return readBody(d) + '<h3 class="nc-dt">✏️ Questions' + vi("Trả lời câu hỏi") + "</h3>" + pracBody(d); },
     steps: function (r) {
       var d = DATA()[r.id]; CUR = r.id; if (!d) return [];
       var out = [];
