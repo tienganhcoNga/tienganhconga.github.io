@@ -6470,7 +6470,7 @@ Object.assign(window.LOPHOC_VI.dict, {
  "The air goes into my ___.": "Không khí đi vào ___ của tớ.", "My World 1": "Thế giới quanh em 1", "How we breathe": "Hô hấp", "How We Breathe": "Hô hấp", "Lungs, fresh air, healthy habits": "Phổi, không khí trong lành, thói quen tốt",
  "beach": "bãi biển", "coins": "đồng xu", "dear": "thân mến", "friendly": "thân thiện", "kind": "tốt bụng", "like a drum": "như tiếng trống", "look after": "chăm sóc", "more crowded": "đông đúc hơn", "news": "tin tức", "noisier": "ồn ào hơn", "quieter": "yên tĩnh hơn", "shake": "run", "smile": "mỉm cười", "stairs": "cầu thang", "together": "cùng nhau", "visit": "đến thăm", "wide": "rộng",
  "Maths Challenge": "Toán nâng cao", "Reading Challenge": "Đọc và viết nâng cao", "Grade 4 · Challenge": "Lớp 4 · Nâng cao", "Learn maths in English, one step at a time.": "Học Toán bằng tiếng Anh, từng bước một.",
- "Read a story, think about it, then write your own.": "Đọc một câu chuyện, ngẫm nghĩ rồi tự viết bài của mình.", "Learn": "Học cách làm", "Read": "Đọc bài", "Practice": "Luyện tập",
+ "Read a story, think about it, then write your own.": "Đọc một câu chuyện, ngẫm nghĩ rồi tự viết bài của mình.", "Learn": "Học cách làm", "Real Life": "Đời sống", "Read": "Đọc bài", "Practice": "Luyện tập",
  "Write": "Viết", "New questions": "Đề mới", "Listen to the story": "Nghe cả bài", "Listen to my writing": "Nghe bài con viết",
  "See an example": "Xem bài mẫu", "Numbers to 1,000": "Các số đến 1 000", "Times Tables and Division": "Bảng nhân, bảng chia", "Fractions and Leftovers": "Một phần mấy, chia có dư",
  "Two-Step Problems": "Bài toán hai phép tính", "Shapes and Perimeter": "Hình học và chu vi", "Time and Calendar": "Thời gian, số La Mã", "Measuring and Money": "Đo lường và tiền",

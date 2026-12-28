@@ -71,6 +71,7 @@
   /* bảng: tab([["Tens","Ones"],[3,5]]) , hàng đầu là tiêu đề */
   function tab(rows) { return "<table>" + rows.map(function (r, i) { return "<tr>" + r.map(function (c) { return i ? "<td>" + c + "</td>" : "<th>" + c + "</th>"; }).join("") + "</tr>"; }).join("") + "</table>"; }
 
+  window.NC_PIC = { bar: bar, pizza: pizza, hundred: hundred, line: line, rect: rect, tri: tri, trap: trap, circle: circle, box: box, cube: cube, cylinder: cylinder, pie: pie, bars: bars, tab: tab };
   var NC = {};
 
   /* 1. Phân số */

@@ -5,6 +5,8 @@
      📖 Read      bài đọc                          data.read:  { t, tv, l:[[hình, câu, nghĩa]…] }
      ✏️ Practice  10 câu tự chấm. Toán: đề do máy sinh, bấm "New questions" là có đề mới (data.gen: [[hàm Level 1…],[hàm Level 2…]]);
                   Đọc: câu viết sẵn, 2 phần (data.sets: [[tên, nghĩa, [câu…]]…])
+     🌏 Real Life Lớp 5: tình huống đời sống lồng kiến thức môn học, dùng từ của Unit   data.life: [{ ic, t, tv, from (mã bài môn), words:"kho/mã",
+                  scene:[[hình, câu, nghĩa]…], learn:[thẻ…] (như Learn), sets:[[tên, nghĩa, [câu…]]…], more:"t1" (đề máy ra của bài Toán đó), ask:[[câu hỏi mở, nghĩa, câu trả lời mẫu, nghĩa]…], write? }…]
      📝 Write     viết đoạn văn có gợi ý           data.write: { t, tv, ask:[[câu hỏi, nghĩa]…], words:"…", model:[[câu, nghĩa]…] }
    Dữ liệu: window.NC_DATA = { mã bài: {…} } trong assets/nang-cao/toan.js và doc.js.
    Một câu hỏi: { q, v, pic?, o:[đáp án đúng, sai, sai…] (máy tự xáo) hoặc n: số phải gõ (được là số thập phân), u?: đơn vị, x: giải thích, xv: nghĩa }.
@@ -61,9 +63,11 @@
   function line(en, v, ic) {
     return '<button type="button" class="nc-ln" data-nc="say" data-say="' + esc(en.replace(/<[^>]+>/g, "")) + '">' + (ic ? '<span class="nc-i" aria-hidden="true">' + icon(ic) + "</span>" : "") + "<span>" + fr(en) + vi(v) + "</span></button>";
   }
+  /* hình: chuỗi HTML/emoji, hoặc "@pizza(3,4)" = hàm vẽ trong NC_PIC (assets/nang-cao/lop-5-toan.js) */
+  function pic(p) { var m = /^@(\w+)\((.*)\)$/.exec(p); return m ? (window.NC_PIC && NC_PIC[m[1]] ? NC_PIC[m[1]].apply(null, JSON.parse("[" + m[2] + "]")) : "") : p; }
   function learnBody(d) {
     return '<div class="nc-ex">' + d.learn.map(function (x, k) {
-      return '<section class="nc-card"><h4><span class="nc-no">' + (k + 1) + "</span><span>" + esc(x.t) + vi(x.tv) + "</span></h4>" + (x.pic ? '<div class="nc-pic">' + x.pic + "</div>" : "") +
+      return '<section class="nc-card"><h4><span class="nc-no">' + (k + 1) + "</span><span>" + esc(x.t) + vi(x.tv) + "</span></h4>" + (x.pic ? '<div class="nc-pic">' + pic(x.pic) + "</div>" : "") +
         x.s.map(function (s) { return line(s[0], s[1]); }).join("") + "</section>"; }).join("") + "</div>";
   }
   function readBody(d) {
@@ -80,13 +84,15 @@
   /* ---------- ✏️ Practice ---------- */
   function pracBody(d) {
     start(d, 0);
-    return '<div class="nc-lv" role="group" aria-label="Level">' + (d.gen ? [["🌱 Level 1", "Mức 1: làm quen"], ["🌳 Level 2", "Mức 2: thử sức"]] : d.sets).map(function (x, i) {
+    var lv = d.gen ? [["🌱 Level 1", "Mức 1: làm quen"], ["🌳 Level 2", "Mức 2: thử sức"]] : (d.sets || []);
+    if (d.more) lv = lv.concat([["🎲 More practice 1", "Luyện thêm, mức 1"], ["🎲 More practice 2", "Luyện thêm, mức 2"]]);
+    return '<div class="nc-lv" role="group" aria-label="Level">' + lv.map(function (x, i) {
       return '<button type="button" class="nc-lb" data-nc="lv" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(x[0]) + vi(x[1]) + "</button>"; }).join("") +
       '</div><div class="nc-q" id="ncQ">' + qView() + "</div>";
   }
   function start(d, lv) {
-    var L;
-    if (d.gen) { L = []; var G = d.gen[lv], seen = {}, i = 0, tries = 0;
+    var L, m = d.more && lv >= d.sets.length ? DATA()[d.more] : null;
+    if (d.gen || m) { L = []; var G = m ? m.gen[lv - d.sets.length] : d.gen[lv], seen = {}, i = 0, tries = 0;
       while (L.length < 10 && tries++ < 300) { var x = G[i % G.length](), key = x.q + (x.pic || ""); if (seen[key]) { if (tries % 5 === 0) i++; continue; } seen[key] = 1; L.push(x); i++; }
     } else L = d.sets[lv][2];
     Q = { d: d, lv: lv, i: 0, res: [], miss: 0, done: false, L: L.map(function (x) { return { x: x, o: x.o ? shuffle(x.o.map(function (t, k) { return [t, k === 0]; })) : null }; }) };
@@ -95,15 +101,15 @@
   function qView() {
     if (Q.i >= Q.L.length) {
       var S = window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length, res: Q.res });
-      return '<div class="nc-end">' + S.html + '<button class="btn primary big" type="button" data-nc="again">' + (Q.d.gen ? "🎲 New questions" : "🔁 Try again") + "</button></div>";
+      return '<div class="nc-end">' + S.html + '<button class="btn primary big" type="button" data-nc="again">' + (Q.d.gen || Q.d.more && Q.lv >= Q.d.sets.length ? "🎲 New questions" : "🔁 Try again") + "</button></div>";
     }
     var c = Q.L[Q.i], x = c.x;
     return '<div class="nc-top"><span>Question ' + (Q.i + 1) + " of " + Q.L.length + vi("Câu " + (Q.i + 1) + " trên " + Q.L.length) + '</span></div>' +
-      (x.pic ? '<div class="nc-pic">' + x.pic + "</div>" : "") +
+      (x.pic ? '<div class="nc-pic">' + pic(x.pic) + "</div>" : "") +
       '<div class="nc-qt"><button class="say" type="button" data-nc="say" data-say="' + esc(x.q) + '" aria-label="Listen">' + SPK + "</button><p>" + fr(esc(x.q)) + vi(x.v) + "</p></div>" +
       /* phần Từ và câu: nghĩa của lựa chọn chỉ hiện sau khi trả lời, để Song ngữ không lộ đáp án */
-      (c.o ? '<div class="nc-os' + (Q.d.sets && Q.lv ? " nc-hv" : "") + '">' + c.o.map(function (o, k) { var t = ot(o[0]); return '<button type="button" class="nc-o" data-nc="opt" data-k="' + k + '"><i>' + "ABCD"[k] + "</i><span>" + fr(esc(t[0])) + vi(t[1]) + "</span></button>"; }).join("") + "</div>"
-        : '<form class="nc-f"><label><input id="ncIn" inputmode="' + (FR() ? "decimal" : "numeric") + '" autocomplete="off" maxlength="11" aria-label="Your answer">' + (x.u ? " <b>" + esc(x.u) + "</b>" : "") + '</label><button class="btn primary" type="submit">Check</button></form>') +
+      (c.o ? '<div class="nc-os' + (Q.d.sets && Q.lv && !(Q.d.more && Q.lv >= Q.d.sets.length) ? " nc-hv" : "") + '">' + c.o.map(function (o, k) { var t = ot(o[0]); return '<button type="button" class="nc-o" data-nc="opt" data-k="' + k + '"><i>' + "ABCD"[k] + "</i><span>" + fr(esc(t[0])) + vi(t[1] === t[0] ? "" : t[1]) + "</span></button>"; }).join("") + "</div>"
+        : '<form class="nc-f"><label><input id="ncIn" inputmode="' + (FR() ? "decimal" : "numeric") + '" autocomplete="off" maxlength="11" aria-label="Your answer">' + (x.u ? " <b>" + esc(x.u) + vi(x.uv) + "</b>" : "") + '</label><button class="btn primary" type="submit">Check</button></form>') +
       '<div class="nc-fb" id="ncFb" aria-live="polite"></div>';
   }
   function paint() { var b = document.getElementById("ncQ"); if (b) b.innerHTML = qView(); }
@@ -115,12 +121,33 @@
     if (ok || show) { var hv = document.querySelector(".nc-hv"); if (hv) hv.classList.remove("nc-hv"); Q.done = true; Q.res[Q.i] = ok && !Q.miss; var n = b.querySelector("[data-nc=next]"); if (n) n.focus({ preventScroll: true }); }
   }
 
+  /* ---------- 🌏 Real Life: mỗi thẻ một tình huống (cảnh, kiến thức, câu hỏi, tự nói, tự viết) ---------- */
+  var LI = 0, LP = 0, LR = ""; /* LI: tình huống, LP: phần 0 = nghe và hiểu, 1 = giải, nói, viết */
+  function lifeWords(x) {
+    var W = x.words && window.LopHocVocab ? window.LopHocVocab.w(x.words) : []; if (!W.length) return "";
+    return '<h3 class="nc-dt">🔤 Words you\'ll meet' + vi("Những từ sẽ gặp trong bài, bấm để nghe") + '</h3><div class="nc-ws">' + W.map(function (w) {
+      return '<button type="button" class="nc-w" data-nc="word" data-say="' + esc(w[1]) + '" data-ex="' + esc(w[3] || "") + '" data-exv="' + esc(w[4] || "") + '">' + '<span class="nc-i" aria-hidden="true">' + (window.SPEAK && SPEAK.icon ? SPEAK.icon(w[0]) : icon(w[0])) + "</span><span>" + esc(w[1]) + vi(w[2]) + "</span></button>"; }).join("") + '</div><div class="nc-wx" id="ncWx" aria-live="polite"></div>';
+  }
+  function lifeView(d) {
+    var x = d.life[LI], nx = d.life[LI + 1], go = function (i, p, t, v) { return '<div class="nc-go"><button class="btn primary big" type="button" data-nc="life" data-i="' + i + '" data-p="' + p + '">' + t + vi(v) + "</button></div>"; };
+    var top = '<div class="nc-lv nc-pt" role="group" aria-label="Part">' + [["👂 Listen and learn", "Buổi 1: nghe và hiểu"], ["🧩 Solve and talk", "Buổi 2: giải quyết và nói"]].map(function (y, p) { return '<button type="button" class="nc-lb nc-lt" data-nc="life" data-i="' + LI + '" data-p="' + p + '" aria-pressed="' + (p === LP) + '">' + y[0] + vi(y[1]) + "</button>"; }).join("") + "</div>";
+    if (!LP) return top + '<div class="nc-story"><div class="nc-st"><h4>' + esc(x.t) + vi(x.tv) + '</h4><button class="btn primary" type="button" data-nc="all" data-playall>▶ Listen</button></div>' + x.scene.map(function (l) { return line(l[1], l[2], l[0]); }).join("") + "</div>" +
+      '<h3 class="nc-dt">💡 Think it through' + vi("Cùng tìm hiểu") + "</h3>" + learnBody(x) + lifeWords(x) + go(LI, 1, "🧩 Solve and talk ▶", "Sang phần giải quyết");
+    return top + '<h3 class="nc-dt">🧩 Solve it' + vi("Tự giải quyết") + "</h3>" + pracBody(x) +
+      '<h3 class="nc-dt">💬 Your turn to talk' + vi("Đến lượt con nói. Trả lời thật về con, câu dưới chỉ là gợi ý.") + '</h3><div class="nc-ex">' + x.ask.map(function (a) { return '<section class="nc-card">' + line("<b>" + a[0] + "</b>", a[1], "🙋") + line(a[2], a[3], "💡") + "</section>"; }).join("") + "</div>" +
+      (x.write ? '<h3 class="nc-dt">📝 Write' + vi("Tự viết") + "</h3>" + writeBody(x) : "") + (nx ? go(LI + 1, 0, nx.ic + " " + esc(nx.t) + " ▶", nx.tv) : "");
+  }
+  function lifeBody(r, d) {
+    if (LR !== r.id) { LR = r.id; LI = LP = 0; }
+    return '<div class="nc-lv" role="tablist" aria-label="Real Life">' + d.life.map(function (x, i) { return '<button type="button" class="nc-lb nc-lt" role="tab" data-nc="life" data-p="0" data-i="' + i + '" aria-selected="' + (i === LI) + '"><span aria-hidden="true">' + x.ic + "</span> " + esc(x.t) + vi(x.tv) + "</button>"; }).join("") + '</div><div id="ncLife" role="tabpanel">' + lifeView(d) + "</div>";
+  }
+
   /* ---------- 📝 Write ---------- */
   function writeKey() { return "lophoc.nc.write." + CUR; }
   function writeBody(d) {
     var w = d.write, old = ""; try { old = localStorage.getItem(writeKey()) || ""; } catch (e) {}
     return '<div class="nc-wr"><h4>' + esc(w.t) + vi(w.tv) + '</h4><ul class="nc-ask">' + w.ask.map(function (a) { return "<li>" + esc(a[0]) + vi(a[1]) + "</li>"; }).join("") + "</ul>" +
-      '<p class="nc-wb">' + w.words.split(", ").map(function (x) { return '<span class="chip">' + esc(x) + "</span>"; }).join(" ") + "</p>" +
+      '<p class="nc-wb">' + w.words.split(", ").map(function (x) { var y = x.split("="); return '<span class="chip">' + esc(y[0]) + vi(y[1]) + "</span>"; }).join(" ") + "</p>" +
       '<textarea id="ncText" rows="8" spellcheck="true" aria-label="Write here" placeholder="Write here…">' + esc(old) + "</textarea>" +
       '<div class="nc-row"><button class="btn primary" type="button" data-nc="mine">🔊 Listen to my writing</button><button class="btn" type="button" data-nc="model" aria-expanded="false">👀 See an example</button></div>' +
       '<div class="nc-story" id="ncModel" hidden>' + w.model.map(function (m) { return line(m[0], m[1]); }).join("") + "</div></div>";
@@ -142,10 +169,19 @@
     var b = e.target.closest("[data-nc]"); if (!b) return;
     var a = b.getAttribute("data-nc");
     if (a === "say") { if (b.classList.contains("nc-ln")) { b.classList.add("on"); speak(b.getAttribute("data-say"), function () { b.classList.remove("on"); }); } else speak(b.getAttribute("data-say")); }
+    else if (a === "life") {
+      LI = +b.getAttribute("data-i"); LP = +b.getAttribute("data-p"); var box = document.getElementById("ncLife"), down = !b.classList.contains("nc-lt"); box.innerHTML = lifeView(DATA()[CUR]);
+      Array.prototype.forEach.call(document.querySelectorAll(".nc-lt[role=tab]"), function (x, i) { x.setAttribute("aria-selected", String(i === LI)); });
+      if (down) box.parentNode.scrollIntoView({ block: "start" });
+    }
+    else if (a === "word") {
+      var ex = b.getAttribute("data-ex"); speak(b.getAttribute("data-say") + ". " + ex);
+      document.getElementById("ncWx").innerHTML = ex ? line(ex, b.getAttribute("data-exv"), "💬") : "";
+    }
     else if (a === "all") { TOK++; readAll(b.closest(".nc-story")); }
     else if (a === "lv" || a === "again") {
       start(Q.d, a === "lv" ? +b.getAttribute("data-i") : Q.lv);
-      Array.prototype.forEach.call(document.querySelectorAll(".nc-lb"), function (x, i) { x.setAttribute("aria-pressed", String(i === Q.lv)); }); paint();
+      Array.prototype.forEach.call(document.querySelectorAll(".nc-lb:not(.nc-lt)"), function (x, i) { x.setAttribute("aria-pressed", String(i === Q.lv)); }); paint();
     }
     else if (a === "opt" && !Q.done) {
       var o = Q.L[Q.i].o[+b.getAttribute("data-k")];
@@ -154,7 +190,7 @@
     }
     else if (a === "next") {
       Q.i++; Q.miss = 0; Q.done = false; paint();
-      if (Q.i >= Q.L.length) { window.KID.mark("prac"); speak(window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length }).say); }
+      if (Q.i >= Q.L.length) { window.KID.mark(Q.d.scene ? "life" : "prac"); speak(window.KID.score({ ok: Q.res.filter(Boolean).length, n: Q.L.length }).say); }
       else { var i = document.getElementById("ncIn"); if (i) i.focus({ preventScroll: true }); }
     }
     else if (a === "mine") { var t = document.getElementById("ncText"); if (t.value.trim()) speak(t.value); else t.focus(); }
@@ -170,7 +206,9 @@
     ".nc-ln{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:7px 10px;font-size:1.12rem;line-height:1.5;cursor:pointer}" +
     ".nc-ln:hover,.nc-ln.on{background:var(--accent-soft)}.nc-ln b{color:var(--accent)}.nc-i{flex:none;font-size:1.5rem;line-height:1.2}" +
     ".nc-pic{display:flex;justify-content:center;margin:4px 0 12px}.nc-pic svg{width:min(100%,280px);height:auto;max-height:230px}.nc-pic table{border-collapse:collapse;font-size:1.05rem}.nc-pic td,.nc-pic th{border:1px solid var(--line);padding:6px 14px;background:var(--surface)}" +
-    ".nc-lv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.nc-lb{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;cursor:pointer;min-height:46px}.nc-lb[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}" +
+    ".nc-lv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.nc-lb{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 18px;font-weight:800;cursor:pointer;min-height:46px}.nc-lb[aria-pressed=true],.nc-lb[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft)}" +
+    ".nc-go{text-align:center;margin-top:20px}.nc-pt .nc-lb{padding:6px 16px;border-radius:999px}#ncLife{scroll-margin-top:90px}" +
+    ".nc-dt{margin:22px 0 10px;font-family:var(--f-display);font-size:1.35rem;line-height:1.25}.nc-ws{display:flex;flex-wrap:wrap;gap:8px}.nc-w{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:6px 12px;min-height:46px;font-weight:700;font-size:1.05rem;line-height:1.25;cursor:pointer}.nc-w:hover{border-color:var(--accent)}.nc-wx{margin-top:8px}" +
     ".nc-top{font-weight:700;color:var(--muted);margin-bottom:10px}.nc-qt{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}.nc-qt p{flex:1;font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,3.2vw,1.5rem);line-height:1.35}" +
     ".nc-os{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nc-o{display:flex;gap:12px;align-items:center;text-align:left;min-height:62px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:var(--surface);font-weight:700;font-size:1.12rem;line-height:1.3;cursor:pointer}" +
     ".nc-o:hover:not(:disabled){border-color:var(--accent)}.nc-o i{flex:none;font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}" +
@@ -190,6 +228,7 @@
       var out = [];
       if (d.say) out.push({ k: "say", ic: "💬", t: "Say", say: "Tap a sentence. Listen and say it.", vi: "Bấm vào từng câu, nghe rồi nói theo", body: sayBody(d) });
       if (d.learn) out.push({ k: "learn", ic: "💡", t: "Learn", say: "Let's learn how to do it.", vi: "Xem cách làm từng bước, bấm vào câu để nghe", body: learnBody(d) });
+      if (d.life) out.push({ k: "life", ic: "🌏", t: "Real Life", say: "Use your new words in real life!", vi: "Dùng từ mới vào chuyện đời thường. Mỗi buổi một tình huống là vừa.", body: lifeBody(r, d) });
       if (d.read) out.push({ k: "read", ic: "📖", t: "Read", say: "Listen and read the story.", vi: "Nghe và đọc bài, bấm vào câu để nghe lại", body: readBody(d) });
       if (d.gen || d.sets) out.push({ k: "prac", ic: "✏️", t: "Practice", say: "Now it's your turn. Take your time!", vi: "Đến lượt con làm bài, cứ từ từ nhé", body: pracBody(d) });
       if (d.write) out.push({ k: "write", ic: "📝", t: "Write", say: "Now write your own paragraph.", vi: "Con tự viết một đoạn văn", body: writeBody(d) });
