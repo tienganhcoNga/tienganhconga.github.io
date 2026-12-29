@@ -188,6 +188,7 @@ function icon(s){
   s=String(s);
   if(s.indexOf("c:")===0)return '<span class="sw" style="background:'+esc(s.slice(2))+'"></span>';
   if(s.indexOf("n:")===0)return '<span class="nb">'+esc(s.slice(2))+'</span>';
+  if(s.indexOf("i:")===0)return '<img src="../assets/img/'+esc(s.slice(2))+'" alt="" draggable="false" style="height:1.15em;width:auto;vertical-align:-.15em">'; /* hình tự vẽ */
   return ani(s);
 }
 /* Hình động (cô dặn 2026-12-15): emoji đơn dùng bản động Noto Animated Emoji, lỗi thì quay về emoji tĩnh */
