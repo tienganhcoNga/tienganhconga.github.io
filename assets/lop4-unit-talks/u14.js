@@ -359,7 +359,7 @@ SPEAK_TASKS("u14", [
    [
     "🌅",
     "On Saturdays, I am the family helper! I start work <b>in the morning</b>.",
-    "Thứ Bảy, tớ là người giúp việc gia đình! Tớ bắt đầu làm việc <b>vào buổi sáng</b>."
+    "Thứ Bảy, tớ là người phụ giúp cả nhà! Tớ bắt đầu làm việc <b>vào buổi sáng</b>."
    ],
    [
     "🧹",
@@ -413,7 +413,7 @@ SPEAK_TASKS("u14", [
    [
     "🌅",
     "On Saturdays, I'm the family helper! I start work <b>in the morning</b>.",
-    "Thứ Bảy, tớ là người giúp việc của cả nhà! Tớ bắt đầu làm <b>vào buổi sáng</b>."
+    "Thứ Bảy, tớ là người phụ giúp cả nhà! Tớ bắt đầu làm <b>vào buổi sáng</b>."
    ],
    [
     "📝",
@@ -541,7 +541,7 @@ SPEAK_TASKS("u14", [
    [
     "😩",
     "\"Can't I <b>watch TV</b> instead?\" \"No! <b>Wash the dishes</b> first, then TV!\"",
-    "\"Con không thể <b>xem ti vi</b> thay không ạ?\" \"Không! <b>Rửa bát</b> xong rồi mới ti vi!\""
+    "\"Con <b>xem ti vi</b> thay được không ạ?\" \"Không! <b>Rửa bát</b> xong rồi mới xem ti vi!\""
    ],
    [
     "🧹",
@@ -880,7 +880,7 @@ SPEAK_TASKS("u14", [
    [
     "🧹",
     "\"I <b>clean the floor</b> every day. Today, YOU should <b>clean the floor</b>!\" I say.",
-    "\"Tớ <b>lau nhà</b> mỗi ngày. Hôm nay ANH phải <b>lau nhà</b>!\" Tớ nói."
+    "\"Ngày nào em cũng <b>lau nhà</b>. Hôm nay ANH phải <b>lau nhà</b>!\" Tớ nói."
    ],
    [
     "🍽️",
@@ -904,8 +904,8 @@ SPEAK_TASKS("u14", [
    ],
    [
     "😄",
-    "We water the plants together. The argument ends. Plants are more important than chores!",
-    "Bọn tớ cùng tưới cây. Cuộc cãi vã kết thúc. Cây cối quan trọng hơn việc nhà!"
+    "We water the plants together. The argument ends. Watering the plants together is more fun than arguing!",
+    "Bọn tớ cùng tưới cây. Cuộc cãi vã kết thúc. Cùng nhau tưới cây vui hơn cãi nhau nhiều!"
    ]
   ],
   "group": "u14-5",
@@ -1023,7 +1023,7 @@ SPEAK_TASKS("u14", [
    ],
    [
     "🤝",
-    "\"Sorry, Anh,\" I say. \"Sorry too,\" he says.",
+    "\"Sorry, Anh,\" I say. \"I'm sorry too,\" he says.",
     "\"Em xin lỗi anh,\" tớ nói. \"Anh cũng xin lỗi,\" anh nói."
    ],
    [
@@ -1603,7 +1603,7 @@ SPEAK_TASKS("u14", [
    [
     "😴",
     "On Saturday <b>morning</b>, I don't <b>clean the floor</b>. I sleep until ten!",
-    "Sáng <b>buổi sáng</b> thứ Bảy, tớ không <b>lau nhà</b>. Tớ ngủ đến mười giờ!"
+    "<b>Buổi sáng</b> thứ Bảy, tớ không <b>lau nhà</b>. Tớ ngủ đến mười giờ!"
    ],
    [
     "📺",

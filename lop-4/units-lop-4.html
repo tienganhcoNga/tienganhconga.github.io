@@ -145,7 +145,7 @@ window.L4_SPEAK={r1:'Speaking 1',r2:'Speaking 2',r3:'Speaking 3',r4:'Speaking 4'
 <script src="../assets/steps.js?v=20261202cheer"></script>
 <script src="../assets/lop4-words.js?v=20261229us"></script>
 <script src="../assets/lop4-dialogues.js?v=20261205story"></script>
-<script src="../assets/lop4-unit-talks.js?v=20261229us"></script>
+<script src="../assets/lop4-unit-talks.js?v=20261229l4"></script>
 <script src="../assets/vocab.js?v=20261128voc"></script>
 <script src="../assets/vocab/lop-4-nc.js?v=20261229b"></script>
 <script src="../assets/nang-cao/toan.js?v=20261229us"></script>
@@ -296,7 +296,7 @@ function unitView(id){
 /* Unit có bài nói mới (assets/lop4-unit-talks.js, cô dặn 2026-12-08: không theo sách, dùng chung khung bài nói với Mầm non và Lớp 1):
    bước Talk nhúng lop-4/noi-unit.html#<mã Unit> (assets/speaking.js, chỉ bước Speak) thay cho hội thoại sách */
 var UT=window.L4_UNIT_TALK_IDS||{}; /* Unit nào có bài nói (bài nói nằm ở assets/lop4-unit-talks/<mã>.js, khung noi-unit.html tải) */
-function talkFrame(id){return '<iframe class="l4-talk" src="noi-unit.html?v=20261208a#'+id+'" title="Speak" allow="microphone; autoplay"></iframe>'}
+function talkFrame(id){return '<iframe class="l4-talk" src="noi-unit.html?v=20261229l4#'+id+'" title="Speak" allow="microphone; autoplay"></iframe>'}
 window.addEventListener("message",function(e){var d=e.data||{};if("l4stage" in d){$$("iframe.l4-talk").forEach(function(f){if(f.contentWindow===e.source)f.classList.toggle("full",!!d.l4stage)});document.documentElement.style.overflow=d.l4stage?"hidden":"";return}var h=d.l4talk;if(!h)return;$$("iframe.l4-talk").forEach(function(f){if(f.contentWindow===e.source)f.style.height=h+"px"})});
 var DLG=window.L4_DLG||{}, KIND={book:"📖 Book",listen:"🎧 Listening",chant:"🎵 Chant"};
 function speakers(d){var s=[];d.lines.forEach(function(l){if(l[0]&&s.indexOf(l[0])<0)s.push(l[0])});return s}

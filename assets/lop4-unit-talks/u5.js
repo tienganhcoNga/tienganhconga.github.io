@@ -24,7 +24,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👦",
-    "Little brother can <b>draw</b> animals. His drawings look so real!",
+    "My little brother can <b>draw</b> animals. His drawings look so real!",
     "Em trai <b>vẽ</b> động vật được. Tranh của em trông như thật!"
    ],
    [
@@ -275,7 +275,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "👨",
-    "\"Look ahead and keep pedalling!\" Dad says.",
+    "\"Look ahead and keep pedaling!\" Dad says.",
     "\"Nhìn về phía trước và cứ đạp tiếp!\" bố nói."
    ],
    [
@@ -570,8 +570,8 @@ SPEAK_TASKS("u5", [
    ],
    [
     "B",
-    "Great! And maybe you can teach me to <b>roller skate</b> someday?",
-    "Tuyệt! Và có khi nào bạn dạy tớ <b>trượt pa-tanh</b> được không?"
+    "Great! And maybe we can learn to <b>roller skate</b> together someday?",
+    "Tuyệt! Và hôm nào mình cùng học <b>trượt pa-tanh</b> nhé?"
    ]
   ],
   "group": "u5-3",
@@ -1091,7 +1091,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "A",
-    "I know, but I can <b>swim</b> and <b>ride a bike</b>. I fell many times first!",
+    "I know, but I can <b>swim</b> and <b>ride a bike</b>. I fell many times at first!",
     "Tớ biết, nhưng tớ <b>bơi</b> và <b>đi xe đạp</b> được. Lúc đầu tớ cũng ngã nhiều lần!"
    ],
    [
@@ -1263,7 +1263,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "🍳",
-    "\"Then today I teach you!\" says Grandma. We go to the kitchen.",
+    "\"Then today I'm going to teach you!\" says Grandma. We go to the kitchen.",
     "\"Vậy hôm nay bà dạy!\" Bà nói. Bọn tớ vào bếp."
    ],
    [
@@ -1436,11 +1436,11 @@ SPEAK_TASKS("u5", [
    [
     "👦",
     "\"Can you teach me?\" Minh asks me one Saturday.",
-    "\"Bạn dạy tớ được không?\" Minh hỏi tớ một sáng thứ Bảy."
+    "\"Bạn dạy tớ được không?\" Minh hỏi tớ vào một ngày thứ Bảy."
    ],
    [
     "🤔",
-    "\"Of course! Can you <b>roller skate</b>? Do you have balance?\"",
+    "\"Of course! Can you <b>roller skate</b>? Do you have good balance?\"",
     "\"Được chứ! Bạn có biết <b>trượt pa-tanh</b> không? Bạn có thăng bằng tốt không?\""
    ],
    [
@@ -1564,7 +1564,7 @@ SPEAK_TASKS("u5", [
    ],
    [
     "✋",
-    "Then I let go. Minh doesn't know! He keeps pedalling.",
+    "Then I let go. Minh doesn't know! He keeps pedaling.",
     "Rồi tớ buông tay. Minh không hề biết! Bạn ấy cứ thế đạp tiếp."
    ],
    [

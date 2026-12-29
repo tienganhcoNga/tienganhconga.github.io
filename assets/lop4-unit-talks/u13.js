@@ -305,7 +305,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "🔔",
-    "At break time, we play skipping in the yard.",
+    "At break time, we jump rope in the yard.",
     "Giờ ra chơi, bọn tớ chơi nhảy dây ở sân."
    ],
    [
@@ -708,7 +708,7 @@ SPEAK_TASKS("u13", [
    [
     "👮",
     "I go to the information desk. \"Can you help me find my friend?\" I ask.",
-    "Tớ đến quầy thông tin. \"Chú có thể giúp tớ tìm bạn không?\" Tớ hỏi."
+    "Tớ đến quầy thông tin. \"Chú có thể giúp cháu tìm bạn không ạ?\" tớ hỏi."
    ],
    [
     "🤔",
@@ -732,7 +732,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "😄",
-    "Lan is not <b>tall</b> but she was easy to find with her beautiful <b>long hair</b>!",
+    "Lan is not <b>tall</b>, but she is easy to find with her beautiful <b>long hair</b>!",
     "Lan không <b>cao</b> nhưng bạn ấy dễ tìm với mái <b>tóc dài</b> đẹp!"
    ]
   ],
@@ -831,7 +831,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "⏰",
-    "We wait and wait. Five minutes later, someone runs towards us.",
+    "We wait and wait. Five minutes later, someone runs toward us.",
     "Bọn tớ chờ mãi. Năm phút sau, có người chạy về phía bọn tớ."
    ],
    [
@@ -841,7 +841,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "🍬",
-    "\"I was in the sweet shop,\" she says. \"I didn't see you go!\"",
+    "\"I was in the candy store,\" she says. \"I didn't see you go!\"",
     "\"Tớ ở trong cửa hàng kẹo,\" bạn ấy nói. \"Tớ không thấy bạn đi đâu cả!\""
    ],
    [
@@ -894,7 +894,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "📸",
-    "\"Does everyone look at the camera?\" \"Yes!\" \"Smile!\" Click!",
+    "\"Is everyone looking at the camera?\" \"Yes!\" \"Smile!\" Click!",
     "\"Mọi người đều nhìn vào máy ảnh chưa?\" \"Rồi!\" \"Cười!\" Bấm!"
    ],
    [
@@ -1071,7 +1071,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "😄",
-    "Tom walks in. \"Lan? I don't recognise you! Is that really <b>short hair</b>?\"",
+    "Tom walks in. \"Lan? I don't recognize you! Is that really <b>short hair</b>?\"",
     "Tom bước vào. \"Lan? Tớ không nhận ra bạn! Có phải <b>tóc ngắn</b> thật không?\""
    ],
    [
@@ -1105,7 +1105,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "👧",
-    "A girl with <b>short hair</b> walks towards me and waves.",
+    "A girl with <b>short hair</b> walks toward me and waves.",
     "Một bạn gái <b>tóc ngắn</b> đi về phía tớ và vẫy tay."
    ],
    [
@@ -1170,7 +1170,7 @@ SPEAK_TASKS("u13", [
    ],
    [
     "😲",
-    "\"Is that Lan? I didn't recognise you!\" he says.",
+    "\"Is that Lan? I didn't recognize you!\" he says.",
     "\"Lan đấy à? Tớ không nhận ra bạn luôn!\" bạn ấy nói."
    ],
    [
@@ -1633,12 +1633,12 @@ SPEAK_TASKS("u13", [
    [
     "😊",
     "\"Isn't that your mom?\" I point. The girl runs to her! \"Mom! Mom!\"",
-    "\"Có phải mẹ bạn không?\" Tớ chỉ. Bé gái chạy đến! \"Mẹ! MẸ!\""
+    "\"Có phải mẹ em kia không?\" Tớ chỉ. Bé gái chạy đến! \"Mẹ! MẸ!\""
    ],
    [
     "💖",
     "The mom hugs her daughter. \"Thank you!\" she says. I'm so happy I helped!",
-    "Người mẹ ôm con gái. \"Cảm ơn bạn!\" bà nói. Tớ vui lắm vì đã giúp được!"
+    "Người mẹ ôm con gái. \"Cảm ơn cháu!\" cô ấy nói. Tớ vui lắm vì đã giúp được!"
    ]
   ],
   "group": "u13-9",

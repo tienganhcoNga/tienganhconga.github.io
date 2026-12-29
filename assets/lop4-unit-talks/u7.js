@@ -108,7 +108,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🔢",
-    "We do ten sums, and I get all the answers right.",
+    "We do ten math problems, and I get all the answers right.",
     "Bọn tớ làm mười phép tính, và tớ làm đúng hết."
    ],
    [
@@ -196,8 +196,8 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🗺️",
-    "On Wednesdays, he had <b>history and geography</b>. He loved that <b>subject</b>!",
-    "Thứ Tư, bạn ấy có <b>Lịch sử và Địa lí</b>. Bạn ấy thích <b>môn học</b> đó lắm!"
+    "On Wednesdays, he had <b>history and geography</b>. He loved those <b>subjects</b>!",
+    "Thứ Tư, bạn ấy có <b>Lịch sử và Địa lí</b>. Bạn ấy thích hai <b>môn học</b> đó lắm!"
    ],
    [
     "🎨",
@@ -270,8 +270,8 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🗺️",
-    "On Wednesdays, he had <b>history and geography</b>. He loved that <b>subject</b>!",
-    "Thứ Tư, bạn ấy học <b>Lịch sử và Địa lí</b>. Bạn ấy mê <b>môn học</b> đó lắm!"
+    "On Wednesdays, he had <b>history and geography</b>. He loved those <b>subjects</b>!",
+    "Thứ Tư, bạn ấy học <b>Lịch sử và Địa lí</b>. Bạn ấy mê hai <b>môn học</b> đó lắm!"
    ],
    [
     "🏰",
@@ -712,8 +712,8 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🤔",
-    "\"Is this <b>music</b> today?\" I ask. \"No! <b>Music</b> isn't in Room 3,\" says Nam.",
-    "\"Hôm nay có phải <b>Âm nhạc</b> không?\" Tớ hỏi. \"Không! <b>Âm nhạc</b> không ở Phòng 3,\" Nam nói."
+    "\"Is this the <b>music</b> room?\" I ask. \"No! <b>Music</b> isn't in Room 3,\" says Nam.",
+    "\"Đây có phải phòng <b>Âm nhạc</b> không?\" Tớ hỏi. \"Không! <b>Âm nhạc</b> không ở Phòng 3,\" Nam nói."
    ],
    [
     "📋",
@@ -727,8 +727,8 @@ SPEAK_TASKS("u7", [
    ],
    [
     "😅",
-    "The teacher asks, \"Isn't this your first time being late?\" \"Yes, it is!\" I say.",
-    "Giáo viên hỏi: \"Đây không phải lần đầu bạn đến muộn à?\" \"Đúng là lần đầu ạ!\" Tớ nói."
+    "The teacher asks, \"Why are you running?\" \"I went to the wrong room!\" I say.",
+    "Giáo viên hỏi: \"Sao em lại chạy thế?\" \"Em vào nhầm phòng ạ!\" tớ nói."
    ],
    [
     "📋",
@@ -1066,8 +1066,8 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🤔",
-    "\"Isn't <b>science</b> on Thursday?\" asks Minh. \"No, it isn't. <b>Science</b> is on Wednesday,\" I say.",
-    "\"<b>Khoa học</b> có phải thứ Năm không?\" Minh hỏi. \"Không, <b>Khoa học</b> thứ Tư,\" tớ nói."
+    "\"Isn't <b>science</b> on Thursday?\" asks Minh. \"No, it isn't. <b>Science</b> is on Monday and Wednesday,\" I say.",
+    "\"<b>Khoa học</b> có phải thứ Năm không?\" Minh hỏi. \"Không, <b>Khoa học</b> vào thứ Hai và thứ Tư,\" tớ nói."
    ],
    [
     "📅",
@@ -1135,8 +1135,8 @@ SPEAK_TASKS("u7", [
    ],
    [
     "🔬",
-    "\"No, it isn't. <b>Science</b> is on Wednesday,\" I say.",
-    "\"Không. <b>Khoa học</b> vào thứ Tư,\" tớ nói."
+    "\"No, it isn't. <b>Science</b> is on Monday and Wednesday,\" I say.",
+    "\"Không. <b>Khoa học</b> vào thứ Hai và thứ Tư,\" tớ nói."
    ],
    [
     "🔤",
@@ -1233,8 +1233,8 @@ SPEAK_TASKS("u7", [
    ],
    [
     "A",
-    "I have the same! Do you have <b>art</b> today?",
-    "Tớ cũng vậy! Hôm nay bạn có <b>Mĩ thuật</b> không?"
+    "I have <b>math</b> and <b>English</b> too! Do you have <b>art</b> today?",
+    "Tớ cũng có <b>Toán</b> và <b>Tiếng Anh</b>! Hôm nay bạn có <b>Mĩ thuật</b> không?"
    ],
    [
     "B",
@@ -1426,7 +1426,7 @@ SPEAK_TASKS("u7", [
    [
     "A",
     "Yes, we do. Now you: is there <b>music</b> on Fridays?",
-    "Có. Giờ bạn hỏi tớ: thứ Sáu có <b>Âm nhạc</b> không?"
+    "Có. Giờ đến lượt bạn trả lời: thứ Sáu có <b>Âm nhạc</b> không?"
    ],
    [
     "B",
@@ -1519,7 +1519,7 @@ SPEAK_TASKS("u7", [
    ],
    [
     "A",
-    "<b>Art</b>! That's one point to me.",
+    "<b>Art</b>! That's one point for me.",
     "<b>Mĩ thuật</b>! Tớ được một điểm nhé."
    ],
    [

@@ -373,8 +373,8 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🔬",
-    "On <b>Thursday</b>, we have science. We learn about plants <b>today</b>.",
-    "Vào <b>thứ Năm</b>, chúng tớ học Khoa học. <b>Hôm nay</b> bọn tớ học về cây cối."
+    "On <b>Thursday</b>, we have science. This week, we learn about plants.",
+    "Vào <b>thứ Năm</b>, chúng tớ học Khoa học. Tuần này bọn tớ học về cây cối."
    ],
    [
     "🎵",
@@ -457,8 +457,8 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🌱",
-    "We learn about plants <b>today</b>. We plant beans in small cups.",
-    "<b>Hôm nay</b> bọn tớ học về cây cối. Bọn tớ gieo hạt đậu vào cốc nhỏ."
+    "This week, we learn about plants. We plant beans in small cups.",
+    "Tuần này bọn tớ học về cây cối. Bọn tớ gieo hạt đậu vào cốc nhỏ."
    ],
    [
     "💧",
@@ -497,7 +497,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🏡",
-    "At the <b>weekend</b>, I rest, play and help Mom at home.",
+    "On the <b>weekend</b>, I rest, play and help Mom at home.",
     "<b>Cuối tuần</b>, tớ nghỉ ngơi, vui chơi và giúp mẹ việc nhà."
    ],
    [
@@ -738,11 +738,11 @@ SPEAK_TASKS("u3", [
    [
     "👩",
     "Mom shakes her head. \"No. The house is messy. We start now!\"",
-    "Mẹ lắc đầu. \"Không được. Nhà bẩn rồi. Bây giờ bắt đầu thôi!\""
+    "Mẹ lắc đầu. \"Không được. Nhà bừa bộn rồi. Bây giờ bắt đầu thôi!\""
    ],
    [
     "🧹",
-    "I sweep the floor. Dad mops. Little brother wipes the windows.",
+    "I sweep the floor. Dad mops. My little brother wipes the windows.",
     "Tớ quét nhà. Bố lau nhà. Em trai lau cửa sổ."
    ],
    [
@@ -1004,12 +1004,12 @@ SPEAK_TASKS("u3", [
    [
     "🍲",
     "Mom makes some hot chicken soup.",
-    "Mẹ nấu một nồi cháo gà nóng."
+    "Mẹ nấu một nồi súp gà nóng."
    ],
    [
     "🛵",
     "Dad takes the soup and my drawing to Grandpa's house.",
-    "Bố mang cháo và bức tranh của tớ đến nhà ông."
+    "Bố mang súp và bức tranh của tớ đến nhà ông."
    ],
    [
     "🚪",
@@ -1135,7 +1135,7 @@ SPEAK_TASKS("u3", [
   "lines": [
    [
     "A",
-    "Hi, Tom! It's <b>Friday</b>. What do you do at the <b>weekend</b>?",
+    "Hi, Tom! It's <b>Friday</b>. What do you do on the <b>weekend</b>?",
     "Chào Tom! <b>Thứ Sáu</b> rồi. <b>Cuối tuần</b> bạn thường làm gì?"
    ],
    [
@@ -1175,7 +1175,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "A",
-    "Yes, but not much. I'm busy at the <b>weekend</b>.",
+    "Yes, but not much. I'm busy on the <b>weekend</b>.",
     "Có, nhưng không nhiều. <b>Cuối tuần</b> tớ bận lắm."
    ],
    [
@@ -1264,7 +1264,7 @@ SPEAK_TASKS("u3", [
    [
     "🧹",
     "On <b>Wednesday</b>, I <b>do housework</b> after school. The house is very messy!",
-    "Vào <b>thứ Tư</b>, tớ <b>làm việc nhà</b> sau giờ học. Nhà bẩn lắm!"
+    "Vào <b>thứ Tư</b>, tớ <b>làm việc nhà</b> sau giờ học. Nhà bừa bộn lắm!"
    ],
    [
     "🏃",
@@ -1440,7 +1440,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "🌱",
-    "\"What do you want me to do?\" I ask. \"Is this <b>do</b>ing <b>housework</b>?\"",
+    "\"What do you want me to do?\" I ask. \"Is this <b>housework</b>?\"",
     "\"Ông muốn con làm gì ạ?\" tớ hỏi. \"Thế này có phải <b>làm việc nhà</b> không ạ?\""
    ],
    [
@@ -1622,8 +1622,8 @@ SPEAK_TASKS("u3", [
    ],
    [
     "😱",
-    "\"<b>Thursday</b>?! But I thought it was <b>Saturday</b>! Is school today?\"",
-    "\"<b>Thứ Năm</b>?! Nhưng tớ nghĩ hôm nay là <b>thứ Bảy</b>! Hôm nay có đi học không?\""
+    "\"<b>Thursday</b>?! But I thought it was <b>Saturday</b>! Is there school today?\"",
+    "\"<b>Thứ Năm</b> ạ?! Nhưng con tưởng hôm nay là <b>thứ Bảy</b>! Hôm nay có đi học không ạ?\""
    ],
    [
     "🏃",
@@ -1632,7 +1632,7 @@ SPEAK_TASKS("u3", [
    ],
    [
     "😂",
-    "Well, at least the house is clean now! And <b>Sunday</b> is <b>visit my grandparents</b> day!",
+    "Well, at least the house is clean now! And <b>Sunday</b> is the day to <b>visit my grandparents</b>!",
     "Thôi thì ít nhất nhà cũng sạch! Và <b>Chủ nhật</b> là ngày <b>thăm ông bà</b>!"
    ]
   ],

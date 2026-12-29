@@ -138,7 +138,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "📖",
-    "Then Miss Hoa is <b>telling a story</b> about a brave girl in the forest.",
+    "Then Miss Hoa starts <b>telling a story</b> about a brave girl in the forest.",
     "Rồi cô Hoa <b>kể chuyện</b> về một cô bé dũng cảm trong rừng."
    ],
    [
@@ -148,7 +148,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🃏",
-    "After the story, we're <b>playing card games</b>.",
+    "After the story, we start <b>playing card games</b>.",
     "Sau câu chuyện, chúng tớ <b>chơi bài</b>."
    ],
    [
@@ -186,8 +186,8 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🔥",
-    "On the second night, we have a campfire. Dad is <b>building a campfire</b>!",
-    "Đêm thứ hai, bọn tớ có lửa trại. Thầy giám thị đang <b>đốt lửa trại</b>!"
+    "On the second night, we have a campfire. Mr Long is <b>building a campfire</b>!",
+    "Đêm thứ hai, bọn tớ có lửa trại. Thầy Long đang <b>đốt lửa trại</b>!"
    ],
    [
     "🔥",
@@ -407,7 +407,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🌧️",
-    "On our third day at <b>summer camp</b>, it's raining all afternoon.",
+    "On our third day at <b>summer camp</b>, it rains all afternoon.",
     "Ngày thứ ba ở <b>trại hè</b>, trời mưa suốt cả buổi chiều."
    ],
    [
@@ -452,7 +452,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🃏",
-    "We're <b>playing card games</b> for thirty minutes.",
+    "We spend thirty minutes <b>playing card games</b>.",
     "Chúng tớ <b>chơi bài</b> suốt ba mươi phút."
    ],
    [
@@ -525,8 +525,8 @@ SPEAK_TASKS("u20", [
    ],
    [
     "⛺",
-    "\"Are you <b>putting up a tent</b> alone?\" Tom asks me. \"No! Help me!\"",
-    "\"Bạn đang <b>dựng lều</b> một mình à?\" Tom hỏi tớ. \"Không! Giúp tớ với!\""
+    "\"Are you <b>putting up a tent</b> alone?\" Tom asks me. \"Yes! Help me!\"",
+    "\"Bạn đang <b>dựng lều</b> một mình à?\" Tom hỏi tớ. \"Ừ! Giúp tớ với!\""
    ],
    [
     "⛺",
@@ -664,12 +664,12 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🤸",
-    "Next, all the groups are <b>playing tug of war</b>, and we're <b>singing songs</b> too.",
+    "Next, all the groups start <b>playing tug of war</b>, and we keep <b>singing songs</b> too.",
     "Tiếp theo, các nhóm cùng <b>kéo co</b>, và còn <b>hát</b> nữa."
    ],
    [
     "🔥",
-    "In the evening, it's time for <b>building a campfire</b>!",
+    "In the evening, it's time to start <b>building a campfire</b>!",
     "Buổi tối là lúc <b>đốt lửa trại</b>!"
    ],
    [
@@ -708,7 +708,7 @@ SPEAK_TASKS("u20", [
    [
     "🤸",
     "\"Are you <b>playing tug of war</b> now?\" asks Miss Hoa. \"Yes! Against Team Blue!\"",
-    "\"Bây giờ bạn đang <b>kéo co</b> à?\" cô Hoa hỏi. \"Có! Với đội Xanh!\""
+    "\"Bây giờ các em đang <b>kéo co</b> à?\" cô Hoa hỏi. \"Dạ! Với đội Xanh ạ!\""
    ],
    [
     "🤸",
@@ -751,7 +751,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🤸",
-    "It's <b>playing tug of war</b>! Every group has a team.",
+    "It's <b>tug of war</b>! Every group has a team.",
     "Đó là thi <b>kéo co</b>! Nhóm nào cũng có một đội."
    ],
    [
@@ -776,7 +776,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "👩‍🏫",
-    "Miss Hoa comes over. \"Are you ready for <b>playing tug of war</b>?\"",
+    "Miss Hoa comes over. \"Are you ready to start <b>playing tug of war</b>?\"",
     "Cô Hoa đi tới. \"Các em sẵn sàng <b>kéo co</b> chưa?\""
    ],
    [
@@ -826,7 +826,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🤝",
-    "We help the Blue Team get up. \"Good game!\" we say.",
+    "We help Team Blue get up. \"Good game!\" we say.",
     "Chúng tớ đỡ đội Xanh đứng dậy. \"Trận hay lắm!\" chúng tớ nói."
    ],
    [
@@ -836,7 +836,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🔥",
-    "That night, Mr Long is <b>building a campfire</b>.",
+    "That night, Mr Long starts <b>building a campfire</b>.",
     "Tối đó, thầy Long <b>đốt lửa trại</b>."
    ],
    [
@@ -853,7 +853,7 @@ SPEAK_TASKS("u20", [
  },
  {
   "type": "show",
-  "title": "The Story Teller",
+  "title": "The Storyteller",
   "ic": "📖",
   "tip": "Từ cũ: night, quiet, listen. Unit 20: summer camp, telling a story, singing songs, building a campfire, playing card games, dancing around the campfire. Có câu phủ định và câu hỏi.",
   "lines": [
@@ -864,7 +864,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "📖",
-    "At <b>summer camp</b>, Lan is famous for <b>telling a story</b>. She's amazing!",
+    "At <b>summer camp</b>, Lan is famous for <b>telling stories</b>. She's amazing!",
     "Ở <b>trại hè</b>, Lan nổi tiếng vì <b>kể chuyện</b>. Bạn ấy giỏi lắm!"
    ],
    [
@@ -904,7 +904,7 @@ SPEAK_TASKS("u20", [
  },
  {
   "type": "show",
-  "title": "The Story Teller",
+  "title": "The Storyteller",
   "ic": "📖",
   "group": "u20-5",
   "level": "🌿 Level 2",
@@ -918,7 +918,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "⛺",
-    "At <b>summer camp</b>, my friend Lan is famous for <b>telling a story</b>.",
+    "At <b>summer camp</b>, my friend Lan is famous for <b>telling stories</b>.",
     "Ở <b>trại hè</b>, bạn Lan của tớ nổi tiếng vì <b>kể chuyện</b> hay."
    ],
    [
@@ -1041,13 +1041,13 @@ SPEAK_TASKS("u20", [
    ],
    [
     "💃",
-    "Around the fire, we start <b>dancing around the campfire</b>. All twenty-three of us!",
-    "Quanh lửa, bọn tớ bắt đầu <b>nhảy quanh lửa trại</b>. Cả hai mươi ba người!"
+    "We start <b>dancing around the campfire</b>. All twenty-three of us!",
+    "Bọn tớ bắt đầu <b>nhảy quanh lửa trại</b>. Cả hai mươi ba người!"
    ],
    [
     "🎤",
-    "Then we're <b>singing songs</b> — all our favorite songs from this week at camp.",
-    "Rồi bọn tớ đang <b>hát</b> — tất cả các bài hát yêu thích trong tuần này ở trại."
+    "Then we start <b>singing songs</b> — all our favorite songs from this week at camp.",
+    "Rồi bọn tớ <b>hát</b> — tất cả các bài hát yêu thích trong tuần này ở trại."
    ],
    [
     "📖",
@@ -1100,7 +1100,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🔥",
-    "In the evening, we're <b>building a campfire</b> for the last time.",
+    "In the evening, we start <b>building a campfire</b> for the last time.",
     "Buổi tối, chúng tớ <b>đốt lửa trại</b> lần cuối."
    ],
    [
@@ -1115,7 +1115,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "🎤",
-    "Then we're <b>singing songs</b>, all our favorite songs from this week.",
+    "Then we start <b>singing songs</b>, all our favorite songs from this week.",
     "Rồi chúng tớ <b>hát</b>, tất cả những bài hát yêu thích trong tuần."
    ],
    [
@@ -1430,7 +1430,7 @@ SPEAK_TASKS("u20", [
    ],
    [
     "A",
-    "Brilliant! And you said earlier someone was <b>telling a story</b>?",
+    "Great! And you said earlier someone was <b>telling a story</b>?",
     "Tuyệt! Và bạn nói lúc nãy có ai đó đang <b>kể chuyện</b>?"
    ],
    [

@@ -295,7 +295,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏁",
-    "\"Ready, steady, go!\" Miss Hoa shouts.",
+    "\"Ready, set, go!\" Miss Hoa shouts.",
     "\"Chuẩn bị, sẵn sàng, chạy!\" cô Hoa hô."
    ],
    [
@@ -492,7 +492,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🥇",
-    "The head teacher gives each player a gold medal.",
+    "The principal gives each player a gold medal.",
     "Thầy hiệu trưởng trao cho mỗi cầu thủ một huy chương vàng."
    ],
    [
@@ -904,7 +904,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏆",
-    "Our <b>team</b> <b>wins</b> the volleyball! Lan says, \"I heard you! It helped!\"",
+    "Our <b>team</b> <b>wins</b> the volleyball game! Lan says, \"I heard you! It helped!\"",
     "<b>Đội</b> của bọn tớ <b>thắng</b> bóng chuyền! Lan nói: \"Tớ nghe thấy bạn! Điều đó giúp được!\""
    ],
    [
@@ -1018,7 +1018,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏆",
-    "Point by point, our <b>team</b> comes back. We <b>win</b> the volleyball!",
+    "Point by point, our <b>team</b> comes back. We <b>win</b> the volleyball game!",
     "Từng điểm một, <b>đội</b> tớ gỡ lại. Bọn tớ <b>thắng</b> môn bóng chuyền!"
    ],
    [
@@ -1081,8 +1081,8 @@ SPEAK_TASKS("u9", [
    ],
    [
     "📣",
-    "The Red <b>team</b> <b>cheer</b>s loudly. We <b>cheer</b> for them too. Good game!",
-    "<b>Đội</b> Đỏ <b>cổ vũ</b> to. Bọn tớ cũng <b>cổ vũ</b> cho họ. Trận đấu tốt!"
+    "The Red <b>team</b> <b>cheer</b>s loudly. We <b>cheer</b> for them too. Good race!",
+    "<b>Đội</b> Đỏ <b>cổ vũ</b> to. Bọn tớ cũng <b>cổ vũ</b> cho họ. Các bạn chạy hay lắm!"
    ],
    [
     "🏅",
@@ -1135,7 +1135,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏁",
-    "\"Ready, steady, go!\" We start to run.",
+    "\"Ready, set, go!\" We start to run.",
     "\"Chuẩn bị, sẵn sàng, chạy!\" Bọn tớ lao đi."
    ],
    [
@@ -1435,23 +1435,23 @@ SPEAK_TASKS("u9", [
    ],
    [
     "B",
-    "Yes! The Blue <b>team</b> <b>wins</b> the <b>table tennis</b>! I play in the final!",
-    "Có! <b>Đội</b> Xanh <b>thắng</b> <b>bóng bàn</b>! Tớ chơi trong trận chung kết!"
+    "Yes! The Blue <b>team</b> <b>won</b> the <b>table tennis</b> final! I played in it!",
+    "Có! <b>Đội</b> Xanh <b>thắng</b> trận chung kết <b>bóng bàn</b>! Tớ có chơi trận đó!"
    ],
    [
     "A",
-    "Wonderful! Does the Blue <b>team</b> also <b>win</b> the race?",
+    "Wonderful! Did the Blue <b>team</b> also <b>win</b> the race?",
     "Tuyệt vời! <b>Đội</b> Xanh cũng <b>thắng</b> cuộc đua không?"
    ],
    [
     "B",
-    "No, the Blue <b>team</b> doesn't <b>win</b> the race. The Red <b>team</b> <b>wins</b> that.",
+    "No, the Blue <b>team</b> didn't <b>win</b> the race. The Red <b>team</b> <b>won</b> that.",
     "Không, <b>đội</b> Xanh không <b>thắng</b> cuộc đua. <b>Đội</b> Đỏ <b>thắng</b> cái đó."
    ],
    [
     "A",
-    "When is the <b>sports day</b> in Japan? Is it in <b>July</b> or <b>August</b>?",
-    "<b>Ngày hội thể thao</b> ở Nhật Bản vào khi nào? Có phải <b>tháng Bảy</b> hay <b>tháng Tám</b> không?"
+    "When is <b>sports day</b> in Vietnam? Is it in <b>July</b> or <b>August</b>?",
+    "<b>Ngày hội thể thao</b> ở Việt Nam vào khi nào? Có phải <b>tháng Bảy</b> hay <b>tháng Tám</b> không?"
    ],
    [
     "B",
@@ -1460,7 +1460,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "A",
-    "In Japan it's in <b>September</b>. We <b>run a race</b> and do dancing. Do you <b>play volleyball</b>?",
+    "In Japan, it's in <b>September</b>. We <b>run a race</b> and do a dance. Do you <b>play volleyball</b>?",
     "Ở Nhật Bản vào <b>tháng Chín</b>. Bọn tớ <b>chạy đua</b> và nhảy múa. Các bạn có <b>chơi bóng chuyền</b> không?"
    ],
    [
@@ -1499,8 +1499,8 @@ SPEAK_TASKS("u9", [
    ],
    [
     "B",
-    "Hi, Akiko! Yes! The Blue <b>team</b> <b>won</b> the <b>table tennis</b>!",
-    "Chào Akiko! Có! <b>Đội</b> Xanh <b>thắng</b> môn <b>bóng bàn</b>!"
+    "Hi, Akiko! Yes! The Blue <b>team</b> <b>won</b> the <b>table tennis</b> final!",
+    "Chào Akiko! Có! <b>Đội</b> Xanh <b>thắng</b> trận chung kết <b>bóng bàn</b>!"
    ],
    [
     "A",
@@ -1627,7 +1627,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏃",
-    "First event: <b>run a race</b>. \"Isn't Nam the fastest?\" Lan whispers to me.",
+    "The first event is the race. \"Isn't Nam the fastest?\" Lan whispers to me.",
     "Sự kiện đầu tiên: <b>chạy đua</b>. \"Nam không phải người chạy nhanh nhất à?\" Lan thì thầm với tớ."
    ],
    [
@@ -1647,12 +1647,12 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏓",
-    "The last event is <b>play table tennis</b>. Do we <b>win</b>? Not this one!",
+    "The last event is <b>table tennis</b>. Do we <b>win</b>? Not this one!",
     "Sự kiện cuối là <b>chơi bóng bàn</b>. Bọn tớ có <b>thắng</b> không? Lần này thì không!"
    ],
    [
     "🏆",
-    "But we <b>win</b> the volleyball! <b>Sports day</b> is the most exciting day of the year!",
+    "But we <b>win</b> the volleyball game! <b>Sports day</b> is the most exciting day of the year!",
     "Nhưng bọn tớ <b>thắng</b> bóng chuyền! <b>Ngày hội thể thao</b> là ngày hào hứng nhất trong năm!"
    ]
   ],
@@ -1741,7 +1741,7 @@ SPEAK_TASKS("u9", [
    ],
    [
     "🏐",
-    "The other <b>team</b> can't stop Lan. We <b>win</b> the volleyball!",
+    "The other <b>team</b> can't stop Lan. We <b>win</b> the volleyball game!",
     "<b>Đội</b> kia không chặn được Lan. Bọn tớ <b>thắng</b> môn bóng chuyền!"
    ],
    [

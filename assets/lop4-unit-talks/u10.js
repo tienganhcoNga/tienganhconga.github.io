@@ -674,7 +674,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🤔",
-    "\"Next <b>vacation</b>, shall we swap?\" Lan asks.",
+    "\"Next <b>vacation</b>, do you want to swap?\" Lan asks.",
     "\"Kỳ <b>nghỉ</b> tới mình đổi nhau nhé?\" Lan hỏi."
    ],
    [
@@ -869,7 +869,7 @@ SPEAK_TASKS("u10", [
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a camping trip that didn't go to plan.",
+    "Today, I'm going to tell you about a camping trip that didn't go as planned.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về chuyến cắm trại không như ý."
    ],
    [
@@ -884,7 +884,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "😟",
-    "\"Was the <b>campsite</b> fun?\" My friend asks. \"Not really! It was wet everywhere.\"",
+    "\"Was the <b>campsite</b> fun?\" my friend asks. \"Not really! It was wet everywhere.\"",
     "\"<b>Khu cắm trại</b> có vui không?\" Bạn tớ hỏi. \"Không lắm! Ướt khắp nơi.\""
    ],
    [
@@ -923,7 +923,7 @@ SPEAK_TASKS("u10", [
   "lines": [
    [
     "📢",
-    "Today, I'm going to tell you about a camping trip that didn't go to plan.",
+    "Today, I'm going to tell you about a camping trip that didn't go as planned.",
     "Hôm nay tớ sẽ kể cho mọi người nghe về chuyến cắm trại không như ý."
    ],
    [
@@ -1076,7 +1076,7 @@ SPEAK_TASKS("u10", [
    ],
    [
     "B",
-    "Yes, it was hot! Almost the same. Were you in a <b>campsite</b> or a hotel at the <b>beach</b>?",
+    "Yes, it was hot! Almost the same. Were you at a <b>campsite</b> or a hotel at the <b>beach</b>?",
     "Có, nóng lắm! Hầu như giống nhau. Ở <b>bãi biển</b> bạn ở <b>khu cắm trại</b> hay khách sạn?"
    ],
    [
@@ -1445,8 +1445,8 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🏙️",
-    "Tom went back to <b>London</b> for his <b>vacation</b> last month.",
-    "Tom về <b>Luân Đôn</b> trong kỳ <b>nghỉ</b> tháng trước."
+    "Tom went back to <b>London</b> for his <b>vacation</b> last week.",
+    "Tom về <b>Luân Đôn</b> trong kỳ <b>nghỉ</b> tuần trước."
    ],
    [
     "🏙️",
@@ -1499,8 +1499,8 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🏙️",
-    "Tom went back to <b>London</b> for a short <b>vacation</b> last month.",
-    "Tháng trước, Tom về <b>Luân Đôn</b> nghỉ một chuyến ngắn."
+    "Tom went back to <b>London</b> for a short <b>vacation</b> last week.",
+    "Tuần trước, Tom về <b>Luân Đôn</b> nghỉ một chuyến ngắn."
    ],
    [
     "🏫",
@@ -1622,8 +1622,8 @@ SPEAK_TASKS("u10", [
    ],
    [
     "🏖️",
-    "Lan shows her photo. \"I <b>was</b> at the <b>beach</b>! <b>Was</b> the water warm?\" I ask.",
-    "Lan cho xem ảnh. \"Tớ <b>ở</b> <b>bãi biển</b>! Nước có ấm không?\" Tớ hỏi."
+    "Lan shows her photo. \"I <b>was</b> at the <b>beach</b>!\" \"<b>Was</b> the water warm?\" I ask.",
+    "Lan cho xem ảnh. \"Tớ <b>ở</b> <b>bãi biển</b>!\" \"Nước có ấm không?\" Tớ hỏi."
    ],
    [
     "🏖️",

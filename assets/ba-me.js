@@ -4,10 +4,11 @@
    Dữ liệu: assets/ba-me/<khối>_<trang>/<mã bài>.js = BA_ME("<mã bài>", { "Tên bài|Level|thứ tự": {s, q, w, e?} })
      s: tóm tắt tiếng Việt; w: [[hình, từ, nghĩa]]; q: [[câu hỏi, đáp án]]; Mỹ thuật: q: [[hỏi EN, đáp EN, hỏi VN, đáp VN]], e: tóm tắt EN.
      "thứ tự" = 0, bài trùng tên trùng Level trong cùng một file thì 1, 2…
+   Lớp 4: Unit (lop-4_noi-unit), Ôn tập nói, Toán và Đọc nâng cao; Ôn tập nói đánh số sau khi prepL4/prepExam ghép xong bài.
    Sửa bài nói, đổi tên bài hay Level thì sửa luôn mục tương ứng rồi đổi VER. Bài không có mục nào thì nút không hiện. */
 (function () {
   "use strict";
-  var VER = "20261229b";
+  var VER = "20261229l4";
   var ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") + "ba-me/";
   var P = location.pathname.replace(/\/+$/, "").split("/"), PAGE = (P[P.length - 2] || "") + "_" + (P[P.length - 1] || "").replace(/\.html?$/i, "");
   var ADULT = /^my-thuat_/.test(PAGE), DATA = {}, ASK = {}, OPEN = false;
@@ -34,7 +35,7 @@
   window.BA_ME = function (id, o) { DATA[id] = o; fillAll(); };
   function need(id) {
     if (ASK[id]) return; ASK[id] = 1;
-    var s = document.createElement("script"); s.src = ROOT + PAGE + "/" + encodeURIComponent(id) + ".js?v=" + VER;
+    var s = document.createElement("script"); s.src = ROOT + (PAGE === "lop-4_noi-unit" && /^t\d/.test(id) ? "lop-4_doc-nang-cao" /* bài nói theo truyện, nhúng qua noi-unit */ : PAGE) + "/" + encodeURIComponent(id) + ".js?v=" + VER;
     s.onload = function () { s.remove(); }; s.onerror = function () { s.remove(); ASK[id] = 0; };
     document.head.appendChild(s);
   }

@@ -30,7 +30,7 @@ SPEAK_TASKS("u15", [
    [
     "🎬",
     "At the <b>movie theater</b>, we <b>watch movies</b>. This Saturday, we watch an adventure movie.",
-    "Ở <b>rạp chiếu phim</b>, bọn tớ <b>xem phim</b>. Thứ Bảy này, bọn tớ xem phim hành động."
+    "Ở <b>rạp chiếu phim</b>, bọn tớ <b>xem phim</b>. Thứ Bảy này, bọn tớ xem phim phiêu lưu."
    ],
    [
     "👩",
@@ -1047,7 +1047,7 @@ SPEAK_TASKS("u15", [
    [
     "📋",
     "Miss Hoa asks us, \"Where does your <b>mother</b> go on Sundays?\"",
-    "Cô Hoa hỏi bọn tớ: \"<b>Mẹ</b> của bạn thường đi đâu vào Chủ nhật?\""
+    "Cô Hoa hỏi bọn tớ: \"<b>Mẹ</b> của các em thường đi đâu vào Chủ nhật?\""
    ],
    [
     "🎾",
@@ -1067,7 +1067,7 @@ SPEAK_TASKS("u15", [
    [
     "🎬",
     "\"Does your mom <b>watch movies</b>?\" Miss Hoa asks Tom. \"No, she cooks! She <b>cooks meals</b> all day!\"",
-    "\"Mẹ bạn có <b>xem phim</b> không?\" Cô Hoa hỏi Tom. \"Không, mẹ nấu ăn! Mẹ <b>nấu các bữa ăn</b> cả ngày!\""
+    "\"Mẹ em có <b>xem phim</b> không?\" cô Hoa hỏi Tom. \"Không ạ, mẹ em nấu ăn! Mẹ <b>nấu các bữa ăn</b> cả ngày!\""
    ],
    [
     "😊",
@@ -1253,8 +1253,8 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "No! She goes with my <b>sister</b>. They both love movies. What do your kids do?",
-    "Không! Mẹ đi cùng <b>chị gái</b> tớ. Cả hai đều thích phim. Các bạn thì làm gì?"
+    "No! She goes with my <b>sister</b>. They both love movies. What do you and your brother do?",
+    "Không! Mẹ đi cùng <b>chị gái</b> tớ. Cả hai đều thích phim. Hai anh em bạn thì làm gì?"
    ],
    [
     "B",
@@ -1440,7 +1440,7 @@ SPEAK_TASKS("u15", [
    ],
    [
     "B",
-    "Yes! And my <b>father</b> goes to the <b>swimming pool</b> near there. He can walk us!",
+    "Yes! And my <b>father</b> goes to the <b>swimming pool</b> near there. He can walk us there!",
     "Được! Và <b>bố</b> tớ đến <b>bể bơi</b> gần đó. Bố có thể đưa bọn mình đi!"
    ],
    [
@@ -1509,8 +1509,8 @@ SPEAK_TASKS("u15", [
    ],
    [
     "A",
-    "I'm not sure. Let me ask her tonight.",
-    "Tớ không chắc. Để tối nay tớ hỏi mẹ."
+    "I'm not sure. Let me call her now.",
+    "Tớ không chắc. Để tớ gọi hỏi mẹ ngay."
    ],
    [
     "B",

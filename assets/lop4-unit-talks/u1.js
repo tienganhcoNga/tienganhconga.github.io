@@ -34,7 +34,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🏳️",
-    "Tom's <b>flag</b> has red, white and blue. It's called the Union Jack.",
+    "Tom's <b>flag</b> is red, white and blue. It's called the Union Jack.",
     "<b>Lá cờ</b> của Tom có màu đỏ, trắng và xanh. Người ta gọi nó là Union Jack."
    ],
    [
@@ -206,8 +206,8 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🇺🇸",
-    "The <b>flag</b> of <b>America</b> has red, white and blue stripes and stars.",
-    "<b>Lá cờ</b> của <b>Mỹ</b> có sọc đỏ trắng xanh và những ngôi sao."
+    "The <b>flag</b> of <b>America</b> has red and white stripes and white stars on blue.",
+    "<b>Lá cờ</b> của <b>Mỹ</b> có sọc đỏ trắng và những ngôi sao trắng trên nền xanh."
    ],
    [
     "🇦🇺",
@@ -369,7 +369,7 @@ SPEAK_TASKS("u1", [
    [
     "🇬🇧",
     "Tom is my <b>friend</b> from <b>Britain</b>. He is in my class now.",
-    "Tom là <b>bạn</b> của tớ ở <b>nước Anh</b>. Bạn ấy đang học cùng lớp tớ."
+    "Tom là <b>bạn</b> của tớ, đến từ <b>nước Anh</b>. Bạn ấy đang học cùng lớp tớ."
    ],
    [
     "🇸🇬",
@@ -669,13 +669,13 @@ SPEAK_TASKS("u1", [
    ],
    [
     "A",
-    "Where do you live in <b>Japan</b>?",
-    "Bạn sống ở đâu bên <b>Nhật Bản</b>?"
+    "Where in <b>Japan</b> are you from?",
+    "Bạn ở vùng nào của <b>Nhật Bản</b>?"
    ],
    [
     "B",
-    "I live in Tokyo. It's a very big city.",
-    "Tớ sống ở Tô-ky-ô. Đó là một thành phố rất lớn."
+    "I'm from Tokyo. It's a very big city.",
+    "Tớ đến từ Tô-ky-ô. Đó là một thành phố rất lớn."
    ],
    [
     "A",
@@ -1126,8 +1126,8 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🇦🇺",
-    "Yes! Miss Hoa shows the <b>flag</b>. It isn't red and white like <b>Japan</b>.",
-    "Đúng rồi! Cô Hoa lộ <b>lá cờ</b> ra. Nó không phải đỏ trắng như <b>Nhật Bản</b>."
+    "Yes! Miss Hoa shows the <b>flag</b>. It isn't red and white like <b>Japan</b>'s flag.",
+    "Đúng rồi! Cô Hoa lộ <b>lá cờ</b> ra. Nó không phải đỏ trắng như cờ <b>Nhật Bản</b>."
    ],
    [
     "🗺️",
@@ -1255,8 +1255,8 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🏆",
-    "At the end, our team has the most points.",
-    "Cuối giờ, đội tớ được nhiều điểm nhất."
+    "At the end, everyone gets a point.",
+    "Cuối giờ, bạn nào cũng được một điểm."
    ],
    [
     "🍬",
@@ -1293,7 +1293,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "😊",
-    "\"Yes, Miss,\" says Tom. He isn't nervous. He smiles at everyone.",
+    "\"Yes, Miss Hoa,\" says Tom. He isn't nervous. He smiles at everyone.",
     "\"Vâng ạ,\" Tom nói. Bạn ấy không hồi hộp. Bạn ấy mỉm cười với mọi người."
    ],
    [
@@ -1362,7 +1362,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "😊",
-    "\"Yes, Miss,\" says Tom. He isn't nervous. He smiles at everyone.",
+    "\"Yes, Miss Hoa,\" says Tom. He isn't nervous. He smiles at everyone.",
     "\"Vâng ạ,\" Tom nói. Bạn ấy không hồi hộp. Bạn ấy mỉm cười với mọi người."
    ],
    [
@@ -1402,7 +1402,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "📏",
-    "In Math, Tom doesn't have a ruler, so I give him mine.",
+    "In math class, Tom doesn't have a ruler, so I lend him mine.",
     "Giờ Toán, Tom không có thước, nên tớ cho bạn ấy mượn thước của tớ."
    ],
    [
@@ -1470,13 +1470,13 @@ SPEAK_TASKS("u1", [
    ],
    [
     "👆",
-    "\"No, that's <b>Malaysia</b>,\" I say. \"<b>Japan</b> is a little more to the east.\"",
-    "\"Không, đó là <b>Ma-lai-xi-a</b>,\" tớ nói. \"<b>Nhật Bản</b> ở phía đông hơn một chút.\""
+    "\"No, that's <b>Malaysia</b>,\" I say. \"<b>Japan</b> is farther north.\"",
+    "\"Không, đó là <b>Ma-lai-xi-a</b>,\" tớ nói. \"<b>Nhật Bản</b> ở xa hơn về phía bắc.\""
    ],
    [
     "📌",
-    "Akiko finds <b>Japan</b> and puts her star. Now we have five <b>countries</b> on our <b>map</b>!",
-    "Akiko tìm thấy <b>Nhật Bản</b> và dán sao. Giờ trên <b>bản đồ</b> có năm <b>đất nước</b>!"
+    "Akiko finds <b>Japan</b> and puts her star on it. Now we have three <b>countries</b> on our <b>map</b>!",
+    "Akiko tìm thấy <b>Nhật Bản</b> và dán sao. Giờ trên <b>bản đồ</b> có ba <b>đất nước</b>!"
    ],
    [
     "🏳️",
@@ -1632,7 +1632,7 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🤔",
-    "They look similar! Is that Union Jack on the <b>flag</b> of <b>Australia</b>?",
+    "They look similar! Is that the Union Jack on the <b>flag</b> of <b>Australia</b>?",
     "Trông giống nhau! Hình Union Jack đó có trên <b>lá cờ</b> của <b>Úc</b> không nhỉ?"
    ],
    [
@@ -1643,7 +1643,7 @@ SPEAK_TASKS("u1", [
    [
     "👆",
     "Tom says, \"That isn't the <b>flag</b> of <b>Britain</b>. That one has extra stars.\"",
-    "Tom nói: \"Cái đó không phải <b>lá cờ</b> của <b>nước Anh</b>. Cái kia có thêm ngôi sao.\""
+    "Tom nói: \"Đó không phải <b>lá cờ</b> của <b>nước Anh</b>. Lá đó có thêm ngôi sao.\""
    ],
    [
     "🇦🇺",
@@ -1652,13 +1652,13 @@ SPEAK_TASKS("u1", [
    ],
    [
     "🗺️",
-    "I look on the <b>map</b>. <b>Australia</b> is a big <b>country</b> near <b>Japan</b>!",
-    "Tớ nhìn vào <b>bản đồ</b>. <b>Úc</b> là <b>đất nước</b> lớn gần <b>Nhật Bản</b>!"
+    "I look on the <b>map</b>. <b>Australia</b> is a big <b>country</b> south of <b>Japan</b>!",
+    "Tớ nhìn vào <b>bản đồ</b>. <b>Úc</b> là <b>đất nước</b> lớn ở phía nam <b>Nhật Bản</b>!"
    ],
    [
     "😄",
-    "Now I know! These two <b>countries</b> and <b>flags</b> look similar but aren't the same.",
-    "Giờ tớ biết rồi! Hai <b>đất nước</b> và <b>lá cờ</b> này trông giống nhau nhưng không phải một."
+    "Now I know! These two <b>flags</b> look similar, but they aren't the same.",
+    "Giờ tớ biết rồi! Hai <b>lá cờ</b> này trông giống nhau nhưng không phải một."
    ]
   ],
   "group": "u1-9",
@@ -1781,8 +1781,8 @@ SPEAK_TASKS("u1", [
    ],
    [
     "😄",
-    "Now I know! These two <b>countries</b> and <b>flags</b> look similar, but they aren't the same.",
-    "Giờ tớ biết rồi! Hai <b>đất nước</b> và hai <b>lá cờ</b> này trông giống nhau, nhưng không phải là một."
+    "Now I know! These two <b>flags</b> look similar, but they aren't the same.",
+    "Giờ tớ biết rồi! Hai <b>lá cờ</b> này trông giống nhau, nhưng không phải là một."
    ]
   ]
  }

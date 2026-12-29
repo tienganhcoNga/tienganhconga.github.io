@@ -545,8 +545,8 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🤫",
-    "\"Does the <b>apartment</b> have <b>quiet</b> rooms?\" \"The bedroom is <b>quiet</b>. It faces the garden.\"",
-    "\"<b>Căn hộ</b> có phòng <b>yên tĩnh</b> không?\" \"Phòng ngủ <b>yên tĩnh</b>. Nó nhìn ra vườn.\""
+    "\"Does the <b>apartment</b> have <b>quiet</b> rooms?\" \"No, it doesn't. All the rooms face the road.\"",
+    "\"<b>Căn hộ</b> có phòng <b>yên tĩnh</b> không?\" \"Không. Phòng nào cũng nhìn ra đường.\""
    ],
    [
     "🏡",
@@ -561,7 +561,7 @@ SPEAK_TASKS("u11", [
    [
     "😊",
     "I <b>live</b> on a <b>quiet street</b>. I never take my <b>quiet</b> home for granted!",
-    "Tớ <b>sống</b> trên phố <b>yên tĩnh</b>. Tớ không bao giờ coi thường ngôi nhà <b>yên tĩnh</b> của tớ!"
+    "Tớ <b>sống</b> trên phố <b>yên tĩnh</b>. Tớ luôn biết quý ngôi nhà <b>yên tĩnh</b> của mình!"
    ]
   ],
   "group": "u11-3",
@@ -1617,12 +1617,12 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🚪",
-    "Dad knocks on the door. \"Is your neighbor <b>noisy</b> every night?\" I ask.",
-    "Bố gõ cửa. \"Hàng xóm bạn có <b>ồn ào</b> mỗi đêm không?\" Tớ hỏi."
+    "Dad knocks on the door. \"Is our neighbor <b>noisy</b> every night?\" I ask.",
+    "Bố gõ cửa. \"Hàng xóm nhà mình đêm nào cũng <b>ồn ào</b> thế ạ?\" Tớ hỏi."
    ],
    [
     "🤝",
-    "The neighbor says sorry. \"I didn't know the walls are so thin in this <b>apartment</b>!\"",
+    "The neighbor says sorry. \"I didn't know the walls were so thin in this <b>apartment</b>!\"",
     "Người hàng xóm xin lỗi. \"Tôi không biết tường trong <b>chung cư</b> này mỏng như vậy!\""
    ],
    [
@@ -1661,7 +1661,7 @@ SPEAK_TASKS("u11", [
    ],
    [
     "🚗",
-    "In the day, the <b>street</b> is <b>busy</b>. But at night, our <b>apartment</b> is usually <b>quiet</b>.",
+    "During the day, the <b>street</b> is <b>busy</b>. But at night, our <b>apartment</b> is usually <b>quiet</b>.",
     "Ban ngày, <b>phố</b> <b>đông đúc</b>. Nhưng ban đêm, <b>căn hộ</b> nhà tớ thường <b>yên tĩnh</b>."
    ],
    [

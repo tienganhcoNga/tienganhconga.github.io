@@ -739,7 +739,7 @@
     gs.sort(function (x, y) { return x.d - y.d || x.k - y.k; });
     r.tasks = [].concat.apply([], gs.map(function (o) { return o.items; }));
   }
-  function prep(r) { if (r._prep || !r.tasks) return; r._prep = 1; prepMath(r); prepL4(r); prepExam(r); prepAuto(r); prepSort(r); }
+  function prep(r) { if (r._prep || !r.tasks) return; r._prep = 1; prepMath(r); prepL4(r); prepExam(r); if (window.L4_REVIEW_TALK && window.LopHocBaMe) LopHocBaMe.mark(r.tasks); prepAuto(r); prepSort(r); }
   (D.reviews || []).forEach(prep);
 
   /* 📦 Bài nói để ở file riêng (cho trang nhẹ, cô dặn 2026-12-16): bài ghi tf:1 không có tasks trong trang,

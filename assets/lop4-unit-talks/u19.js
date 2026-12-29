@@ -325,7 +325,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🎁",
-    "At the end, the zoo keeper gives me a long <b>peacock</b> feather.",
+    "At the end, the zookeeper gives me a long <b>peacock</b> feather.",
     "Cuối buổi, chú trông thú tặng tớ một chiếc lông <b>công</b> dài."
    ],
    [
@@ -550,7 +550,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🐘",
-    "\"<b>Elephant</b>s aren't <b>running quickly</b>, but they are wise,\" I say.",
+    "\"<b>Elephant</b>s don't <b>run quickly</b>, but they are wise,\" I say.",
     "\"<b>Voi</b> không <b>chạy nhanh</b>, nhưng chúng thông minh,\" tớ nói."
    ],
    [
@@ -659,7 +659,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🐘",
-    "\"<b>Elephants</b> aren't <b>running quickly</b>,\" I say, \"but they're very clever.\"",
+    "\"<b>Elephants</b> don't <b>run quickly</b>,\" I say, \"but they're very clever.\"",
     "\"<b>Voi</b> không <b>chạy nhanh</b> đâu,\" tớ nói, \"nhưng chúng rất thông minh.\""
    ],
    [
@@ -781,7 +781,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "❓",
-    "\"Can the <b>parrot</b> really talk?\" I ask the zoo keeper.",
+    "\"Can the <b>parrot</b> really talk?\" I ask the zookeeper.",
     "\"<b>Con vẹt</b> nói được thật ạ?\" tớ hỏi chú trông thú."
    ],
    [
@@ -884,7 +884,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🐊",
-    "We walk in. A big <b>crocodile</b> opens its mouth. Minh runs quickly out!",
+    "We walk in. A big <b>crocodile</b> opens its mouth. Minh runs out quickly!",
     "Bọn tớ bước vào. Một con <b>cá sấu</b> to há miệng ra. Minh chạy ra ngoài nhanh!"
    ],
    [
@@ -973,7 +973,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "🏃",
-    "Minh turned round and ran out of the house!",
+    "Minh turned around and ran out of the house!",
     "Minh quay ngoắt lại và chạy ra khỏi khu nhà!"
    ],
    [
@@ -1233,8 +1233,8 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "<b>Peacock</b>s are amazing! They're <b>dancing beautifully</b> with their colorful tails.",
-    "<b>Công</b> thật tuyệt vời! Chúng đang <b>múa đẹp</b> với những chiếc đuôi sặc sỡ."
+    "<b>Peacock</b>s are amazing! They <b>dance beautifully</b> with their colorful tails.",
+    "<b>Công</b> thật tuyệt vời! Chúng <b>múa đẹp</b> với những chiếc đuôi sặc sỡ."
    ],
    [
     "A",
@@ -1342,7 +1342,7 @@ SPEAK_TASKS("u19", [
    ],
    [
     "A",
-    "I love <b>peacocks</b> too! They're <b>dancing beautifully</b> with their colorful tails.",
+    "I love <b>peacocks</b> too! They <b>dance beautifully</b> with their colorful tails.",
     "Tớ cũng thích <b>công</b>! Chúng <b>múa rất đẹp</b> với chiếc đuôi sặc sỡ."
    ],
    [
@@ -1554,8 +1554,8 @@ SPEAK_TASKS("u19", [
    ],
    [
     "B",
-    "No! It isn't dangerous like a <b>crocodile</b>. It has a very big mouth, and it's gray.",
-    "Không! Nó không nguy hiểm như <b>cá sấu</b>. Nó có cái miệng rất to, và màu xám."
+    "No! It doesn't have a long tail like a <b>crocodile</b>. It has a very big mouth, and it's gray.",
+    "Không! Nó không có đuôi dài như <b>cá sấu</b>. Nó có cái miệng rất to, và màu xám."
    ],
    [
     "A",
@@ -1618,7 +1618,7 @@ SPEAK_TASKS("u19", [
    [
     "🦒",
     "The tall <b>giraffe</b> bends its long neck down to drink. Such a funny sight!",
-    "Con <b>hươu cao cổ</b> cao nghếch cổ dài xuống để uống nước. Trông thật buồn cười!"
+    "Con <b>hươu cao cổ</b> cúi cái cổ dài xuống để uống nước. Trông thật buồn cười!"
    ],
    [
     "🐒",

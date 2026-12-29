@@ -904,7 +904,7 @@ SPEAK_TASKS("u17", [
    ],
    [
     "👵",
-    "\"Thank you! But which is the <b>bus stop</b>? Is it on the <b>left</b>?\" \"Yes, on the <b>left</b>!\"",
+    "\"Thank you! But where is the <b>bus stop</b>? Is it on the <b>left</b>?\" \"Yes, on the <b>left</b>!\"",
     "\"Cảm ơn cháu! Nhưng <b>bến xe buýt</b> ở đâu? Có phải bên <b>trái</b> không?\" \"Có, bên <b>trái</b>!\""
    ],
    [
@@ -1091,8 +1091,8 @@ SPEAK_TASKS("u17", [
    ],
    [
     "B",
-    "Yes! The <b>park</b> is next to the <b>zoo</b>. Don't <b>turn round</b> after the zoo — just <b>go straight</b> in!",
-    "Có! <b>Công viên</b> ở cạnh <b>sở thú</b>. Đừng <b>quay lại</b> sau sở thú — cứ <b>đi thẳng</b> vào!"
+    "Yes! The <b>park</b> is next to the <b>zoo</b>. Don't <b>turn round</b> after the zoo — just <b>go straight</b>!",
+    "Có! <b>Công viên</b> ở cạnh <b>sở thú</b>. Đừng <b>quay lại</b> sau sở thú — cứ <b>đi thẳng</b>!"
    ]
   ],
   "group": "u17-6",
@@ -1226,7 +1226,7 @@ SPEAK_TASKS("u17", [
    [
     "B",
     "Great! See you at the <b>bus stop</b> on Sunday!",
-    "Tuyệt! Hẹn gặp bạn ở <b>bến xe buýt</b> sáng Chủ nhật nhé!"
+    "Tuyệt! Hẹn gặp bạn ở <b>bến xe buýt</b> hôm Chủ nhật nhé!"
    ]
   ]
  },
@@ -1465,7 +1465,7 @@ SPEAK_TASKS("u17", [
    ],
    [
     "🌟",
-    "City walking with a friend is the best! We see the <b>park</b>, <b>zoo</b> and <b>post office</b>!",
+    "Walking around the city with a friend is the best! We see the <b>park</b>, <b>zoo</b> and <b>post office</b>!",
     "Đi bộ khám phá thành phố với bạn thật tuyệt! Bọn tớ thấy <b>công viên</b>, <b>sở thú</b> và <b>bưu điện</b>!"
    ]
   ],
@@ -1741,7 +1741,7 @@ SPEAK_TASKS("u17", [
    ],
    [
     "🏆",
-    "My group gets the most points. We win a box of color pencils!",
+    "My group gets the most points. We win a box of colored pencils!",
     "Nhóm tớ được nhiều điểm nhất. Chúng tớ được thưởng một hộp bút chì màu!"
    ],
    [

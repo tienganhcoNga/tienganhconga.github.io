@@ -427,7 +427,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🧣",
-    "Dad and I go to the shop. We find a soft, warm scarf.",
+    "Dad and I go to the store. We find a soft, warm scarf.",
     "Bố và tớ ra cửa hàng. Bố con tìm được một chiếc khăn quàng mềm và ấm."
    ],
    [
@@ -1116,7 +1116,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🏃",
-    "Dad runs to the shop. He comes back at five <b>thirty</b>.",
+    "Dad runs to the store. He comes back at five <b>thirty</b>.",
     "Bố chạy ra cửa hàng. Năm rưỡi bố về."
    ],
    [
@@ -1205,7 +1205,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🏃",
-    "Dad takes his keys and runs to the shop.",
+    "Dad takes his keys and runs to the store.",
     "Bố cầm chìa khóa và chạy ra cửa hàng."
    ],
    [
@@ -1711,7 +1711,7 @@ SPEAK_TASKS("u4", [
    ],
    [
     "🍇",
-    "We eat <b>grapes</b> and <b>chips</b>. <b>I don't want</b> any fizzy drinks.",
+    "We eat <b>grapes</b> and <b>chips</b>. <b>I don't want</b> any soda.",
     "Bọn tớ ăn <b>nho</b> và <b>khoai tây chiên</b>. <b>Tớ không muốn</b> nước ngọt có ga."
    ],
    [

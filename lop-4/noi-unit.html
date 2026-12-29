@@ -28,7 +28,7 @@ main.wrap{padding:0}
 <main class="wrap" id="view"></main>
 
 <script src="../assets/lop4-words.js?v=20261229us"></script>
-<script src="../assets/lop4-unit-talks.js?v=20261229us"></script>
+<script src="../assets/lop4-unit-talks.js?v=20261229l4"></script>
 <script src="../assets/vocab.js?v=20261128voc"></script>
 <script src="../assets/vocab/lop-4-nc.js?v=20261229b"></script>
 <script>
@@ -36,7 +36,7 @@ main.wrap{padding:0}
 (function(){
   /* #t1…#t8: 4 bài nói theo truyện dài (thẻ 🎤 Story talks trong bước Discover), file ở doc-nang-cao/ */
   var ST=/^#t\d/.test(location.hash), U=ST?LopHocVocab.units("lop-4-nc",{only:/^t\d+$/}):window.L4.units, T={};
-  if(ST)Object.keys(U).forEach(function(k){T[k]="us1229"}); else T=window.L4_UNIT_TALK_IDS||{}; /* { mã Unit: phiên bản }: bài nói mỗi Unit một file assets/lop4-unit-talks/<mã>.js, speaking.js tải khi mở */
+  if(ST)Object.keys(U).forEach(function(k){T[k]="l41229"}); else T=window.L4_UNIT_TALK_IDS||{}; /* { mã Unit: phiên bản }: bài nói mỗi Unit một file assets/lop4-unit-talks/<mã>.js, speaking.js tải khi mở */
   window.SPEAK={
     pageName:'Speak lớp 4', title:'', lead:'', kid:'Minh', rate:0.9, waitWord:600, viUI:false, guideName:'Lộ trình',
     hello:'Good morning, everyone. My name is {name}. I\'m in grade four.',
@@ -51,7 +51,8 @@ main.wrap{padding:0}
 <script src="../assets/voice.js?v=20261127stop"></script>
 <script src="../assets/steps.js?v=20261202cheer"></script>
 <script src="../assets/scene-games.js?v=20261215fit"></script>
-<script src="../assets/speaking.js?v=20261229vb"></script>
+<script src="../assets/ba-me.js?v=20261229l4"></script>
+<script src="../assets/speaking.js?v=20261229l4"></script>
 <script>
 /* Song ngữ theo trang mẹ (units-lop-4.html); báo chiều cao để trang mẹ kéo khung vừa nội dung */
 (function(){

@@ -30,7 +30,7 @@ SPEAK_TASKS("u18", [
    [
     "🎁",
     "The café is <b>between</b> the <b>gift shop</b> and the clothes shop. Perfect spot!",
-    "Quán cà phê ở <b>ở giữa</b> <b>cửa hàng quà tặng</b> và cửa hàng quần áo. Vị trí hoàn hảo!"
+    "Quán cà phê <b>ở giữa</b> <b>cửa hàng quà tặng</b> và cửa hàng quần áo. Vị trí hoàn hảo!"
    ],
    [
     "🏧",
@@ -364,7 +364,7 @@ SPEAK_TASKS("u18", [
    [
     "🎁",
     "The <b>gift shop</b> is <b>between</b> the bookstore and the café.",
-    "<b>Cửa hàng quà tặng</b> ở <b>ở giữa</b> hiệu sách và quán cà phê."
+    "<b>Cửa hàng quà tặng</b> <b>ở giữa</b> hiệu sách và quán cà phê."
    ],
    [
     "🎁",
@@ -378,7 +378,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🎁",
-    "There are also pretty <b>T-shirt</b>s in the <b>gift shop</b>! But a <b>T-shirt</b> is a good present?",
+    "There are also pretty <b>T-shirt</b>s in the <b>gift shop</b>! But is a <b>T-shirt</b> a good present?",
     "Trong <b>cửa hàng quà tặng</b> cũng có những chiếc <b>áo phông</b> đẹp! Nhưng <b>áo phông</b> là quà tốt à?"
    ],
    [
@@ -546,7 +546,7 @@ SPEAK_TASKS("u18", [
    [
     "🤔",
     "\"Is it <b>behind</b> the café?\" \"No! It's <b>between</b> the bookstore and the café.\"",
-    "\"Có phải <b>phía sau</b> quán cà phê không?\" \"Không! Nó ở <b>ở giữa</b> hiệu sách và quán cà phê.\""
+    "\"Có phải <b>phía sau</b> quán cà phê không?\" \"Không! Nó <b>ở giữa</b> hiệu sách và quán cà phê.\""
    ],
    [
     "🎁",
@@ -717,8 +717,8 @@ SPEAK_TASKS("u18", [
    ],
    [
     "👟",
-    "I look at the <b>shoes</b> <b>next to</b> the <b>T-shirt</b>s. \"Isn't the price too high?\" \"Sixty <b>thousand dong</b>!\"",
-    "Tớ xem <b>giày</b> ở <b>bên cạnh</b> <b>áo phông</b>. \"Giá có đắt không?\" \"Sáu mươi <b>nghìn đồng</b>!\""
+    "I look at the <b>shoes</b> <b>next to</b> the <b>T-shirt</b>s. \"How much are they?\" \"Sixty <b>thousand dong</b>!\"",
+    "Tớ xem <b>giày</b> ở <b>bên cạnh</b> <b>áo phông</b>. \"Giày giá bao nhiêu?\" \"Sáu mươi <b>nghìn đồng</b>!\""
    ],
    [
     "👕",
@@ -869,8 +869,8 @@ SPEAK_TASKS("u18", [
    ],
    [
     "🤔",
-    "The shop is <b>opposite</b> the food court. But I go to the wrong shop!",
-    "Cửa hàng ở <b>đối diện</b> khu ăn uống. Nhưng tớ vào nhầm cửa hàng!"
+    "I think the shop is <b>opposite</b> the food court. But I go to the wrong shop!",
+    "Tớ nghĩ cửa hàng ở <b>đối diện</b> khu ăn uống. Nhưng tớ vào nhầm cửa hàng!"
    ],
    [
     "🎁",
@@ -1047,7 +1047,7 @@ SPEAK_TASKS("u18", [
    [
     "B",
     "No, it isn't <b>near</b> the entrance. It's <b>between</b> the bookstore and the café.",
-    "Không, nó không <b>gần</b> cửa vào. Nó ở <b>ở giữa</b> hiệu sách và quán cà phê."
+    "Không, nó không <b>gần</b> cửa vào. Nó <b>ở giữa</b> hiệu sách và quán cà phê."
    ],
    [
     "A",
@@ -1238,7 +1238,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "B",
-    "Yes! A <b>T-shirt</b> is about fifty <b>thousand dong</b>. Very cheap! In Japan?",
+    "Yes! A <b>T-shirt</b> is about fifty <b>thousand dong</b>. Very cheap! How about in Japan?",
     "Có! <b>Áo phông</b> khoảng năm mươi <b>nghìn đồng</b>. Rất rẻ! Ở Nhật Bản thì sao?"
    ],
    [
@@ -1259,7 +1259,7 @@ SPEAK_TASKS("u18", [
    [
     "B",
     "Yes! The <b>gift shop</b> is <b>between</b> the bookstore and the café. <b>Opposite</b> the entrance.",
-    "Có! <b>Cửa hàng quà tặng</b> ở <b>ở giữa</b> hiệu sách và quán cà phê. <b>Đối diện</b> cửa vào."
+    "Có! <b>Cửa hàng quà tặng</b> <b>ở giữa</b> hiệu sách và quán cà phê. <b>Đối diện</b> cửa vào."
    ],
    [
     "A",
@@ -1402,7 +1402,7 @@ SPEAK_TASKS("u18", [
    ],
    [
     "B",
-    "Me too! Let's get some ice cream after that!",
+    "I think so too! Let's get some ice cream after this!",
     "Tớ cũng thấy vậy! Mua xong mình đi ăn kem nhé!"
    ]
   ]

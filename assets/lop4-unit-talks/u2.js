@@ -310,7 +310,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🛁",
-    "At eight <b>o'clock</b>, I have a bath.",
+    "At eight <b>o'clock</b>, I take a bath.",
     "Lúc tám giờ <b>đúng</b>, tớ đi tắm."
    ],
    [
@@ -373,7 +373,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍱",
-    "At noon, we <b>have lunch</b> in the school canteen together.",
+    "At noon, we <b>have lunch</b> in the school cafeteria together.",
     "Lúc mười hai giờ, chúng tớ <b>ăn trưa</b> cùng nhau ở căng-tin trường."
    ],
    [
@@ -417,7 +417,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🏡",
-    "He lives in my street, next to my house.",
+    "He lives on my street, next to my house.",
     "Bạn ấy sống ở phố nhà tớ, ngay cạnh nhà tớ."
    ],
    [
@@ -467,7 +467,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🍱",
-    "At twelve <b>o'clock</b>, we <b>have lunch</b> in the school canteen together.",
+    "At twelve <b>o'clock</b>, we <b>have lunch</b> in the school cafeteria together.",
     "Lúc mười hai giờ <b>đúng</b>, chúng tớ <b>ăn trưa</b> cùng nhau ở căng-tin trường."
    ],
    [
@@ -477,7 +477,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "😴",
-    "After lunch, we have a short nap in the classroom.",
+    "After lunch, we take a short nap in the classroom.",
     "Ăn trưa xong, bọn tớ ngủ trưa một lát trong lớp."
    ],
    [
@@ -545,12 +545,12 @@ SPEAK_TASKS("u2", [
    ],
    [
     "A",
-    "Oh no! I <b>get up</b> at six, but I didn't eat breakfast!",
+    "Oh no! I <b>got up</b> at six, but I didn't eat breakfast!",
     "Ôi không! Tớ <b>dậy</b> lúc sáu giờ, nhưng tớ chưa ăn sáng!"
    ],
    [
     "B",
-    "We <b>go to school</b> at seven <b>fifteen</b>! Isn't that too late now?",
+    "We <b>go to school</b> at seven <b>fifteen</b>! Isn't it too late now?",
     "Bọn mình <b>đi học</b> lúc bảy giờ <b>mười lăm</b>! Thế này có muộn quá không?"
    ],
    [
@@ -836,7 +836,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🚦",
-    "At the traffic lights, I stop and wait. Red, red, red… Green! Go!",
+    "At the traffic light, I stop and wait. Red, red, red… Green! Go!",
     "Đến đèn giao thông, tớ dừng lại đợi. Đỏ, đỏ, đỏ… Xanh rồi! Đi!"
    ],
    [
@@ -894,7 +894,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🏠",
-    "I <b>go home</b> at four <b>thirty</b> and play with Lucky my dog.",
+    "I <b>go home</b> at four <b>thirty</b> and play with my dog, Lucky.",
     "Tớ <b>về nhà</b> lúc bốn giờ <b>ba mươi</b> và chơi với chú chó Lucky của tớ."
    ],
    [
@@ -919,8 +919,8 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🛌",
-    "I finish at nine <b>forty-five</b>. It's too late to <b>go to bed</b> now!",
-    "Tớ làm xong lúc chín giờ <b>bốn mươi lăm</b>. Muộn quá để <b>đi ngủ</b> rồi!"
+    "I finish at nine <b>forty-five</b>. It's past my time to <b>go to bed</b>!",
+    "Tớ làm xong lúc chín giờ <b>bốn mươi lăm</b>. Quá giờ <b>đi ngủ</b> của tớ rồi!"
    ],
    [
     "😅",
@@ -963,7 +963,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🐶",
-    "Lucky my dog runs to the gate. He wants to play!",
+    "My dog, Lucky, runs to the gate. He wants to play!",
     "Chú chó Lucky của tớ chạy ra cổng. Nó muốn chơi!"
    ],
    [
@@ -1106,7 +1106,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "B",
-    "At seven <b>thirty</b>. We walk together from now on, OK?",
+    "At seven <b>thirty</b>. Let's walk together from now on, OK?",
     "Lúc bảy giờ <b>ba mươi</b>. Từ nay bọn mình cùng đi bộ nhé?"
    ]
   ],
@@ -1273,13 +1273,13 @@ SPEAK_TASKS("u2", [
    ],
    [
     "🕔",
-    "\"What time do you <b>go home</b>?\" I ask Mom every morning.",
+    "\"What time do you <b>come home</b>?\" I ask Mom every morning.",
     "\"Mẹ <b>về nhà</b> lúc mấy giờ?\" Tớ hỏi mẹ mỗi buổi sáng."
    ],
    [
     "🕔",
-    "\"At five <b>forty-five</b>,\" she says. So I start cooking the rice!",
-    "\"Lúc năm giờ <b>bốn mươi lăm</b>,\" mẹ nói. Vậy là tớ bắt đầu nấu cơm!"
+    "\"At five <b>forty-five</b>,\" she says. So I start cooking the rice at five!",
+    "\"Lúc năm giờ <b>bốn mươi lăm</b>,\" mẹ nói. Vậy là năm giờ tớ bắt đầu nấu cơm!"
    ],
    [
     "🍲",
@@ -1347,7 +1347,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "❓",
-    "\"What time do you <b>go home</b>?\" I ask Mom every morning.",
+    "\"What time do you <b>come home</b>?\" I ask Mom every morning.",
     "\"Mẹ <b>về nhà</b> lúc mấy giờ ạ?\" Sáng nào tớ cũng hỏi mẹ."
    ],
    [
@@ -1489,7 +1489,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "😴",
-    "After breakfast, he has a long nap on the sofa.",
+    "After breakfast, he takes a long nap on the sofa.",
     "Ăn sáng xong, ông ngủ một giấc dài trên ghế sô-pha."
    ],
    [
@@ -1756,7 +1756,7 @@ SPEAK_TASKS("u2", [
    ],
    [
     "💭",
-    "But I can't stop smiling. Maybe my dream day comes on Sunday!",
+    "But I can't stop smiling. Maybe my dream day will come on Sunday!",
     "Nhưng tớ cứ cười mãi. Biết đâu Chủ nhật này ngày trong mơ sẽ đến!"
    ]
   ]

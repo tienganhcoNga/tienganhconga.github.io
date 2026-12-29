@@ -206,8 +206,8 @@ SPEAK_TASKS("u8", [
    ],
    [
     "👩‍🏫",
-    "My <b>favorite</b> teacher is Miss Hoa. <b>Because</b> she makes English exciting!",
-    "Giáo viên <b>yêu thích</b> của tớ là cô Hoa. <b>Vì</b> cô ấy làm cho Tiếng Anh thú vị!"
+    "My <b>favorite</b> teacher is Miss Hoa <b>because</b> she makes English exciting!",
+    "Giáo viên <b>yêu thích</b> của tớ là cô Hoa <b>vì</b> cô ấy làm cho Tiếng Anh thú vị!"
    ],
    [
     "🤸",
@@ -310,8 +310,8 @@ SPEAK_TASKS("u8", [
    ],
    [
     "💖",
-    "<b>Because</b> she makes English exciting!",
-    "<b>Vì</b> cô làm cho Tiếng Anh thật thú vị!"
+    "That's <b>because</b> she makes English exciting!",
+    "Đó là <b>vì</b> cô làm cho Tiếng Anh thật thú vị!"
    ],
    [
     "🎂",
@@ -330,7 +330,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "😊",
-    "Miss Hoa was so happy. She gave everyone a big smile and a sweet.",
+    "Miss Hoa was so happy. She gave everyone a big smile and a piece of candy.",
     "Cô Hoa vui lắm. Cô cười thật tươi và cho mỗi bạn một cái kẹo."
    ],
    [
@@ -340,8 +340,8 @@ SPEAK_TASKS("u8", [
    ],
    [
     "👩‍🏫",
-    "<b>Because</b> I love teaching people new things, just like Miss Hoa!",
-    "<b>Vì</b> tớ thích dạy người khác những điều mới, giống như cô Hoa!"
+    "That's <b>because</b> I love teaching people new things, just like Miss Hoa!",
+    "Đó là <b>vì</b> tớ thích dạy người khác những điều mới, giống như cô Hoa!"
    ]
   ]
  },
@@ -462,8 +462,8 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🖨️",
-    "At the end of the lesson, Miss Thu prints our pictures.",
-    "Cuối giờ, cô Thu in tranh của bọn tớ ra."
+    "When we finish, Miss Thu prints our pictures.",
+    "Vẽ xong, cô Thu in tranh của bọn tớ ra."
    ],
    [
     "😊",
@@ -732,7 +732,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "😄",
-    "We both laugh. He'll kick goals, I'll sing songs. Different dreams are fine!",
+    "We both laugh. He'll score goals, and I'll sing songs. Different dreams are fine!",
     "Cả hai cùng cười. Bạn ấy sẽ ghi bàn, tớ sẽ hát. Mơ ước khác nhau cũng được!"
    ]
   ],
@@ -890,7 +890,7 @@ SPEAK_TASKS("u8", [
    [
     "👩‍🏫",
     "Our <b>English teacher</b> Miss Hoa looks at the painting. \"Isn't this amazing?\" she says.",
-    "<b>Giáo viên Tiếng Anh</b> cô Hoa xem bức tranh. \"Có phải cái này tuyệt vời không?\" cô nói."
+    "<b>Giáo viên Tiếng Anh</b> cô Hoa xem bức tranh. \"Tuyệt quá phải không các em?\" cô nói."
    ],
    [
     "🤔",
@@ -1603,12 +1603,12 @@ SPEAK_TASKS("u8", [
    [
     "📝",
     "Miss Hoa asks us to write about our dream jobs. \"What's your <b>favorite</b> job?\"",
-    "Cô Hoa yêu cầu bọn tớ viết về nghề mơ ước. \"Nghề nào là <b>yêu thích</b> của em?\""
+    "Cô Hoa yêu cầu bọn tớ viết về nghề mơ ước. \"Em <b>yêu thích</b> nghề nào nhất?\""
    ],
    [
     "🎤",
-    "I write: \"I want to be a <b>singer</b>. <b>Because</b> I love music.\"",
-    "Tớ viết: \"Tớ muốn trở thành <b>ca sĩ</b>. <b>Vì</b> tớ yêu âm nhạc.\""
+    "I write: \"I want to be a <b>singer</b> <b>because</b> I love music.\"",
+    "Tớ viết: \"Tớ muốn trở thành <b>ca sĩ</b> <b>vì</b> tớ yêu âm nhạc.\""
    ],
    [
     "⚽",
@@ -1622,7 +1622,7 @@ SPEAK_TASKS("u8", [
    ],
    [
     "🎨",
-    "Nam writes about being a <b>painter</b>. \"Isn't art a difficult job?\" Tom asks.",
+    "Nam writes about being a <b>painter</b>. \"Isn't it a difficult job?\" Tom asks.",
     "Nam viết về nghề <b>họa sĩ</b>. \"Làm <b>họa sĩ</b> không khó à?\" Tom hỏi."
    ],
    [

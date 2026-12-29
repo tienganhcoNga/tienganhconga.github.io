@@ -846,7 +846,7 @@ SPEAK_TASKS("s", [
    ],
    [
     "💡",
-    "Then I have an idea. \"Let's do two games!\"",
+    "Then I have an idea. \"Let's play two games!\"",
     "Rồi tớ nảy ra một ý. \"Mình chơi hai trò đi!\""
    ],
    [
@@ -1142,7 +1142,7 @@ SPEAK_TASKS("s", [
    [
     "📖",
     "I <b>open my book</b> quickly. Miss Hoa smiles and we all <b>read</b>.",
-    "Tớ <b>mở sách</b> nhanh lên. Cô Hoa mỉm cười và cả lớp cùng <b>đọc</b>."
+    "Tớ <b>mở sách</b> thật nhanh. Cô Hoa mỉm cười và cả lớp cùng <b>đọc</b>."
    ]
   ],
   "group": "s-6",
@@ -1165,8 +1165,8 @@ SPEAK_TASKS("s", [
    ],
    [
     "🏫",
-    "It's Tuesday morning. Our English lesson starts at eight o'clock.",
-    "Sáng thứ Ba. Tiết tiếng Anh của lớp tớ bắt đầu lúc tám giờ."
+    "It's Tuesday morning. Our English lesson starts at ten o'clock.",
+    "Sáng thứ Ba. Tiết tiếng Anh của lớp tớ bắt đầu lúc mười giờ."
    ],
    [
     "👩‍🏫",
@@ -1304,7 +1304,7 @@ SPEAK_TASKS("s", [
    [
     "💬",
     "Softly the girl says, \"I'm Lan. <b>Nice to meet you</b>.\"",
-    "Khẽ khàng bạn gái nói: \"Con là Lan. <b>Rất vui được gặp các bạn</b>.\""
+    "Khẽ khàng bạn gái nói: \"Tớ là Lan. <b>Rất vui được gặp các bạn</b>.\""
    ],
    [
     "😊",
@@ -1388,7 +1388,7 @@ SPEAK_TASKS("s", [
    [
     "🗣️",
     "Softly, the girl says, \"I'm Lan. <b>Nice to meet you</b>.\"",
-    "Khẽ khàng, bạn gái nói: \"Con là Lan. <b>Rất vui được gặp các bạn</b>.\""
+    "Khẽ khàng, bạn gái nói: \"Tớ là Lan. <b>Rất vui được gặp các bạn</b>.\""
    ],
    [
     "😊",
@@ -1422,8 +1422,8 @@ SPEAK_TASKS("s", [
    ],
    [
     "🔔",
-    "After class, I walk to her desk.",
-    "Sau giờ học, tớ đi đến bàn bạn ấy."
+    "After class, I turn to Lan.",
+    "Sau giờ học, tớ quay sang Lan."
    ],
    [
     "🤝",
@@ -1662,8 +1662,8 @@ SPEAK_TASKS("s", [
    ],
    [
     "💖",
-    "I walk home slowly. I <b>say goodbye</b> to summer… and <b>hello</b> to next year!",
-    "Tớ chậm rãi đi về. Tớ <b>nói tạm biệt</b> với mùa hè… và <b>xin chào</b> năm học tới!"
+    "I walk home slowly. I <b>say goodbye</b> to my school year… and <b>hello</b> to summer!",
+    "Tớ chậm rãi đi về. Tớ <b>nói tạm biệt</b> năm học… và <b>xin chào</b> mùa hè!"
    ]
   ],
   "group": "s-9",

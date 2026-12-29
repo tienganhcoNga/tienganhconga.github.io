@@ -138,7 +138,7 @@ SPEAK_TASKS("u6", [
    ],
    [
     "⚽",
-    "We play soccer and skip on the <b>playground</b>.",
+    "We play soccer and jump rope on the <b>playground</b>.",
     "Bọn tớ đá bóng và nhảy dây trên <b>sân chơi</b>."
    ],
    [
@@ -196,8 +196,8 @@ SPEAK_TASKS("u6", [
    ],
    [
     "💻",
-    "Every <b>classroom</b> has a <b>computer room</b> inside. Very modern!",
-    "Mỗi <b>phòng học</b> đều có <b>phòng máy tính</b> bên trong. Hiện đại lắm!"
+    "Every <b>classroom</b> has computers inside. It's very modern!",
+    "Mỗi <b>phòng học</b> đều có máy tính bên trong. Hiện đại lắm!"
    ],
    [
     "📚",
@@ -427,7 +427,7 @@ SPEAK_TASKS("u6", [
    ],
    [
     "✂️",
-    "On Monday morning, our head teacher cuts a red ribbon at the door.",
+    "On Monday morning, our principal cuts a red ribbon at the door.",
     "Sáng thứ Hai, cô hiệu trưởng cắt băng đỏ ở cửa."
    ],
    [
@@ -1440,7 +1440,7 @@ SPEAK_TASKS("u6", [
    ],
    [
     "👆",
-    "\"No, Miss! Our <b>garden</b> is next to the <b>playground</b>,\" says Lan.",
+    "\"No, Miss Hoa! Our <b>garden</b> is next to the <b>playground</b>,\" says Lan.",
     "\"Không ạ! <b>Vườn</b> của chúng ta ở cạnh <b>sân chơi</b>,\" Lan nói."
    ],
    [
@@ -1504,7 +1504,7 @@ SPEAK_TASKS("u6", [
    ],
    [
     "👆",
-    "\"No, Miss! Our <b>garden</b> is next to the <b>playground</b>,\" says Lan.",
+    "\"No, Miss Hoa! Our <b>garden</b> is next to the <b>playground</b>,\" says Lan.",
     "\"Không ạ! <b>Vườn</b> của lớp mình ở cạnh <b>sân chơi</b> cơ,\" Lan nói."
    ],
    [
@@ -1756,8 +1756,8 @@ SPEAK_TASKS("u6", [
    ],
    [
     "🚌",
-    "This summer, I'm going to take the bus and visit her.",
-    "Hè này, tớ sẽ đi xe buýt đến thăm Linh."
+    "Next summer, I'm going to take the bus and visit her.",
+    "Hè năm sau, tớ sẽ đi xe buýt đến thăm Linh."
    ]
   ]
  }

@@ -83,7 +83,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🧴",
-    "Mom packed our swimsuits, towels and sun cream.",
+    "Mom packed our swimsuits, towels and sunscreen.",
     "Mẹ xếp đồ bơi, khăn tắm và kem chống nắng vào túi."
    ],
    [
@@ -143,7 +143,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "😊",
-    "Mom put more sun cream on our faces.",
+    "Mom put more sunscreen on our faces.",
     "Mẹ bôi thêm kem chống nắng lên mặt bọn tớ."
    ],
    [
@@ -191,7 +191,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🌧️",
-    "On <b>rainy</b> days, we don't go to the park. We go inside places instead.",
+    "On <b>rainy</b> days, we don't go to the park. We go to indoor places instead.",
     "Những ngày <b>mưa</b>, bọn tớ không đến công viên. Bọn tớ vào những nơi trong nhà."
    ],
    [
@@ -530,8 +530,8 @@ SPEAK_TASKS("u16", [
    ],
    [
     "☀️",
-    "Last Sunday, the forecast says it will be <b>sunny</b> and <b>hot</b>.",
-    "Chủ nhật tuần trước, dự báo nói trời sẽ <b>nắng</b> và <b>nóng</b>."
+    "It's Saturday evening. The forecast says tomorrow will be <b>sunny</b> and <b>hot</b>.",
+    "Tối thứ Bảy, dự báo nói ngày mai trời sẽ <b>nắng</b> và <b>nóng</b>."
    ],
    [
     "💦",
@@ -560,7 +560,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "☀️",
-    "Next weekend, if the <b>weather</b> is <b>sunny</b>, we go to the <b>water park</b> for sure!",
+    "Next weekend, if the <b>weather</b> is <b>sunny</b>, we'll go to the <b>water park</b> for sure!",
     "Cuối tuần sau, nếu <b>thời tiết</b> <b>nắng</b>, bọn tớ nhất định đến <b>công viên nước</b>!"
    ]
   ],
@@ -732,7 +732,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "💦",
-    "\"Next week! If the <b>weather</b> is <b>sunny</b>, we go for sure!\" Lan promises.",
+    "\"Next week! If the <b>weather</b> is <b>sunny</b>, we'll go for sure!\" Lan promises.",
     "\"Tuần sau! Nếu <b>thời tiết</b> <b>nắng</b>, bọn mình nhất định đi!\" Lan hứa."
    ]
   ],
@@ -851,7 +851,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "💦",
-    "\"Next week! If the <b>weather</b> is <b>sunny</b>, we go for sure!\" Lan promises.",
+    "\"Next week! If the <b>weather</b> is <b>sunny</b>, we'll go for sure!\" Lan promises.",
     "\"Tuần sau nhé! Nếu <b>thời tiết</b> <b>nắng</b>, mình nhất định đi!\" Lan hứa."
    ],
    [
@@ -884,22 +884,22 @@ SPEAK_TASKS("u16", [
    ],
    [
     "🤔",
-    "\"Is the soup hot?\" I ask the stall owner. \"Yes! Perfect for <b>cold weather</b>!\"",
+    "\"Is the soup hot?\" I asked the stall owner. \"Yes! Perfect for <b>cold weather</b>!\"",
     "\"Súp có nóng không?\" Tớ hỏi chủ quầy. \"Có! Hoàn hảo cho <b>thời tiết lạnh</b>!\""
    ],
    [
     "🍜",
-    "I buy a bowl of soup. The warm soup makes the <b>cold weather</b> feel better!",
+    "I bought a bowl of soup. The warm soup made the <b>cold weather</b> feel better!",
     "Tớ mua một bát súp. Súp ấm làm <b>thời tiết lạnh</b> trở nên dễ chịu hơn!"
    ],
    [
     "🥐",
-    "Lan is there too! \"Isn't there a <b>bakery</b> nearby?\" \"Yes! Just around the corner!\"",
+    "Lan was there too! \"Isn't there a <b>bakery</b> nearby?\" \"Yes! Just around the corner!\"",
     "Lan cũng ở đó! \"Có <b>tiệm bánh</b> gần đây không?\" \"Có! Chỉ qua góc kia thôi!\""
    ],
    [
     "🥐",
-    "We go to the <b>bakery</b>. The warm bread smells even better than the soup!",
+    "We went to the <b>bakery</b>. The warm bread smelled even better than the soup!",
     "Bọn tớ đến <b>tiệm bánh</b>. Bánh ấm thơm còn hơn cả súp!"
    ],
    [
@@ -1086,7 +1086,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "B",
-    "Then you have to love Viet Nam <b>weather</b>! <b>Hot</b> and <b>sunny</b> is perfect for us!",
+    "Then you have to love the <b>weather</b> in Viet Nam! <b>Hot</b> and <b>sunny</b> is perfect for us!",
     "Vậy bạn phải yêu <b>thời tiết</b> Việt Nam! <b>Nóng</b> và <b>nắng</b> là hoàn hảo cho bọn tớ!"
    ]
   ],
@@ -1273,7 +1273,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "A",
-    "OK! And if the <b>weather</b> gets <b>sunny</b> in the afternoon, we go to the <b>water park</b>?",
+    "OK! And if the <b>weather</b> gets <b>sunny</b> in the afternoon, can we go to the <b>water park</b>?",
     "OK! Và nếu <b>thời tiết</b> <b>nắng</b> vào buổi chiều, bọn mình đi <b>công viên nước</b>?"
    ],
    [
@@ -1387,7 +1387,7 @@ SPEAK_TASKS("u16", [
    ],
    [
     "A",
-    "Yes! But don't we need to ask our mums first?",
+    "Yes! But don't we need to ask our moms first?",
     "Ừ! Nhưng mình có phải hỏi mẹ trước không?"
    ],
    [

@@ -45,7 +45,7 @@ SPEAK_TASKS("u12", [
    [
     "🌟",
     "I want to be a <b>nurse</b> one day too. I want to help people, just like Mom!",
-    "Tớ cũng muốn trở thành <b>y tá</b> một ngày. Tớ muốn giúp đỡ mọi người, giống mẹ!"
+    "Sau này tớ cũng muốn trở thành <b>y tá</b>. Tớ muốn giúp đỡ mọi người, giống mẹ!"
    ]
   ],
   "group": "u12-0",
@@ -191,7 +191,7 @@ SPEAK_TASKS("u12", [
    ],
    [
     "🌾",
-    "The <b>farm</b> is big and green. Chú Hùng grows rice, vegetables and fruit.",
+    "The <b>farm</b> is big and green. Uncle Hung grows rice, vegetables and fruit.",
     "<b>Nông trại</b> rộng lớn và xanh mướt. Chú Hùng trồng lúa, rau và trái cây."
    ],
    [
@@ -551,7 +551,7 @@ SPEAK_TASKS("u12", [
    [
     "👩‍⚕️",
     "\"Yes, it's hard,\" says Mom. \"But <b>doctors</b> and <b>nurses</b> love helping people.\"",
-    "\"Vâng, vất vả lắm,\" mẹ nói. \"Nhưng <b>bác sĩ</b> và <b>y tá</b> yêu việc giúp đỡ mọi người.\""
+    "\"Ừ, vất vả lắm,\" mẹ nói. \"Nhưng <b>bác sĩ</b> và <b>y tá</b> yêu việc giúp đỡ mọi người.\""
    ],
    [
     "🏥",
@@ -1066,8 +1066,8 @@ SPEAK_TASKS("u12", [
    ],
    [
     "B",
-    "Wow, an <b>actor</b>! Does she work in an <b>office</b> every day?",
-    "Ồ, <b>diễn viên</b>! Bạn hỏi về mẹ bạn — Mẹ bạn có làm ở <b>văn phòng</b> mỗi ngày không?"
+    "Wow, an <b>actor</b>! And your mom? Does she work in an <b>office</b> every day?",
+    "Ồ, <b>diễn viên</b>! Còn mẹ bạn? Mẹ bạn có làm ở <b>văn phòng</b> mỗi ngày không?"
    ],
    [
     "A",
