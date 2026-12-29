@@ -7,7 +7,7 @@
    Sửa bài nói, đổi tên bài hay Level thì sửa luôn mục tương ứng rồi đổi VER. Bài không có mục nào thì nút không hiện. */
 (function () {
   "use strict";
-  var VER = "20261229a";
+  var VER = "20261229b";
   var ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") + "ba-me/";
   var P = location.pathname.replace(/\/+$/, "").split("/"), PAGE = (P[P.length - 2] || "") + "_" + (P[P.length - 1] || "").replace(/\.html?$/i, "");
   var ADULT = /^my-thuat_/.test(PAGE), DATA = {}, ASK = {}, OPEN = false;

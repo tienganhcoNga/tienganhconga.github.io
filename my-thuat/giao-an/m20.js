@@ -30,7 +30,7 @@ SPEAK_TASKS("m20", [
       ["A","Yes, please. This Saturday, if possible.","Có, em xếp giúp chị. Thứ Bảy này nếu được."],
       ["B","Let me check my schedule and get back to you in five minutes.","Để em xem lịch rồi trả lời chị trong năm phút nhé."],
       ["A","Perfect. Thank you so much!","Tuyệt. Cảm ơn em nhiều!"]]},
-    {type:"talk",title:"Make-ups and Payment",ic:"🏦",roles:{"A":["👨","David"],"B":["🎨","{name}"]},tip:"David hỏi về học bù, nghỉ lễ, khách du lịch, cách thanh toán và xin xem tranh của bạn. Trả lời rõ ràng, lịch sự. Thành ngữ: on the go (lúc nào cũng đi suốt), out of this world (đẹp tuyệt vời), I'm sold (ưng rồi, chốt luôn). Ngữ pháp: hiện tại hoàn thành (I've put my whole portfolio on Instagram.), hiện tại tiếp diễn (My sister is visiting for a week.).",
+    {type:"talk",title:"Make-ups and Payment",ic:"🏦",roles:{"A":["🧔","Mark"],"B":["🎨","{name}"]},tip:"Mark hỏi về học bù, nghỉ lễ, khách du lịch, cách thanh toán và xin xem tranh của bạn. Trả lời rõ ràng, lịch sự. Thành ngữ: on the go (lúc nào cũng đi suốt), out of this world (đẹp tuyệt vời), I'm sold (ưng rồi, chốt luôn). Ngữ pháp: hiện tại hoàn thành (I've put my whole portfolio on Instagram.), hiện tại tiếp diễn (My sister is visiting for a week.).",
      lines:[["A","Hi! I have a few questions before we sign up.","Chào em! Anh có vài câu hỏi trước khi đăng ký."],
       ["B","Sure, go ahead! Take your time.","Dạ, anh cứ hỏi ạ! Anh cứ thong thả."],
       ["A","Thanks. Lily has tried two other studios, but they didn't work out.","Cảm ơn em. Lily đã học thử hai chỗ khác rồi, nhưng đều không hợp."],

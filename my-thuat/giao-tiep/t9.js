@@ -180,7 +180,7 @@ SPEAK_TASKS("t9", [
       ["B","“Thẻ thang máy.” But “key card” works fine.","“Thẻ thang máy.” Nhưng nói “key card” cũng được."],
       ["A","Thẻ… thang… Easier said than done!","Thẻ… thang… Nói thì dễ, làm mới khó!"],
       ["B","Ha! Very good. Oh, here's our floor.","Haha! Giỏi lắm. Ồ, đến tầng mình rồi."],
-      ["A","Thanks! I'm Mark, by the way. I'm in 1508.","Cảm ơn bạn! Mà mình là Mark. Mình ở căn 1508."],
+      ["A","Thanks! I'm Mark, by the way. I'm in 1504.","Cảm ơn bạn! Mà mình là Mark. Mình ở căn 1504."],
       ["B","Nice to meet you, Mark. I'm {name}, in 1502.","Rất vui được gặp bạn, Mark. Mình là {name}, ở căn 1502."],
       ["A","Neighbors! Small world! I'll knock if I get lost again.","Hàng xóm luôn! Trái đất tròn thật! Mình lại lạc thì gõ cửa nhé."],
       ["B","Sure. The card opens the gym, too. <b>It's like a</b> magic key here.","Được chứ. Thẻ này mở cả phòng gym nữa. Ở đây nó giống chìa khoá thần kỳ."],

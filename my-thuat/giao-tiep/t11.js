@@ -178,7 +178,7 @@ SPEAK_TASKS("t11", [
       ["⏳","She didn't reply for an hour.","Cả tiếng đồng hồ chị ấy không trả lời."],
       ["😟","Was she upset? I felt a little worried.","Chị ấy có buồn không nhỉ? Mình hơi lo."],
       ["👍","Then she replied, “<b>Sounds good!</b> Sorry, I was at the pool with Mia.”","Rồi chị ấy trả lời: “Được đó! Xin lỗi em, chị đang ở bể bơi với Mia.”"],
-      ["🕘","She asked, “Let's meet at nine?”","Chị ấy hỏi: “Mình gặp nhau lúc chín giờ nhé?”"],
+      ["🕘","She asked, “Can we meet at nine?”","Chị ấy hỏi: “Mình gặp nhau lúc chín giờ nhé?”"],
       ["😴","Nine in the morning on a Sunday? I'm a night owl!","Chín giờ sáng Chủ nhật á? Mình là cú đêm mà!"],
       ["🕒","I wrote, “<b>How about three?</b> I need my Sunday sleep!”","Mình nhắn: “Ba giờ được không chị? Em cần ngủ nướng Chủ nhật!”"],
       ["😂","She sent back a laughing emoji and said, “Three it is!”","Chị ấy gửi lại biểu tượng cười và nói: “Chốt ba giờ!”"],

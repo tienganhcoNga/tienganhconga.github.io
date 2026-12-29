@@ -2,9 +2,9 @@
    Sửa bài nói ở đây, xong đổi "tv" của bài "m21" trong giao-an.html (số bất kỳ mới) để máy các em lấy bản mới.
    Cách ghi một bài nói: xem đầu file assets/speaking.js. */
 SPEAK_TASKS("m21", [
-    {type:"talk",title:"Why Is It More Expensive?",ic:"🧴",roles:{"A":["👩","Rachel"],"B":["🎨","{name}"]},tip:"Rachel hỏi vì sao học phí cao hơn chỗ khác. Giải thích họa cụ: màu, giấy, cọ. Không chê chỗ khác. Thành ngữ: like night and day (khác một trời một vực), you get what you pay for (tiền nào của nấy), worth every penny (đáng đồng tiền). Ngữ pháp: hiện tại hoàn thành (I've checked a few studios.), hiện tại tiếp diễn (I'm looking at your price list right now.).",
+    {type:"talk",title:"Why Is It More Expensive?",ic:"🧴",roles:{"A":["👱‍♀️","Anna"],"B":["🎨","{name}"]},tip:"Anna hỏi vì sao học phí cao hơn chỗ khác. Giải thích họa cụ: màu, giấy, cọ. Không chê chỗ khác. Thành ngữ: like night and day (khác một trời một vực), you get what you pay for (tiền nào của nấy), worth every penny (đáng đồng tiền). Ngữ pháp: hiện tại hoàn thành (I've checked a few studios.), hiện tại tiếp diễn (I'm looking at your price list right now.).",
      lines:[["A","Hi! I'm looking at your price list right now.","Chào em! Chị đang xem bảng học phí của em đây."],
-      ["B","Hi, Rachel! Do you have any questions?","Chào chị Rachel! Chị có thắc mắc gì không ạ?"],
+      ["B","Hi, Anna! Do you have any questions?","Chào chị Anna! Chị có thắc mắc gì không ạ?"],
       ["A","Yes. I've checked a few studios, and your fee is a bit higher. Why is that?","Có. Chị đã xem vài chỗ rồi, học phí của em cao hơn một chút. Sao vậy em?"],
       ["B","Good question! It's mostly the materials.","Câu hỏi hay ạ! Chủ yếu là do họa cụ."],
       ["A","Really? Isn't paint just paint?","Thật à? Màu nào chẳng là màu?"],

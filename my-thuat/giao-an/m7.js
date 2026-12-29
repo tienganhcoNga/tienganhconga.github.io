@@ -39,7 +39,7 @@ SPEAK_TASKS("m7", [
       ["A","Does that include <b>materials</b>?","Đã gồm họa cụ chưa em?"],
       ["B","Yes! All <b>materials</b> are included, so she doesn't need to bring anything.","Có ạ! Đã gồm toàn bộ họa cụ nên bé không cần mang gì."],
       ["A","Great. What's the <b>schedule</b>?","Tuyệt. Lịch học thế nào em?"],
-      ["B","Classes are on Saturday mornings or Saturday afternoons. Each class is ninety minutes.","Lớp học vào sáng hoặc chiều thứ Bảy. Mỗi buổi chín mươi phút."],
+      ["B","Classes are on Saturday mornings or Saturday afternoons. Each class is two hours.","Lớp học vào sáng hoặc chiều thứ Bảy. Mỗi buổi hai tiếng."],
       ["A","Can parents stay and watch?","Phụ huynh ở lại xem được không em?"],
       ["B","Sorry, parents don't stay in the room. The kids focus better that way.","Xin lỗi chị, phụ huynh không ở trong phòng học ạ. Như vậy các bé tập trung hơn."],
       ["A","That makes sense. Is there somewhere I can wait?","Cũng hợp lý. Có chỗ nào chị ngồi đợi được không?"],

@@ -2,10 +2,10 @@
    Sửa bài nói ở đây, xong đổi "tv" của bài "t8" trong giao-tiep.html (số bất kỳ mới) để máy các em lấy bản mới.
    Cách ghi một bài nói: xem đầu file assets/speaking.js. */
 SPEAK_TASKS("t8", [
-    {type:"talk",title:"I'd Better Get Going",ic:"🚶",roles:{"A":["👩","Sarah"],"B":["🎨","{name}"]},tip:"Đang ngồi nghe chị Sarah kể chuyện em gái sắp sang chơi thì đến giờ dạy. Bốn câu là đủ để dừng câu chuyện: phải đi, vì sao, vui khi nói chuyện, hẹn gặp lại. Thành ngữ: time flies (thời gian trôi nhanh quá), over the moon (sướng rơn), run like the wind (chạy như bay). Ngữ pháp: hiện tại hoàn thành (She's never been to Vietnam), hiện tại tiếp diễn (My sister is coming from Melbourne next week).",
+    {type:"talk",title:"I'd Better Get Going",ic:"🚶",roles:{"A":["👩","Sarah"],"B":["🎨","{name}"]},tip:"Đang ngồi nghe chị Sarah kể chuyện em gái sắp sang chơi thì đến giờ dạy. Bốn câu là đủ để dừng câu chuyện: phải đi, vì sao, vui khi nói chuyện, hẹn gặp lại. Thành ngữ: time flies (thời gian trôi nhanh quá), over the moon (sướng rơn), run like the wind (chạy như bay). Ngữ pháp: hiện tại hoàn thành (She's never been to Vietnam), hiện tại tiếp diễn (My sister is coming from Sydney next week).",
      lines:[["A","{name}! Come sit with me. I have news!","{name}! Ngồi với chị đi. Chị có tin này!"],
       ["B","Hi, Sarah! What's up?","Chào chị Sarah! Có chuyện gì vậy ạ?"],
-      ["A","My sister is coming from Melbourne next week!","Em gái chị từ Melbourne sang tuần sau!"],
+      ["A","My sister is coming from Sydney next week!","Em gái chị từ Sydney sang tuần sau!"],
       ["B","Really? That's wonderful! How long is she staying?","Thật ạ? Tuyệt quá! Chị ấy ở bao lâu ạ?"],
       ["A","Two weeks. She's never been to Vietnam, so I want to show her everything.","Hai tuần. Em ấy chưa đến Việt Nam bao giờ, nên chị muốn dẫn đi khắp nơi."],
       ["B","You should take her to the old town at night.","Chị nên dẫn chị ấy ra phố cổ buổi tối."],
@@ -223,7 +223,7 @@ SPEAK_TASKS("t8", [
       ["B","I'd love to. <b>Catch you later!</b>","Em rất muốn. Gặp chị sau nhé!"],
       ["A","<b>Have a good one!</b> And wash that shoe!","Chúc em một ngày vui! Nhớ rửa giày đấy!"]]},
     {type:"me",title:"Leo's Toys",ic:"🧸",tip:"Kể chuyện Leo muốn khoe cả túi khủng long mà bạn sắp vào lớp khác. Luyện câu phủ định và câu hỏi khi kết thúc khéo với trẻ con. Thành ngữ: the clock is ticking (thời gian không chờ ai), a light bulb went off (lóe lên một ý). Ngữ pháp: hiện tại hoàn thành (Rexy has visited my class every Thursday), hiện tại tiếp diễn (Now Leo is asking if Spike can come).",
-     lines:[["🔔","Last Thursday, my four o'clock class had just finished.","Thứ Năm tuần trước, lớp bốn giờ của mình vừa xong."],
+     lines:[["🔔","One Thursday last month, my four o'clock class had just finished.","Một hôm thứ Năm tháng trước, lớp bốn giờ của mình vừa xong."],
       ["🎒","Leo ran up to me with a big bag.","Leo chạy đến chỗ mình với một cái túi to."],
       ["🦖","\"Teacher, look! I brought all my dinosaurs!\"","“Cô ơi, nhìn này! Con mang hết khủng long đến!”"],
       ["😮","There were at least twenty toys in that bag.","Trong túi có ít nhất hai mươi món đồ chơi."],
@@ -241,7 +241,7 @@ SPEAK_TASKS("t8", [
       ["🎨","\"Can Rexy stay and watch the next class?\"","“Rexy ở lại xem lớp sau được không?”"],
       ["😃","Leo's eyes lit up. \"Yes! Rexy loves art!\"","Mắt Leo sáng lên. “Được ạ! Rexy mê vẽ lắm!”"],
       ["🖼️","So Rexy sat by the window and watched the whole lesson.","Thế là Rexy ngồi bên cửa sổ xem hết cả buổi học."],
-      ["👨","At five, Leo and Tom came back to get him.","Năm giờ, Leo và anh Tom quay lại đón Rexy."],
+      ["👨","After class, Leo and Tom came back to get him.","Hết giờ học, Leo và anh Tom quay lại đón Rexy."],
       ["🖐️","Leo grabbed Rexy and waved at me.","Leo ôm lấy Rexy và vẫy tay chào mình."],
       ["👋","He said, \"<b>Have a good one!</b> <b>See you around!</b>\" just like his dad.","Bé nói: “Chúc cô một ngày vui! Hẹn gặp lại cô!” y như bố bé."],
       ["🤫","Then he whispered to Rexy, \"Did you like the class?\"","Rồi bé thì thầm với Rexy: “Mày có thích lớp học không?”"],
