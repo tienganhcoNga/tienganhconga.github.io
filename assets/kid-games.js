@@ -67,8 +67,10 @@
     c.words.forEach(function (w) { if (w[1] && !seen[w[0]] && !seen["w:" + w[1]]) { seen[w[0]] = seen["w:" + w[1]] = 1; out.push(w); } });
     return out;
   }
-  /* bóng đen chỉ nhận ra được với hình có dáng riêng: bỏ ô màu, ô số, hình khối */
-  function shapely(c) { return words(c).filter(function (w) { var h = pic(c, w); return !/class="(ball|sk-sw|sk-nb|sk-shp)|c:#|^n:|^s:/.test(h + " " + w[0]); }); }
+  /* bóng đen chỉ nhận ra được với hình có dáng riêng: bỏ ô màu, ô số, hình khối, và NODUP = các hình tô đen thì giống hệt nhau
+     (bạn nhỏ tô màu bộ phận cơ thể, hình tròn các màu, ô số 1️⃣, ô mũi tên ⬅️, tranh vị trí) */
+  var NODUP = /body-[a-z]+\.svg|(chest|pink|gray)\.svg|class="pos|pos:|scene:|\u20e3|\ud83d\udd1f|\ud83d[\udd34\udd35]|\ud83d[\udfe0-\udfe4]|[\u26aa\u26ab]|[\u2b05\u27a1\u2b06\u2b07]|\ud83d\udd04/;
+  function shapely(c) { return words(c).filter(function (w) { var h = pic(c, w); return !NODUP.test(h + " " + w[0]) && !/class="(ball|sk-sw|sk-nb|sk-shp)|c:#|^n:|^s:/.test(h + " " + w[0]); }); }
   function pic(c, w) { return c.icon ? c.icon(w[0]) : w[0]; }
   function P(c, w) { return '<span class="kg-pic" aria-hidden="true">' + pic(c, w) + "</span>"; }
   function others(c, q, k, pool) { return c.shuffle((pool || words(c)).filter(function (w) { return w[1] !== q[1] && w[0] !== q[0]; })).slice(0, k); }

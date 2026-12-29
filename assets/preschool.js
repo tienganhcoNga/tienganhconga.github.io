@@ -422,7 +422,7 @@
       /* 🏎️ 🎣 🚂 💂 (assets/word-games.js, bản Mầm non: chỉ nghe và hình, không có chữ) */
       if (window.WordGames) WordGames.list(true).forEach(function (g) { u._gs.push({ type: "wg", kind: g[0], name: g[1] + " " + g[2] }); });
       /* 🌑 🦊 🏠 🐹 🎴 (assets/kid-games.js, thêm 2026-12-10: Mầm non ít trò) */
-      if (window.KidGames) KidGames.list([]).forEach(function (g) { u._gs.push({ type: "kg", kind: g[0], name: g[1] + " " + g[2] }); });
+      if (window.KidGames) KidGames.list([], { words: u.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }) }).forEach(function (g) { u._gs.push({ type: "kg", kind: g[0], name: g[1] + " " + g[2] }); });
       /* 🌻 🕷️ 👾 🏰 🧙 ✨ trò có cảnh (assets/scene-games.js); Mầm non: trò nào cũng nghe rồi bấm hình */
       if (window.SceneGames) SceneGames.list(true, { words: u.words.map(function (w) { var o = W(w); return [vis(o), o.en]; }) }).forEach(function (g) { u._gs.push({ type: "sg", kind: g[0], name: g[1] + " " + g[2] }); });      var sd = 0; String(u.id || u.title || u.name || "").split("").forEach(function (c) { sd = (sd * 31 + c.charCodeAt(0)) % 100003; });
       u._gs = mixGames(u._gs, sd, 15);

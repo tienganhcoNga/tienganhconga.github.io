@@ -444,7 +444,7 @@
     GP = shownWords(cur.r, t).map(function (x) { return { ic: x.ic, w: x.w, vi: x.vi, ex: "", exVi: "", st: x.st }; });
     box.hidden = false;
     box.innerHTML = '<div class="wb-gh"><span class="e" aria-hidden="true">' + icon(t.ic) + "</span><h4>🎮 " + esc(t.en) + vi(t.vi, true) + '</h4><button class="btn" type="button" data-wb="gclose">✕</button></div>' +
-      '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill" && (g[0].indexOf("wg-") !== 0 || (WG_YOUNG && g[0] !== "wg-metro")) && g[0].indexOf("mg-") !== 0; }).map(function (g) {
+      '<div class="sk-gtabs wb-gtabs">' + GAMES.filter(function (g) { return g[0] !== "fill" && (g[0] !== "kg-shadow" || KidGames.list([], { words: GP.map(function (x) { return [x.ic, x.w]; }), icon: icon }).some(function (k) { return k[0] === "shadow"; })) && (g[0].indexOf("wg-") !== 0 || (WG_YOUNG && g[0] !== "wg-metro")) && g[0].indexOf("mg-") !== 0; }).map(function (g) {
         return '<button class="chip gt" type="button" data-g="start" data-wbp="1" data-gt="' + g[0] + '" aria-pressed="false"><span class="e" aria-hidden="true">' + g[1] + "</span><small>" + g[2] + "</small></button>";
       }).join("") + '</div><div class="sk-gbox" id="wbGameBox"></div>';
     var tc = $("#wb-" + id); if (tc) tc.insertAdjacentElement("afterend", box);
