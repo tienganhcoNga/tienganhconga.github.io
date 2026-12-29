@@ -43,6 +43,11 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 
 .app{display:grid;grid-template-columns:var(--side-w,290px) 10px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+/* Cỡ màn hình (⋯ → A− / A+): thu nhỏ, phóng to cả trang lẫn bài học trong khung. --z do setZoom đặt */
+.app.zoomed{width:calc(100vw / var(--z));height:calc(100vh / var(--z));height:calc(100dvh / var(--z));transform:scale(var(--z));transform-origin:0 0}
+body.zoomed{overflow:hidden}
+.main:fullscreen{padding:0;overflow:hidden;background:var(--surface)}
+.main:fullscreen .frame{flex:none;border:0;border-radius:0;width:calc(100vw / var(--z,1));height:calc(100vh / var(--z,1));transform:scale(var(--z,1));transform-origin:0 0}
 /* Thanh trên cùng (một hàng, cả máy tính lẫn điện thoại):
    [☰]  Tiếng Anh cô Ngà  Lớp 1 › Ôn tập nói › Speaking 1        [📖 Bài học | 🔒 Đáp án]  [⋯]
    - Bấm "Lớp 1" trên đường dẫn: mở menu bên trái đúng khối đó. Bấm tên bài: về đầu bài.
@@ -77,6 +82,10 @@ button{font:inherit;color:inherit}
 .more-menu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;color:var(--ink);text-decoration:none}
 .more-menu [role="menuitem"]:hover,.more-menu [role="menuitem"]:focus-visible{background:var(--sky-soft);outline:none}
 .more-menu .mi-ic{flex:none;width:1.4em;text-align:center}
+.zoom-row{display:flex;align-items:center;gap:8px;padding:6px 12px;font-weight:600;font-size:.95rem}
+.zoom-row .zl{flex:1;white-space:nowrap}
+.more-menu .zoom-row [role="menuitem"]{flex:none;width:auto;min-width:46px;min-height:44px;justify-content:center;padding:4px 8px;border:1px solid var(--line);font-weight:800}
+.zoom-row [aria-disabled="true"]{opacity:.4}
 .more-menu .danger{color:var(--bad)}
 .more-menu .danger:hover,.more-menu .danger:focus-visible{background:var(--bad-soft)}
 .more-menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
@@ -261,6 +270,10 @@ a.btn{display:inline-block;color:inherit;text-decoration:none;margin:8px 6px 0 0
           <a role="menuitem" id="openFull" href="#" target="_blank" rel="noopener"><span class="mi-ic" aria-hidden="true">↗</span>Mở bài trong tab mới</a>
           <button role="menuitem" type="button" id="present"><span class="mi-ic" aria-hidden="true">⛶</span>Trình chiếu toàn màn hình</button>
           <button role="menuitem" type="button" id="shareLink"><span class="mi-ic" aria-hidden="true">🔗</span><span id="shareTx">Chép link bài này</span></button>
+          <div class="zoom-row" role="group" aria-label="Cỡ màn hình"><span class="mi-ic" aria-hidden="true">🔍</span><span class="zl">Cỡ màn hình</span>
+            <button role="menuitem" type="button" class="keep" data-zoom="-10" aria-label="Thu nhỏ" title="Thu nhỏ">A−</button>
+            <button role="menuitem" type="button" class="keep" data-zoom="0" id="zoomNow" title="Về cỡ tự động">100%</button>
+            <button role="menuitem" type="button" class="keep" data-zoom="10" aria-label="Phóng to" title="Phóng to">A+</button></div>
           <hr id="relockSep" hidden>
           <button role="menuitem" type="button" id="relock" class="danger" hidden><span class="mi-ic" aria-hidden="true">🔐</span>Khóa đáp án lại</button>
           <button role="menuitem" type="button" id="menuHome" class="mobile-only"><span class="mi-ic" aria-hidden="true">🏠</span>Về trang chủ</button>
@@ -548,7 +561,7 @@ a.btn{display:inline-block;color:inherit;text-decoration:none;margin:8px 6px 0 0
 </div>
 
 <script src="assets/pin.js?v=20261127g"></script>
-<script src="assets/board.js?v=20261215pen" defer></script>
+<script src="assets/board.js?v=20261229zoom" defer></script>
 <script>
 (function(){
 "use strict";
@@ -903,6 +916,27 @@ $('#crumb').addEventListener('click',e=>{const b=e.target.closest('[data-crumb]'
   const a=document.querySelector('#menu .child[aria-current="true"]')||document.querySelector(`#menu .parent[data-g="${cur.g.id}"]`);
   if(a){a.scrollIntoView({block:'center'});a.focus({preventScroll:true});}});
 
+/* Cỡ màn hình: 60–130%, nhớ trên từng máy. Chưa chọn thì tự động: máy tính bảng ngang mà màn hình thấp
+   (Xiaomi Pad…) để 80% cho đủ chỗ thấy nút Next, máy khác 100%. Bấm vào số % để về tự động. */
+let zoomPick=0;try{zoomPick=parseInt(localStorage.getItem('lophoc.zoom'),10)||0}catch(e){}
+let zoomPct=100;
+const zoomAuto=()=>matchMedia('(pointer:coarse)').matches&&innerWidth>=1200&&innerHeight<=700?80:100;
+function setZoom(){
+  zoomPct=Math.min(130,Math.max(60,zoomPick||zoomAuto()));
+  const on=zoomPct!==100;
+  document.documentElement.style.setProperty('--z',zoomPct/100);
+  document.querySelector('.app').classList.toggle('zoomed',on);document.body.classList.toggle('zoomed',on);
+  $('#zoomNow').textContent=zoomPct+'%';$('#zoomNow').setAttribute('aria-label',`Đang ${zoomPct}%, bấm để về cỡ tự động`);
+  document.querySelector('[data-zoom="-10"]').setAttribute('aria-disabled',zoomPct<=60);
+  document.querySelector('[data-zoom="10"]').setAttribute('aria-disabled',zoomPct>=130);
+}
+$('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;
+  const d=+b.dataset.zoom;zoomPick=d?Math.min(130,Math.max(60,zoomPct+d)):0;
+  try{zoomPick?localStorage.setItem('lophoc.zoom',String(zoomPick)):localStorage.removeItem('lophoc.zoom')}catch(er){}
+  setZoom();});
+window.addEventListener('resize',()=>{if(!zoomPick&&!document.fullscreenElement)setZoom();});
+setZoom();
+
 /* Menu ⋯ */
 /* closeMore được gọi cả lúc trang mới khởi động (qua updateChrome), nên tự tìm phần tử */
 const moreBtn=$('#moreBtn'),moreMenu=$('#moreMenu');
@@ -916,7 +950,7 @@ moreMenu.addEventListener('keydown',e=>{
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus();}
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus();}
   else if(e.key==='Tab')closeMore();});
-moreMenu.addEventListener('click',e=>{if(e.target.closest('[role="menuitem"]'))closeMore();});
+moreMenu.addEventListener('click',e=>{if(e.target.closest('[role="menuitem"]:not(.keep)'))closeMore();});
 document.addEventListener('click',e=>{if(!e.target.closest('#more'))closeMore();});
 /* Bấm vào bài (trong khung) thì cửa sổ chính mất focus: đóng menu */
 window.addEventListener('blur',()=>closeMore());
@@ -925,7 +959,7 @@ window.addEventListener('blur',()=>closeMore());
 const canFS=!!(frame.requestFullscreen&&document.fullscreenEnabled);
 $('#present').hidden=!canFS;
 $('#present').addEventListener('click',()=>{if(!canFS)return;
-  frame.requestFullscreen().then(()=>{try{frame.contentWindow.focus();}catch(e){}}).catch(()=>toast('Trình duyệt không cho mở toàn màn hình'));});
+  (zoomPct===100?frame:document.querySelector('.main')).requestFullscreen().then(()=>{try{frame.contentWindow.focus();}catch(e){}}).catch(()=>toast('Trình duyệt không cho mở toàn màn hình'));});
 
 /* Gửi link bài đang học: điện thoại mở bảng chia sẻ (Zalo, Messenger...), máy tính chép vào bộ nhớ */
 const canShare=!!navigator.share&&matchMedia('(pointer:coarse)').matches;
@@ -989,7 +1023,7 @@ mobile.addEventListener('change',()=>{syncMenuBtn();closeMore();});
 /* Desktop: kéo thanh dọc giữa menu và bài học để đổi độ rộng (nhớ trên trình duyệt) */
 (function(){
   const app=document.querySelector('.app'),bar=$('#resizer'),MIN=240,DEF=290;
-  const max=()=>Math.max(MIN,Math.min(640,window.innerWidth-360));
+  const max=()=>Math.max(MIN,Math.min(640,window.innerWidth*100/zoomPct-360));
   function setW(w,save){
     w=Math.round(Math.min(max(),Math.max(MIN,w)));
     app.style.setProperty('--side-w',w+'px');bar.setAttribute('aria-valuenow',w);
@@ -1000,9 +1034,9 @@ mobile.addEventListener('change',()=>{syncMenuBtn();closeMore();});
   bar.addEventListener('pointerdown',e=>{
     e.preventDefault();bar.setPointerCapture(e.pointerId);app.classList.add('dragging');
     const left=app.getBoundingClientRect().left;
-    const move=ev=>setW(ev.clientX-left);
+    const move=ev=>setW((ev.clientX-left)*100/zoomPct);
     const up=ev=>{bar.removeEventListener('pointermove',move);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up);
-      app.classList.remove('dragging');setW(ev.clientX-left,true);};
+      app.classList.remove('dragging');setW((ev.clientX-left)*100/zoomPct,true);};
     bar.addEventListener('pointermove',move);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
   });
   bar.addEventListener('dblclick',()=>setW(DEF,true));

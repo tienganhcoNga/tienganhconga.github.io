@@ -161,9 +161,9 @@
   function hook(win, fr) {
     try {
       var d = win.document; if (d.__gl) return; d.__gl = 1;
-      function off() { if (!fr) return [0, 0]; var r = fr.getBoundingClientRect(); return [r.left + fr.clientLeft, r.top + fr.clientTop]; }
-      d.addEventListener('pointermove', function (e) { var o = off(); move(e.clientX + o[0], e.clientY + o[1]); }, true);
-      d.addEventListener('pointerdown', function (e) { var o = off(); ring(e.clientX + o[0], e.clientY + o[1]); }, true);
+      function off() { if (!fr) return [0, 0, 1]; var r = fr.getBoundingClientRect(), z = r.width / fr.offsetWidth || 1; return [r.left + fr.clientLeft * z, r.top + fr.clientTop * z, z]; } /* z: cỡ màn hình đang thu/phóng ở trang chủ */
+      d.addEventListener('pointermove', function (e) { var o = off(); move(e.clientX * o[2] + o[0], e.clientY * o[2] + o[1]); }, true);
+      d.addEventListener('pointerdown', function (e) { var o = off(); ring(e.clientX * o[2] + o[0], e.clientY * o[2] + o[1]); }, true);
     } catch (e) {}
   }
   hook(window, null);
