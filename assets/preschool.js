@@ -774,7 +774,7 @@
   }
   function spList(u) {
     if (u._spl) return u._spl;
-    var L = (u.speech ? [u.speech] : []).concat(u.speeches || []);
+    var L = (u.speech ? [u.speech] : []).concat(u.speeches || []); if (window.LopHocBaMe) LopHocBaMe.mark(L);
     L = L.length && u.auto !== 0 && L.length < 7 ? L.concat(ptSpeeches(u).slice(0, Math.max(6, 12 - L.length))) : L;
     var sc = L.map(function (s, k) { return [diffOf(s.lines.map(function (l) { return l[1]; })), k]; });
     sc.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
@@ -867,7 +867,7 @@
       '<div class="sp-paper" id="spPaper">' + S.map(function (g, k) {
         return '<button class="sp-note c-' + NOTE_C[k % NOTE_C.length] + (g.wide ? " wide" : "") + '" type="button" data-sp-s="' + k + '"><span class="sp-art" aria-hidden="true">' + g.ic + "</span>" +
           '<span class="sp-body"><span class="sp-txt">' + g.html + "</span>" + vi(g.vi) + cueTag(g.cue) + '<span class="sp-turn" aria-hidden="true">🎤 Your turn!<i></i></span></span></button>';
-      }).join("") + "</div>" +
+      }).join("") + "</div>" + (window.LopHocBaMe ? LopHocBaMe.html(u.id, s) : "") + /* 👪 Ba mẹ: assets/ba-me.js */
       /* Nút qua bài nói khác trong Unit, không cần kéo lên bấm lại chip 🎤 ở trên (cô dặn 2026-12-05) */
       ((L.length > 1 || hasTalk) ? '<div class="u-nav">' +
         ((SP.k || 0) > 0 ? '<button class="btn" type="button" data-sp="prevsp">← ' + esc(L[(SP.k || 0) - 1].t) + "</button>" : (hasTalk ? '<button class="btn" type="button" data-sp="say">← 🗣️ Say</button>' : "<span></span>")) +

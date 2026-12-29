@@ -750,7 +750,7 @@
   var TWAIT = {};
   window.SPEAK_TASKS = function (id, tasks) {
     var r = D.reviews.filter(function (x) { return x.id === id; })[0]; if (!r || r.tasks) return;
-    r.tasks = tasks; prep(r);
+    r.tasks = tasks; if (window.LopHocBaMe) LopHocBaMe.mark(tasks); prep(r);
     if (window.LopHocBi && LopHocBi.add) LopHocBi.add({}); /* nút Song ngữ học thêm nghĩa từ bài vừa tải */
   };
   function needTasks(r, cb) {
@@ -796,7 +796,7 @@
       levelBar(r, ti) + (t.gen === "math" ? mgBar(t) : "") + modeBtns(t) +
       '<div class="sk-bar"><label>✏️ My name: <input id="skName" type="text" maxlength="24" placeholder="' + esc(D.kid || "Bin") + '" autocomplete="off" value="' + esc(kidName()) + '"></label>' + ageSel("skAge") + profBar() + speedBar() +
       '<button class="btn" type="button" data-sk="stop" id="skStop" hidden>⏹ Stop</button><span class="sk-status" id="skStatus" aria-live="polite"></span></div>' +
-      '<div class="sk-area" id="skArea">' + content(t, L) + "</div>" + extras(t) +
+      '<div class="sk-area" id="skArea">' + content(t, L) + "</div>" + extras(t) + (window.LopHocBaMe ? LopHocBaMe.html(r.id, t) : "") + /* 👪 Ba mẹ: assets/ba-me.js */
       '<div class="u-nav">' + (pi >= 0 ? '<button class="btn" type="button" data-sk="prevtask">← ' + esc(r.tasks[pi].title.replace(/\{name\}/g, nameOf())) + "</button>" : "<span></span>") +
       (ni >= 0 ? '<button class="btn primary" type="button" data-sk="nexttask">' + esc(r.tasks[ni].title.replace(/\{name\}/g, nameOf())) + " →</button>" : "") + "</div></div>";
   }
