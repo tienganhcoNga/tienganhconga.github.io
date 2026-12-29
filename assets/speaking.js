@@ -473,7 +473,8 @@
   }
 
   /* Song ngữ cho phụ huynh: <span class="vi-t"> bị ẩn (speaking.css), chỉ hiện khi bật nút 🇻🇳 Song ngữ (assets/bilingual.js). */
-  function vi(t, inl) { return t ? '<span class="vi-t' + (inl ? " in" : "") + '" lang="vi">' + esc(t) + "</span>" : ""; }
+  function vi(t, inl) { return t ? '<span class="vi-t' + (inl ? " in" : "") + '" lang="vi">' + escB(t) + "</span>" : ""; }
+  function escB(t) { return esc(t).replace(/&lt;(\/?)b&gt;/g, "<$1b>"); } /* nghĩa có từ in đậm <b>…</b> thì hiện đậm, không hiện chữ <b> */
   function lineBody(g) {
     return '<span class="sk-txt">' + g.html + "</span>" + vi(g.vi) + '<span class="sk-turn" aria-hidden="true">🎤 Your turn!<i></i></span>';
   }
@@ -901,7 +902,7 @@
               (t.tip ? '<p class="sk-ntip">👩‍🏫 ' + t.tip + "</p>" : "") +
               "<ul>" + lines(t).map(function (g) {
                 var who = t.type === "talk" ? roleName(t, g.who) + ": " : t.type === "compare" ? (g.who === "B" ? "Cả hai: " : plain(fill((g.who === "L" ? t.left : t.right)[1])) + ": ") : "";
-                return "<li><i>" + esc(who) + esc(g.say) + "</i> → " + esc(String(g.vi || "").replace(/\{name\}/g, nameOf())) + "</li>";
+                return "<li><i>" + esc(who) + esc(g.say) + "</i> → " + escB(String(g.vi || "").replace(/\{name\}/g, nameOf())) + "</li>";
               }).join("") + "</ul></details>";
           }).join("") + "</div>";
       }).join("");
